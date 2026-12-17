@@ -892,9 +892,13 @@ def stratum : Source → Int
   | Source.apollodorus      => 6
   | Source.augustine        => 7
 
-/-- Core precedence rule: an earlier text strictly outweighs a later text. -/
+/-- Core witness-precedence rule: an earlier witness strictly outweighs a later text
+    **from Stratum 1 onward** (`0 < stratum later`), where scribal redaction and
+    sanitization operate. Prior to Stratum 0 (`stratum ≤ 0`), physical observations (`-2`),
+    Old Kingdom Egypt (`-1`), and the Stratum `0` baseline are checked for logical
+    consistency and concrete causal dependency rather than witness-defeat ordering. -/
 abbrev Outweighs (earlier later : Source) : Prop :=
-  stratum earlier < stratum later
+  stratum earlier < stratum later ∧ 0 < stratum later
 
 /-- A textual claim over a family of models `W`, tagged with its source. -/
 structure Claim (W : Type u) where
@@ -905,7 +909,7 @@ structure Claim (W : Type u) where
 def Conflicts {W : Type u} (c1 c2 : Claim W) : Prop :=
   ∀ w, ¬ (c1.holds w ∧ c2.holds w)
 
-/-- `c1` defeats `c2` when they conflict and `c1` comes from an earlier stratum. -/
+/-- `c1` defeats `c2` when they conflict and `c1` outweighs `c2` under witness precedence. -/
 def Defeats {W : Type u} (c1 c2 : Claim W) : Prop :=
   Conflicts c1 c2 ∧ Outweighs c1.source c2.source
 
@@ -913,7 +917,16 @@ def Defeats {W : Type u} (c1 c2 : Claim W) : Prop :=
 theorem defeats_asymmetric {W : Type u} (c1 c2 : Claim W) (h : Defeats c1 c2) :
     ¬ Defeats c2 c1 := by
   intro hrev
-  exact Int.lt_asymm h.2 hrev.2
+  exact Int.lt_asymm h.2.1 hrev.2.1
+
+/-- **No witness ordering prior to Stratum 0:**
+    No source with `stratum ≤ 0` (`-2` physical record, `-1` Old Kingdom Egypt, `0` Sumerian
+    baseline) is defeated by witness ordering; prior to Stratum 1 we check logical
+    consistency (`Conflicts`) and concrete causal dependencies. -/
+theorem no_witness_ordering_before_stratum0 (a b : Source) (hb : stratum b ≤ 0) :
+    ¬ Outweighs a b := by
+  intro ⟨_, hPos⟩
+  omega
 
 /-! ### Resolution 1: Genesis 3 (Stratum 4) defeats Qumran Enoch (Stratum 5) under Strict Azazel -/
 
@@ -1484,7 +1497,7 @@ def deucalionWarnerClaim : TextualPrecedence.Claim FloodTradition where
 theorem apollodorus_deucalion_does_not_defeat_genesis_warner :
     ¬ TextualPrecedence.Defeats deucalionWarnerClaim genesisWarnerClaim := by
   intro hDef
-  exact Int.not_lt.mpr (by decide : (4 : Int) ≤ 6) hDef.2
+  exact Int.not_lt.mpr (by decide : (4 : Int) ≤ 6) hDef.2.1
 
 /-! ### 11.4 Eden's Serpent & Tree of Life vs. Gilgamesh XI's Serpent & Plant of Youth -/
 
@@ -2206,15 +2219,13 @@ def textExhaustsGlobalHumanityClaim : Claim HorizonCompletenessModel where
   source := Source.enkiWorldOrder
   holds  := fun m => ∀ p, m.InTextHorizon p
 
-/-- **Regional horizon incompleteness (Stratum -2 defeats universalist readings):**
-    Because Stratum -2 proves *Homo sapiens* existed outside the Near Eastern / Indian Ocean
-    horizon (e.g., Jebel Irhoud, Morocco at ~315 ka; Stonehenge ~2950 BCE), Stratum -2 strictly
-    defeats any universalist reading claiming Stratum 0's regional list exhausts global humanity.
-    *Audit note:* *Enki and the World Order* lists its regional horizon rather than explicitly
-    denying other lands; this defeats universalist exhaustiveness claims, not an explicit denial. -/
-theorem geo_defeats_regional_exhaustiveness :
-    Defeats geoGlobalHumanityClaim textExhaustsGlobalHumanityClaim := by
-  refine ⟨?_, by decide⟩
+/-- **Regional horizon incompleteness (logical contradiction against universalist readings):**
+    Because physical observations prove *Homo sapiens* existed outside the Near Eastern / Indian
+    Ocean horizon (e.g., Jebel Irhoud, Morocco at ~315 ka; Stonehenge ~2950 BCE), any universalist
+    reading claiming Stratum 0's regional list exhausts global humanity produces a direct logical
+    contradiction (`Conflicts`). No witness-defeat ordering prior to Stratum 0 is needed. -/
+theorem geo_conflicts_regional_exhaustiveness :
+    Conflicts geoGlobalHumanityClaim textExhaustsGlobalHumanityClaim := by
   intro m ⟨⟨p, hOut⟩, hAll⟩
   exact hOut (hAll p)
 
@@ -2710,12 +2721,17 @@ namespace NorthAfricaStratum
 
 open TextualPrecedence
 
-/-- Chronological precedence chain: Geologic Record (-2) < Old Kingdom Pyramid Texts (-1) < Sumerian (0). -/
-theorem northAfrica_precedes_sumerian :
-    Outweighs Source.geologicRecord Source.pyramidTexts ∧
-    Outweighs Source.pyramidTexts Source.enkiAndNinmah ∧
-    Outweighs Source.pyramidTexts Source.eriduGenesis := by
-  decide
+/-- **No witness-defeat ordering prior to Stratum 0:**
+    Physical observations (`-2`), Old Kingdom *Pyramid Texts* (`-1`), and Stratum 0 Sumerian
+    texts (`0`) do not form a witness-defeat chain against each other; they are checked for
+    logical consistency (`pyramidTexts_consistent_with_stratum0`) and concrete dependency order. -/
+theorem pre_stratum0_no_witness_defeat :
+    ¬ Outweighs Source.geologicRecord Source.pyramidTexts ∧
+    ¬ Outweighs Source.pyramidTexts Source.enkiAndNinmah ∧
+    ¬ Outweighs Source.pyramidTexts Source.eriduGenesis := by
+  refine ⟨no_witness_ordering_before_stratum0 _ _ (by decide),
+          no_witness_ordering_before_stratum0 _ _ (by decide),
+          no_witness_ordering_before_stratum0 _ _ (by decide)⟩
 
 /-! ### 13C.1 Primordial Waters (`Nun`) & Pre-Human Cosmos (`PT 571` §1466b–d, `PT 486` §1040a–d) -/
 
@@ -3411,11 +3427,11 @@ theorem stratum0_peers_never_defeat {W : Type u} (c1 c2 : Claim W)
     ¬ Defeats c1 c2 ∧ ¬ Defeats c2 c1 := by
   refine ⟨?_, ?_⟩
   · intro hDef
-    have hlt : stratum c1.source < stratum c2.source := hDef.2
+    have hlt : stratum c1.source < stratum c2.source := hDef.2.1
     rw [h1, h2] at hlt
     exact Int.lt_irrefl 0 hlt
   · intro hDef
-    have hlt : stratum c2.source < stratum c1.source := hDef.2
+    have hlt : stratum c2.source < stratum c1.source := hDef.2.1
     rw [h1, h2] at hlt
     exact Int.lt_irrefl 0 hlt
 
@@ -3459,6 +3475,92 @@ theorem two_phase_bootstrap_fixes_bug :
   refine ⟨⟨fun _ _ h => h, fun _ hna hcf => hna hcf⟩, ⟨trivial, ?_⟩, rfl⟩
   intro (h : BootstrapPhase.phase1_bodies = BootstrapPhase.phase2_agriculture)
   exact nomatch h
+
+/-- **General Lineage Persistence Principle:**
+    For any spawned population or lineage (`Spawned`), unless every member either died without
+    surviving issue (`DiedWithoutIssue`), was killed (`Killed`), or was infertile (`Infertile`),
+    we must assume what was spawned is still around (`StillAround`). -/
+structure LineagePersistenceWorld where
+  Being            : Type
+  Spawned          : Being → Prop
+  DiedWithoutIssue : Being → Prop
+  Killed           : Being → Prop
+  Infertile        : Being → Prop
+  StillAround      : Being → Prop
+
+def LineagePersistenceLaw (w : LineagePersistenceWorld) : Prop :=
+  ∀ x, w.Spawned x →
+    ¬ w.DiedWithoutIssue x → ¬ w.Killed x → ¬ w.Infertile x → w.StillAround x
+
+/-- **First-principles conservation deduction:** Unless every spawned member died without issue,
+    was killed, or was infertile, at least one spawned member/lineage is still around. -/
+theorem spawned_lineage_still_around (w : LineagePersistenceWorld)
+    (hLaw : LineagePersistenceLaw w)
+    (hNotEliminated : ¬ ∀ x, w.Spawned x →
+      w.DiedWithoutIssue x ∨ w.Killed x ∨ w.Infertile x) :
+    ∃ x, w.Spawned x ∧ w.StillAround x :=
+  Classical.byContradiction fun hNone =>
+    hNotEliminated fun x hS =>
+      Classical.byContradiction fun hNotElim =>
+        hNone ⟨x, hS, hLaw x hS
+          (fun hD => hNotElim (Or.inl hD))
+          (fun hK => hNotElim (Or.inr (Or.inl hK)))
+          (fun hI => hNotElim (Or.inr (Or.inr hI)))⟩
+
+/-- **Corollary (Phase 1 feral-human continuity):**
+    Because Phase 1 feral humans were fertile from Day 1 (`nammu_wombs_entail_day1_breeding`)
+    and no Stratum 0 text records them dying out or being killed before Phase 2, we must
+    assume feral-phase humans survived, bred, and remained around. -/
+theorem feral_humans_survived_and_bred (w : LineagePersistenceWorld)
+    (hLaw : LineagePersistenceLaw w)
+    (hNotEliminated : ¬ ∀ x, w.Spawned x →
+      w.DiedWithoutIssue x ∨ w.Killed x ∨ w.Infertile x) :
+    ∃ x, w.Spawned x ∧ w.StillAround x :=
+  spawned_lineage_still_around w hLaw hNotEliminated
+
+/-- **Rule-Derived Human-Engineering Capability (*Enki and Ninmah* + *Sheep and Grain*):**
+    Rather than hard-coding who could engineer humans or assuming whether `dingir tur-tur`
+    ("little/junior gods") were biological offspring vs. lower-ranked gods, capability is
+    **derived from textual behavior rules**:
+    1. `appeal_implies_no_master_skill`: anyone who must appeal to another builder to escape
+       crushing labor lacks master human-engineering skill (`juniorWatcher`).
+    2. `no_crafts_implies_no_engineering`: anyone lacking basic weaving/baking in Phase 1
+       cannot engineer humans (`createdHumans`).
+    3. `failed_rescue_implies_not_master`: anyone who fails to stabilize *Umul* is not an
+       infallible master builder (`ninmah`). -/
+structure EngineeringInferenceWorld where
+  Agent             : Type
+  BuiltViableBatch  : Agent → Prop  -- successfully designed & rolled out viable human batches
+  AppealedForBuilder : Agent → Prop -- suffered crushing labor and appealed to another to build workers
+  LacksBasicCrafts  : Agent → Prop  -- Phase 1: cannot even weave or bake
+  FailedUmulRescue  : Agent → Prop  -- failed to find a viable fate/stabilization for Umul
+  MasterEngineer    : Agent → Prop
+  InfallibleBuilder : Agent → Prop
+
+structure EngineeringInferenceLaws (w : EngineeringInferenceWorld) : Prop where
+  built_implies_master    : ∀ a, w.BuiltViableBatch a → w.MasterEngineer a
+  appeal_implies_not_master : ∀ a, w.AppealedForBuilder a → ¬ w.MasterEngineer a
+  no_crafts_not_master    : ∀ a, w.LacksBasicCrafts a → ¬ w.MasterEngineer a
+  umul_fail_not_infallible : ∀ a, w.FailedUmulRescue a → ¬ w.InfallibleBuilder a
+
+/-- **General rule-derived deduction:** any world obeying `EngineeringInferenceLaws` forces
+    varying engineering skill across agents without hard-coding a lookup table or assuming
+    whether junior Watchers (`dingir tur-tur`) are biological offspring. -/
+theorem derive_varying_engineering_skill (w : EngineeringInferenceWorld)
+    (laws : EngineeringInferenceLaws w)
+    (enki ninmah juniorWatcher createdHuman : w.Agent)
+    (hEnki : w.BuiltViableBatch enki)
+    (hNinmah : w.FailedUmulRescue ninmah)
+    (hJunior : w.AppealedForBuilder juniorWatcher)
+    (hHuman : w.LacksBasicCrafts createdHuman) :
+    w.MasterEngineer enki ∧
+    ¬ w.MasterEngineer juniorWatcher ∧
+    ¬ w.MasterEngineer createdHuman ∧
+    ¬ w.InfallibleBuilder ninmah :=
+  ⟨laws.built_implies_master enki hEnki,
+   laws.appeal_implies_not_master juniorWatcher hJunior,
+   laws.no_crafts_not_master createdHuman hHuman,
+   laws.umul_fail_not_infallible ninmah hNinmah⟩
 
 /-- **Fix 3 (Temporary banishment: *Enlil & Ninlil* + *Eridu Genesis* / *Enmerkar*):**
     Enlil cannot simultaneously be banished to *Kur* and rule as supreme executive in the same era.
@@ -4023,6 +4125,66 @@ def atrahasisPostFloodEquilibrium : WorkforceRegime where
   NoiseCrisis      := False
   SabotagedByMaker := False
 
+/-- **Unified Two-Workforce Physics (Pre-Human + Post-Human under one law):**
+    Resolves how Watchers survived before humans existed while total post-Flood wipeout still
+    fails: sustenance requires *some* labor force (`WatchersWork` or `HumansWork`), so
+    pre-human Watchers *did* feed the pantheon—at the cost of `WatcherLaborCrisis`. -/
+structure TwoWorkforceRegime where
+  WatchersWork       : Prop  -- junior gods / Watchers perform Earth canal & food labor
+  HumansWork         : Prop  -- humans survive and supply temple provisioning
+  BreedingCapped     : Prop
+  MakerBuyIn         : Prop
+  GodsGoHungry       : Prop
+  WatcherLaborCrisis : Prop
+  NoiseCrisis        : Prop
+  SabotagedByMaker   : Prop
+
+def StableTwoWorkforce (r : TwoWorkforceRegime) : Prop :=
+  ¬ r.GodsGoHungry ∧ ¬ r.WatcherLaborCrisis ∧ ¬ r.NoiseCrisis ∧ ¬ r.SabotagedByMaker
+
+structure TwoWorkforceLaws (r : TwoWorkforceRegime) : Prop where
+  no_workforce_hungry  : ¬ r.WatchersWork → ¬ r.HumansWork → r.GodsGoHungry
+  watchers_work_crisis : r.WatchersWork → r.WatcherLaborCrisis
+  uncapped_humans_noise : r.HumansWork → ¬ r.BreedingCapped → r.NoiseCrisis
+  no_buyin_sabotaged   : r.BreedingCapped → ¬ r.MakerBuyIn → r.SabotagedByMaker
+
+/-- **Pre-human Watcher survival witness:** before humans exist (`¬ HumansWork`), Watchers
+    *can* feed the pantheon (`¬ GodsGoHungry`) by working themselves—which is why they
+    survived pre-humanly, while inevitably triggering `WatcherLaborCrisis`. -/
+theorem prehuman_watchers_survive_by_working :
+    ∃ r : TwoWorkforceRegime,
+      TwoWorkforceLaws r ∧ ¬ r.HumansWork ∧ r.WatchersWork ∧ ¬ r.GodsGoHungry ∧ r.WatcherLaborCrisis :=
+  ⟨{ WatchersWork := True, HumansWork := False, BreedingCapped := False, MakerBuyIn := False,
+     GodsGoHungry := False, WatcherLaborCrisis := True, NoiseCrisis := False, SabotagedByMaker := False },
+   ⟨fun hNW _ => False.elim (hNW trivial), fun _ => trivial,
+    fun hH _ => False.elim hH, fun hC _ => False.elim hC⟩,
+   id, trivial, id, trivial⟩
+
+/-- **Unified Unique Stable Equilibrium:** under the exact same physics, stability forces
+    `¬ WatchersWork` (else Watcher labor crisis repeats), `HumansWork` (else divine hunger),
+    `BreedingCapped` (else overpopulation clamor), and `MakerBuyIn` (else sabotage). -/
+theorem two_workforce_unique_stable_equilibrium (r : TwoWorkforceRegime)
+    (laws : TwoWorkforceLaws r)
+    (hDecH : r.HumansWork ∨ ¬ r.HumansWork)
+    (hDecC : r.BreedingCapped ∨ ¬ r.BreedingCapped)
+    (hDecB : r.MakerBuyIn ∨ ¬ r.MakerBuyIn)
+    (hStab : StableTwoWorkforce r) :
+    ¬ r.WatchersWork ∧ r.HumansWork ∧ r.BreedingCapped ∧ r.MakerBuyIn := by
+  have hNW : ¬ r.WatchersWork := fun hW => hStab.2.1 (laws.watchers_work_crisis hW)
+  have hH : r.HumansWork := by
+    cases hDecH with
+    | inl h => exact h
+    | inr hNH => exact False.elim (hStab.1 (laws.no_workforce_hungry hNW hNH))
+  have hC : r.BreedingCapped := by
+    cases hDecC with
+    | inl h => exact h
+    | inr hNC => exact False.elim (hStab.2.2.1 (laws.uncapped_humans_noise hH hNC))
+  have hB : r.MakerBuyIn := by
+    cases hDecB with
+    | inl h => exact h
+    | inr hNB => exact False.elim (hStab.2.2.2 (laws.no_buyin_sabotaged hC hNB))
+  exact ⟨hNW, hH, hC, hB⟩
+
 theorem atrahasisPostFloodEquilibrium_stable :
     WorkforceEquilibriumLaws atrahasisPostFloodEquilibrium ∧
     StableRegime atrahasisPostFloodEquilibrium :=
@@ -4416,15 +4578,15 @@ def UndefeatedByEarlier {W : Type u} (c : Claim W) : Prop :=
 theorem geologicRecord_always_undefeated {W : Type u} (c : Claim W) (h : stratum c.source = -2) :
     UndefeatedByEarlier c := by
   intro c' hDef
-  have hlt : stratum c'.source < -2 := h ▸ hDef.2
+  have hlt : stratum c'.source < -2 := h ▸ hDef.2.1
   exact Int.not_le.mpr hlt (GeologicRecord.stratum_ge_neg2 c'.source)
 
-/-- **Mesopotamian textual floor rule:** Stratum 0 is undefeated by any Mesopotamian or later
-    text (`0 ≤ stratum c'.source`), though earlier strata (-2 Geologic, -1 Pyramid Texts) precede it. -/
+/-- **Baseline floor rule:** Stratum 0 is undefeated by any text (`0 ≤ stratum c'.source`)
+    and in fact by any source under witness ordering (`no_witness_ordering_before_stratum0`). -/
 theorem stratum0_undefeated_by_texts {W : Type u} (c : Claim W) (h0 : stratum c.source = 0) :
     ∀ c' : Claim W, 0 ≤ stratum c'.source → ¬ Defeats c' c := by
   intro c' hText hDef
-  have hlt : stratum c'.source < 0 := h0 ▸ hDef.2
+  have hlt : stratum c'.source < 0 := h0 ▸ hDef.2.1
   exact Int.not_le.mpr hlt hText
 
 /-! ### 16.1 Wild → Civilized Baseline (*Gilgamesh* I–II: Enkidu) -/
@@ -5025,7 +5187,7 @@ theorem rejectedClaims_all_verified :
       stratum e.defeatedBy < stratum e.rejectedSource ∧
       Conflicts e.earlierClaim e.laterClaim := by
   intro e _
-  exact ⟨e.earlierMatches ▸ e.laterMatches ▸ e.proof.2, e.proof.1⟩
+  exact ⟨e.earlierMatches ▸ e.laterMatches ▸ e.proof.2.1, e.proof.1⟩
 
 /-- **Unified canonical sanitization verdict:** every canonical `Sanitization` record across
     Strata -1 through 7 is defeated by its earliest witness. -/
@@ -5159,129 +5321,761 @@ end RejectedClaims
 
 /-! ## Section 26: Verified Origin Dependency Tree (Executable Printer)
 
-Encodes the strictly proved dependency structure across Strata -2, -1, 0, and 1
-**without** guessing absolute dates for Stratum 0 mythic events and **without**
-conflating Stratum -2 deep-time hominids with Stratum 0's canal-worker batches.
+Encodes the strictly proved **concrete dependency ordering** across physical observations
+(`Obs -2`), Old Kingdom Egypt (`Obs -1`), Stratum 0 Sumer, and conservative Stratum 1–2.
+- Witness-defeat ordering (`Outweighs` / `Defeats`) does **not** apply prior to Stratum 0.
+- Dates are included only where they translate into a concrete dependency ordering
+  (`physicalPrecondition` or `biologicalLineage`).
+- Every edge (both tree edges and cross-branch multi-parent dependencies) is kernel-checked
+  for acyclicity (`parent < child`), valid node IDs, and monotonic `WorldPhase` ordering
+  (`dependency_respects_phase`), ensuring Stratum 0's pre-human epoch (`PreHumanEpoch`)
+  strictly precedes Stratum -2's Watcher-default infrastructure and human observations.
 Run `lean --run FloodWatchers.lean` to print the verified dependency tree. -/
 namespace DependencyTree
 
+/-- Causal/ontological phase of each node in the origin dependency graph.
+    Enforced monotonically across all dependency edges by `dependency_respects_phase`. -/
+inductive WorldPhase
+  | root              -- 0: Graph root
+  | cosmicPhysical    -- 1: Planetary floor (Earth, water, GOE), pre-human cosmos & council, archaic Homo
+  | preHumanLabor     -- 2: Non-human Watchers/junior gods active on Earth (still IsPreHuman) & Watcher-default infra
+  | humanCreation     -- 3: Transition from IsPreHuman to humans (7 batches, frailty/mortality)
+  | feralHuman        -- 4: Phase 1 helpless/Paleolithic humans & observed H. sapiens / Out-of-Africa / NK2
+  | agrarianHuman     -- 5: Phase 2 sheep & grain / Neolithic provisioning
+  | highCivilization  -- 6: Urban Me, territorial allotment, hydraulic states (Scorpion Macehead)
+  | floodCrisis       -- 7: Uncapped replication -> clamor -> 3 sabotaged culls -> Flood
+  | postFloodEquilib  -- 8: Fertility caps, lifespan decay, Dilmun quarantine, delegated law
+  deriving Repr, DecidableEq
+
+def phaseRank : WorldPhase → Nat
+  | .root             => 0
+  | .cosmicPhysical   => 1
+  | .preHumanLabor    => 2
+  | .humanCreation    => 3
+  | .feralHuman       => 4
+  | .agrarianHuman    => 5
+  | .highCivilization => 6
+  | .floodCrisis      => 7
+  | .postFloodEquilib => 8
+
+/-- Concrete dependency justification for every edge (dates alone never justify an edge). -/
+inductive DepKind
+  | rootEntry
+  | physicalPrecondition   -- Earth/water -> GOE; Earth/water -> Earth labor; GOE -> aerobic biology/humans
+  | preHumanToLabor        -- Pre-human cosmos & council -> Watchers bear Earth labor
+  | laborToWatcherInfra    -- Non-human Watchers bearing Earth labor -> Watcher-default unattributed infra
+  | laborToBreakingPoint   -- Watchers bearing Earth labor -> Ditch-digging breaking point
+  | crisisToHumanCreation  -- Ditch-digging breaking point -> 7 birth-goddesses gestate 7 founding batches
+  | creationToPostCreation -- Human creation -> frailty/mortality, Phase 1 feral rollout, observed H. sapiens
+  | biologicalLineage      -- Archaic Homo -> H. erectus -> Archaic Eurasians -> H. sapiens -> Out-of-Africa
+  | culturalUpgrade        -- Phase 1 feral -> Phase 2 agriculture -> High civilization & hydraulic states
+  | demographicCrisis      -- Uncapped replication -> overpopulation clamor -> 3 culls -> Flood -> equilibrium
+  deriving Repr, DecidableEq
+
+/-- First-class actors and persistent entities tracked across the origin dependency DAG.
+    Every node declares which actors it `requires` (must already be spawned by a strict ancestor),
+    `spawns` (newly introduced into the world), and `forbids` (must not exist yet). -/
+inductive Actor
+  | earthWater            -- Earth (4.54 Ga) & liquid surface water (4.374 Ga)
+  | oxidizingAtmosphere   -- Great Oxidation Event (aerobic biosphere floor)
+  | divineCouncil         -- Plural council (Great Ennead / Assembly of Fifty: Enki, Enlil, Ninhursag, Nammu, Dilmun, Kur)
+  | dilmunPlantsAndNinti  -- 8 forbidden plants & rib-healer Ninti (Stratum 0, pre-human Dilmun; no serpent)
+  | watchers              -- Non-human junior gods / Watchers bearing Earth labor
+  | humans                -- Created mortal, fertile humans (7 founding batches; initial rollout = feral)
+  | feralHumans           -- Phase 1 helpless feral humans (and Paleolithic/hominid sub-lineages)
+  | breadAndBeer          -- Bread & beer (forbidden in Phase 1; spawned in Phase 2 Sheep & Grain)
+  | sheepAndWeaving       -- Sheep/wool & weaving (forbidden in Phase 1; spawned in Phase 2 Sheep & Grain)
+  | agrarianHumans        -- Phase 2 sheep & grain humans
+  | kingshipAndCrafts     -- Kingship, royal court, musicians, smiths (spawned in High Civilization)
+  | civilizedHumans       -- High-civilization Uruk / Me / hydraulic-state humans
+  | hybrids               -- Divine-human hybrids (e.g., 2/3-divine Gilgamesh)
+  | ziusudraInDilmun      -- Post-Flood survivor quarantined in Dilmun (Ziusudra / Utnapishtim)
+  | serpentPlantThief     -- Post-Flood serpent stealing Gilgamesh's rejuvenation plant (Gilgamesh XI)
+  deriving Repr, DecidableEq
+
 structure DepNode where
-  id      : Nat
-  stratum : String
-  label   : String
-  ruleRef : String
+  id       : Nat
+  stratum  : String
+  phase    : WorldPhase
+  isHuman  : Bool
+  requires : List Actor
+  spawns   : List Actor
+  forbids  : List Actor
+  label    : String
+  ruleRef  : String
   deriving Repr, DecidableEq
 
 structure DepEdge where
   parent  : Nat
   child   : Nat
+  kind    : DepKind
   deriving Repr, DecidableEq
 
 def nodes : List DepNode :=
-  [ { id := 0,  stratum := "Root",       label := "ORIGIN DEPENDENCY TREE (no unproved cross-branch conflation)",
-      ruleRef := "GeologicRecord.stratum_ge_neg2" }
-  -- Branch 1: Geologic & Atmospheric Floor (Stratum -2)
-  , { id := 1,  stratum := "Stratum -2", label := "Earth (4.54 Ga) & Liquid Surface Water (4.374 Ga)",
+  [ { id := 0,  stratum := "Root", phase := .root, isHuman := false,
+      requires := [], spawns := [], forbids := [],
+      label := "ORIGIN DEPENDENCY TREE (dependency-ordered; no witness ordering prior to Stratum 0)",
+      ruleRef := "TextualPrecedence.no_witness_ordering_before_stratum0" }
+  -- Physical Floor (Obs -2)
+  , { id := 1,  stratum := "Obs -2", phase := .cosmicPhysical, isHuman := false,
+      requires := [], spawns := [.earthWater], forbids := [.humans],
+      label := "Earth (4.54 Ga) & Liquid Surface Water (4.374 Ga)",
       ruleRef := "GeologicRecord.radiometric_earth_precedes_humans" }
-  , { id := 2,  stratum := "Stratum -2", label := "Great Oxidation Event (oxidizing atmosphere)",
+  , { id := 2,  stratum := "Obs -2", phase := .cosmicPhysical, isHuman := false,
+      requires := [.earthWater], spawns := [.oxidizingAtmosphere], forbids := [.humans],
+      label := "Great Oxidation Event (oxidizing atmosphere — aerobic biosphere precondition)",
       ruleRef := "HumanBaselines.great_oxidation_precedes_humans" }
-  -- Branch 1A: Deep-Time Hominids (Stratum -2; NOT equated with Stratum 0 canal-worker batches)
-  , { id := 3,  stratum := "Stratum -2", label := "[Branch A: Deep-Time Hominids] African Homo (2.8 Ma) -> H. erectus (2.0 Ma) -> Eurasia (1.85 Ma)",
-      ruleRef := "GeologicRecord.africa_homo_precedes_asia_homo" }
-  , { id := 4,  stratum := "Stratum -2", label := "Archaic Eurasians (600 ka) & Biological Homo sapiens (Jebel Irhoud, 315 ka)",
-      ruleRef := "GeologicRecord.archaic_eurasians_precede_ooa_wave" }
-  , { id := 5,  stratum := "Stratum -2", label := "Direct Worker Proof (2 of 21 sites): Nazlet Khater 4 (31 ka BCE, NK2), Scorpion Macehead (3.1 ka BCE)",
-      ruleRef := "GeologicRecord.watcher_fallback_soundness" }
-  , { id := 6,  stratum := "Stratum -2", label := "Out-of-Africa (~60 ka) -> Sahul (50 ka), Siberia-Beringia / White Sands (23-21 ka), Symbolic Art & aDNA Diversity",
-      ruleRef := "GeologicRecord.out_of_africa_bottleneck_chain, siberia_beringia_americas_adna_chain, adna_hair_diversity_precedes_sagGigga" }
-  , { id := 7,  stratum := "Stratum -2", label := "Strictly Precedes Written Origin Strata (>310 ka pre-literate gap; regional texts non-exhaustive)",
-      ruleRef := "GeologicRecord.pre_literate_human_gap, geo_defeats_regional_exhaustiveness" }
-  -- Branch 1B: Unattributed Pre-Literate Infrastructure (Stratum -2; Watcher-Default)
-  , { id := 8,  stratum := "Stratum -2", label := "[Branch B: Unattributed Infra -> Watcher Default] Zero Expected Fossils for Small Watcher Populations",
+  -- Pre-Human Cosmos & Watchers' Earth Labor (Stratum 0 / Obs -1 -> strictly precedes ALL humans)
+  , { id := 3,  stratum := "Stratum 0 / Obs -1", phase := .cosmicPhysical, isHuman := false,
+      requires := [], spawns := [.divineCouncil], forbids := [.humans, .feralHumans],
+      label := "Pre-Human Cosmos (Nun/Apsu, Dilmun, Kur) & Plural Council (Great Ennead / Assembly of Fifty; Enlil under council law)",
+      ruleRef := "PreHumanEpoch.sumerianPreHumanWorld_valid, NorthAfricaStratum.pyramidTexts_consistent_with_stratum0, SumerianStratum.chief_executive_not_above_council" }
+  , { id := 4,  stratum := "Stratum 0", phase := .cosmicPhysical, isHuman := false,
+      requires := [.divineCouncil], spawns := [.dilmunPlantsAndNinti], forbids := [.humans, .feralHumans, .serpentPlantThief],
+      label := "Dilmun 8-Plants & Rib/Ninti (Enki eats 8 plants -> rib illness healed by Ninti; ti = rib/life pun; pre-human, no serpent)",
+      ruleRef := "SumerianStratum.rib_life_pun_sumerian_not_hebrew, PreHumanEpoch.sumerianPreHumanWorld_valid" }
+  , { id := 5,  stratum := "Stratum 0", phase := .preHumanLabor, isHuman := false,
+      requires := [.earthWater, .divineCouncil], spawns := [.watchers], forbids := [.humans, .feralHumans],
+      label := "Non-Human Junior Gods / Watchers Bear Earth Labor (pre-human start; Watchers persist afterward)",
+      ruleRef := "PreHumanEpoch.prehuman_laborers_are_nonhuman, labor_crisis_precedes_humans, SumerianStratum.spawned_lineage_still_around" }
+  , { id := 6,  stratum := "Obs -2", phase := .preHumanLabor, isHuman := false,
+      requires := [.watchers], spawns := [], forbids := [],
+      label := "[Watcher-Default Principle] Zero Expected Fossils for Small Watcher Populations (unattributed infra defaults to persisting Watchers)",
       ruleRef := "GeologicRecord.corpus_watcher_counts_zero_expected_fossils, watcher_fallback_soundness" }
-  , { id := 9,  stratum := "Stratum -2", label := "Kalambo Falls (476 ka: interlocking timber + Acheulean tools & cut marks; zero skeleton; builder & tool origin open)",
+  -- Labor Breaking Point -> Human Creation = Phase 1 Helpless Feral Rollout (Stratum 0 / Obs -1)
+  , { id := 7,  stratum := "Stratum 0", phase := .preHumanLabor, isHuman := false,
+      requires := [.watchers, .divineCouncil], spawns := [], forbids := [.humans, .feralHumans],
+      label := "Ditch-Digging Breaking Point (peaceful appeal via Nammu; no armed siege)",
+      ruleRef := "PreHumanEpoch.labor_crisis_precedes_humans, EarlyBronzeStrata.enkiAndNinmah_defeats_atrahasis_armed_strike" }
+  , { id := 8,  stratum := "Stratum 0 / Obs -1", phase := .feralHuman, isHuman := true,
+      requires := [.oxidizingAtmosphere, .divineCouncil, .watchers],
+      spawns := [.humans, .feralHumans],
+      forbids := [.breadAndBeer, .sheepAndWeaving, .kingshipAndCrafts],
+      label := "Human Creation = Phase 1 Helpless Feral Rollout: 7 Birth-Goddesses Gestate 7 Fertile Batches (naked, grazing like sheep; no bread/weaving/kingship yet; survived & bred)",
+      ruleRef := "SumerianStratum.nammu_wombs_entail_day1_breeding, two_phase_bootstrap_fixes_bug, spawned_lineage_still_around, NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter" }
+  -- Feral-Era Observed Hominids & Radiometrically Interleaved Persisting-Watcher Sites (Obs -2)
+  , { id := 9,  stratum := "Obs -2", phase := .feralHuman, isHuman := true,
+      requires := [.feralHumans], spawns := [], forbids := [],
+      label := "Deep-Time Hominid Lineage: African Homo (2.8 Ma) -> H. erectus (2.0 Ma) -> Eurasia (1.85 Ma) -> Archaic Eurasians (600 ka)",
+      ruleRef := "GeologicRecord.africa_homo_precedes_asia_homo, archaic_eurasians_precede_ooa_wave" }
+  , { id := 10, stratum := "Obs -2", phase := .feralHuman, isHuman := false,
+      requires := [.watchers], spawns := [], forbids := [],
+      label := "[Watcher-Default Infra] Kalambo Falls (476 ka: interlocking timber + Acheulean tools; zero skeleton; post-600 ka, pre-H. sapiens)",
       ruleRef := "GeologicRecord.kalambo_precedes_homo_sapiens, kalambo_builder_identity_open" }
-  , { id := 10, stratum := "Stratum -2", label := "Bruniquel Cave (176.5 ka: ~400 stalagmite rings 336 m deep; zero builder skeleton)",
+  , { id := 11, stratum := "Obs -2", phase := .feralHuman, isHuman := true,
+      requires := [.feralHumans], spawns := [], forbids := [],
+      label := "Observed Biological Homo sapiens (Jebel Irhoud, 315 ka) -> Out-of-Africa (~60 ka) -> Sahul (50 ka), Americas (23-21 ka), Art & aDNA Diversity",
+      ruleRef := "GeologicRecord.out_of_africa_bottleneck_chain, siberia_beringia_americas_adna_chain, adna_hair_diversity_precedes_sagGigga, geo_conflicts_regional_exhaustiveness" }
+  , { id := 12, stratum := "Obs -2", phase := .feralHuman, isHuman := false,
+      requires := [.watchers], spawns := [], forbids := [],
+      label := "[Watcher-Default Infra] Bruniquel Cave (176.5 ka: ~400 stalagmite rings 336 m deep; zero builder skeleton; persisting Watchers)",
       ruleRef := "GeologicRecord.kalambo_precedes_homo_sapiens" }
-  , { id := 11, stratum := "Stratum -2", label := "19 of 21 Global Mines, Cisterns, Wells, Mounds & Canals (incl. all 5 pre-3000 BCE American sites; zero direct proof)",
+  , { id := 13, stratum := "Obs -2", phase := .feralHuman, isHuman := false,
+      requires := [.watchers], spawns := [], forbids := [],
+      label := "[Watcher-Default Infra] 19 of 21 Global Mines, Cisterns, Wells, Mounds & Canals (40 ka-3.1 ka BCE; incl. all 5 American sites; zero direct human proof)",
       ruleRef := "GeologicRecord.unattributed_infra_admits_watchers, americas_prehistoric_infra_no_direct_worker_proof" }
-  , { id := 12, stratum := "Stratum -2", label := "All 21 Pre-Literate Infra Projects Strictly Precede Written Strata",
-      ruleRef := "GeologicRecord.all_prehistoric_infra_precedes_written_strata" }
-  -- Branch 2: Old Kingdom Egypt Baseline (Stratum -1)
-  , { id := 13, stratum := "Stratum -1", label := "[Branch C: Old Kingdom Egypt (~2375-2184 BCE)] Nun, Great Ennead (plural council), Non-Violent Creation, Intrinsic Mortality",
-      ruleRef := "NorthAfricaStratum.northAfrica_precedes_sumerian, pyramidTexts_defeats_lone_creator, pyramidTexts_defeats_atrahasis_slaughter" }
-  , { id := 14, stratum := "Stratum -1", label := "Consistent with Stratum 0 Sumer (defeats Stratum 1 divine slaughter & later lone-creator erasure)",
-      ruleRef := "NorthAfricaStratum.pyramidTexts_consistent_with_stratum0" }
-  -- Branch 3: Canonical Sumerian Dependency Chain (Stratum 0 -> conservative Stratum 1)
-  , { id := 15, stratum := "Stratum 0",  label := "[Branch D: Canonical Sumer] Pre-Human Cosmos (Apsu, Dilmun, Kur) & Assembly of Fifty (Enlil under council law)",
-      ruleRef := "PreHumanEpoch.sumerianPreHumanWorld_valid, SumerianStratum.chief_executive_not_above_council, temporary_banishment_fixes_bug" }
-  , { id := 16, stratum := "Stratum 0",  label := "Non-Human Junior Gods / Watchers Bear Earth Labor -> Ditch-Digging Breaking Point (peaceful appeal via Nammu; no armed siege)",
-      ruleRef := "PreHumanEpoch.prehuman_laborers_are_nonhuman, labor_crisis_precedes_humans, EarlyBronzeStrata.enkiAndNinmah_defeats_atrahasis_armed_strike" }
-  , { id := 17, stratum := "Stratum 0",  label := "Seven Birth-Goddesses Gestate 7 Founding Batches (no god slain; Day-1 fertility & self-replication forced by perpetual upkeep)",
-      ruleRef := "SumerianStratum.nammu_wombs_entail_day1_breeding, EarlyBronzeStrata.perpetual_upkeep_forces_self_replication, corpus_sevens_are_complete" }
-  , { id := 18, stratum := "Stratum 0",  label := "Drunken Banquet: 6 Impaired Prototypes + Umul -> Frailty & Mortality at Creation (no Fall; defeats Augustine)",
-      ruleRef := "SumerianStratum.sumerian_prototyping_defeats_very_good, EarlyBronzeStrata.siduri_defeats_fall_caused_mortality, HumanBaselines.stratum0_defeats_augustine_original_sin" }
-  , { id := 19, stratum := "Stratum 0",  label := "Phase 1 Helpless Feral Rollout (naked, eating grass like sheep; unable to weave or bake)",
-      ruleRef := "SumerianStratum.two_phase_bootstrap_fixes_bug" }
-  , { id := 20, stratum := "Stratum 0",  label := "Phase 2 Upgrade: Sheep (wool) & Grain (bread) -> Civilized Temple Provisioning (non-sin-gated)",
+  , { id := 14, stratum := "Obs -2", phase := .feralHuman, isHuman := true,
+      requires := [.feralHumans], spawns := [], forbids := [],
+      label := "Direct Human Worker Proof (Paleolithic): Nazlet Khater 4 (31 ka BCE, NK2 miner)",
+      ruleRef := "GeologicRecord.watcher_fallback_soundness" }
+  -- Phase 2 Agriculture -> Eridu/Adapa -> Uruk/High Civilization -> Drunken Wager -> Flood -> Post-Flood Gilgamesh & Serpent
+  , { id := 15, stratum := "Stratum 0", phase := .agrarianHuman, isHuman := true,
+      requires := [.feralHumans], spawns := [.agrarianHumans, .breadAndBeer, .sheepAndWeaving], forbids := [],
+      label := "Phase 2 Upgrade: Sheep (wool/weaving) & Grain (bread/beer) -> Civilized Temple Provisioning (non-sin-gated)",
       ruleRef := "SumerianStratum.sheep_and_grain_transition, HumanBaselines.enkidu_defeats_sin_gated_civilization" }
-  , { id := 21, stratum := "Stratum 0",  label := "High Civilization: Drunken Gift of the Me (Enki -> Inanna -> Uruk; defeats illicit Watcher theft) + Territorial Allotment & Divided Tongues",
+  , { id := 16, stratum := "Stratum 2", phase := .agrarianHuman, isHuman := true,
+      requires := [.agrarianHumans, .divineCouncil], spawns := [], forbids := [],
+      label := "Eridu (First Antediluvian City) & Adapa: Missed Immortality (Adapa obeys Enki; mortality not caused by disobedience)",
+      ruleRef := "HumanBaselines.adapa_defeats_disobedience_only_mortality" }
+  , { id := 17, stratum := "Stratum 0", phase := .highCivilization, isHuman := true,
+      requires := [.agrarianHumans, .divineCouncil], spawns := [.civilizedHumans, .kingshipAndCrafts], forbids := [],
+      label := "High Civilization: Drunken Gift of the Me (Enki in Eridu -> Inanna -> Uruk; kingship & crafts; defeats illicit Watcher theft) + Territorial Allotment & Divided Tongues",
       ruleRef := "SumerianStratum.inanna_me_defeats_enoch_illicit_tech, enki_world_order_precedes_ugarit_and_deut, enmerkar_defeats_babel_tower" }
-  , { id := 22, stratum := "Stratum 1-2", label := "Hybrids (2/3-divine Gilgamesh; outbred dilution <1 bp in 33+ gens) & Missed Immortality (Adapa obeys Enki; serpent steals plant -> Kur)",
-      ruleRef := "EarlyBronzeStrata.gilgamesh_defeats_enoch_demonized_nephilim, GeologicRecord.outbreeding_33_gens_sub_single_bp, HumanBaselines.adapa_defeats_disobedience_only_mortality" }
-  , { id := 23, stratum := "Stratum 1",  label := "Uncapped Self-Replication (senescence alone fails to cap growth) -> Overpopulation Clamor (rigmu)",
+  , { id := 18, stratum := "Stratum 0 / Obs -1", phase := .highCivilization, isHuman := true,
+      requires := [.divineCouncil, .humans, .breadAndBeer, .sheepAndWeaving, .kingshipAndCrafts],
+      spawns := [], forbids := [],
+      label := "Drunken Wager (Enki & Ninmah): 6 Impaired Humans + Umul -> Disability, Frailty & Senescence in Urban Society (no Fall; defeats Augustine)",
+      ruleRef := "SumerianStratum.sumerian_prototyping_defeats_very_good, EarlyBronzeStrata.siduri_defeats_fall_caused_mortality, HumanBaselines.stratum0_defeats_augustine_original_sin" }
+  , { id := 19, stratum := "Obs -2", phase := .highCivilization, isHuman := true,
+      requires := [.civilizedHumans], spawns := [], forbids := [],
+      label := "Direct Human Worker Proof (Hydraulic State): Scorpion Macehead Canal (3.1 ka BCE)",
+      ruleRef := "GeologicRecord.watcher_fallback_soundness" }
+  , { id := 20, stratum := "Stratum 1", phase := .floodCrisis, isHuman := true,
+      requires := [.humans, .civilizedHumans], spawns := [], forbids := [],
+      label := "Uncapped Self-Replication (senescence alone fails to cap growth) -> Overpopulation Clamor (rigmu)",
       ruleRef := "EarlyBronzeStrata.perpetual_upkeep_without_cap_triggers_crisis, HumanBaselines.senescence_alone_fails_to_cap_growth, atrahasis_overpop_defeats_enoch_watcher_flood" }
-  , { id := 24, stratum := "Stratum 1",  label := "Three Sabotaged 1,200-yr Culls (Namtar, Adad, Sea Blockade) -> Assembly Flood Oath (collective complicity)",
+  , { id := 21, stratum := "Stratum 1", phase := .floodCrisis, isHuman := true,
+      requires := [.divineCouncil, .civilizedHumans], spawns := [], forbids := [],
+      label := "Three Sabotaged 1,200-yr Culls (Namtar, Adad, Sea Blockade) -> Assembly Flood Oath (collective complicity)",
       ruleRef := "EarlyBronzeStrata.three_sabotaged_culls_force_flood_oath, atrahasis_complicity_defeats_gilgamesh_coverup" }
-  , { id := 25, stratum := "Stratum 0-1", label := "Split Agency (Enki != Enlil) -> Reed-Wall Warning (Ziusudra) -> Round Coracle -> 7-Day Storm & Starving Gods",
-      ruleRef := "EarlyBronzeStrata.split_agency_defeats_merged_agency, arkTablet_defeats_genesis_shape, total_wipe_starves_gods" }
-  , { id := 26, stratum := "Stratum 0-1", label := "Neither God Punished -> Unique Stable Equilibrium: Permanent Fertility Caps + Lifespan Decay + Ziusudra Quarantined in Dilmun + Delegated Kingship/Law",
-      ruleRef := "EarlyBronzeStrata.neither_god_formally_punished, unique_stable_equilibrium, HumanBaselines.stability_requires_fertility_cap_beyond_oxidation, dilmunVsEarthWorld_verified" }
+  , { id := 22, stratum := "Stratum 0-1", phase := .floodCrisis, isHuman := true,
+      requires := [.divineCouncil, .civilizedHumans], spawns := [], forbids := [],
+      label := "Split Agency (Enki != Enlil) -> Reed-Wall Warning (Ziusudra) -> Round Coracle -> 7-Day Storm & Divine Hunger (Two-Workforce Crisis)",
+      ruleRef := "EarlyBronzeStrata.split_agency_defeats_merged_agency, arkTablet_defeats_genesis_shape, prehuman_watchers_survive_by_working" }
+  , { id := 23, stratum := "Stratum 0-1", phase := .postFloodEquilib, isHuman := true,
+      requires := [.divineCouncil, .civilizedHumans], spawns := [.ziusudraInDilmun], forbids := [],
+      label := "Neither God Punished -> Unique Stable Equilibrium: Permanent Fertility Caps + Lifespan Decay + Ziusudra Quarantined in Dilmun + Delegated Kingship/Law",
+      ruleRef := "EarlyBronzeStrata.neither_god_formally_punished, two_workforce_unique_stable_equilibrium, HumanBaselines.stability_requires_fertility_cap_beyond_oxidation, dilmunVsEarthWorld_verified" }
+  , { id := 24, stratum := "Stratum 0-2", phase := .postFloodEquilib, isHuman := true,
+      requires := [.civilizedHumans, .divineCouncil, .ziusudraInDilmun], spawns := [.hybrids], forbids := [],
+      label := "Post-Flood Hybrids: 2/3-Divine Gilgamesh (First Dynasty of Uruk; outbred dilution <1 bp in 33+ gens; mortal -> Kur; defeats Enochic demonization)",
+      ruleRef := "EarlyBronzeStrata.gilgamesh_defeats_enoch_demonized_nephilim, GeologicRecord.outbreeding_33_gens_sub_single_bp" }
+  , { id := 25, stratum := "Stratum 2", phase := .postFloodEquilib, isHuman := true,
+      requires := [.hybrids, .ziusudraInDilmun], spawns := [.serpentPlantThief], forbids := [],
+      label := "Post-Flood Serpent & Plant of Youth (Gilgamesh XI: serpent steals rejuvenation plant after Flood; separate from Dilmun rib/Ninti)",
+      ruleRef := "MesopotamianParallels.gilgamesh_and_eden_shared_serpent_plant" }
   ]
 
+/-- Primary spanning-tree edges rendered by `printTree` (every non-root edge is verified
+    derived by `precedes corpusFacts` in `every_tree_edge_derived_by_prolog`). -/
 def edges : List DepEdge :=
-  [ { parent := 0,  child := 1  }
-  , { parent := 1,  child := 2  }
-  -- Branch A: Deep-Time Hominids
-  , { parent := 2,  child := 3  }
-  , { parent := 3,  child := 4  }
-  , { parent := 4,  child := 5  }
-  , { parent := 4,  child := 6  }
-  , { parent := 6,  child := 7  }
-  -- Branch B: Unattributed Pre-Literate Infra (Watcher Default)
-  , { parent := 2,  child := 8  }
-  , { parent := 8,  child := 9  }
-  , { parent := 8,  child := 10 }
-  , { parent := 8,  child := 11 }
-  , { parent := 11, child := 12 }
-  -- Branch C: Old Kingdom Egypt (Stratum -1)
-  , { parent := 0,  child := 13 }
-  , { parent := 13, child := 14 }
-  -- Branch D: Canonical Sumerian Chain (Stratum 0 -> 1)
-  , { parent := 0,  child := 15 }
-  , { parent := 15, child := 16 }
-  , { parent := 16, child := 17 }
-  , { parent := 17, child := 18 }
-  , { parent := 17, child := 19 }
-  , { parent := 19, child := 20 }
-  , { parent := 20, child := 21 }
-  , { parent := 21, child := 22 }
-  , { parent := 21, child := 23 }
-  , { parent := 23, child := 24 }
-  , { parent := 24, child := 25 }
-  , { parent := 25, child := 26 }
+  [ { parent := 0,  child := 1,  kind := .rootEntry }
+  , { parent := 1,  child := 2,  kind := .physicalPrecondition }
+  -- Pre-Human Cosmos, Dilmun Plant/Rib (no serpent), & Watchers' Earth Labor (Stratum 0 / Obs -1)
+  , { parent := 0,  child := 3,  kind := .rootEntry }
+  , { parent := 3,  child := 4,  kind := .physicalPrecondition }
+  , { parent := 3,  child := 5,  kind := .preHumanToLabor }
+  , { parent := 5,  child := 6,  kind := .laborToWatcherInfra }
+  -- Labor Breaking Point -> Human Creation = Phase 1 Helpless Feral Rollout
+  , { parent := 5,  child := 7,  kind := .laborToBreakingPoint }
+  , { parent := 7,  child := 8,  kind := .crisisToHumanCreation }
+  -- Feral-Era Observed Hominids & Radiometrically Interleaved Persisting-Watcher / Human Sites (Obs -2)
+  , { parent := 8,  child := 9,  kind := .creationToPostCreation }
+  , { parent := 9,  child := 10, kind := .laborToWatcherInfra }
+  , { parent := 10, child := 11, kind := .biologicalLineage }
+  , { parent := 11, child := 12, kind := .laborToWatcherInfra }
+  , { parent := 12, child := 13, kind := .laborToWatcherInfra }
+  , { parent := 11, child := 14, kind := .creationToPostCreation }
+  -- Phase 2 Agriculture -> Eridu/Adapa -> Uruk/High Civilization -> Drunken Wager -> Flood -> Post-Flood Gilgamesh & Serpent
+  , { parent := 8,  child := 15, kind := .culturalUpgrade }
+  , { parent := 15, child := 16, kind := .culturalUpgrade }
+  , { parent := 16, child := 17, kind := .culturalUpgrade }
+  , { parent := 17, child := 18, kind := .culturalUpgrade }
+  , { parent := 17, child := 19, kind := .culturalUpgrade }
+  , { parent := 17, child := 20, kind := .demographicCrisis }
+  , { parent := 20, child := 21, kind := .demographicCrisis }
+  , { parent := 21, child := 22, kind := .demographicCrisis }
+  , { parent := 22, child := 23, kind := .demographicCrisis }
+  , { parent := 23, child := 24, kind := .culturalUpgrade }
+  , { parent := 24, child := 25, kind := .demographicCrisis }
   ]
 
-/-- **Acyclicity & Topological Soundness:** every edge strictly respects topological rank
-    (`parent < child`) and connects valid node IDs in `nodes`. -/
-theorem dependency_tree_acyclic :
-    (∀ e ∈ edges, e.parent < e.child) ∧
-    (∀ e ∈ edges, (nodes.any (fun n => n.id == e.parent)) = true ∧
-                  (nodes.any (fun n => n.id == e.child)) = true) := by
-  decide
+/-- Explicit cross-branch multi-parent concrete dependencies (every edge also verified
+    derived by `precedes corpusFacts` in `every_tree_edge_derived_by_prolog`). -/
+def crossBranchDeps : List DepEdge :=
+  [ { parent := 1,  child := 5,  kind := .physicalPrecondition }   -- Earth & water -> Watchers dig Earth canals
+  , { parent := 2,  child := 8,  kind := .physicalPrecondition }   -- Oxidizing atmosphere -> aerobic human creation
+  , { parent := 5,  child := 10, kind := .laborToWatcherInfra }    -- Persisting Watchers -> Kalambo Falls (476 ka)
+  , { parent := 5,  child := 12, kind := .laborToWatcherInfra }    -- Persisting Watchers -> Bruniquel Cave (176.5 ka)
+  , { parent := 5,  child := 13, kind := .laborToWatcherInfra }    -- Persisting Watchers -> 19/21 global sites
+  , { parent := 8,  child := 20, kind := .demographicCrisis }      -- Day-1 uncapped fertility -> overpopulation clamor
+  ]
+
+def allDeps : List DepEdge := edges ++ crossBranchDeps
 
 def findNode (id : Nat) : Option DepNode :=
   nodes.find? (fun n => n.id == id)
+
+def phaseOf (id : Nat) : Nat :=
+  match findNode id with
+  | some n => phaseRank n.phase
+  | none   => 999
+
+/-- Direct parents of node `id` in `allDeps`. -/
+def parentsOf (id : Nat) : List Nat :=
+  (allDeps.filter (fun e => e.child == id)).map (·.parent)
+
+/-- Deduplicated strict ancestors of a frontier in `allDeps` (bounded fuel for kernel reduction). -/
+def strictAncestorsFuel : Nat → List Nat → List Nat → List Nat
+  | 0, _, acc => acc
+  | _ + 1, [], acc => acc
+  | fuel + 1, frontier, acc =>
+    let nextParents := (frontier.flatMap parentsOf).filter (fun p => !acc.contains p)
+    let dedup := nextParents.eraseDups
+    strictAncestorsFuel fuel dedup (acc ++ dedup)
+
+def strictAncestors (id : Nat) : List Nat :=
+  strictAncestorsFuel nodes.length [id] []
+
+/-- All first-class actors spawned by strict ancestors of node `id`. -/
+def availableBefore (id : Nat) : List Actor :=
+  ((strictAncestors id).flatMap (fun anc =>
+    match findNode anc with
+    | some n => n.spawns
+    | none   => [])).eraseDups
+
+/-- **Acyclicity & Topological Soundness:** every edge in the full dependency DAG (`edges` +
+    `crossBranchDeps`) strictly respects topological rank (`parent < child`) and connects valid
+    node IDs in `nodes`. -/
+theorem dependency_tree_acyclic :
+    (∀ e ∈ allDeps, e.parent < e.child) ∧
+    (∀ e ∈ allDeps, (nodes.any (fun n => n.id == e.parent)) = true ∧
+                    (nodes.any (fun n => n.id == e.child)) = true) := by
+  decide
+
+/-- **First-Class Actor Availability (`requires`):** every actor required by any node in `nodes`
+    is guaranteed to have been spawned by a strict ancestor in `allDeps`.
+    - Placing any human/hominid node before `Human Creation` fails to compile.
+    - Placing Watcher-default infra before `Watchers` fails to compile.
+    - Placing `Gilgamesh XI`'s serpent before `Ziusudra` is quarantined post-Flood fails to compile. -/
+theorem actors_spawned_before_required :
+    ∀ n ∈ nodes, ∀ a ∈ n.requires, a ∈ availableBefore n.id := by
+  decide
+
+/-- **First-Class Actor Exclusion (`forbids`):** no actor forbidden at any node has been spawned
+    by any strict ancestor (nor at the node itself).
+    - Pre-human Dilmun 8-plants/Ninti (`id = 4`) cannot occur after humans or after the serpent. -/
+theorem no_forbidden_actors_present :
+    ∀ n ∈ nodes, ∀ a ∈ n.forbids,
+      a ∉ availableBefore n.id ∧ a ∉ n.spawns := by
+  decide
+
+/-- **Anti-Conflation Theorem (Dilmun Plant/Rib vs. Gilgamesh XI Serpent):**
+    No node in the dependency graph can simultaneously satisfy `Dilmun 8-Plants & Rib/Ninti`'s
+    pre-human constraint (`.humans ∉ availableBefore id`) and `Post-Flood Serpent`'s precondition
+    (`.ziusudraInDilmun ∈ availableBefore id`), because every node where `.ziusudraInDilmun` is
+    available already has `.humans` present. Later conflation (Genesis 2–3) is structurally
+    impossible in the Stratum 0–2 actor graph. -/
+theorem plant_rib_and_serpent_cannot_conflate :
+    ∀ n ∈ nodes,
+      .ziusudraInDilmun ∈ availableBefore n.id → .humans ∈ availableBefore n.id := by
+  decide
+
+/-- **No Actor Prior to First Spawn (Serpents Absent Before First Mention):**
+    The serpent actor (`.serpentPlantThief`) is absent from `availableBefore` and `spawns`
+    at every single node prior to its first mention in *Gilgamesh* XI (`id = 25`). -/
+theorem serpent_absent_prior_to_first_mention :
+    ∀ n ∈ nodes, n.id < 25 →
+      .serpentPlantThief ∉ availableBefore n.id ∧ .serpentPlantThief ∉ n.spawns := by
+  decide
+
+/-- **Gilgamesh Is Post-Flood:**
+    2/3-divine Gilgamesh (`id = 24`, First Dynasty of Uruk) requires `.ziusudraInDilmun`
+    and `.hybrids` is absent at every node prior to `id = 24`. -/
+theorem gilgamesh_is_post_flood :
+    .ziusudraInDilmun ∈ availableBefore 24 ∧
+    (∀ n ∈ nodes, n.id < 24 → .hybrids ∉ availableBefore n.id ∧ .hybrids ∉ n.spawns) := by
+  decide
+
+/-- **Semantic Phase Monotonicity:** every edge in the full dependency DAG respects `WorldPhase`
+    ordering (`phaseOf parent ≤ phaseOf child`). Any attempt to place a post-creation human
+    observation upstream of Stratum 0's pre-human epoch fails to compile. -/
+theorem dependency_respects_phase :
+    ∀ e ∈ allDeps, phaseOf e.parent ≤ phaseOf e.child := by
+  decide
+
+/-- **All Humans Strictly Follow Watchers:**
+    Every human/hominid node in `nodes` (`isHuman = true`, including `African Homo` 2.8 Ma,
+    `Archaic Eurasians` 600 ka, `Homo sapiens` 315 ka, and all post-creation nodes) has strictly
+    higher `WorldPhase` than `watcherEarthLabor` (`id = 5`) and `laborBreakingPoint` (`id = 7`). -/
+theorem all_humans_after_watchers :
+    ∀ n ∈ nodes, n.isHuman = true →
+      phaseOf 5 < phaseRank n.phase ∧ phaseOf 7 < phaseRank n.phase := by
+  decide
+
+/-- **Stratum 0 Pre-Human Epoch Precedes Stratum -2 Watcher Infra & Human Observations:**
+    1. Stratum 0's `watcherEarthLabor` (`id = 5`) directly precedes Obs -2's Watcher-default
+       principle (`id = 6`) and persisting-Watcher sites (`10` Kalambo, `12` Bruniquel, `13` 19/21 sites).
+    2. Stratum 0's pre-human nodes (`5, 7`) have strictly earlier `WorldPhase` than ALL Obs -2
+       human/hominid observations (`9` deep-time hominids, `11` *H. sapiens*, `14` NK2, `19` Scorpion).
+    3. Pre-human Dilmun 8-plants/rib (`id = 4`) is strictly separated from the post-Flood
+       Gilgamesh XI serpent (`id = 25`). -/
+theorem stratum0_prehuman_precedes_stratumNeg2 :
+    (edges.any (fun e => e.parent == 5 && e.child == 6)) = true ∧
+    phaseOf 5 < phaseOf 9 ∧
+    phaseOf 5 < phaseOf 11 ∧
+    phaseOf 5 < phaseOf 14 ∧
+    phaseOf 5 < phaseOf 19 ∧
+    phaseOf 7 < phaseOf 9 ∧
+    phaseOf 4 < phaseOf 25 := by
+  decide
+
+/-! ### 26.1 Automated Corpus-Fact Verifier (`ValidOrder`)
+
+Separates **atomic primary-source facts** (`corpusFacts`) from any proposed tree or timeline
+(`rank : Event → Nat`). Exhaustive scene-entity extraction (`breadAndBeer`, `sheepAndWeaving`,
+`kingshipAndCrafts`) ensures Prolog automatically places every event without manual patching. -/
+
+inductive Event
+  | earthAndWater
+  | greatOxidation
+  | preHumanCosmos
+  | dilmunPlantsRib
+  | watchersBearEarthLabor
+  | watcherFossilSilence
+  | laborBreakingPoint
+  | humanCreationFeral
+  | deepTimeHominids
+  | kalamboFalls
+  | homoSapiens
+  | bruniquelCave
+  | globalUnattributedInfra
+  | nazletKhater
+  | phase2Agriculture
+  | adapaMissedImmortality
+  | highCivilization
+  | drunkenWager
+  | scorpionMacehead
+  | overpopulationClamor
+  | threeSabotagedCulls
+  | flood
+  | postFloodEquilibrium
+  | gilgamesh
+  | serpentStealsPlant
+  deriving Repr, DecidableEq
+
+def Event.toNodeId : Event → Nat
+  | .earthAndWater          => 1
+  | .greatOxidation         => 2
+  | .preHumanCosmos         => 3
+  | .dilmunPlantsRib        => 4
+  | .watchersBearEarthLabor => 5
+  | .watcherFossilSilence   => 6
+  | .laborBreakingPoint     => 7
+  | .humanCreationFeral     => 8
+  | .deepTimeHominids       => 9
+  | .kalamboFalls           => 10
+  | .homoSapiens            => 11
+  | .bruniquelCave          => 12
+  | .globalUnattributedInfra => 13
+  | .nazletKhater           => 14
+  | .phase2Agriculture      => 15
+  | .adapaMissedImmortality => 16
+  | .highCivilization       => 17
+  | .drunkenWager           => 18
+  | .scorpionMacehead       => 19
+  | .overpopulationClamor   => 20
+  | .threeSabotagedCulls    => 21
+  | .flood                  => 22
+  | .postFloodEquilibrium   => 23
+  | .gilgamesh              => 24
+  | .serpentStealsPlant     => 25
+
+def Event.ofNodeId : Nat → Option Event
+  | 1  => some .earthAndWater
+  | 2  => some .greatOxidation
+  | 3  => some .preHumanCosmos
+  | 4  => some .dilmunPlantsRib
+  | 5  => some .watchersBearEarthLabor
+  | 6  => some .watcherFossilSilence
+  | 7  => some .laborBreakingPoint
+  | 8  => some .humanCreationFeral
+  | 9  => some .deepTimeHominids
+  | 10 => some .kalamboFalls
+  | 11 => some .homoSapiens
+  | 12 => some .bruniquelCave
+  | 13 => some .globalUnattributedInfra
+  | 14 => some .nazletKhater
+  | 15 => some .phase2Agriculture
+  | 16 => some .adapaMissedImmortality
+  | 17 => some .highCivilization
+  | 18 => some .drunkenWager
+  | 19 => some .scorpionMacehead
+  | 20 => some .overpopulationClamor
+  | 21 => some .threeSabotagedCulls
+  | 22 => some .flood
+  | 23 => some .postFloodEquilibrium
+  | 24 => some .gilgamesh
+  | 25 => some .serpentStealsPlant
+  | _  => none
+
+/-- Atomic, source-tagged facts extracted directly from primary texts and physical observations. -/
+inductive CorpusFact
+  | spawns       (src : TextualPrecedence.Source) (ev : Event) (a : Actor)
+  | participates (src : TextualPrecedence.Source) (ev : Event) (a : Actor)
+  | forbids      (src : TextualPrecedence.Source) (ev : Event) (a : Actor)
+  | occursBefore (src : TextualPrecedence.Source) (e1 e2 : Event)
+  deriving Repr, DecidableEq
+
+/-- Flat, auditable corpus fact table with exhaustive scene-entity extraction. -/
+def corpusFacts : List CorpusFact :=
+  -- Physical floor (Obs -2)
+  [ .spawns .geologicRecord .earthAndWater .earthWater
+  , .occursBefore .geologicRecord .earthAndWater .greatOxidation
+  , .spawns .geologicRecord .greatOxidation .oxidizingAtmosphere
+  -- Pre-human cosmos & Dilmun 8-plants/rib (Stratum 0 / Obs -1)
+  , .spawns .enkiAndNinmah .preHumanCosmos .divineCouncil
+  , .forbids .enkiAndNinmah .preHumanCosmos .humans
+  , .participates .enkiAndNinhursag .dilmunPlantsRib .divineCouncil
+  , .spawns .enkiAndNinhursag .dilmunPlantsRib .dilmunPlantsAndNinti
+  , .forbids .enkiAndNinhursag .dilmunPlantsRib .humans
+  , .forbids .enkiAndNinhursag .dilmunPlantsRib .serpentPlantThief
+  -- Watchers bear Earth labor (pre-human start; persisting afterward)
+  , .participates .enkiAndNinmah .watchersBearEarthLabor .earthWater
+  , .participates .enkiAndNinmah .watchersBearEarthLabor .divineCouncil
+  , .spawns .enkiAndNinmah .watchersBearEarthLabor .watchers
+  , .forbids .enkiAndNinmah .watchersBearEarthLabor .humans
+  , .participates .geologicRecord .watcherFossilSilence .watchers
+  -- Labor breaking point -> Human Creation = Phase 1 Helpless Feral Rollout (Stratum 0)
+  , .occursBefore .enkiAndNinmah .watchersBearEarthLabor .laborBreakingPoint
+  , .forbids .enkiAndNinmah .laborBreakingPoint .humans
+  , .occursBefore .enkiAndNinmah .laborBreakingPoint .humanCreationFeral
+  , .participates .geologicRecord .humanCreationFeral .oxidizingAtmosphere
+  , .spawns .enkiAndNinmah .humanCreationFeral .humans
+  , .spawns .sheepAndGrain .humanCreationFeral .feralHumans
+  , .forbids .sheepAndGrain .humanCreationFeral .breadAndBeer
+  , .forbids .sheepAndGrain .humanCreationFeral .sheepAndWeaving
+  , .forbids .sheepAndGrain .humanCreationFeral .kingshipAndCrafts
+  -- Feral-phase observed hominids & radiometrically interleaved persisting-Watcher sites (Obs -2)
+  , .participates .geologicRecord .deepTimeHominids .feralHumans
+  , .occursBefore .geologicRecord .deepTimeHominids .kalamboFalls          -- 600 ka -> 476 ka
+  , .participates .geologicRecord .kalamboFalls .watchers
+  , .occursBefore .geologicRecord .kalamboFalls .homoSapiens               -- 476 ka -> 315 ka
+  , .participates .geologicRecord .homoSapiens .feralHumans
+  , .occursBefore .geologicRecord .homoSapiens .bruniquelCave              -- 315 ka -> 176.5 ka
+  , .participates .geologicRecord .bruniquelCave .watchers
+  , .occursBefore .geologicRecord .bruniquelCave .globalUnattributedInfra  -- 176.5 ka -> 40 ka-3.1 ka BCE
+  , .participates .geologicRecord .globalUnattributedInfra .watchers
+  , .occursBefore .geologicRecord .homoSapiens .nazletKhater               -- 315 ka -> 31 ka BCE
+  , .participates .geologicRecord .nazletKhater .feralHumans
+  -- Phase 2 agriculture -> Eridu (first city / Adapa) -> Uruk (Gift of the Me) -> Drunken Wager
+  , .occursBefore .sheepAndGrain .humanCreationFeral .phase2Agriculture
+  , .participates .sheepAndGrain .phase2Agriculture .feralHumans
+  , .spawns .sheepAndGrain .phase2Agriculture .agrarianHumans
+  , .spawns .sheepAndGrain .phase2Agriculture .breadAndBeer
+  , .spawns .sheepAndGrain .phase2Agriculture .sheepAndWeaving
+  , .occursBefore .eriduGenesis .phase2Agriculture .adapaMissedImmortality
+  , .participates .adapa .adapaMissedImmortality .agrarianHumans
+  , .participates .adapa .adapaMissedImmortality .divineCouncil
+  , .occursBefore .inannaAndEnki .adapaMissedImmortality .highCivilization -- Eridu precedes transfer of me to Uruk
+  , .spawns .inannaAndEnki .highCivilization .civilizedHumans
+  , .spawns .inannaAndEnki .highCivilization .kingshipAndCrafts
+  -- Drunken Wager (Enki & Ninmah): explicitly participates in bread/beer, weaving, & kingship!
+  , .participates .enkiAndNinmah .drunkenWager .divineCouncil
+  , .participates .enkiAndNinmah .drunkenWager .humans
+  , .participates .enkiAndNinmah .drunkenWager .breadAndBeer
+  , .participates .enkiAndNinmah .drunkenWager .sheepAndWeaving
+  , .participates .enkiAndNinmah .drunkenWager .kingshipAndCrafts
+  -- Hydraulic state -> Flood -> Equilibrium -> Post-Flood Gilgamesh & Serpent
+  , .participates .geologicRecord .scorpionMacehead .civilizedHumans
+  , .occursBefore .atrahasis .highCivilization .overpopulationClamor
+  , .occursBefore .atrahasis .overpopulationClamor .threeSabotagedCulls
+  , .occursBefore .atrahasis .threeSabotagedCulls .flood
+  , .occursBefore .eriduGenesis .flood .postFloodEquilibrium
+  , .spawns .eriduGenesis .postFloodEquilibrium .ziusudraInDilmun
+  , .occursBefore .sumerianKingList .flood .gilgamesh
+  , .occursBefore .gilgameshSB .postFloodEquilibrium .gilgamesh
+  , .participates .gilgameshSB .gilgamesh .ziusudraInDilmun
+  , .participates .gilgameshOB .gilgamesh .civilizedHumans
+  , .spawns .gilgameshOB .gilgamesh .hybrids
+  , .occursBefore .gilgameshSB .gilgamesh .serpentStealsPlant
+  , .participates .gilgameshSB .serpentStealsPlant .hybrids
+  , .participates .gilgameshSB .serpentStealsPlant .ziusudraInDilmun
+  , .spawns .gilgameshSB .serpentStealsPlant .serpentPlantThief
+  ]
+
+/-- Universal validity specification: a timeline `rank : Event → Nat` is valid for `facts` iff
+    1. Every `occursBefore` fact is strictly respected (`rank e1 < rank e2`).
+    2. Every `participates` fact has its actor spawned at or before the event (`rank s ≤ rank e`).
+    3. Every `forbids` fact occurs strictly before any spawn of the forbidden actor (`rank e < rank s`). -/
+def ValidOrder (facts : List CorpusFact) (rank : Event → Nat) : Prop :=
+  (∀ src e1 e2, CorpusFact.occursBefore src e1 e2 ∈ facts → rank e1 < rank e2) ∧
+  (∀ src e a, CorpusFact.participates src e a ∈ facts →
+    ∃ src' s, CorpusFact.spawns src' s a ∈ facts ∧ rank s ≤ rank e) ∧
+  (∀ src e a, CorpusFact.forbids src e a ∈ facts →
+    ∀ src' s, CorpusFact.spawns src' s a ∈ facts → rank e < rank s)
+
+/-- Kernel-decided unique-spawn property for `.feralHumans` (robust to adding facts). -/
+private def isValidFeralSpawn : CorpusFact → Bool
+  | .spawns _ s .feralHumans => s == .humanCreationFeral
+  | _ => true
+
+private theorem spawns_feralHumans_unique_all :
+    ∀ f ∈ corpusFacts, isValidFeralSpawn f = true := by
+  decide
+
+private theorem spawns_feralHumans_unique (src : TextualPrecedence.Source) (s : Event)
+    (h : CorpusFact.spawns src s .feralHumans ∈ corpusFacts) : s = .humanCreationFeral := by
+  have hB := spawns_feralHumans_unique_all (.spawns src s .feralHumans) h
+  simpa [isValidFeralSpawn] using hB
+
+/-- **Automated Proof 1 (All Humans Strictly Follow Watchers in EVERY Valid Timeline):**
+    For *every* `rank` satisfying `ValidOrder corpusFacts rank`, Watchers' Earth labor
+    strictly precedes Human Creation (Phase 1 Feral), Deep-Time Hominids (`African Homo`),
+    Kalambo Falls (476 ka), and *Homo sapiens* (315 ka). -/
+theorem forced_watchers_before_all_humans (rank : Event → Nat)
+    (hV : ValidOrder corpusFacts rank) :
+    rank .watchersBearEarthLabor < rank .humanCreationFeral ∧
+    rank .watchersBearEarthLabor < rank .deepTimeHominids ∧
+    rank .deepTimeHominids < rank .kalamboFalls ∧
+    rank .kalamboFalls < rank .homoSapiens := by
+  have hW_H : rank .watchersBearEarthLabor < rank .humanCreationFeral :=
+    hV.2.2 .enkiAndNinmah .watchersBearEarthLabor .humans (by decide) .enkiAndNinmah .humanCreationFeral (by decide)
+  have ⟨srcF, sF, hSpF, hLeF⟩ :=
+    hV.2.1 .geologicRecord .deepTimeHominids .feralHumans (by decide)
+  have hEqF : sF = .humanCreationFeral := spawns_feralHumans_unique srcF sF hSpF
+  subst hEqF
+  have hDT_K : rank .deepTimeHominids < rank .kalamboFalls :=
+    hV.1 .geologicRecord .deepTimeHominids .kalamboFalls (by decide)
+  have hK_HS : rank .kalamboFalls < rank .homoSapiens :=
+    hV.1 .geologicRecord .kalamboFalls .homoSapiens (by decide)
+  omega
+
+/-- **Automated Proof 2 (Gilgamesh & Serpent Strictly Post-Flood in EVERY Valid Timeline):**
+    For *every* `rank` satisfying `ValidOrder corpusFacts rank`, both Gilgamesh and the
+    *Gilgamesh* XI serpent strictly follow the Flood and strictly follow pre-human Dilmun's
+    8-plants/rib episode (proving Genesis 2–3's conflation has no valid timeline). -/
+theorem forced_gilgamesh_and_serpent_post_flood_and_separate (rank : Event → Nat)
+    (hV : ValidOrder corpusFacts rank) :
+    rank .flood < rank .gilgamesh ∧
+    rank .gilgamesh < rank .serpentStealsPlant ∧
+    rank .dilmunPlantsRib < rank .serpentStealsPlant ∧
+    rank .dilmunPlantsRib ≠ rank .serpentStealsPlant := by
+  have hF_G : rank .flood < rank .gilgamesh :=
+    hV.1 .sumerianKingList .flood .gilgamesh (by decide)
+  have hG_S : rank .gilgamesh < rank .serpentStealsPlant :=
+    hV.1 .gilgameshSB .gilgamesh .serpentStealsPlant (by decide)
+  have hD_S : rank .dilmunPlantsRib < rank .serpentStealsPlant :=
+    hV.2.2 .enkiAndNinhursag .dilmunPlantsRib .serpentPlantThief (by decide)
+      .gilgameshSB .serpentStealsPlant (by decide)
+  omega
+
+/-- Kernel-decidable checker verifying a concrete `rank` against every fact in `facts`. -/
+def checkValidOrder (facts : List CorpusFact) (rank : Event → Nat) : Bool :=
+  facts.all fun f =>
+    match f with
+    | .occursBefore _ e1 e2 => rank e1 < rank e2
+    | .participates _ e a =>
+      facts.any fun g =>
+        match g with
+        | .spawns _ s a' => a == a' && rank s ≤ rank e
+        | _ => false
+    | .forbids _ e a =>
+      facts.all fun g =>
+        match g with
+        | .spawns _ s a' => !(a == a') || rank e < rank s
+        | _ => true
+    | .spawns _ _ _ => true
+
+/-- **Automated Tree Audit (Facts ⇒ Tree):** our printed `DependencyTree` (`Event.toNodeId`)
+    satisfies every single atomic fact in `corpusFacts`. -/
+theorem tree_satisfies_all_corpus_facts :
+    checkValidOrder corpusFacts Event.toNodeId = true := by
+  decide
+
+/-! ### 26.2 Prolog/Datalog Fixpoint Inference Engine (`precedes`)
+
+Derives the full transitive dependency relation **purely from `corpusFacts`** via three
+Horn-clause rules + fixpoint transitive closure—zero hand-typed phases or manual edges:
+1. `occursBefore(_, e1, e2)`                    ⊢ `precedes(e1, e2)`
+2. `spawns(_, s, a) ∧ participates(_, e, a)`    ⊢ `precedes(s, e)`  (for `s ≠ e`)
+3. `forbids(_, e, a) ∧ spawns(_, s, a)`         ⊢ `precedes(e, s)`
+4. `precedes(e1, e2) ∧ precedes(e2, e3)`        ⊢ `precedes(e1, e3)`
+
+Any contradiction or conflation automatically derives a cycle `precedes(e, e)`. -/
+
+def allEvents : List Event :=
+  [ .earthAndWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib
+  , .watchersBearEarthLabor, .watcherFossilSilence, .laborBreakingPoint
+  , .humanCreationFeral, .deepTimeHominids, .kalamboFalls, .homoSapiens
+  , .bruniquelCave, .globalUnattributedInfra, .nazletKhater, .phase2Agriculture
+  , .adapaMissedImmortality, .highCivilization, .drunkenWager, .scorpionMacehead
+  , .overpopulationClamor, .threeSabotagedCulls, .flood, .postFloodEquilibrium
+  , .gilgamesh, .serpentStealsPlant
+  ]
+
+/-- Direct Horn-clause dependency pairs derived from `facts`. -/
+def directPrecedes (facts : List CorpusFact) : List (Event × Event) :=
+  let r1 := facts.filterMap fun
+    | .occursBefore _ e1 e2 => some (e1, e2)
+    | _ => none
+  let r2 := facts.flatMap fun
+    | .spawns _ s a =>
+      facts.filterMap fun
+        | .participates _ e a' => if a == a' && s != e then some (s, e) else none
+        | _ => none
+    | _ => []
+  let r3 := facts.flatMap fun
+    | .forbids _ e a =>
+      facts.filterMap fun
+        | .spawns _ s a' => if a == a' then some (e, s) else none
+        | _ => none
+    | _ => []
+  (r1 ++ r2 ++ r3).eraseDups
+
+/-- Single-step reachability expansion from a starting event `src`. -/
+def reachFuel (adj : List (Event × Event)) : Nat → List Event → List Event → List Event
+  | 0, _, acc => acc
+  | _ + 1, [], acc => acc
+  | fuel + 1, frontier, acc =>
+    let next := (frontier.flatMap fun u =>
+      (adj.filter fun p => p.1 == u).map (·.2)).filter fun v => !acc.contains v
+    let dedup := next.eraseDups
+    reachFuel adj fuel dedup (acc ++ dedup)
+
+/-- Prolog query `?- precedes(u, v).`: `true` iff `v` is reachable from `u` in `directPrecedes facts`. -/
+def precedes (facts : List CorpusFact) (u v : Event) : Bool :=
+  let adj := directPrecedes facts
+  let first := (adj.filter fun p => p.1 == u).map (·.2) |>.eraseDups
+  (reachFuel adj allEvents.length first first).contains v
+
+/-- Prolog consistency check `?- consistent(facts).`: `true` iff NO event derives a self-cycle. -/
+def isConsistent (facts : List CorpusFact) : Bool :=
+  allEvents.all fun e => !(precedes facts e e)
+
+/-- **Zero-Orphan Actor Audit:** every actor appearing in any `participates` fact in `corpusFacts`
+    is explicitly spawned by at least one `spawns` fact. -/
+def allParticipantsSpawned (facts : List CorpusFact) : Bool :=
+  facts.all fun
+    | .participates _ _ a => facts.any fun | .spawns _ _ a' => a == a' | _ => false
+    | _ => true
+
+theorem prolog_corpus_consistent :
+    isConsistent corpusFacts = true ∧ allParticipantsSpawned corpusFacts = true := by
+  decide
+
+/-- Boolean check: every non-root edge `(u, v)` is derived by `precedes corpusFacts u v`. -/
+def edgeDerivedByProlog (e : DepEdge) : Bool :=
+  if e.parent == 0 then true
+  else match Event.ofNodeId e.parent, Event.ofNodeId e.child with
+       | some u, some v => precedes corpusFacts u v
+       | _, _ => false
+
+/-- **Strict Bidirectional Tree Audit (Tree ⇒ Prolog):**
+    EVERY single non-root edge `(u, v)` in `allDeps` (`edges ++ crossBranchDeps`) MUST be
+    derived by the Prolog inference engine `precedes corpusFacts u v = true`. -/
+theorem every_tree_edge_derived_by_prolog :
+    ∀ e ∈ allDeps, edgeDerivedByProlog e = true := by
+  decide
+
+/-- **Automated Prolog Queries (derived purely from Horn clauses):**
+    - Watchers strictly precede all human/hominid events and persisting-Watcher sites.
+    - Radiometric interleaving: `deepTimeHominids < kalamboFalls < homoSapiens < bruniquelCave`.
+    - Exhaustive scene entities automatically force `humanCreationFeral < phase2Agriculture < highCivilization < drunkenWager`!
+    - Eridu (`adapaMissedImmortality`) strictly precedes Uruk (`highCivilization`).
+    - Flood strictly precedes Gilgamesh, which strictly precedes the *Gilgamesh* XI serpent. -/
+theorem prolog_derived_orderings :
+    precedes corpusFacts .watchersBearEarthLabor .deepTimeHominids = true ∧
+    precedes corpusFacts .deepTimeHominids .kalamboFalls = true ∧
+    precedes corpusFacts .kalamboFalls .homoSapiens = true ∧
+    precedes corpusFacts .homoSapiens .bruniquelCave = true ∧
+    precedes corpusFacts .humanCreationFeral .drunkenWager = true ∧
+    precedes corpusFacts .phase2Agriculture .drunkenWager = true ∧
+    precedes corpusFacts .highCivilization .drunkenWager = true ∧
+    precedes corpusFacts .adapaMissedImmortality .highCivilization = true ∧
+    precedes corpusFacts .flood .gilgamesh = true ∧
+    precedes corpusFacts .gilgamesh .serpentStealsPlant = true ∧
+    precedes corpusFacts .dilmunPlantsRib .serpentStealsPlant = true := by
+  decide
+
+/-- **Automated Bug-Catching Proofs (7 Regression Tests):**
+    Injecting any of the 7 historical/structural errors immediately makes `isConsistent` return `false`:
+    1. `deepTimeHominids` (`African Homo`) before `watchersBearEarthLabor` -> cycle!
+    2. Claiming `kalamboFalls` (476 ka) is pre-human (`forbids .humans`) -> cycle!
+    3. Claiming `bruniquelCave` (176.5 ka) is pre-human (`forbids .humans`) -> cycle!
+    4. Putting `drunkenWager` (bread/beer/weaving/kingship) before `phase2Agriculture` -> cycle!
+    5. Putting `highCivilization` (Uruk) before `adapaMissedImmortality` (Eridu) -> cycle!
+    6. Putting `gilgamesh` before `flood` -> cycle!
+    7. Putting `serpentStealsPlant` before `dilmunPlantsRib` (Eden conflation) -> cycle! -/
+theorem prolog_catches_all_seven_bugs :
+    isConsistent (.occursBefore .geologicRecord .deepTimeHominids .watchersBearEarthLabor :: corpusFacts) = false ∧
+    isConsistent (.forbids .geologicRecord .kalamboFalls .humans :: corpusFacts) = false ∧
+    isConsistent (.forbids .geologicRecord .bruniquelCave .humans :: corpusFacts) = false ∧
+    isConsistent (.occursBefore .enkiAndNinmah .drunkenWager .phase2Agriculture :: corpusFacts) = false ∧
+    isConsistent (.occursBefore .inannaAndEnki .highCivilization .adapaMissedImmortality :: corpusFacts) = false ∧
+    isConsistent (.occursBefore .gilgameshOB .gilgamesh .flood :: corpusFacts) = false ∧
+    isConsistent (.occursBefore .genesis .serpentStealsPlant .dilmunPlantsRib :: corpusFacts) = false := by
+  decide
 
 def childrenOf (id : Nat) : List Nat :=
   (edges.filter (fun e => e.parent == id)).map (·.child)

@@ -5,7 +5,7 @@ A machine-checked reconstruction of the earliest human origins narrative, traced
 ## What the Rule Set Does
 
 1. **Builds a logically consistent human origins story from the earliest actual artifacts.** The earliest uncontradicted primary texts establish the baseline for each topic (creation, civilization, mortality, the Flood, and post-Flood terms).
-2. **Earlier artifacts always win over later artifacts.** Whenever two texts contradict each other, the text from the earlier composition stratum strictly defeats the later one (`defeats_asymmetric`).
+2. **Witness ordering applies from Stratum 1 onward; prior to Stratum 0 we check logic & concrete dependency ordering.** Whenever a later redaction stratum (`stratum ≥ 1`) contradicts an earlier witness, the earlier witness strictly defeats it (`defeats_asymmetric`). Prior to Stratum 0 (`Obs -2` physical record, `Obs -1` Old Kingdom Egypt, and the Stratum `0` baseline), witness-defeat ordering does **not** apply (`no_witness_ordering_before_stratum0`); those inputs are checked for logical consistency and ordered strictly by concrete causal dependencies (`dependency_respects_phase`), where dates only matter when they translate into a concrete dependency.
 3. **Later contradictory artifacts are never trusted because of possible censorship and sanitization.** Later scribes and redactors routinely smooth over, censor, or sanitize uncomfortable earlier details—so any later claim that conflicts with an earlier witness is formally rejected and logged in [rejected.md](rejected.md).
 4. **Written strata assume earlier prehistoric oral transmission.** A core assumption of this project is that whatever Stratum `-1` Egypt and Stratum `0` Sumer first wrote down about human origins (~2375–1900 BCE) was likely passed down orally from earlier prehistoric times—centuries or millennia after physical humanity (`315 ka`), canal irrigation (`~5700 BCE`), and Eridu/Uruk temple provisioning (`~3800 BCE`) were already underway. Because only surviving artifacts can be audited, texts are ranked by composition stratum while explicitly keeping prehistoric roots open.
 
@@ -28,7 +28,8 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 
 ## Repository Files
 
-- [origins.md](origins.md) — The sole origin document: the Lean-verified dependency tree printed directly from `FloodWatchers.lean`.
+- [origins.md](origins.md) — The Lean-verified dependency tree printed directly from `FloodWatchers.lean`.
+- [origins_plain.md](origins_plain.md) — Plain-English narrative following the verified dependency tree in `origins.md`.
 - [sources.md](sources.md) — Primary source catalog by stratum (museum sigla, Qumran manuscripts, and dating).
 - [rejected.md](rejected.md) — Registry of later claims formally defeated by earlier artifacts.
 - [FloodWatchers.lean](FloodWatchers.lean) — Lean 4 formalization of all premises, consistency proofs, and stratum precedence checks.
