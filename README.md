@@ -75,3 +75,25 @@ The file uses only Lean core (no Mathlib). With Lean 4 installed via
 # or
 lean FloodWatchers.lean
 ```
+
+
+## Prior work
+
+Tracing an earlier Mesopotamian origin narrative beneath later biblical texts—and analyzing myth or theology with formal methods—builds on a long line of previous authors:
+
+### Assyriology and comparative reconstructions
+- **George Smith** (*The Chaldean Account of Genesis*, 1876) — first translated *Gilgamesh* Tablet XI, establishing Mesopotamian antecedents to the Genesis Flood.
+- **Hermann Gunkel** (*Schöpfung und Chaos in Urzeit und Endzeit*, 1895) — pioneered the history-of-religions approach connecting Babylonian creation myths (*Enuma Elish*) to biblical texts.
+- **Samuel Noah Kramer** (*Sumerian Mythology*, 1944; *History Begins at Sumer*, 1956) — translated the core Stratum 0 Sumerian myths (*Enki and Ninmah*, *Enki and Ninhursag*, *Eridu Genesis*, *Enmerkar*, *Inanna and Enki*), highlighting the Sumerian `ti` ("rib" / "life") pun and speech-fragmentation parallel.
+- **W. G. Lambert & A. R. Millard** (*Atra-ḫasīs: The Babylonian Story of the Flood*, 1969) — reconstructed the Old Babylonian creation-to-Flood sequence (divine labor crisis, clay mixed with *Wê-ila*, overpopulation, Enki's warning, Nintu's lapis-lazuli necklace, and post-Flood population caps).
+- **Thorkild Jacobsen** (*The Treasures of Darkness*, 1976; *"The Eridu Genesis"*, 1981) — assembled the fragmentary Sumerian creation and Ziusudra Flood traditions into a continuous primeval history.
+- **Lowell K. Handy** (*Among the Host of Heaven*, 1994) & **Mark S. Smith** (*The Origins of Biblical Monotheism*, 2001) — documented the four-tier Ugaritic divine household and its later collapse into two-tier monotheism.
+- **Irving Finkel** (*The Ark Before Noah*, 2014) — published the Old Babylonian Ark Tablet (MS 3026), showing the earlier round reed-and-bitumen coracle (*quffa*) vessel.
+- **Michael S. Heiser** (*The Unseen Realm*, 2015) — popularized the Divine Council reading across `4QDeut^j` (Deut 32:8), Psalm 82, and Second Temple Watcher traditions.
+
+### Structural and formal-logic approaches
+- **Vladimir Propp** (*Morphology of the Folktale*, 1928) & **Claude Lévi-Strauss** (*Structural Anthropology*, 1955) — treated mythic narratives as formal, relational systems of motifs and transformations.
+- **Christoph Benzmüller & Bruno Woltzenlogel Paleo** (2013–2016) — formalized classical theological arguments (beginning with Kurt Gödel's ontological proof) in interactive theorem provers (Isabelle/HOL, Coq) to surface hidden premises and check consistency.
+
+### Note on popular speculative reconstructions
+- **Zecharia Sitchin** (*The 12th Planet*, 1976) and similar ancient-astronaut writers also tried to weave Sumerian myths into a single human-origin story, but mainstream Assyriologists reject those readings as mistranslations of cuneiform. This project relies strictly on peer-reviewed primary editions (ETCSL, Lambert & Millard, George, Finkel, KTU, Amarna EA 356, Qumran 4Q editions) and uses Lean 4 to keep every premise and deduction explicit.
