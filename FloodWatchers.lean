@@ -797,42 +797,51 @@ end ForbiddenKnowledge
 
 
 /-! ## 8. Textual Precedence: Earlier Texts Always Outweigh Later Texts
-    (Sumerian > Old Babylonian > Late Bronze > Archaic Greek > DSS > Bible > Post-Qumran) -/
+    Standardized strictly by **composition / textual-era date** (Stratum 0 → Stratum 6):
+    0: Sumerian (Ur III / Isin-Larsa, ~2100–1900 BCE)
+    1: Old Babylonian (~1900–1600 BCE)
+    2: Late Bronze Age (~1400–1100 BCE)
+    3: Early 1st Millennium BCE (~800–600 BCE)
+    4: Pre-Exilic / Persian-Era Biblical (~9th–5th c. BCE) & pre-Masoretic textual witnesses
+    5: Hellenistic / Qumran Second Temple (~3rd–2nd c. BCE) & later MT scribal variants
+    6: 1st c. BCE – 2nd c. CE (Parables of Enoch, New Testament, Pseudo-Apollodorus) -/
 
 namespace TextualPrecedence
 
-/-- Textual strata ordered from earliest physical/literary witness (0) to latest (6).
+/-- Textual strata ordered from earliest composition/textual era (0) to latest (6).
     Lower stratum number = earlier witness = higher precedence when two claims conflict. -/
 inductive Source
-  | enkiAndNinmah    -- Stratum 0: Sumerian (~2100–1900 BCE: junior gods' labor, Apsu clay)
-  | enkiAndNinhursag -- Stratum 0: Sumerian (~2000 BCE: Dilmun paradise, forbidden plants, Ninti)
-  | eriduGenesis     -- Stratum 0: Sumerian (~2000–1600 BCE: Ziusudra Flood, Enki & wall)
-  | songOfTheHoe     -- Stratum 0: Sumerian (~2000 BCE: humans sprout from earth for divine labor)
-  | enmerkar         -- Stratum 0: Sumerian (~2100 BCE: Enmerkar & Lord of Aratta, Enki confuses speech)
-  | sumerianKingList -- Stratum 0: Sumerian King List (~2100 BCE: pre-flood tens-of-thousands-year reigns)
-  | sheepAndGrain    -- Stratum 0: Sumerian (~2000 BCE: Lahar & Ashnan, naked grass-eating humans)
-  | inannaAndEnki    -- Stratum 0: Sumerian (~2000 BCE: drunken Enki gifts the me to Inanna/Uruk)
-  | enlilAndNinlil   -- Stratum 0: Sumerian (~2000 BCE: Assembly of 50 banishes Enlil to Kur)
-  | enkiWorldOrder   -- Stratum 0: Sumerian (~2000 BCE: Enki allots lands, rivers, and crafts)
-  | atrahasis        -- Stratum 1: Old Babylonian cuneiform (~1700 BCE)
-  | arkTablet        -- Stratum 1: Old Babylonian Ark Tablet (~1900–1750 BCE, Finkel)
-  | gilgamesh        -- Stratum 1: Old Babylonian cuneiform (~18th c. BCE onward)
-  | apkalluTexts     -- Stratum 1: Mesopotamian Apkallu / Bit Meseri / Erra tradition
-  | adapa            -- Stratum 2: Late Bronze Age (~1400 BCE Amarna cuneiform: Bread of Life)
-  | ugarit           -- Stratum 2: Late Bronze Age Ugaritic tablets (~1400–1200 BCE)
-  | hesiod           -- Stratum 3: Archaic Greek (~700 BCE: Theogony, Works and Days)
-  | dssEnoch         -- Stratum 4: Qumran Aramaic Enoch / Book of the Watchers (4QEn)
-  | dssGiants        -- Stratum 4: Qumran Book of Giants (4Q203, 4Q530–533), 1QapGen, CD, 11Q13
-  | dssJubilees      -- Stratum 4: Qumran Jubilees (4QJub)
-  | dssDeut32_8      -- Stratum 4: Qumran Deuteronomy (4QDeut^j, 4QDeut^q: "sons of God")
-  | genesis          -- Stratum 5: Canonical Bible (Masoretic Text)
-  | numbers          -- Stratum 5: Canonical Bible (Masoretic Text)
-  | deuteronomy      -- Stratum 5: Canonical Bible (Masoretic Text: "sons of Israel")
-  | job              -- Stratum 5: Canonical Bible (Job 38:7)
-  | psalms           -- Stratum 5: Canonical Bible (Ps 82, Ps 89, Ps 121)
-  | daniel           -- Stratum 5: Canonical Bible (Daniel 4 & 10)
-  | enochParables    -- Stratum 6: Parables of Enoch (1 Enoch 37–71, absent from Qumran)
-  | newTestament     -- Stratum 6: New Testament (Jude 6, 2 Peter 2:4)
+  | enkiAndNinmah    -- Stratum 0: Sumerian, ETCSL 1.1.2 (~2100–1900 BCE: junior gods' labor, Apsu clay)
+  | enkiAndNinhursag -- Stratum 0: Sumerian, ETCSL 1.1.1 (~2000 BCE: Dilmun paradise, 8 plants, Ninti)
+  | eriduGenesis     -- Stratum 0: Sumerian, ETCSL 1.7.4 / CBS 10673 (trad. ~2000 BCE; OB MS ~1600 BCE)
+  | songOfTheHoe     -- Stratum 0: Sumerian, ETCSL 5.5.4 (~2000 BCE: Uzumua, earth-sprouting humans)
+  | enmerkar         -- Stratum 0: Sumerian, ETCSL 1.8.2.3 lines 136–155 (~2100 BCE; Kramer reading contested)
+  | sumerianKingList -- Stratum 0: Sumerian, ETCSL 2.1.1 / WB 444 & WB 62 (~2100–1800 BCE)
+  | sheepAndGrain    -- Stratum 0: Sumerian, ETCSL 5.3.2 lines 1–42 (~2000 BCE: Lahar & Ashnan)
+  | inannaAndEnki    -- Stratum 0: Sumerian, ETCSL 1.3.1 (~2000 BCE: drunken Enki gifts the me to Uruk)
+  | enlilAndNinlil   -- Stratum 0: Sumerian, ETCSL 1.2.1 lines 53–62 (~2000 BCE: Assembly of 50 banishes Enlil)
+  | enkiWorldOrder   -- Stratum 0: Sumerian, ETCSL 1.1.3 (~2000 BCE: Enki allots lands, rivers, crafts)
+  | atrahasis        -- Stratum 1: Old Babylonian Sippar tablets (~1650–1600 BCE, Lambert & Millard)
+  | arkTablet        -- Stratum 1: Old Babylonian Ark Tablet, MS 3026 (~1900–1750 BCE, ed. Finkel 2014)
+  | gilgameshOB      -- Stratum 1: Old Babylonian Gilgamesh (Pennsylvania/Yale tablets, ~18th c. BCE: Enkidu, 2/3-divine)
+  | adapa            -- Stratum 2: Late Bronze Age, Amarna EA 356 (~1350 BCE: Bread & Water of Life)
+  | ugarit           -- Stratum 2: Late Bronze Age Ugaritic tablets, KTU 1.4 VI 46 (~1400–1200 BCE)
+  | gilgameshSB      -- Stratum 2: Standard Babylonian Gilgamesh Tablet XI (~12th–10th c. BCE; Nineveh MS 7th c. BCE)
+  | apkalluTexts     -- Stratum 3: 1st-millennium Mesopotamian Erra Epic & Bīt Mēseri (~8th–7th c. BCE)
+  | hesiod           -- Stratum 3: Archaic Greek (~700 BCE: Theogony 507–616, Works & Days 42–105)
+  | genesis          -- Stratum 4: Classical/Persian-era Torah composition (~6th–5th c. BCE; attested at Qumran 4QGen)
+  | numbers          -- Stratum 4: Classical/Persian-era Torah composition (~6th–5th c. BCE)
+  | dssDeut32_8      -- Stratum 4: Pre-Masoretic Deut 32:8 reading ("sons of God", 4QDeut^j / 4QDeut^q / LXX)
+  | job              -- Stratum 4: Pre-exilic / Persian-era Job (Job 38:7)
+  | psalms           -- Stratum 4: Pre-exilic / Persian-era Psalms (Ps 82, Ps 89, Ps 121)
+  | dssEnoch         -- Stratum 5: Hellenistic Aramaic 1 Enoch / Book of the Watchers (4Q201–212, ~3rd–2nd c. BCE)
+  | dssGiants        -- Stratum 5: Qumran Book of Giants (4Q203, 4Q530–533), 1QapGen, 11Q13 (~2nd–1st c. BCE)
+  | dssJubilees      -- Stratum 5: Hellenistic Jubilees (4Q216–224 / 4QJub, ~160–150 BCE)
+  | daniel           -- Stratum 5: Hellenistic Daniel (Daniel 4 & 10, ~165 BCE)
+  | deuteronomy      -- Stratum 5: Later Masoretic Text scribal variant of Deut 32:8 ("sons of Israel")
+  | enochParables    -- Stratum 6: Parables of Enoch (1 Enoch 37–71, ~1st c. BCE–1st c. CE, absent from Qumran)
+  | newTestament     -- Stratum 6: New Testament (Jude 6, 2 Peter 2:4, ~60–120 CE)
+  | apollodorus      -- Stratum 6: Pseudo-Apollodorus, Bibliotheca 1.7.2 (~1st–2nd c. CE: Deucalion's Ark)
   deriving DecidableEq, Repr
 
 def stratum : Source → Nat
@@ -848,23 +857,25 @@ def stratum : Source → Nat
   | Source.enkiWorldOrder   => 0
   | Source.atrahasis        => 1
   | Source.arkTablet        => 1
-  | Source.gilgamesh        => 1
-  | Source.apkalluTexts     => 1
+  | Source.gilgameshOB      => 1
   | Source.adapa            => 2
   | Source.ugarit           => 2
+  | Source.gilgameshSB      => 2
+  | Source.apkalluTexts     => 3
   | Source.hesiod           => 3
-  | Source.dssEnoch         => 4
-  | Source.dssGiants        => 4
-  | Source.dssJubilees      => 4
+  | Source.genesis          => 4
+  | Source.numbers          => 4
   | Source.dssDeut32_8      => 4
-  | Source.genesis          => 5
-  | Source.numbers          => 5
-  | Source.deuteronomy      => 5
-  | Source.job              => 5
-  | Source.psalms           => 5
+  | Source.job              => 4
+  | Source.psalms           => 4
+  | Source.dssEnoch         => 5
+  | Source.dssGiants        => 5
+  | Source.dssJubilees      => 5
   | Source.daniel           => 5
+  | Source.deuteronomy      => 5
   | Source.enochParables    => 6
   | Source.newTestament     => 6
+  | Source.apollodorus      => 6
 
 /-- Core precedence rule: an earlier text strictly outweighs a later text. -/
 abbrev Outweighs (earlier later : Source) : Prop :=
@@ -889,11 +900,11 @@ theorem defeats_asymmetric {W : Type u} (c1 c2 : Claim W) (h : Defeats c1 c2) :
   intro hrev
   exact Nat.lt_asymm h.2 hrev.2
 
-/-! ### Resolution 1: Qumran Enoch (Stratum 1) defeats Gen 3 (Stratum 2) under Strict Azazel -/
+/-! ### Resolution 1: Genesis 3 (Stratum 4) defeats Qumran Enoch (Stratum 5) under Strict Azazel -/
 
-/-- Under the Qumran Book of the Watchers timeline (`WatchersOnlyFromJared`),
-    a strict reading of 1 Enoch 10:8 (`dssEnoch`, Stratum 1) conflicts with and outweighs
-    `Gen3_SinInEden` (`genesis`, Stratum 2).
+/-- Under consistent composition-era dating (`genesis` Stratum 4 < `dssEnoch` Stratum 5),
+    when `WatchersOnlyFromJared` holds, `Gen3_SinInEden` outweighs a strict reading of
+    1 Enoch 10:8 (`StrictAzazelAllSin`).
     (To preserve both, `OriginOfSin.compoundFall` narrows 1 Enoch 10:8 to cosmic corruption.) -/
 def strictAzazelClaim : Claim { m : OriginOfSin.FallModel // OriginOfSin.WatchersOnlyFromJared m } where
   source := Source.dssEnoch
@@ -903,12 +914,12 @@ def gen3Claim : Claim { m : OriginOfSin.FallModel // OriginOfSin.WatchersOnlyFro
   source := Source.genesis
   holds  := fun m => OriginOfSin.Gen3_SinInEden m.val
 
-theorem dssEnoch_defeats_gen3_under_strict_azazel : Defeats strictAzazelClaim gen3Claim := by
+theorem gen3_defeats_strict_azazel : Defeats gen3Claim strictAzazelClaim := by
   refine ⟨?_, by decide⟩
-  intro ⟨m, hJared⟩ ⟨hStrict, hEden⟩
+  intro ⟨m, hJared⟩ ⟨hEden, hStrict⟩
   exact OriginOfSin.eden_vs_strict_azazel m hEden hJared hStrict
 
-/-! ### Resolution 2: Qumran Enoch 6:6 (Stratum 1) defeats Parables 69:6 Gadreel-in-Eden (Stratum 3) -/
+/-! ### Resolution 2: Qumran Enoch 6:6 (Stratum 5) defeats Parables 69:6 Gadreel-in-Eden (Stratum 6) -/
 
 def jaredDescentClaim : Claim OriginOfSin.FallModel where
   source := Source.dssEnoch
@@ -924,7 +935,7 @@ theorem dssEnoch_defeats_gadreel_in_eden :
   intro m ⟨hJared, hGadreel⟩
   exact hJared.1 hGadreel
 
-/-! ### Resolution 3: Qumran Enoch `OnlyPreFlood` (Stratum 1) defeats canonical `Num13_33` (Stratum 2) -/
+/-! ### Resolution 3: Numbers 13:33 (Stratum 4) defeats Qumran Enoch `OnlyPreFlood` (Stratum 5) -/
 
 def dssOnlyPreFlood :
     Claim { r : Nephilim.Reading // Nephilim.Gen7_23 r ∧ Nephilim.NoNephilOnArk r } where
@@ -936,13 +947,13 @@ def biblePostFloodGiants :
   source := Source.numbers
   holds  := fun r => Nephilim.Num13_33 r.val
 
-theorem dssEnoch_defeats_bible_postflood_giants :
-    Defeats dssOnlyPreFlood biblePostFloodGiants := by
+theorem numbers_defeats_dss_only_preflood :
+    Defeats biblePostFloodGiants dssOnlyPreFlood := by
   refine ⟨?_, by decide⟩
-  intro ⟨r, hGen, hNoArk⟩ ⟨hOnlyPre, hPost⟩
+  intro ⟨r, hGen, hNoArk⟩ ⟨hPost, hOnlyPre⟩
   exact Nephilim.puzzle r hGen hNoArk hOnlyPre hPost
 
-/-! ### Resolution 4: 4QDeut^j (Stratum 1) defeats MT Deut 32:8 (Stratum 2) & reconciles with 4QEn -/
+/-! ### Resolution 4: 4QDeut^j (Stratum 4) defeats MT Deut 32:8 (Stratum 5) & reconciles with 4QEn -/
 
 /-- Textual variant of Deuteronomy 32:8: who are the nations numbered after? -/
 inductive Deut32_8_Reading
@@ -987,12 +998,14 @@ def BroadEnoch10_AllCorruptBound (w : CouncilWorld) : Prop :=
 def NarrowEnoch10_HermonBound (w : CouncilWorld) : Prop :=
   ∀ x, w.HermonWatcher x → w.Corrupt x → w.BoundAtFlood x ∧ ¬ w.ActiveAfterFlood x
 
-/-- Because both `dssDeut32_8` and `dssEnoch` are Stratum 1, neither defeats the other by date;
-    the broad reading must be narrowed so both Qumran witnesses hold together. -/
-theorem dss_peers_do_not_outweigh :
-    ¬ Outweighs Source.dssDeut32_8 Source.dssEnoch ∧
-    ¬ Outweighs Source.dssEnoch Source.dssDeut32_8 := by
-  exact ⟨by decide, by decide⟩
+/-- Both `dssEnoch` and `dssJubilees` are Stratum 5 peers, so neither outweighs the other;
+    meanwhile `dssDeut32_8` (Stratum 4) outweighs `dssEnoch` (Stratum 5), reinforcing that
+    1 Enoch 10 must be narrowed so territorial princes remain active. -/
+theorem dss_enoch_jubilees_peers_and_deut32_earlier :
+    ¬ Outweighs Source.dssEnoch Source.dssJubilees ∧
+    ¬ Outweighs Source.dssJubilees Source.dssEnoch ∧
+    Outweighs Source.dssDeut32_8 Source.dssEnoch := by
+  exact ⟨by decide, by decide, by decide⟩
 
 inductive CouncilMember
   | semjaza         -- Hermon Watcher: bound at the Flood (4QEn)
@@ -1150,7 +1163,7 @@ theorem conditionalImmortalityModel_valid :
 
 /-! ### 9.4 Dead Sea Scrolls: 4QJub (Jubilees 3) & 4QInstruction (4Q417) -/
 
-/-- Jubilees 3:9 (4QJub, Stratum 1): days after creation before entering Eden. -/
+/-- Jubilees 3:9 (4QJub, Stratum 5): days after creation before entering Eden. -/
 def adamEdenEntryDay : Nat := 40
 def eveEdenEntryDay  : Nat := 80
 
@@ -1298,11 +1311,12 @@ theorem noah_satisfies_deucalion_violates :
     NoRebelOffspringOnArk noahSurvivor ∧ ¬ NoRebelOffspringOnArk deucalionSurvivor :=
   ⟨fun _ h => h, fun h => h trivial trivial⟩
 
-/-- Under chronological precedence (Hesiod Stratum 2 < DSS Stratum 3 < Genesis Stratum 4),
-    Deucalion's Ark (rebel offspring survives on the Ark) defeats both the Qumran Enoch
-    and Genesis `NoRebelOffspringOnArk` rules whenever they are applied to the same survivor. -/
+/-- Because Pseudo-Apollodorus (*Bibliotheca* 1.7.2, 1st–2nd c. CE, Stratum 6) is *later* than
+    both Genesis (Stratum 4) and Qumran Enoch (Stratum 5)—and Hesiod's *Theogony*/*Works & Days*
+    do not contain Deucalion's Flood—the earlier Noah-purity rule outweighs Apollodorus's
+    Deucalion-on-Ark account whenever both are applied to the same survivor. -/
 def deucalionRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
-  source := TextualPrecedence.Source.hesiod
+  source := TextualPrecedence.Source.apollodorus
   holds  := fun s => s.OnArk ∧ s.RebelOffspring
 
 def dssNoRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
@@ -1313,16 +1327,16 @@ def genesisNoRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
   source := TextualPrecedence.Source.genesis
   holds  := NoRebelOffspringOnArk
 
-theorem deucalion_defeats_dss_noah_purity :
-    TextualPrecedence.Defeats deucalionRebelOnArkClaim dssNoRebelOnArkClaim := by
+theorem dss_noah_purity_defeats_apollodorus_deucalion :
+    TextualPrecedence.Defeats dssNoRebelOnArkClaim deucalionRebelOnArkClaim := by
   refine ⟨?_, by decide⟩
-  intro s ⟨⟨hArk, hRebel⟩, hPurity⟩
+  intro s ⟨hPurity, ⟨hArk, hRebel⟩⟩
   exact hPurity hArk hRebel
 
-theorem deucalion_defeats_genesis_noah_purity :
-    TextualPrecedence.Defeats deucalionRebelOnArkClaim genesisNoRebelOnArkClaim := by
+theorem genesis_noah_purity_defeats_apollodorus_deucalion :
+    TextualPrecedence.Defeats genesisNoRebelOnArkClaim deucalionRebelOnArkClaim := by
   refine ⟨?_, by decide⟩
-  intro s ⟨⟨hArk, hRebel⟩, hPurity⟩
+  intro s ⟨hPurity, ⟨hArk, hRebel⟩⟩
   exact hPurity hArk hRebel
 
 end GreekMythos
@@ -1333,11 +1347,11 @@ end GreekMythos
 namespace MesopotamianParallels
 
 /-- Chronological precedence across the ancient Mediterranean / ANE strata:
-    Mesopotamian cuneiform (1) < Archaic Greek / Hesiod (2) < Qumran / DSS (3) < Bible (4). -/
+    Old Babylonian (1) < Archaic Greek / Hesiod (3) < Torah (4) < Qumran Enoch (5). -/
 theorem ancient_strata_chain :
     TextualPrecedence.Outweighs TextualPrecedence.Source.atrahasis TextualPrecedence.Source.hesiod ∧
-    TextualPrecedence.Outweighs TextualPrecedence.Source.hesiod TextualPrecedence.Source.dssEnoch ∧
-    TextualPrecedence.Outweighs TextualPrecedence.Source.dssEnoch TextualPrecedence.Source.genesis := by
+    TextualPrecedence.Outweighs TextualPrecedence.Source.hesiod TextualPrecedence.Source.genesis ∧
+    TextualPrecedence.Outweighs TextualPrecedence.Source.genesis TextualPrecedence.Source.dssEnoch := by
   decide
 
 /-! ### 11.1 The Seven Antediluvian Apkallu vs. Watchers & Enmeduranki vs. Enoch -/
@@ -1464,37 +1478,40 @@ theorem atrahasis_defeats_genesis_warner :
   exact hNotDefies hDefies
 
 def deucalionWarnerClaim : TextualPrecedence.Claim FloodTradition where
-  source := TextualPrecedence.Source.hesiod
+  source := TextualPrecedence.Source.apollodorus
   holds  := fun f => f.WarningDefiesSupremeDeity
 
-theorem deucalion_defeats_genesis_warner :
-    TextualPrecedence.Defeats deucalionWarnerClaim genesisWarnerClaim := by
-  refine ⟨?_, by decide⟩
-  intro f ⟨hDefies, hNotDefies⟩
-  exact hNotDefies hDefies
+/-- Because Pseudo-Apollodorus (Stratum 6) is later than Genesis (Stratum 4), Apollodorus's
+    Prometheus-warns-Deucalion account does *not* outweigh Genesis (unlike Stratum 1 Atrahasis). -/
+theorem apollodorus_deucalion_does_not_defeat_genesis_warner :
+    ¬ TextualPrecedence.Defeats deucalionWarnerClaim genesisWarnerClaim := by
+  intro hDef
+  exact Nat.not_lt.mpr (by decide : 4 ≤ 6) hDef.2
 
 /-! ### 11.4 Eden's Serpent & Tree of Life vs. Gilgamesh XI's Serpent & Plant of Youth -/
 
 structure LostImmortalityPlant where
-  PlantGrantsImmortality : Prop   -- Tree of Life (Gen 3:22) / Plant of Rejuvenation (Gilg XI)
+  PlantGrantsLifeOrYouth : Prop   -- Tree of Life (Gen 3:22) / Plant of Rejuvenation (SB Gilg XI)
   SerpentCausesLoss      : Prop   -- Serpent deceives Eve / Serpent steals plant while Gilgamesh bathes
   HumanRemainsMortal     : Prop
 
 def gilgameshXI : LostImmortalityPlant where
-  PlantGrantsImmortality := True
+  PlantGrantsLifeOrYouth := True
   SerpentCausesLoss      := True
   HumanRemainsMortal     := True
 
 def genesisEdenPlant : LostImmortalityPlant where
-  PlantGrantsImmortality := True
+  PlantGrantsLifeOrYouth := True
   SerpentCausesLoss      := True
   HumanRemainsMortal     := True
 
-/-- Both Gilgamesh XI and Genesis 3 share the exact lost-immortality-plant + serpent motif. -/
+/-- Both Standard Babylonian Gilgamesh XI (Stratum 2) and Genesis 3 (Stratum 4) share the
+    lost life/rejuvenation plant + serpent motif, with SB Gilgamesh XI preceding Genesis. -/
 theorem gilgamesh_and_eden_shared_serpent_plant :
-    (gilgameshXI.PlantGrantsImmortality ∧ gilgameshXI.SerpentCausesLoss ∧ gilgameshXI.HumanRemainsMortal) ∧
-    (genesisEdenPlant.PlantGrantsImmortality ∧ genesisEdenPlant.SerpentCausesLoss ∧ genesisEdenPlant.HumanRemainsMortal) :=
-  ⟨⟨trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial⟩⟩
+    (gilgameshXI.PlantGrantsLifeOrYouth ∧ gilgameshXI.SerpentCausesLoss ∧ gilgameshXI.HumanRemainsMortal) ∧
+    (genesisEdenPlant.PlantGrantsLifeOrYouth ∧ genesisEdenPlant.SerpentCausesLoss ∧ genesisEdenPlant.HumanRemainsMortal) ∧
+    TextualPrecedence.Outweighs TextualPrecedence.Source.gilgameshSB TextualPrecedence.Source.genesis :=
+  ⟨⟨trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial⟩, by decide⟩
 
 end MesopotamianParallels
 
@@ -1523,9 +1540,11 @@ theorem earlier_defeats_sanitization {W : Type u} {earlier later : Claim W}
     Defeats earlier later ∧ ¬ Defeats later earlier :=
   ⟨⟨s.conflicts, s.earlierFirst⟩, defeats_asymmetric earlier later ⟨s.conflicts, s.earlierFirst⟩⟩
 
-/-! ### Four concrete sanitization cases across our corpus -/
+/-! ### Seven verified sanitization cases across our corpus
+    (Note: Deucalion's Ark was removed from this list after auditing Pseudo-Apollodorus
+     *Bibliotheca* 1.7.2 as 1st–2nd c. CE, Stratum 6—later than Genesis.) -/
 
-/-- Case 1: Deut 32:8 — `4QDeut^j` ("sons of God", divine council) sanitized in MT to "sons of Israel". -/
+/-- Case 1: Deut 32:8 — `4QDeut^j` (Stratum 4, "sons of God") sanitized in MT (Stratum 5) to "sons of Israel". -/
 def deut32_sanitization : Sanitization dssDeut32Claim mtDeut32Claim where
   conflicts     := dssDeut32_defeats_mt.1
   earlierFirst  := dssDeut32_defeats_mt.2
@@ -1534,19 +1553,8 @@ def deut32_sanitization : Sanitization dssDeut32Claim mtDeut32Claim where
   cleanedUp     := True  -- replaces "sons of God" with "sons of Israel"
   isCleanedUp   := trivial
 
-/-- Case 2: Flood Ark Lineage — Deucalion (rebel Titan's son on Ark) sanitized in Genesis to
-    purely human Noah (`NoRebelOffspringOnArk`). -/
-def arkLineage_sanitization :
-    Sanitization GreekMythos.deucalionRebelOnArkClaim GreekMythos.genesisNoRebelOnArkClaim where
-  conflicts     := GreekMythos.deucalion_defeats_genesis_noah_purity.1
-  earlierFirst  := GreekMythos.deucalion_defeats_genesis_noah_purity.2
-  uncomfortable := True  -- post-flood humanity descends from a rebellious immortal's son
-  hasDiscomfort := trivial
-  cleanedUp     := True  -- enforces pure human lineage on the Ark (Gen 6:9 / 1QapGen 2)
-  isCleanedUp   := trivial
-
-/-- Case 3: Flood Warner — Atrahasis (Enki defies Enlil to warn hero) sanitized in Genesis so
-    the supreme deity Himself commissions the warning. -/
+/-- Case 2: Flood Warner — Atrahasis (Stratum 1: Enki defies Enlil to warn hero) sanitized in
+    Genesis (Stratum 4) so the supreme deity Himself commissions the warning. -/
 def floodWarner_sanitization :
     Sanitization MesopotamianParallels.atrahasisWarnerClaim MesopotamianParallels.genesisWarnerClaim where
   conflicts     := MesopotamianParallels.atrahasis_defeats_genesis_warner.1
@@ -1556,8 +1564,8 @@ def floodWarner_sanitization :
   cleanedUp     := True  -- unifies warning and flood under one sovereign deity
   isCleanedUp   := trivial
 
-/-- Case 4: Culture-Bringer Valence — Hesiod's heroic Prometheus (Stratum 2) sanitized in
-    Qumran Enoch (Stratum 3) into condemned Azazel to protect the supreme deity's justice. -/
+/-- Case 3: Culture-Bringer Valence — Hesiod's heroic Prometheus (Stratum 3) sanitized in
+    Qumran Enoch (Stratum 5) into condemned Azazel to protect the supreme deity's justice. -/
 def prometheusHeroicClaim : Claim GreekMythos.RebelBenefactorMyth where
   source := Source.hesiod
   holds  := fun m => ∀ x, m.GivesForbiddenTech x → m.JudgedHeroic x
@@ -1575,8 +1583,9 @@ def cultureBringer_sanitization :
   cleanedUp     := True  -- reframes the forbidden-tech bringer as a corruptor (1 Enoch 8–10)
   isCleanedUp   := trivial
 
-/-- Case 5: Original Commission — Mesopotamian Apkallu (Stratum 1: sent by Enki to instruct
-    humanity before overstepping) sanitized in 1 Enoch 6 (Stratum 3) into uncommissioned rebels. -/
+/-- Case 4: Original Commission — 1st-millennium Mesopotamian Apkallu (*Erra* / *Bīt Mēseri*,
+    Stratum 3: sent by Enki to instruct humanity before overstepping) sanitized in 1 Enoch 6
+    (Stratum 5) into uncommissioned rebels. -/
 def apkalluCommissionedClaim : Claim MesopotamianParallels.CultureBringer where
   source := Source.apkalluTexts
   holds  := fun c => c.OriginallyCommissioned
@@ -1594,7 +1603,7 @@ def apkalluCommission_sanitization :
   cleanedUp     := True  -- 1 Enoch 6 erases their original commission so they are rebels from the start
   isCleanedUp   := trivial
 
-/-- Case 6: Human Creation Purpose — Atrahasis (Stratum 1: clay + rebel god's blood, made to
+/-- Case 5: Human Creation Purpose — Atrahasis (Stratum 1: clay + rebel god's blood, made to
     relieve divine labor) sanitized in Genesis 2 (Stratum 4: dust + breath, image-bearing stewards). -/
 def atrahasisLaborClaim : Claim MesopotamianParallels.HumanOriginMyth where
   source := Source.atrahasis
@@ -1680,11 +1689,10 @@ theorem atrahasisCreationScene_is_plural :
   ⟨AtrahasisCreator.enki, AtrahasisCreator.nintu,
     (fun (h : AtrahasisCreator.enki = AtrahasisCreator.nintu) => nomatch h), trivial, trivial⟩
 
-/-- **Unified verdict:** across all eight sanitization cases in the corpus, the earlier
+/-- **Unified verdict:** across all seven verified sanitization cases in the corpus, the earlier
     uncomfortable take defeats the later cleaned-up version. -/
-theorem all_eight_sanitizations_defeated :
+theorem all_seven_sanitizations_defeated :
     Defeats dssDeut32Claim mtDeut32Claim ∧
-    Defeats GreekMythos.deucalionRebelOnArkClaim GreekMythos.genesisNoRebelOnArkClaim ∧
     Defeats MesopotamianParallels.atrahasisWarnerClaim MesopotamianParallels.genesisWarnerClaim ∧
     Defeats prometheusHeroicClaim azazelCondemnedClaim ∧
     Defeats apkalluCommissionedClaim enochUncommissionedClaim ∧
@@ -1692,7 +1700,6 @@ theorem all_eight_sanitizations_defeated :
     Defeats atrahasisBreedingClaim genesisBreedingClaim ∧
     Defeats atrahasisPluralCreatorsClaim gen1_27SingularCreatorClaim :=
   ⟨(earlier_defeats_sanitization deut32_sanitization).1,
-   (earlier_defeats_sanitization arkLineage_sanitization).1,
    (earlier_defeats_sanitization floodWarner_sanitization).1,
    (earlier_defeats_sanitization cultureBringer_sanitization).1,
    (earlier_defeats_sanitization apkalluCommission_sanitization).1,
@@ -1836,7 +1843,10 @@ structure LaborCrisisWorld where
 def JuniorGodsRelievedByHumans (w : LaborCrisisWorld) : Prop :=
   ∃ j h, w.JuniorGod j ∧ w.DugCanals j ∧ w.Human h ∧ w.CreatedToRelieve h j
 
-/-- Stratum 0 (*Enki and Ninmah*): humans are molded from Apsu clay without slaying a god. -/
+/-- Stratum 0 (*Enki and Ninmah*, ETCSL 1.1.2 lines 30–37): humans are molded from Apsu clay
+    by Nammu and the 7 birth-goddesses without mentioning any slain god.
+    *Audit caveat:* ETCSL 1.1.2 omits divine slaughter rather than explicitly denying it;
+    encoding omission as `∀ g, ¬ SlainForCreation g` is an interpretive modeling choice. -/
 def NoGodSlainForCreation (w : LaborCrisisWorld) : Prop :=
   ∀ g, w.JuniorGod g → ¬ w.SlainForCreation g
 
@@ -2051,8 +2061,10 @@ def FragmentedAfter (w : SpeechWorld) : Prop :=
 def FragmentationLaw (w : SpeechWorld) : Prop :=
   UnifiedBefore w → (∃ d, w.Deity d ∧ w.AlteredHumanSpeech d) → FragmentedAfter w
 
-/-- Concrete Stratum 0 witness (*Enmerkar* 136–155): Sumer and Aratta spoke one tongue to Enlil
-    until Enki altered their speech—with no Tower of Babel required. -/
+/-- Concrete Stratum 0 witness (*Enmerkar* ETCSL 1.8.2.3 lines 136–155, Kramer reading):
+    Sumer and Aratta spoke one tongue to Enlil until Enki altered their speech—with no Tower of
+    Babel required. *Audit caveat:* modern Sumerologists (Vanstiphout, Alster, Mittermayer) debate
+    whether lines 147–155 describe past estrangement (Kramer) or future unification of speech. -/
 inductive EnmerkarAgent | enki | sumerian | arattan
   deriving DecidableEq
 
@@ -2136,7 +2148,7 @@ theorem nammu_wombs_entail_day1_breeding (w : GestationWorld) (laws : GestationL
   have hFert := laws.womb_gestation_grants_fertility nammu womb human hNammu hWomb hSumm hHuman hGest
   exact ⟨hFert, laws.day1_fertility_refutes_fall_gate ⟨human, hHuman, hFert⟩⟩
 
-/-- Under Stratum 0 (`enkiAndNinmah`) < Stratum 3 (`dssJubilees`) / Stratum 4 (`genesis`),
+/-- Under Stratum 0 (`enkiAndNinmah`) < Stratum 5 (`dssJubilees`) / Stratum 4 (`genesis`),
     Nammu's womb-gestated Day-1 fertility defeats the later post-Fall breeding gate. -/
 def nammuDay1FertilityClaim : Claim GestationWorld where
   source := Source.enkiAndNinmah
@@ -2242,7 +2254,7 @@ def illicitTechTheftClaim : Claim MeTransferWorld where
   source := Source.dssEnoch
   holds  := fun w => w.WasIllicitTheft
 
-/-- Under Stratum 0 (`inannaAndEnki`) < Stratum 4 (`dssEnoch`), civilization arriving via
+/-- Under Stratum 0 (`inannaAndEnki`) < Stratum 5 (`dssEnoch`), civilization arriving via
     Enki's drunken gift of the *me* outweighs 1 Enoch's illicit Watcher-leak framing. -/
 theorem inanna_me_defeats_enoch_illicit_tech :
     Defeats inannaDrunkenGiftClaim illicitTechTheftClaim := by
@@ -2581,6 +2593,33 @@ theorem split_agency_defeats_merged_agency :
   intro w ⟨⟨m, f, hne, hm, hf, _⟩, hMerged⟩
   exact hne (hMerged m f hm hf)
 
+/-! ### 15.5 Post-Flood Settlement: Lapis-Lazuli Necklace & Targeted Caps vs. Unconditional Covenant -/
+
+/-- Relational model of the post-Flood divine settlement across *Atrahasis* III vi–vii (Stratum 1),
+    *Gilgamesh* SB XI 163–195 (Stratum 2), and Genesis 9:11–17 (Stratum 4). -/
+structure PostFloodSettlement where
+  HasMemorialSign         : Prop   -- Nintu's lapis-lazuli fly necklace vs. Genesis 9 rainbow
+  PopulationCapsInstalled : Prop   -- Atrahasis III vii: barren women, Pāšittu, celibate priestesses
+  TargetedChecksNotFlood  : Prop   -- Gilg XI 180–195: Enki demands lions/famine/plague over total Flood
+  UnconditionalVowNoFlood : Prop   -- Gen 9:11: unconditional covenant never to flood again
+
+def atrahasisSettlementClaim : Claim PostFloodSettlement where
+  source := Source.atrahasis
+  holds  := fun s => s.HasMemorialSign ∧ s.PopulationCapsInstalled ∧ ¬ s.UnconditionalVowNoFlood
+
+def genesisRainbowCovenantClaim : Claim PostFloodSettlement where
+  source := Source.genesis
+  holds  := fun s => s.HasMemorialSign ∧ s.UnconditionalVowNoFlood ∧ ¬ s.PopulationCapsInstalled
+
+/-- Under Stratum 1 (*Atrahasis* III vi–vii) < Stratum 4 (*Genesis* 9:11–17), the earliest
+    post-Flood settlement is a memorial oath (lapis-lazuli fly necklace) paired with structural
+    population caps and targeted checks—defeating the later unconditional rainbow covenant. -/
+theorem atrahasis_postflood_defeats_unconditional_rainbow :
+    Defeats atrahasisSettlementClaim genesisRainbowCovenantClaim := by
+  refine ⟨?_, by decide⟩
+  intro s ⟨⟨_, _, hNoUncond⟩, ⟨_, hUncond, _⟩⟩
+  exact hNoUncond hUncond
+
 end EarlyBronzeStrata
 
 
@@ -2619,7 +2658,7 @@ def CultureSeparatesLaw (w : CivilizationWorld) : Prop :=
   ∀ h, w.ClayFormed h → w.InitiatedIntoCulture h → w.SeparatedFromAnimals h
 
 def enkiduCultureClaim : Claim CivilizationWorld where
-  source := Source.gilgamesh
+  source := Source.gilgameshOB
   holds  := fun w => ∃ h, w.ClayFormed h ∧ w.InitiatedIntoCulture h ∧
                           w.SeparatedFromAnimals h ∧ ¬ w.CommittedMoralSin h
 
@@ -2674,7 +2713,8 @@ def genesisDisobedienceOnlyClaim : Claim ImmortalityTestWorld where
   source := Source.genesis
   holds  := fun w => ∀ h, w.Human h → w.RemainsMortal h → ¬ w.ObeyedMaker h
 
-/-- Stratum 1 (*Adapa*) defeats the later Stratum 4 claim that mortality only follows disobedience. -/
+/-- Stratum 2 (*Adapa*, Amarna EA 356, ~1350 BCE) defeats the later Stratum 4 claim that
+    mortality only follows disobedience. -/
 theorem adapa_defeats_disobedience_only_mortality :
     Defeats adapaObedientLossClaim genesisDisobedienceOnlyClaim := by
   refine ⟨?_, by decide⟩
@@ -2789,10 +2829,12 @@ theorem sumerianPreHumanWorld_valid :
 
 /-- **Pre-Human Enlil Banishment & Sanitization Theorem:**
     Combines `PreHumanEpoch` with `SumerianStratum.temporary_banishment_fixes_bug`:
-    Enlil's arrest and temporary exile to *Kur* occurs while `IsPreHuman` holds, leaving
-    him free to rule in the later Flood era—and under Stratum 0 (`enlilAndNinlil`) <
-    Stratum 4 (`dssEnoch`), the Stratum 0 rule that even the chief executive can be banished
-    for sexual impurity defeats later executive-immunity sanitization. -/
+    Enlil's arrest and temporary exile to *Kur* (ETCSL 1.2.1 lines 53–62) is modeled as
+    occurring while `IsPreHuman` holds, leaving him free to rule in the later Flood era—and
+    under Stratum 0 (`enlilAndNinlil`) < Stratum 5 (`dssEnoch`), the Stratum 0 rule that even
+    the chief executive can be banished for sexual impurity defeats later executive-immunity
+    sanitization. *Audit caveat:* placing ETCSL 1.2.1 strictly before humanity and before the
+    Flood is a synthesized cross-text timeline, not explicitly stated in ETCSL 1.2.1. -/
 def enlilBanishedClaim : TextualPrecedence.Claim SumerianStratum.CouncilJurisdictionWorld where
   source := TextualPrecedence.Source.enlilAndNinlil
   holds  := fun w => ∃ d, w.ChiefExecutive d ∧ w.BanishedToKur d

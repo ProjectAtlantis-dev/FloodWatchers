@@ -1,0 +1,76 @@
+# The Origin (Formal Edition with Primary Citations & Lean Traceability)
+
+This document is the cited, audited companion to `origins_clean.md`. Every narrative beat is constrained by the verified composition-era precedence rules in `FloodWatchers.lean` (Stratum 0 Sumerian > Stratum 1 Old Babylonian > Stratum 2 Late Bronze Age), with later strata (Archaic Greek, Torah, Qumran, New Testament, Pseudo-Apollodorus) excluded from overriding earlier witnesses.
+
+---
+
+## 1. The Pre-Human Order
+- **Cosmology (`Apsu`, `Dilmun`, `Kur`):** Before humanity exists (`∀ x, ¬ Human x`), the cosmos already contains Enki’s subterranean freshwater abyss (**Apsu**), the pure eastern divine-only realm (**Dilmun**), and the dusty underworld (**Kur**).
+  - **Citations:** *Enki and Ninmah* (ETCSL 1.1.2, lines 1–29); *Enki and Ninhursag* (ETCSL 1.1.1, lines 1–30); *Inanna’s Descent* (ETCSL 1.4.3).
+  - **Lean rules:** `PreHumanEpoch.IsPreHuman`, `PreHumanEpoch.sumerianPreHumanWorld_valid`, `SumerianStratum.dilmun_temporal_fix`.
+- **Four-Tier Divine Household & Rule of Law:** The **Assembly of Fifty Great Gods** governs a four-tier hierarchy: Senior Council (An, Nammu, Enlil, Enki, Ninmah), 70 ruling sons, craftsman deities, and junior worker-gods (*dingir tur-tur*). Even the chief executive Enlil is subject to Assembly law: when judged sexually impure with Ninlil, the Fifty arrest him in Nippur and banish him temporarily to Kur before his later restoration.
+  - **Citations:** *Enlil and Ninlil* (ETCSL 1.2.1, lines 53–62); Ugaritic Baal Cycle (KTU 1.4 VI 46, ~1400–1200 BCE; cf. L. Handy’s 4-tier pantheon model).
+  - **Lean rules:** `SumerianStratum.chief_executive_not_above_council`, `SumerianStratum.temporary_banishment_fixes_bug`, `EarlyBronzeStrata.four_tier_collapse_must_merge`, `PreHumanEpoch.prehuman_enlil_precedent_and_sanitization`.
+  - **Audit caveat:** Placing ETCSL 1.2.1 strictly inside `PreHumanEpoch` and prior to the Flood is a synthesized cross-text timeline; ETCSL 1.2.1 itself is a Nippur city-theogony that does not explicitly state `∀ x, ¬ Human x`.
+- **The Divine Labor Crisis:** The junior gods dig the Tigris and Euphrates, dredge the canals, and haul silt baskets until they break down and cry out for relief.
+  - **Citations:** *Enki and Ninmah* (ETCSL 1.1.2, lines 1–24); *Atrahasis* Tablet I (OB Sippar tablets, ~1650–1600 BCE, lines 1–189, Lambert & Millard).
+  - **Lean rules:** `PreHumanEpoch.labor_crisis_precedes_humans`, `SumerianStratum.sumerian_labor_defeats_genesis`.
+
+---
+
+## 2. The Seven Founding Batches & the Banquet Prototypes
+- **Creation Recipe & Emancipation:** Nammu wakes Enki in the Apsu. Together, Enki, Nammu, Ninmah, and the **seven birth-goddesses** (*Šassūrātu*: Ninimma, Šuzi-ana, Ninmada, Ninbarag, Ninmug, Šaršar/Mušdama, Ninguna) pinch clay from above the Apsu and gestate **seven founding batches** of working humans. Taking over the baskets emancipates the unbanished junior gods into administrative and ruling offices, and womb-gestation makes the seven founding lines viable and fertile from Day One.
+  - **Citations:** *Enki and Ninmah* (ETCSL 1.1.2, lines 25–49); *Atrahasis* Tablet I (lines 208–260: expands the recipe to clay + slain rebel junior god *Wê-ila* [`ṭēmu` intellect, `eṭemmu` spirit] + gods’ spittle + 14 womb-goddesses yielding 7 male and 7 female founders).
+  - **Lean rules:** `SumerianStratum.enkiAndNinmah_defeats_atrahasis_slaughter`, `SumerianStratum.origin_mechanisms_exclusive` (selecting womb-gestation over *Song of the Hoe*, ETCSL 5.5.4), `SumerianStratum.junior_not_permanent`, `SumerianStratum.nammu_wombs_entail_day1_breeding`, `SumerianStratum.corpus_sevens_are_complete`, `ClayAndCommitteeBlood.hybrid_traits_deduced`.
+  - **Audit caveat:** ETCSL 1.1.2 *omits* divine slaughter rather than explicitly denying it; modeling omission as `NoGodSlainForCreation` (`∀ g, ¬ SlainForCreation g`) is an interpretive choice.
+- **The Drunken Banquet Prototypes:** At the celebratory feast, a drunken Enki and Ninmah mold **six impaired prototypes** (weak hands, blind, paralyzed feet, chronic leaking, barren woman, intersex/no genitalia)—none viable as canal laborers and several non-reproducing—whom Enki keeps alive by assigning palace/craft niches. Enki then molds **Umul**, a frail, completely non-viable human for whom Ninmah can find no fate. Human frailty thus enters at creation without any prior moral sin.
+  - **Citations:** *Enki and Ninmah* (ETCSL 1.1.2, lines 50–141).
+  - **Lean rules:** `SumerianStratum.prototyping_refutes_very_good_and_fall_only`, `SumerianStratum.sumerian_prototyping_defeats_very_good`.
+
+---
+
+## 3. Phase 2 Intervention & the Transfer of Civilization
+- **Two-Phase Bootstrap (Sheep & Grain):** In Phase 1, the baseline humans wander naked and graze on grass like wild animals, unable to feed the gods. The council intervenes with a Phase 2 upgrade, sending down **Sheep** (wool/clothing) and **Grain** (bread), drawing humans apart from the wild herds and enabling temple offerings.
+  - **Citations:** *Debate Between Sheep and Grain* (ETCSL 5.3.2, lines 1–42); parallel wild-to-civilized transition in Old Babylonian *Gilgamesh* (Pennsylvania Tablet, ~18th c. BCE: Enkidu).
+  - **Lean rules:** `SumerianStratum.two_phase_bootstrap_fixes_bug`, `SumerianStratum.sheep_and_grain_transition`, `HumanBaselines.enkidu_defeats_sin_gated_civilization`.
+- **The *Me* of Uruk:** Enki, keeper of the *me* (decrees of kingship, priesthood, law, crafts, music), hosts Inanna in Eridu, gets drunk, and gifts her the *me* for Uruk. When he sobers up and attempts to reclaim them, she outruns his envoys and docks safely at Uruk. Civilization thus transfers by intoxicated divine gift rather than illicit theft.
+  - **Citations:** *Inanna and Enki* (ETCSL 1.3.1).
+  - **Lean rules:** `SumerianStratum.inanna_me_defeats_enoch_illicit_tech`.
+  - **Note on Apkallu:** The 7 antediluvian *Apkallu* sages (*Erra Epic* I 147; *Bīt Mēseri*) belong to **Stratum 3** (~8th–7th c. BCE) and are therefore excluded from the Stratum 0–2 origin layer.
+- **Dilmun & the `ti` ("Rib" = "Life") Pun:** In divine-only Dilmun, Enki eats Ninhursag’s eight forbidden plants and falls ill in eight body parts, including his rib (`ti`). Ninhursag births **Ninti** (*Lady of the Rib* / *Lady of Life*) to heal him.
+  - **Citations:** *Enki and Ninhursag* (ETCSL 1.1.1, lines 190–278).
+  - **Lean rules:** `SumerianStratum.rib_life_pun_sumerian_not_hebrew`.
+
+---
+
+## 4. World Order, Divided Tongues, Hybrids & Mortality
+- **Territorial Allotment:** Enki sets the world order, assigning lands, rivers, and crafts across the Near Eastern / Indian Ocean horizon (Sumer, Akkad, Elam, Martu, Dilmun, Magan, Meluhha) to the ruling deities. (The texts do not describe global racial or continental differentiation.)
+  - **Citations:** *Enki and the World Order* (ETCSL 1.1.3).
+  - **Lean rules:** `SumerianStratum.enki_world_order_precedes_ugarit_and_deut`.
+- **Language Fragmentation:** All humankind initially praises Enlil in one primeval tongue until Enki alters human speech into distinct regional languages.
+  - **Citations:** *Enmerkar and the Lord of Aratta* (ETCSL 1.8.2.3, lines 136–155, Kramer reading).
+  - **Lean rules:** `SumerianStratum.enmerkar_defeats_babel_tower`.
+  - **Audit caveat:** Modern Sumerologists (Vanstiphout, Alster, Mittermayer) debate whether lines 147–155 describe a past estrangement of speech (Kramer) or a future unification of speech under Enlil.
+- **Antediluvian Longevity, Hybrids & Mortality:** Pre-flood kings reign for tens of thousands of years (up to 43,200 years for En-men-lu-ana of Bad-tibira), and divine–human hybrids like **Gilgamesh** (2/3 divine, 1/3 human) walk the earth alongside one-off steppe builds like Enkidu. Yet humanity misses immortality twice:
+  1. **Adapa** is summoned to heaven and offered the Bread and Water of Life by Anu, but **obeys** his maker Enki’s warning and refuses them, remaining mortal.
+  2. **Gilgamesh** retrieves the seabed plant of rejuvenation (*"Old Man Becomes Young"*), only for a serpent to steal it while he bathes.
+  - Every unexempted mortal descends to **Kur**.
+  - **Citations:** *Sumerian King List* (ETCSL 2.1.1; WB 444 & WB 62, ~2100–1800 BCE); *Gilgamesh* OB (~18th c. BCE) & SB Tablet I 48, Tablet XI (~12th–10th c. BCE); *Myth of Adapa* (Amarna Tablet EA 356, ~1350 BCE).
+  - **Lean rules:** `EarlyBronzeStrata.gilgamesh_majority_divine_hybrid`, `HumanBaselines.adapa_defeats_disobedience_only_mortality`, `MesopotamianParallels.gilgamesh_and_eden_shared_serpent_plant`, `HumanBaselines.unexempted_mortal_to_kur`, `HumanBaselines.lifespan_monotonic_decay`.
+
+---
+
+## 5. The Flood & Revised Post-Flood Terms
+- **Overpopulation Trigger & Split Agency:** The self-replicating human population grows until its clamor robs Enlil—now restored as chief executive—of sleep. Enlil decrees a Flood. Because **Maker (Enki) ≠ Flood-Sender (Enlil)**, Enki warns **Ziusudra** (whispering to a reed wall to preserve his council oath) with zero divine self-conflict.
+  - **Citations:** *Eridu Genesis* (ETCSL 1.7.4; CBS 10673, Nippur, trad. ~2000 BCE, OB MS ~1650–1600 BCE); *Atrahasis* Tablet III (~1650–1600 BCE).
+  - **Lean rules:** `EarlyBronzeStrata.split_agency_defeats_merged_agency`, `EarlyBronzeStrata.splitAgencyWorld_no_self_conflict`, `RedactionAndCensorship.floodWarner_sanitization`.
+- **The Round Coracle:** Following Enki’s blueprint, the hero builds a massive **round reed-and-bitumen coracle** (*quffa*) and brings animals aboard to preserve life through the seven-day storm.
+  - **Citations:** Old Babylonian Ark Tablet (**MS 3026**, Schøyen Collection, ~1900–1750 BCE, ed. I. Finkel 2014).
+  - **Lean rules:** `EarlyBronzeStrata.arkTablet_defeats_genesis_shape`.
+- **Post-Flood Settlement (No Unconditional "Never Again" Vow):**
+  - **Lapis-lazuli fly necklace & Enki’s rebuke:** When the starving gods gather "like flies" around the post-flood offering, **Nintu / Belet-ili** (Ishtar in *Gilgamesh* SB XI) lifts her lapis-lazuli fly necklace and swears never to forget the disaster, barring Enlil from the sacrifice (*Atrahasis* III vi; *Gilgamesh* SB XI 163–169). **Enki** rebukes Enlil for sending an indiscriminate Flood and demands targeted checks—lions, wolves, famine, or plague—instead (*Gilgamesh* SB XI 180–195).
+  - **Breeding capped & lifespans decay:** Rather than an unconditional rainbow covenant, Enki and Nintu institute **permanent reproductive caps** (barren women, the *Pāšittu* infant-snatching demon, and celibate priestess classes: *Atrahasis* III vii), and lifespans decay monotonically across the eras.
+  - **Dilmun opened:** By rare decree, Ziusudra is exempted from Kur, granted eternal life, and settled in Dilmun—ending its pre-Flood divine-only status (*Eridu Genesis* ETCSL 1.7.4, Segment E; too fragmentary to preserve a post-flood vow).
+  - **Territorial governance continues:** The ruling sons remain over their allotted territories.
+  - **Citations:** *Eridu Genesis* (ETCSL 1.7.4, Segment E); *Atrahasis* Tablet III vi–vii; *Gilgamesh* SB Tablet XI 163–195.
+  - **Lean rules:** `EarlyBronzeStrata.atrahasis_postflood_defeats_unconditional_rainbow`, `RedactionAndCensorship.breeding_sanitization`, `HumanBaselines.lifespan_monotonic_decay`, `SumerianStratum.dilmun_temporal_fix`, `TextualPrecedence.splitCouncilWorld_consistent`.
