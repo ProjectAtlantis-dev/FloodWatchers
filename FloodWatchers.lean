@@ -1856,6 +1856,51 @@ theorem hybrid_population_trilemma (f : HybridPopulationFate)
   | inr hNoEnd =>
       exact Or.inr (Or.inl (laws.non_endogamous_outbreeds hNoEnd))
 
+/-! ### 13B.5 Pre-Literate Mesopotamian Archaeological Corroboration (Stratum -2 Physical Record) -/
+
+/-- Named archaeological benchmarks (approximate years BCE; larger value = strictly older):
+    - Eridu Temple VII–VI elevated mudbrick platform (~4000–3500 BCE, midpoint 3800 BCE)
+    - Uruk Anu Ziggurat / White Temple platform (~3500–3100 BCE, midpoint 3300 BCE)
+    - Uruk IV–III proto-cuneiform accounting tablets (barley, beer, sheep, labor rations, ~3200 BCE)
+    - Old Kingdom Egypt *Pyramid Texts* (Unas, Stratum -1, ~2375 BCE)
+    - Ur III multi-tiered ziggurats & Stratum 0 Sumerian literature (~2100 BCE) -/
+def eriduTemplePlatformBCE : Nat := 3800
+def urukAnuZigguratBCE     : Nat := 3300
+def urukProtoCuneiformBCE  : Nat := 3200
+def pyramidTextsBCE        : Nat := 2375
+def urIIIStratum0BCE       : Nat := 2100
+
+/-- **Archaeological precedence:** elevated temple platforms at Eridu & Uruk and proto-cuneiform
+    grain/sheep/beer ration archives strictly predate both Stratum -1 Egypt (*Pyramid Texts*)
+    and Stratum 0 Sumerian narrative literature by 1,000–1,700+ years. -/
+theorem temple_provisioning_archaeology_precedes_texts :
+    urIIIStratum0BCE < pyramidTextsBCE ∧
+    pyramidTextsBCE < urukProtoCuneiformBCE ∧
+    urukProtoCuneiformBCE < urukAnuZigguratBCE ∧
+    urukAnuZigguratBCE < eriduTemplePlatformBCE := by
+  decide
+
+/-- Relational model of what pre-literate Mesopotamian archaeology corroborates vs. leaves open:
+    it physically confirms elevated temple platforms at Eridu/Uruk and a grain/sheep/beer
+    rationing economy, while staying strictly agnostic on whether deities literally inhabited them. -/
+structure ArchaeologicalCorroborationModel where
+  ElevatedTemplePlatformsAtEriduUruk : Prop
+  GrainSheepBeerRationEconomy        : Prop
+  DeitiesLiterallyInhabitedShrine    : Prop
+
+def preLiterateArchaeologyClaim : Claim ArchaeologicalCorroborationModel where
+  source := Source.geologicRecord
+  holds  := fun m => m.ElevatedTemplePlatformsAtEriduUruk ∧ m.GrainSheepBeerRationEconomy
+
+/-- **Epistemic boundary theorem:** Stratum -2 pre-literate archaeology corroborates the human
+    temple-provisioning institutions at Eridu and Uruk while remaining strictly agnostic on
+    whether actual deities inhabited the shrines (both worlds satisfy the physical evidence). -/
+theorem archaeology_corroborates_institutions_agnostic_on_deities :
+    (∃ m, preLiterateArchaeologyClaim.holds m ∧ m.DeitiesLiterallyInhabitedShrine) ∧
+    (∃ m, preLiterateArchaeologyClaim.holds m ∧ ¬ m.DeitiesLiterallyInhabitedShrine) :=
+  ⟨⟨⟨True, True, True⟩, ⟨trivial, trivial⟩, trivial⟩,
+   ⟨⟨True, True, False⟩, ⟨trivial, trivial⟩, fun h => h⟩⟩
+
 end GeologicRecord
 
 
@@ -3136,6 +3181,55 @@ theorem atrahasisPostFloodEquilibrium_stable :
     fun _ h => False.elim (h trivial),
     fun _ h => False.elim (h trivial)⟩,
    ⟨fun h => h, fun h => h, fun h => h⟩⟩
+
+/-- Relational model of why the divine toil (*dullu*) was not a one-time canal buildout:
+    in the Mesopotamian alluvial plain, canals continuously silt up and temple provisioning
+    is perpetual. With mortal workers, perpetual upkeep forces a self-replicating workforce,
+    which in turn makes an overpopulation (`rigmu`) crisis inevitable unless capped. -/
+structure PerpetualUpkeepModel where
+  CanalsRequirePerpetualDredging : Prop  -- alluvial siltation + ongoing temple food-provisioning
+  WorkersMortal                  : Prop  -- baseline mortality (PT 571, Enki & Ninmah, Siduri)
+  SelfReplicatingWorkforce       : Prop  -- Day-1 fertility via Nammu & 7 birth-goddesses
+  PopulationCapped               : Prop  -- built-in fertility cap (absent pre-Flood, added in III vii)
+  GodsStarve                     : Prop
+  NoiseCrisis                    : Prop
+
+structure PerpetualUpkeepLaws (m : PerpetualUpkeepModel) : Prop where
+  /-- If upkeep is perpetual and workers are mortal, a non-replicating workforce dies out
+      and the gods starve (refuting a one-time buildout model). -/
+  non_replicating_dies_out :
+    m.CanalsRequirePerpetualDredging → m.WorkersMortal → ¬ m.SelfReplicatingWorkforce → m.GodsStarve
+  /-- A self-replicating workforce with no fertility cap inevitably triggers a noise crisis. -/
+  uncapped_triggers_noise :
+    m.SelfReplicatingWorkforce → ¬ m.PopulationCapped → m.NoiseCrisis
+
+/-- **Why canal work could not be a one-time buildout:**
+    Given perpetual dredging/provisioning and mortal workers, avoiding divine starvation
+    logically forces a self-replicating workforce (`SelfReplicatingWorkforce`). -/
+theorem perpetual_upkeep_forces_self_replication (m : PerpetualUpkeepModel)
+    (laws : PerpetualUpkeepLaws m)
+    (hPerp : m.CanalsRequirePerpetualDredging)
+    (hMort : m.WorkersMortal)
+    (hDecRep : m.SelfReplicatingWorkforce ∨ ¬ m.SelfReplicatingWorkforce)
+    (hNoStarve : ¬ m.GodsStarve) :
+    m.SelfReplicatingWorkforce := by
+  cases hDecRep with
+  | inl hRep => exact hRep
+  | inr hNoRep => exact False.elim (hNoStarve (laws.non_replicating_dies_out hPerp hMort hNoRep))
+
+/-- **End-to-end causal chain (perpetual upkeep → self-replication → Flood crisis):**
+    Perpetual maintenance + mortal workers + no divine starvation + no Day-1 fertility cap
+    jointly entail that humanity is self-replicating *and* a `NoiseCrisis` (`rigmu`) erupts. -/
+theorem perpetual_upkeep_without_cap_triggers_crisis (m : PerpetualUpkeepModel)
+    (laws : PerpetualUpkeepLaws m)
+    (hPerp : m.CanalsRequirePerpetualDredging)
+    (hMort : m.WorkersMortal)
+    (hDecRep : m.SelfReplicatingWorkforce ∨ ¬ m.SelfReplicatingWorkforce)
+    (hNoStarve : ¬ m.GodsStarve)
+    (hUncapped : ¬ m.PopulationCapped) :
+    m.SelfReplicatingWorkforce ∧ m.NoiseCrisis := by
+  have hRep := perpetual_upkeep_forces_self_replication m laws hPerp hMort hDecRep hNoStarve
+  exact ⟨hRep, laws.uncapped_triggers_noise hRep hUncapped⟩
 
 /-! ### 15.8 Detailed Cull Mechanics: Worship Boycott, Blockade Bug & Gilgamesh XI Irony -/
 

@@ -20,6 +20,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral).
     - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al., *Nature* 2017): **~315,000 yrs BP** (earliest known anatomically modern *Homo sapiens*).
   - **Role in model:** Establishes `EarthPrecedesHumans` (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (`PreHumanEpoch`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200).
+- **Pre-Literate Mesopotamian Temple-Provisioning Archaeology** — `Source.geologicRecord`
+  - **Primary Sites & Archives:**
+    - **Eridu Temple VII–VI** (southern Iraq, Ubaid period, ~4000–3500 BCE): earliest monumental elevated mudbrick temple platforms at Enki's traditional cult center.
+    - **Uruk Anu Ziggurat / White Temple** (Warka, Uruk period, ~3500–3100 BCE): pre-ziggurat stepped mudbrick temple platform.
+    - **Uruk IV–III Proto-Cuneiform Accounting Tablets** (`ATU` / `MSVO` archives, ~3200–3000 BCE): administrative ration and offering records tracking barley, beer, sheep, and corvée labor around the temple.
+  - **Role in model:** Physically corroborates that elevated temple platforms at Eridu/Uruk and organized grain/sheep/beer provisioning preceded both Stratum `-1` (*Pyramid Texts*, ~2375 BCE) and Stratum `0` Sumerian literature (~2100–1900 BCE), while remaining strictly agnostic on whether deities literally inhabited the shrines (`GeologicRecord.temple_provisioning_archaeology_precedes_texts`, `GeologicRecord.archaeology_corroborates_institutions_agnostic_on_deities`).
 
 ---
 
