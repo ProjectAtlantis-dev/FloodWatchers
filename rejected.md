@@ -1,0 +1,164 @@
+# Rejected Claims
+
+Every claim below has been **formally defeated** in `FloodWatchers.lean` (`RejectedClaims.rejectedClaims`, verified by `rejectedClaims_all_verified`) under the rule **earlier stratum strictly outweighs later stratum** (`stratum earlier < stratum later`).
+
+Entries are organized by the **stratum of the rejected claim** (Stratum 1 through Stratum 6; Stratum 0 and Stratum 3 currently have no defeated entries). Each entry states the exact logical conflict proven in Lean (`∀ w, ¬ (earlier.holds w ∧ later.holds w)`).
+
+---
+
+## Stratum 1 — Old Babylonian (~1900–1600 BCE)
+
+### 1. Igigi Armed Strike & Night Siege of Ekur (*Atrahasis* I 38–189)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 12–29)
+- **Later claim (Stratum 1):** The junior gods burn their tools and mount an armed night siege of Enlil’s temple Ekur (`ArmedSiegeOfEkur ∧ ¬ ResolvedPeacefullyViaNammuInApsu`), shifting the crisis to an Enlil/Anu war-council to set up rebel execution.
+- **Earlier claim (Stratum 0):** The junior gods weep and complain, and Nammu carries their tears peacefully down to Enki in the Apsu for a direct technical fix (`ResolvedPeacefullyViaNammuInApsu ∧ ¬ ArmedSiegeOfEkur`).
+- **Exact conflict:** A single world cannot satisfy both `¬ ArmedSiegeOfEkur` (Stratum 0) and `ArmedSiegeOfEkur` (Stratum 1). Also provably fails `ConservativeStratum1Extension`.
+- **Lean proof:** `EarlyBronzeStrata.enkiAndNinmah_defeats_atrahasis_armed_strike`
+
+### 2. Slaughter of Rebel God *Wê-ila* to Animate Clay (*Atrahasis* I 208–230)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 30–37)
+- **Later claim (Stratum 1):** A rebel junior god (*Wê-ila*) is executed so his flesh and blood can be mixed with clay (`∃ g, JuniorGod g ∧ SlainForCreation g`).
+- **Earlier claim (Stratum 0):** Humans are molded from Apsu clay by Nammu and the seven birth-goddesses with no junior god slain (`∀ g, JuniorGod g → ¬ SlainForCreation g`).
+- **Exact conflict:** The existential witness `∃ g, JuniorGod g ∧ SlainForCreation g` directly contradicts the universal `∀ g, JuniorGod g → ¬ SlainForCreation g`. *(Audit note: ETCSL 1.1.2 omits slaughter rather than explicitly denying it; modeling omission as `NoGodSlainForCreation` is an explicit premise.)*
+- **Lean proof:** `SumerianStratum.enkiAndNinmah_defeats_atrahasis_slaughter`
+
+---
+
+## Stratum 2 — Late Bronze Age (~1400–1100 BCE)
+
+### 3. Solo-Enlil Flood Scapegoat Cover-Up (*Gilgamesh* SB XI 168–170)
+- **Defeated by:** Stratum 1 — *Atrahasis* III iii–iv
+- **Later claim (Stratum 2):** Erases Nintu’s confession and pins the Flood solely on Enlil acting without deliberation (`EnlilScapegoatedAsSolo ∧ ¬ MotherGoddessAdmitsComplicity`).
+- **Earlier claim (Stratum 1):** The full Assembly voted the Flood oath and Nintu explicitly confesses her own complicity (`AssemblyVotedFlood ∧ MotherGoddessAdmitsComplicity ∧ ¬ EnlilScapegoatedAsSolo`).
+- **Exact conflict:** Directly contradicts on `MotherGoddessAdmitsComplicity` vs. `¬ MotherGoddessAdmitsComplicity` (and `¬ EnlilScapegoatedAsSolo` vs. `EnlilScapegoatedAsSolo`).
+- **Lean proof:** `EarlyBronzeStrata.atrahasis_complicity_defeats_gilgamesh_coverup`
+
+---
+
+## Stratum 3 — Early 1st Millennium BCE (~8th–7th c. BCE)
+
+*No entries currently rejected from Stratum 3 (Hesiod and the Apkallu texts currently defeat later Stratum 5–6 claims rather than being defeated by Strata 0–2).*
+
+---
+
+## Stratum 4 — Biblical / Torah (~6th–5th c. BCE)
+
+### 4. Erasure of the Divine Labor Crisis (Genesis 1–2 Stewardship Rewrite)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 1–49)
+- **Later claim (Stratum 4):** Humans are created as garden stewards with no prior junior-god canal-labor relief (`¬ JuniorGodsRelievedByHumans`).
+- **Earlier claim (Stratum 0):** Junior gods dug the canals and humans were created specifically to relieve them (`JuniorGodsRelievedByHumans`).
+- **Exact conflict:** Direct negation: `JuniorGodsRelievedByHumans` vs. `¬ JuniorGodsRelievedByHumans`.
+- **Lean proof:** `SumerianStratum.sumerian_labor_defeats_genesis`
+
+### 5. Creation Pronounced "Very Good" (Genesis 1:31)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 50–141)
+- **Later claim (Stratum 4):** All human creation is pronounced completely *"very good"* at creation, with frailty entering only via a later moral Fall (`AllCreatedVeryGood`, implying no impaired prototypes at creation).
+- **Earlier claim (Stratum 0):** Drunken Enki and Ninmah deliberately mold six impaired prototypes plus non-viable Umul during the creation banquet (`∃ h, ImpairedAtCreation h`).
+- **Exact conflict:** `AllCreatedVeryGood` (`∀ h, ¬ ImpairedAtCreation h`) contradicts the existential witness `∃ h, ImpairedAtCreation h`.
+- **Lean proof:** `SumerianStratum.sumerian_prototyping_defeats_very_good`
+
+### 6. Tower of Babel as Origin of Divided Languages (Genesis 11:1–9)
+- **Defeated by:** Stratum 0 — *Enmerkar and the Lord of Aratta* (ETCSL 1.8.2.3, lines 136–155, Kramer reading)
+- **Later claim (Stratum 4):** Language fragmentation is triggered by human rebellion building a sky-tower (`TriggeredByTowerRebellion`).
+- **Earlier claim (Stratum 0):** Enki alters human speech directly with no rebellious tower (`¬ TriggeredByTowerRebellion`).
+- **Exact conflict:** Direct negation: `¬ TriggeredByTowerRebellion` vs. `TriggeredByTowerRebellion`.
+- **Lean proof:** `SumerianStratum.enmerkar_defeats_babel_tower`
+
+### 7. Rectangular Wooden Barge Ark Geometry (Genesis 6:14–16)
+- **Defeated by:** Stratum 1 — Old Babylonian Ark Tablet (`MS 3026`, ed. Finkel 2014)
+- **Later claim (Stratum 4):** The Flood vessel is a 300×50×30 cubit rectangular barge (`shape = HullShape.rectangularBarge`).
+- **Earlier claim (Stratum 1):** The Flood vessel is a massive round reed-and-bitumen coracle (*quffa*) (`shape = HullShape.roundCoracle`).
+- **Exact conflict:** Distinct constructors of `HullShape`: `HullShape.roundCoracle ≠ HullShape.rectangularBarge`.
+- **Lean proof:** `EarlyBronzeStrata.arkTablet_defeats_genesis_shape`
+
+### 8. Merged Maker = Flood-Sender Deity (Genesis 6:6–7)
+- **Defeated by:** Stratum 0 — *Eridu Genesis* (`CBS 10673`)
+- **Later claim (Stratum 4):** The deity who made humans and the deity who decreed the Flood are identical (`∀ m f, MadeHumans m → OrderedFlood f → m = f`), forcing divine self-conflict/regret.
+- **Earlier claim (Stratum 0):** Distinct deities fill the two roles—Enki makes/warns, Enlil/Assembly decrees (`∃ m f, m ≠ f ∧ MadeHumans m ∧ OrderedFlood f ∧ TippedOffHero m`).
+- **Exact conflict:** Stratum 4 forces `m = f`, contradicting Stratum 0’s `m ≠ f`.
+- **Lean proof:** `EarlyBronzeStrata.split_agency_defeats_merged_agency`
+
+### 9. Unconditional Post-Flood Rainbow Covenant (Genesis 9:11–17)
+- **Defeated by:** Stratum 1 — *Atrahasis* III vi–vii
+- **Later claim (Stratum 4):** Post-Flood settlement is an unconditional vow never to flood again, without permanent reproductive caps (`UnconditionalVowNoFlood ∧ ¬ PopulationCapsInstalled`).
+- **Earlier claim (Stratum 1):** Post-Flood settlement pairs Nintu’s lapis-lazuli fly necklace with permanent breeding caps (barrenness, *Pāšittu*, celibate priestesses) and no unconditional vow (`PopulationCapsInstalled ∧ ¬ UnconditionalVowNoFlood`).
+- **Exact conflict:** Contradicts on both `¬ UnconditionalVowNoFlood` vs. `UnconditionalVowNoFlood` and `PopulationCapsInstalled` vs. `¬ PopulationCapsInstalled`.
+- **Lean proof:** `EarlyBronzeStrata.atrahasis_postflood_defeats_unconditional_rainbow`
+
+### 10. Humans Created Immortal Until a Moral Fall (Genesis 2–3, Fall-Only Reading)
+- **Defeated by:** Stratum 1 — OB *Gilgamesh* Sippar Tablet (`VAT 4105 + BM 96974`, col. iii 1–14)
+- **Later claim (Stratum 4):** Humans were created immortal and death entered solely via a moral Fall (`CreatedImmortalUntilSin ∧ ¬ MortalityAssignedAtInit`).
+- **Earlier claim (Stratum 1):** Siduri states death was assigned to mankind at creation while the gods kept eternal life (`MortalityAssignedAtInit ∧ LifeRetainedByGods ∧ ¬ CreatedImmortalUntilSin`).
+- **Exact conflict:** Direct contradiction on `MortalityAssignedAtInit` vs. `¬ MortalityAssignedAtInit` (and `¬ CreatedImmortalUntilSin` vs. `CreatedImmortalUntilSin`).
+- **Lean proof:** `EarlyBronzeStrata.siduri_defeats_fall_caused_mortality`
+
+### 11. Childbirth & Family Institutions as Post-Fall Curse (Genesis 3:16)
+- **Defeated by:** Stratum 1 — *Atrahasis* I 260–305
+- **Later claim (Stratum 4):** Childbirth toil and family hierarchy originate as a post-Fall curse (`ChildbirthIsPostFallCurse ∧ ¬ NineDayBirthBrickRitual`).
+- **Earlier claim (Stratum 1):** Ten-month lunar gestation, the 9-day birth-brick (*libittu*) ritual, and marriage rejoicing are instituted at creation (`TenMonthLunarGestation ∧ NineDayBirthBrickRitual ∧ MarriageAtCreation ∧ ¬ ChildbirthIsPostFallCurse`).
+- **Exact conflict:** Direct negation on `¬ ChildbirthIsPostFallCurse` vs. `ChildbirthIsPostFallCurse`.
+- **Lean proof:** `EarlyBronzeStrata.atrahasis_birth_institutions_defeat_postfall_origin`
+
+### 12. Sin-Gated Clothing and Civilization (Genesis 3:7)
+- **Defeated by:** Stratum 1 — OB *Gilgamesh* Pennsylvania Tablet (`CBS 7771`)
+- **Later claim (Stratum 4):** Transition from nakedness/wildness to clothing and culture requires prior moral sin (`∀ h, SeparatedFromAnimals h → CommittedMoralSin h`).
+- **Earlier claim (Stratum 1):** Clay-formed Enkidu leaves the wild herds and becomes clothed/civilized through cultural initiation (bread, beer, garments) without committing moral sin (`∃ h, SeparatedFromAnimals h ∧ ¬ CommittedMoralSin h`).
+- **Exact conflict:** Stratum 1’s sinless civilized witness `h` contradicts Stratum 4’s universal requirement `SeparatedFromAnimals h → CommittedMoralSin h`.
+- **Lean proof:** `HumanBaselines.enkidu_defeats_sin_gated_civilization`
+
+### 13. Disobedience as Sole Path to Lost Immortality (Genesis 3)
+- **Defeated by:** Stratum 2 — *Myth of Adapa* (Amarna `EA 356`)
+- **Later claim (Stratum 4):** Humanity misses immortality solely through disobedience (`∀ h, MissedImmortality h → DisobeyedCreator h`).
+- **Earlier claim (Stratum 2):** Adapa misses the Bread and Water of Life specifically by *obeying* his creator Enki’s warning (`∃ h, MissedImmortality h ∧ ¬ DisobeyedCreator h`).
+- **Exact conflict:** Adapa’s obedient witness contradicts Stratum 4’s universal `MissedImmortality h → DisobeyedCreator h`.
+- **Lean proof:** `HumanBaselines.adapa_defeats_disobedience_only_mortality`
+
+---
+
+## Stratum 5 — Hellenistic / Qumran (~3rd–1st c. BCE)
+
+### 14. MT Deut 32:8 "Sons of Israel" Scribal Alteration (Masoretic Text)
+- **Defeated by:** Stratum 4 — Pre-Masoretic Deut 32:8 (`4QDeut^j`, LXX; cf. `4QDeut^q` at Deut 32:43)
+- **Later claim (Stratum 5):** Nations are apportioned according to the number of the *"sons of Israel"* (`AllottedBySonsOfIsrael`, excluding divine-council allotment).
+- **Earlier claim (Stratum 4):** Nations are apportioned according to the number of the *"sons of God"* (`AllottedBySonsOfGod`).
+- **Exact conflict:** The two apportionment formulas are mutually exclusive (`¬ (AllottedBySonsOfGod ∧ AllottedBySonsOfIsrael)`).
+- **Lean proof:** `TextualPrecedence.dssDeut32_defeats_mt`
+
+### 15. Illicit Watcher Theft of Civilization & Arts (Aramaic *1 Enoch* 7–8)
+- **Defeated by:** Stratum 0 — *Inanna and Enki* (ETCSL 1.3.1)
+- **Later claim (Stratum 5):** High civilization (metallurgy, arts, decrees) reaches humanity via illicit Watcher rebellion/theft (`IllicitRebelTransfer ∧ ¬ GiftedByKeeper`).
+- **Earlier claim (Stratum 0):** Enki (keeper of the *me*) drunkenly gifts the decrees of civilization to Inanna for Uruk (`GiftedByKeeper ∧ ¬ IllicitRebelTransfer`).
+- **Exact conflict:** Direct contradiction on `¬ IllicitRebelTransfer` vs. `IllicitRebelTransfer` (and `GiftedByKeeper` vs. `¬ GiftedByKeeper`).
+- **Lean proof:** `SumerianStratum.inanna_me_defeats_enoch_illicit_tech`
+
+### 16. Executive Immunity from Abyss Banishment (*1 Enoch* Watcher Paradigm)
+- **Defeated by:** Stratum 0 — *Enlil and Ninlil* (ETCSL 1.2.1, lines 53–62)
+- **Later claim (Stratum 5):** Only subordinate Watchers can be cast into the underworld abyss; the chief executive is immune (`∀ d, ChiefExecutive d → ¬ BanishedToKur d`).
+- **Earlier claim (Stratum 0):** The Assembly of Fifty arrests chief executive Enlil himself in Nippur for sexual impurity and banishes him to Kur (`∃ d, ChiefExecutive d ∧ BanishedToKur d`).
+- **Exact conflict:** Enlil’s banishment witness `∃ d, ChiefExecutive d ∧ BanishedToKur d` directly contradicts `∀ d, ChiefExecutive d → ¬ BanishedToKur d`.
+- **Lean proof:** `PreHumanEpoch.prehuman_enlil_precedent_and_sanitization`
+
+### 17. Post-Fall-Only Human Fertility (*Jubilees* 3 / `4QJub`)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 25–49)
+- **Later claim (Stratum 5):** Human reproduction begins only after expulsion from Eden (`¬ Day1Fertile`).
+- **Earlier claim (Stratum 0):** Gestation through Nammu and the seven birth-goddesses produces viable, fertile human lines from Day One (`Day1Fertile`).
+- **Exact conflict:** Direct negation: `Day1Fertile` vs. `¬ Day1Fertile`.
+- **Lean proof:** `SumerianStratum.nammu_wombs_defeat_post_fall_breeding`
+
+---
+
+## Stratum 6 — 1st c. BCE – 2nd c. CE
+
+### 18. Gadreel in Eden (*Parables of Enoch* 69:6)
+- **Defeated by:** Stratum 5 — Qumran Aramaic *1 Enoch* 6:6 (`4Q201–202`, `4Q204–206`)
+- **Later claim (Stratum 6):** A fallen Watcher (Gadreel) is already present in Eden to lead Eve astray (`WatcherInEden`).
+- **Earlier claim (Stratum 5):** The Watchers descend on Mount Hermon only in the days of Jared, generations after Eden (`WatchersOnlyFromJared`, which entails `¬ WatcherInEden`).
+- **Exact conflict:** `WatchersOnlyFromJared` rules out any Watcher presence during Eden, contradicting `WatcherInEden`.
+- **Lean proof:** `TextualPrecedence.dssEnoch_defeats_gadreel_in_eden`
+
+### 19. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
+- **Defeated by:** Stratum 4 — Genesis 6–7 (and Stratum 5 Qumran *1 Enoch* / *1QapGen*)
+- **Later claim (Stratum 6):** The Flood survivor (Deucalion) is the son of the rebel benefactor (Prometheus) (`RebelLineageOnArk`).
+- **Earlier claim (Stratum 4):** The Flood purges rebel/corrupted lineage; the Ark survivor is strictly uncorrupted (`¬ RebelLineageOnArk`).
+- **Exact conflict:** Direct negation: `¬ RebelLineageOnArk` vs. `RebelLineageOnArk`.
+- **Lean proof:** `GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion`

@@ -4,7 +4,7 @@ Before there were any humans, the world was already built and divided. Beneath t
 
 Over them sat the **Assembly of Fifty Great Gods**, ordered in four ranks: the senior council—An, Nammu, Enlil, Enki, and Ninmah—the seventy ruling sons, the craftsman gods, and the junior worker-gods. Not even the chief executive stood above the Assembly. When Enlil violated purity with Ninlil, the Fifty arrested him in Nippur and banished him to Kur for a season before he was later restored to command.
 
-While the senior council rested, the junior gods bore the weight of the earth. For ages they cut the beds of the Tigris and Euphrates, dredged the canals, and hauled baskets of silt until their backs broke and they cried out in rebellion against the toil.
+While the senior council rested, the junior gods bore the weight of the earth. For ages they cut the beds of the Tigris and Euphrates, dredged the canals, and hauled baskets of silt until their backs broke and they wept and complained against the toil.
 
 ---
 

@@ -17,6 +17,7 @@ Each source is assigned a *stratum* based on when it was composed or first attes
 
 | Stratum | Era | Examples |
 |---|---|---|
+| -1 | Geologic / Physical Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon `U-Pb` (4.374 Ga), Jebel Irhoud (315 ka) — Earth precedes humans; agnostic on Watchers |
 | 0 | Sumerian (~2100–1900 BCE) | *Enki and Ninmah*, *Enki and Ninhursag*, *Eridu Genesis*, *Sumerian King List*, *Enmerkar* |
 | 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, the Ark Tablet, Old Babylonian *Gilgamesh* |
 | 2 | Late Bronze Age (~1400–1100 BCE) | *Adapa*, Ugaritic texts, Standard Babylonian *Gilgamesh* XI |

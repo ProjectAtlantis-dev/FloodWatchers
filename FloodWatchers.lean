@@ -808,9 +808,10 @@ end ForbiddenKnowledge
 
 namespace TextualPrecedence
 
-/-- Textual strata ordered from earliest composition/textual era (0) to latest (6).
-    Lower stratum number = earlier witness = higher precedence when two claims conflict. -/
+/-- Strata ordered from physical/geological record (-1) through earliest texts (0) to latest (6).
+    Lower stratum number = earlier/more primary witness = higher precedence when two claims conflict. -/
 inductive Source
+  | geologicRecord   -- Stratum -1: Physical, geological, paleontological, genetic & archaeological record
   | enkiAndNinmah    -- Stratum 0: Sumerian, ETCSL 1.1.2 (~2100–1900 BCE: junior gods' labor, Apsu clay)
   | enkiAndNinhursag -- Stratum 0: Sumerian, ETCSL 1.1.1 (~2000 BCE: Dilmun paradise, 8 plants, Ninti)
   | eriduGenesis     -- Stratum 0: Sumerian, ETCSL 1.7.4 / CBS 10673 (trad. ~2000 BCE; OB MS ~1600 BCE)
@@ -823,7 +824,7 @@ inductive Source
   | enkiWorldOrder   -- Stratum 0: Sumerian, ETCSL 1.1.3 (~2000 BCE: Enki allots lands, rivers, crafts)
   | atrahasis        -- Stratum 1: Old Babylonian Sippar tablets (~1650–1600 BCE, Lambert & Millard)
   | arkTablet        -- Stratum 1: Old Babylonian Ark Tablet, MS 3026 (~1900–1750 BCE, ed. Finkel 2014)
-  | gilgameshOB      -- Stratum 1: Old Babylonian Gilgamesh (Pennsylvania/Yale tablets, ~18th c. BCE: Enkidu, 2/3-divine)
+  | gilgameshOB      -- Stratum 1: Old Babylonian Gilgamesh (Penn CBS 7771, Yale YBC 2178, Sippar VAT 4105 + BM 96974, ~18th–17th c. BCE)
   | adapa            -- Stratum 2: Late Bronze Age, Amarna EA 356 (~1350 BCE: Bread & Water of Life)
   | ugarit           -- Stratum 2: Late Bronze Age Ugaritic tablets, KTU 1.4 VI 46 (~1400–1200 BCE)
   | gilgameshSB      -- Stratum 2: Standard Babylonian Gilgamesh Tablet XI (~12th–10th c. BCE; Nineveh MS 7th c. BCE)
@@ -831,10 +832,10 @@ inductive Source
   | hesiod           -- Stratum 3: Archaic Greek (~700 BCE: Theogony 507–616, Works & Days 42–105)
   | genesis          -- Stratum 4: Classical/Persian-era Torah composition (~6th–5th c. BCE; attested at Qumran 4QGen)
   | numbers          -- Stratum 4: Classical/Persian-era Torah composition (~6th–5th c. BCE)
-  | dssDeut32_8      -- Stratum 4: Pre-Masoretic Deut 32:8 reading ("sons of God", 4QDeut^j / 4QDeut^q / LXX)
+  | dssDeut32_8      -- Stratum 4: Pre-Masoretic Deut 32:8 reading ("sons of God", 4QDeut^j / LXX; cf. 4QDeut^q at 32:43)
   | job              -- Stratum 4: Pre-exilic / Persian-era Job (Job 38:7)
   | psalms           -- Stratum 4: Pre-exilic / Persian-era Psalms (Ps 82, Ps 89, Ps 121)
-  | dssEnoch         -- Stratum 5: Hellenistic Aramaic 1 Enoch / Book of the Watchers (4Q201–212, ~3rd–2nd c. BCE)
+  | dssEnoch         -- Stratum 5: Hellenistic Aramaic 1 Enoch / Book of the Watchers (4Q201–202, 4Q204–212, ~3rd–2nd c. BCE)
   | dssGiants        -- Stratum 5: Qumran Book of Giants (4Q203, 4Q530–533), 1QapGen, 11Q13 (~2nd–1st c. BCE)
   | dssJubilees      -- Stratum 5: Hellenistic Jubilees (4Q216–224 / 4QJub, ~160–150 BCE)
   | daniel           -- Stratum 5: Hellenistic Daniel (Daniel 4 & 10, ~165 BCE)
@@ -844,7 +845,8 @@ inductive Source
   | apollodorus      -- Stratum 6: Pseudo-Apollodorus, Bibliotheca 1.7.2 (~1st–2nd c. CE: Deucalion's Ark)
   deriving DecidableEq, Repr
 
-def stratum : Source → Nat
+def stratum : Source → Int
+  | Source.geologicRecord   => -1
   | Source.enkiAndNinmah    => 0
   | Source.enkiAndNinhursag => 0
   | Source.eriduGenesis     => 0
@@ -898,7 +900,7 @@ def Defeats {W : Type u} (c1 c2 : Claim W) : Prop :=
 theorem defeats_asymmetric {W : Type u} (c1 c2 : Claim W) (h : Defeats c1 c2) :
     ¬ Defeats c2 c1 := by
   intro hrev
-  exact Nat.lt_asymm h.2 hrev.2
+  exact Int.lt_asymm h.2 hrev.2
 
 /-! ### Resolution 1: Genesis 3 (Stratum 4) defeats Qumran Enoch (Stratum 5) under Strict Azazel -/
 
@@ -957,7 +959,7 @@ theorem numbers_defeats_dss_only_preflood :
 
 /-- Textual variant of Deuteronomy 32:8: who are the nations numbered after? -/
 inductive Deut32_8_Reading
-  | sonsOfGod     -- 4QDeut^j / 4QDeut^q / LXX: benei elohim (heavenly council)
+  | sonsOfGod     -- 4QDeut^j / LXX (cf. 4QDeut^q at 32:43): benei elohim (heavenly council)
   | sonsOfIsrael  -- Masoretic Text: benei yisrael
   deriving DecidableEq, Repr
 
@@ -1486,7 +1488,7 @@ def deucalionWarnerClaim : TextualPrecedence.Claim FloodTradition where
 theorem apollodorus_deucalion_does_not_defeat_genesis_warner :
     ¬ TextualPrecedence.Defeats deucalionWarnerClaim genesisWarnerClaim := by
   intro hDef
-  exact Nat.not_lt.mpr (by decide : 4 ≤ 6) hDef.2
+  exact Int.not_lt.mpr (by decide : (4 : Int) ≤ 6) hDef.2
 
 /-! ### 11.4 Eden's Serpent & Tree of Life vs. Gilgamesh XI's Serpent & Plant of Youth -/
 
@@ -1811,6 +1813,126 @@ theorem committeeBlood_defeats_sanitized_dust :
   (RedactionAndCensorship.earlier_defeats_sanitization committeeBlood_sanitization).1
 
 end ClayAndCommitteeBlood
+
+
+/-! ## 13B. Stratum -1: The Geologic Record (Physical Evidence Anchor — Ahead of Stratum 0)
+
+Placing the physical/geological record at **Stratum -1** (strictly ahead of Stratum 0
+Sumerian texts) establishes the absolute floor (`stratum_ge_neg1`). Specific, named,
+dated physical datasets (cores, horizons, specimens) are added here without assuming
+that Stratum 0 memories originated locally inside Holocene Mesopotamia. -/
+
+namespace GeologicRecord
+
+open TextualPrecedence
+
+/-- Every source in the corpus has stratum ≥ -1 (the Geologic Record is the absolute floor). -/
+theorem stratum_ge_neg1 (s : Source) : -1 ≤ stratum s := by
+  cases s <;> decide
+
+/-- A Stratum 0 claim **survives** a Stratum -1 physical witness iff there exists a joint model
+    satisfying both the physical dataset and the Stratum 0 claim. -/
+def SurvivesGeologicRecord {W : Type u} (geo s0 : Claim W) : Prop :=
+  stratum geo.source = -1 ∧ stratum s0.source = 0 ∧ ∃ w, geo.holds w ∧ s0.holds w
+
+theorem survivesGeologicRecord_not_defeated {W : Type u} (geo s0 : Claim W)
+    (h : SurvivesGeologicRecord geo s0) :
+    ¬ Conflicts geo s0 ∧ ¬ Defeats geo s0 := by
+  rcases h with ⟨_, _, w, hGeo, h0⟩
+  exact ⟨fun hConf => hConf w ⟨hGeo, h0⟩, fun hDef => hDef.1 w ⟨hGeo, h0⟩⟩
+
+/-! ### 13B.1 Named Radiometric Benchmarks: Earth Precedes Humans -/
+
+/-- Named primary radiometric benchmarks (ages in years BP):
+    - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): ~4,540,000,000 yrs (Earth formation)
+    - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001 / Valley et al. 2014):
+      ~4,374,000,000 yrs (oldest terrestrial crust mineral)
+    - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al. *Nature* 2017):
+      ~315,000 yrs (earliest known anatomically modern *Homo sapiens*) -/
+def canyonDiabloEarthAgeBP : Nat := 4540000000
+def jackHillsZirconAgeBP   : Nat := 4374000000
+def jebelIrhoudHumanAgeBP  : Nat := 315000
+
+/-- Radiometric arithmetic proof: both Earth formation and the oldest terrestrial crust zircon
+    strictly precede the earliest known *Homo sapiens* fossils. -/
+theorem radiometric_earth_precedes_humans :
+    jebelIrhoudHumanAgeBP < jackHillsZirconAgeBP ∧
+    jackHillsZirconAgeBP < canyonDiabloEarthAgeBP := by
+  decide
+
+/-- Minimal physical-epistemic model for Stratum -1:
+    - Records Earth's radiometric age and earliest *Homo sapiens* age.
+    - Includes `WatchersExist : Prop` explicitly so we can prove Stratum -1 is **agnostic**
+      about the Watchers (neither proving nor disproving them). -/
+structure GeologicEpistemicModel where
+  EarthAgeYearsBP       : Nat
+  OldestHumanAgeYearsBP : Nat
+  WatchersExist         : Prop
+
+/-- The sole Stratum -1 assertion: Earth strictly precedes humans (`OldestHumanAgeYearsBP < EarthAgeYearsBP`),
+    anchored by Canyon Diablo / Jack Hills vs. Jebel Irhoud, with **no assertion** on `WatchersExist`. -/
+def geoEarthPrecedesHumansClaim : Claim GeologicEpistemicModel where
+  source := Source.geologicRecord
+  holds  := fun m => m.OldestHumanAgeYearsBP < m.EarthAgeYearsBP
+
+/-- Stratum 0 (*Enki and Ninmah* lines 1–24 / `PreHumanEpoch`): the earth/cosmos exists
+    before humans are brought into being. -/
+def sumerianPreHumanEarthClaim : Claim GeologicEpistemicModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m => m.OldestHumanAgeYearsBP < m.EarthAgeYearsBP
+
+/-- **Consistency with Stratum 0:** Stratum -1's `EarthPrecedesHumans` is strictly consistent
+    with Stratum 0's pre-human epoch (`SurvivesGeologicRecord`), witnessed directly by
+    Jack Hills zircon (4.374 Ga) > Jebel Irhoud (315 ka). -/
+theorem earthPrecedesHumans_consistent_with_stratum0 :
+    SurvivesGeologicRecord geoEarthPrecedesHumansClaim sumerianPreHumanEarthClaim := by
+  refine ⟨rfl, rfl, ⟨jackHillsZirconAgeBP, jebelIrhoudHumanAgeBP, True⟩,
+          radiometric_earth_precedes_humans.1, radiometric_earth_precedes_humans.1⟩
+
+/-! ### 13B.2 Epistemic Boundary: Stratum -1 Cannot Assert Anything About the Watchers -/
+
+/-- **Watcher agnosticism theorem:**
+    The Stratum -1 Geologic Record admits *both* a model where Watchers exist and a model where
+    Watchers do not exist. Therefore, Stratum -1 provably cannot conflict with or defeat any
+    claim affirming Watchers (`WatchersExist`) OR any claim denying Watchers (`¬ WatchersExist`). -/
+theorem geologic_agnostic_on_watchers :
+    (∃ m, geoEarthPrecedesHumansClaim.holds m ∧ m.WatchersExist) ∧
+    (∃ m, geoEarthPrecedesHumansClaim.holds m ∧ ¬ m.WatchersExist) := by
+  refine ⟨⟨⟨canyonDiabloEarthAgeBP, jebelIrhoudHumanAgeBP, True⟩, ?_, trivial⟩,
+          ⟨⟨canyonDiabloEarthAgeBP, jebelIrhoudHumanAgeBP, False⟩, ?_, fun h => h⟩⟩
+  · exact Nat.lt_trans radiometric_earth_precedes_humans.1 radiometric_earth_precedes_humans.2
+  · exact Nat.lt_trans radiometric_earth_precedes_humans.1 radiometric_earth_precedes_humans.2
+
+theorem geologic_cannot_defeat_watchers_claim (s : Source) :
+    ¬ Defeats geoEarthPrecedesHumansClaim ⟨s, fun m => m.WatchersExist⟩ ∧
+    ¬ Defeats geoEarthPrecedesHumansClaim ⟨s, fun m => ¬ m.WatchersExist⟩ := by
+  rcases geologic_agnostic_on_watchers with ⟨⟨mYes, hGeoYes, hYes⟩, ⟨mNo, hGeoNo, hNo⟩⟩
+  exact ⟨fun hDef => hDef.1 mYes ⟨hGeoYes, hYes⟩,
+         fun hDef => hDef.1 mNo  ⟨hGeoNo,  hNo⟩⟩
+
+/-! ### 13B.3 Taphonomic Sampling Bound: Why 50–200 Entities Yield Zero Expected Fossils -/
+
+/-- Simple taphonomic sampling model: if `rarityDenom` individuals are required on average per
+    recovered fossil (e.g., ≥ 10,000–1,000,000+ even for terrestrial vertebrates), then any
+    small population `pop < rarityDenom` has integer-expected recovered fossils `pop / rarityDenom = 0`. -/
+def expectedRecoveredFossils (pop rarityDenom : Nat) : Nat :=
+  pop / rarityDenom
+
+theorem small_population_zero_expected_fossils (pop rarityDenom : Nat)
+    (hSmall : pop < rarityDenom) :
+    expectedRecoveredFossils pop rarityDenom = 0 :=
+  Nat.div_eq_of_lt hSmall
+
+/-- Concrete corpus population sizes — Assembly of 50 (Stratum 0 *Enlil and Ninlil*),
+    70 ruling sons (Stratum 2 Ugarit `KTU 1.4 VI 46`), and 200 Watchers (Stratum 5 *1 Enoch* 6:6) —
+    all yield `0` expected recovered fossils even under a conservative `10,000 : 1` preservation ratio. -/
+theorem corpus_watcher_counts_zero_expected_fossils :
+    expectedRecoveredFossils 50  10000 = 0 ∧
+    expectedRecoveredFossils 70  10000 = 0 ∧
+    expectedRecoveredFossils 200 10000 = 0 := by
+  decide
+
+end GeologicRecord
 
 
 /-! ## 14. Stratum 0: Sumerian Texts (Enki & Ninmah, Enki & Ninhursag, Eridu Genesis) -/
@@ -2319,11 +2441,11 @@ theorem stratum0_peers_never_defeat {W : Type u} (c1 c2 : Claim W)
   · intro hDef
     have hlt : stratum c1.source < stratum c2.source := hDef.2
     rw [h1, h2] at hlt
-    exact Nat.lt_irrefl 0 hlt
+    exact Int.lt_irrefl 0 hlt
   · intro hDef
     have hlt : stratum c2.source < stratum c1.source := hDef.2
     rw [h1, h2] at hlt
-    exact Nat.lt_irrefl 0 hlt
+    exact Int.lt_irrefl 0 hlt
 
 /-- **Fix 1 (Mechanism clash: *Enki & Ninmah* vs. *Song of the Hoe*):**
     Literal womb gestation and literal earth-sprouting are mutually exclusive; keeping
@@ -2955,6 +3077,149 @@ theorem gilgamesh_targeted_checks_require_enki_truce (w : SingleEnforcerCullWorl
   intro hCoach
   exact (slow_single_enforcer_cull_fails w laws e hSlow hCoach hAss hNeed).2 hWorks
 
+/-! ### 15.9 Conservative Stratum 1 Extensions (Strictly Non-Contradictory with Stratum 0) -/
+
+/-- **Conservative Stratum 1 extension guard:**
+    A Stratum 1 claim `s1` is a *conservative extension* of a Stratum 0 claim `s0` iff:
+    1. `s0` belongs to Stratum 0 (`stratum s0.source = 0`),
+    2. `s1` belongs to Stratum 1 (`stratum s1.source = 1`), and
+    3. there exists a joint model satisfying both `s0` and `s1` (`∃ w, s0.holds w ∧ s1.holds w`).
+    This formally enforces that Stratum 1 can only *extend* Stratum 0, never contradict or
+    rewrite it. -/
+def ConservativeStratum1Extension {W : Type u} (s0 s1 : Claim W) : Prop :=
+  stratum s0.source = 0 ∧ stratum s1.source = 1 ∧ ∃ w, s0.holds w ∧ s1.holds w
+
+/-- Any conservative Stratum 1 extension is provably non-conflicting with Stratum 0,
+    cannot defeat Stratum 0, and is not defeated by Stratum 0. -/
+theorem conservativeStratum1_preserves_stratum0 {W : Type u} (s0 s1 : Claim W)
+    (h : ConservativeStratum1Extension s0 s1) :
+    ¬ Conflicts s0 s1 ∧ ¬ Defeats s1 s0 ∧ ¬ Defeats s0 s1 := by
+  rcases h with ⟨_, _, w, h0, h1⟩
+  refine ⟨?_, ?_, ?_⟩
+  · intro hConf; exact hConf w ⟨h0, h1⟩
+  · intro hDef; exact hDef.1 w ⟨h1, h0⟩
+  · intro hDef; exact hDef.1 w ⟨h0, h1⟩
+
+/-! #### 15.9.1 Siduri's Mortality Decree (OB *Gilgamesh* Sippar Tablet, `VAT 4105 + BM 96974` col. iii 1–14) -/
+
+/-- Relational model of baseline human mortality at creation across Stratum 0 (*Enki and Ninmah*),
+    Stratum 1 (OB *Gilgamesh* Sippar / Meissner-Millard Tablet, col. iii 1–14: Siduri's speech),
+    and Stratum 4 (Fall-caused mortality reading of Gen 2–3). -/
+structure MortalityOriginModel where
+  CreatedAsWorkers        : Prop  -- Stratum 0: humans built for canal labor (Enki & Ninmah)
+  MortalityAssignedAtInit : Prop  -- Stratum 1 (Siduri): "When the gods created mankind, death for mankind they set aside"
+  LifeRetainedByGods      : Prop  -- Stratum 1 (Siduri): "life in their own hands retaining"
+  CreatedImmortalUntilSin : Prop  -- Stratum 4 (Fall-only reading): death enters solely via moral transgression
+
+def sumerianWorkerMortalityClaim : Claim MortalityOriginModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m => m.CreatedAsWorkers ∧ ¬ m.CreatedImmortalUntilSin
+
+def siduriMortalityDecreeClaim : Claim MortalityOriginModel where
+  source := Source.gilgameshOB
+  holds  := fun m =>
+    m.MortalityAssignedAtInit ∧ m.LifeRetainedByGods ∧ ¬ m.CreatedImmortalUntilSin
+
+def fallCausedMortalityClaim : Claim MortalityOriginModel where
+  source := Source.genesis
+  holds  := fun m => m.CreatedImmortalUntilSin ∧ ¬ m.MortalityAssignedAtInit
+
+/-- **Conservative extension proof 1:** Siduri's Stratum 1 mortality decree (`VAT 4105 + BM 96974`)
+    strictly extends Stratum 0 (*Enki and Ninmah*) without contradicting or rewriting it. -/
+theorem siduriMortality_conservative_over_stratum0 :
+    ConservativeStratum1Extension sumerianWorkerMortalityClaim siduriMortalityDecreeClaim := by
+  refine ⟨rfl, rfl, ⟨True, True, True, False⟩, ⟨trivial, fun h => h⟩, ⟨trivial, trivial, fun h => h⟩⟩
+
+/-- Under Stratum 1 (`gilgameshOB`) < Stratum 4 (`genesis`), Siduri's explicit creation-time
+    mortality decree defeats the later claim that humans were created immortal until a moral Fall. -/
+theorem siduri_defeats_fall_caused_mortality :
+    Defeats siduriMortalityDecreeClaim fallCausedMortalityClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨hInit, _, _⟩, ⟨_, hNoInit⟩⟩
+  exact hNoInit hInit
+
+/-! #### 15.9.2 Rejected Stratum 1 Rewrite: The Igigi Armed Strike & Siege of Ekur (*Atrahasis* I 38–189) -/
+
+/-- Relational model contrasting Stratum 0's peaceful resolution of the labor crisis
+    (*Enki and Ninmah*, ETCSL 1.1.2 lines 12–29: junior gods weep and complain; Nammu carries
+    their tears to Enki in the Apsu for a direct technical fix) against Stratum 1's rewrite
+    (*Atrahasis* I 38–189: Igigi burn tools, mount an armed night siege of Enlil's Ekur,
+    creating the narrative pretext to execute a rebel ringleader `Wê-ila`). -/
+structure LaborResolutionModel where
+  JuniorGodsWeptAndComplained      : Prop  -- Stratum 0: Enki & Ninmah 12–16
+  ResolvedPeacefullyViaNammuInApsu : Prop  -- Stratum 0: Nammu wakes Enki in the Apsu; direct fix
+  ArmedSiegeOfEkur                 : Prop  -- Stratum 1: Atrahasis I 38–189 (burned tools, war at Ekur)
+
+def sumerianPeacefulResolutionClaim : Claim LaborResolutionModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m =>
+    m.JuniorGodsWeptAndComplained ∧ m.ResolvedPeacefullyViaNammuInApsu ∧ ¬ m.ArmedSiegeOfEkur
+
+def atrahasisArmedStrikeClaim : Claim LaborResolutionModel where
+  source := Source.atrahasis
+  holds  := fun m => m.ArmedSiegeOfEkur ∧ ¬ m.ResolvedPeacefullyViaNammuInApsu
+
+/-- **Stratum 0 defeats Stratum 1's armed-strike rewrite:**
+    Under Stratum 0 (`enkiAndNinmah`) < Stratum 1 (`atrahasis`), the earlier Sumerian record
+    (tears carried peacefully by Nammu to Enki in the Apsu) defeats *Atrahasis*'s later
+    armed night siege of Ekur. -/
+theorem enkiAndNinmah_defeats_atrahasis_armed_strike :
+    Defeats sumerianPeacefulResolutionClaim atrahasisArmedStrikeClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, _, hNoSiege⟩, ⟨hSiege, _⟩⟩
+  exact hNoSiege hSiege
+
+/-- Because the Igigi armed strike conflicts with Stratum 0, it provably fails the
+    `ConservativeStratum1Extension` guard and belongs in `RejectedClaims`. -/
+theorem atrahasis_armed_strike_not_conservative :
+    ¬ ConservativeStratum1Extension sumerianPeacefulResolutionClaim atrahasisArmedStrikeClaim := by
+  intro hCons
+  exact (conservativeStratum1_preserves_stratum0 _ _ hCons).1
+    enkiAndNinmah_defeats_atrahasis_armed_strike.1
+
+/-! #### 15.9.3 Creation-Time Birth & Marriage Institutions (OB *Atrahasis* I 260–305, `BM 78941 + 78943`) -/
+
+/-- Relational model of human gestation, childbirth ritual, and marriage across Stratum 0
+    (*Enki and Ninmah* 25–49: Nammu + 7 womb-goddesses, Day-1 fertility), Stratum 1
+    (*Atrahasis* I 260–305: 10-month lunar gestation, 9-day birth-brick `libittu` ritual,
+    and husband–wife marriage rejoicing), and Stratum 4 (Gen 3:16 punitive childbirth/family decree). -/
+structure BirthInstitutionModel where
+  Day1WombFertility        : Prop  -- Stratum 0: Enki & Ninmah 25–49
+  TenMonthLunarGestation   : Prop  -- Stratum 1: Atrahasis I 279–281 ("ten months passed")
+  NineDayBirthBrickRitual  : Prop  -- Stratum 1: Atrahasis I 290–295 (libittu laid 9 days for Nintu)
+  MarriageAtCreation       : Prop  -- Stratum 1: Atrahasis I 299–304 (rejoicing in father-in-law's house)
+  ChildbirthIsPostFallCurse : Prop -- Stratum 4: Gen 3:16 (childbirth toil instituted after Fall)
+
+def sumerianWombOriginClaim : Claim BirthInstitutionModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m => m.Day1WombFertility ∧ ¬ m.ChildbirthIsPostFallCurse
+
+def atrahasisBirthInstitutionsClaim : Claim BirthInstitutionModel where
+  source := Source.atrahasis
+  holds  := fun m =>
+    m.TenMonthLunarGestation ∧ m.NineDayBirthBrickRitual ∧
+    m.MarriageAtCreation ∧ ¬ m.ChildbirthIsPostFallCurse
+
+def genesisPostFallChildbirthClaim : Claim BirthInstitutionModel where
+  source := Source.genesis
+  holds  := fun m => m.ChildbirthIsPostFallCurse ∧ ¬ m.NineDayBirthBrickRitual
+
+/-- **Conservative extension proof 3:** *Atrahasis* I 260–305's 10-month gestation, 9-day
+    birth-brick ritual, and creation-time marriage strictly extend Stratum 0's Day-1 womb
+    fertility without contradicting or rewriting Stratum 0. -/
+theorem atrahasisInstitutions_conservative_over_stratum0 :
+    ConservativeStratum1Extension sumerianWombOriginClaim atrahasisBirthInstitutionsClaim := by
+  refine ⟨rfl, rfl, ⟨True, True, True, True, False⟩,
+          ⟨trivial, fun h => h⟩, ⟨trivial, trivial, trivial, fun h => h⟩⟩
+
+/-- Under Stratum 1 (`atrahasis`) < Stratum 4 (`genesis`), creation-time birth and marriage
+    institutions defeat any reading that originates childbirth/family order as a post-Fall curse. -/
+theorem atrahasis_birth_institutions_defeat_postfall_origin :
+    Defeats atrahasisBirthInstitutionsClaim genesisPostFallChildbirthClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, _, _, hNoCurse⟩, ⟨hCurse, _⟩⟩
+  exact hNoCurse hCurse
+
 end EarlyBronzeStrata
 
 
@@ -2970,11 +3235,20 @@ open TextualPrecedence
 def UndefeatedByEarlier {W : Type u} (c : Claim W) : Prop :=
   ∀ c' : Claim W, ¬ Defeats c' c
 
-theorem stratum0_always_undefeated {W : Type u} (c : Claim W) (h0 : stratum c.source = 0) :
+/-- **Absolute floor rule:** Stratum -1 (`geologicRecord`) is undefeated by any source in the corpus. -/
+theorem geologicRecord_always_undefeated {W : Type u} (c : Claim W) (h : stratum c.source = -1) :
     UndefeatedByEarlier c := by
   intro c' hDef
+  have hlt : stratum c'.source < -1 := h ▸ hDef.2
+  exact Int.not_le.mpr hlt (GeologicRecord.stratum_ge_neg1 c'.source)
+
+/-- **Textual floor rule:** Stratum 0 is undefeated by any *written* text (`0 ≤ stratum c'.source`),
+    but CAN be defeated by Stratum -1 (`geologicRecord`). -/
+theorem stratum0_undefeated_by_texts {W : Type u} (c : Claim W) (h0 : stratum c.source = 0) :
+    ∀ c' : Claim W, 0 ≤ stratum c'.source → ¬ Defeats c' c := by
+  intro c' hText hDef
   have hlt : stratum c'.source < 0 := h0 ▸ hDef.2
-  exact Nat.not_lt_zero (stratum c'.source) hlt
+  exact Int.not_le.mpr hlt hText
 
 /-! ### 16.1 Wild → Civilized Baseline (*Gilgamesh* I–II: Enkidu) -/
 
@@ -3198,3 +3472,143 @@ theorem prehuman_enlil_precedent_and_sanitization :
    (RedactionAndCensorship.earlier_defeats_sanitization executiveImmunity_sanitization).1⟩
 
 end PreHumanEpoch
+
+
+/-! ## 18. Rejected Claims (Machine-Checked Registry of Defeated Later Rewrites) -/
+
+namespace RejectedClaims
+
+open TextualPrecedence
+
+/-- Lift a `Type 0` claim into `Type 1` so `Type 0` and `Type 1` models can
+    live together in a single typed rejected-claims list. -/
+def liftClaim0 {W : Type} (c : Claim W) : Claim (ULift.{1, 0} W) where
+  source := c.source
+  holds  := fun x => c.holds x.down
+
+theorem liftDefeats0 {W : Type} {c1 c2 : Claim W} (h : Defeats c1 c2) :
+    Defeats (liftClaim0 c1) (liftClaim0 c2) :=
+  ⟨fun x hx => h.1 x.down hx, h.2⟩
+
+/-- A typed registry entry for a rejected later claim.
+    Lean's typechecker refuses to accept an entry unless it carries a verified `Defeats` proof
+    from a strictly earlier stratum. -/
+structure RejectedEntry where
+  name           : String
+  rejectedSource : Source
+  defeatedBy     : Source
+  summary        : String
+  W              : Type 1
+  earlierClaim   : Claim W
+  laterClaim     : Claim W
+  earlierMatches : earlierClaim.source = defeatedBy
+  laterMatches   : laterClaim.source = rejectedSource
+  proof          : Defeats earlierClaim laterClaim
+
+/-- Smart constructor for `Type 0` models: lifts into `Type 1` and infers all fields from `h`. -/
+def reject {W : Type} (name summary : String) {c1 c2 : Claim W}
+    (h : Defeats c1 c2) : RejectedEntry where
+  name           := name
+  rejectedSource := c2.source
+  defeatedBy     := c1.source
+  summary        := summary
+  W              := ULift.{1, 0} W
+  earlierClaim   := liftClaim0 c1
+  laterClaim     := liftClaim0 c2
+  earlierMatches := rfl
+  laterMatches   := rfl
+  proof          := liftDefeats0 h
+
+/-- Smart constructor for `Type 1` models: infers all fields directly from `h`. -/
+def reject1 {W : Type 1} (name summary : String) {c1 c2 : Claim W}
+    (h : Defeats c1 c2) : RejectedEntry where
+  name           := name
+  rejectedSource := c2.source
+  defeatedBy     := c1.source
+  summary        := summary
+  W              := W
+  earlierClaim   := c1
+  laterClaim     := c2
+  earlierMatches := rfl
+  laterMatches   := rfl
+  proof          := h
+
+/-- Master registry of rejected later rewrites and sanitizations across Strata 1–6. -/
+def rejectedClaims : List RejectedEntry :=
+  [ -- Stratum 1 (Old Babylonian) rewrites defeated by Stratum 0 (Sumerian)
+    reject "Igigi armed strike & night siege of Ekur"
+      "Atrahasis I 38–189 turns peaceful weeping-to-Nammu-in-the-Apsu into an armed siege of Ekur to set up rebel execution."
+      EarlyBronzeStrata.enkiAndNinmah_defeats_atrahasis_armed_strike
+  , reject1 "Slaughter of rebel god Wê-ila to animate clay"
+      "Atrahasis I 208–230 adds divine blood-sacrifice to Apsu clay; Stratum 0 molds humans with no god slain."
+      SumerianStratum.enkiAndNinmah_defeats_atrahasis_slaughter
+
+    -- Stratum 2 (Late Bronze Age) cover-ups defeated by Stratum 1 (Old Babylonian)
+  , reject "Solo-Enlil Flood scapegoat cover-up"
+      "Gilgamesh SB XI 168–170 drops Nintu's Assembly confession and blames Enlil alone."
+      EarlyBronzeStrata.atrahasis_complicity_defeats_gilgamesh_coverup
+
+    -- Stratum 4 (Biblical / Torah) rewrites defeated by Strata 0–2
+  , reject1 "Erasure of divine labor crisis (stewardship rewrite)"
+      "Genesis reframes human creation as garden stewardship instead of canal-labor relief for junior gods."
+      SumerianStratum.sumerian_labor_defeats_genesis
+  , reject1 "Creation pronounced 'very good' (erasing prototype frailty)"
+      "Gen 1:31 erases Stratum 0's drunken prototyping of 6 impaired humans + Umul."
+      SumerianStratum.sumerian_prototyping_defeats_very_good
+  , reject1 "Tower of Babel as origin of divided languages"
+      "Gen 11's rebellious tower is defeated by Enmerkar's Stratum 0 Enki speech-alteration."
+      SumerianStratum.enmerkar_defeats_babel_tower
+  , reject "Rectangular wooden barge Ark geometry"
+      "Gen 6:14–16's 300×50×30 cubit barge is defeated by MS 3026's round reed-and-bitumen coracle."
+      EarlyBronzeStrata.arkTablet_defeats_genesis_shape
+  , reject1 "Merged Maker = Flood-Sender deity"
+      "Merging Enki and Enlil into one deity forces divine self-conflict (Gen 6:6); Stratum 0 has split agency."
+      EarlyBronzeStrata.split_agency_defeats_merged_agency
+  , reject "Unconditional post-Flood rainbow covenant"
+      "Gen 9:11–17 replaces Nintu's lapis-lazuli fly necklace + permanent breeding caps with an unconditional vow."
+      EarlyBronzeStrata.atrahasis_postflood_defeats_unconditional_rainbow
+  , reject "Humans created immortal until a moral Fall"
+      "Fall-only mortality is defeated by Siduri's Stratum 1 decree (VAT 4105 + BM 96974) that death was set aside at creation."
+      EarlyBronzeStrata.siduri_defeats_fall_caused_mortality
+  , reject "Childbirth & family institutions as post-Fall curse"
+      "Gen 3:16's post-Fall childbirth origin is defeated by Atrahasis I 260–305's creation-time gestation, birth-brick, and marriage."
+      EarlyBronzeStrata.atrahasis_birth_institutions_defeat_postfall_origin
+  , reject1 "Sin-gated clothing and civilization"
+      "Gen 3:7's sin-triggered clothing is defeated by OB Gilgamesh's Enkidu wild-to-civilized cultural initiation."
+      HumanBaselines.enkidu_defeats_sin_gated_civilization
+  , reject1 "Disobedience as sole path to lost immortality"
+      "Amarna EA 356 shows Adapa loses immortality by obeying his maker Enki, defeating disobedience-only mortality."
+      HumanBaselines.adapa_defeats_disobedience_only_mortality
+
+    -- Stratum 5–6 (Hellenistic / Qumran / 1st–2nd c. CE) rewrites defeated by earlier strata
+  , reject "MT Deut 32:8 'sons of Israel' scribal alteration"
+      "Masoretic Deut 32:8 erases the Divine Council ('sons of God') attested in 4QDeut^j / LXX (cf. 4QDeut^q at 32:43)."
+      TextualPrecedence.dssDeut32_defeats_mt
+  , reject1 "Illicit Watcher theft of civilization/arts"
+      "1 Enoch 7–8 criminalizes arts/metallurgy; Stratum 0 (Inanna and Enki) transfers the me by drunken divine gift."
+      SumerianStratum.inanna_me_defeats_enoch_illicit_tech
+  , reject1 "Executive immunity from abyss banishment"
+      "Later strata restrict abyss-banishment to subordinate Watchers; Stratum 0 banishes Enlil himself to Kur."
+      PreHumanEpoch.prehuman_enlil_precedent_and_sanitization.2.2.2
+  , reject1 "Post-Fall-only human fertility (Jubilees 3)"
+      "Jubilees 3 delays human procreation until post-Eden; Stratum 0 womb-gestation entails Day-1 fertility."
+      SumerianStratum.nammu_wombs_defeat_post_fall_breeding
+  , reject "Gadreel in Eden (Parables of Enoch 69:6)"
+      "Stratum 6 Parables retrojects a Watcher into Eden, defeated by Stratum 5 Qumran Enoch (descent in Jared's days)."
+      TextualPrecedence.dssEnoch_defeats_gadreel_in_eden
+  , reject "Rebel-titan son on the Ark (Pseudo-Apollodorus)"
+      "Stratum 6 Bibliotheca 1.7.2 puts Prometheus's son Deucalion on the Ark, defeated by earlier Flood purity rules."
+      GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion
+  ]
+
+/-- **Rejected-claims soundness theorem:**
+    Every entry in `rejectedClaims` is provably defeated by a strictly earlier stratum
+    and strictly conflicts with that earlier witness. -/
+theorem rejectedClaims_all_verified :
+    ∀ e ∈ rejectedClaims,
+      stratum e.defeatedBy < stratum e.rejectedSource ∧
+      Conflicts e.earlierClaim e.laterClaim := by
+  intro e _
+  exact ⟨e.earlierMatches ▸ e.laterMatches ▸ e.proof.2, e.proof.1⟩
+
+end RejectedClaims
