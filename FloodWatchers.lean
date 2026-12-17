@@ -1938,6 +1938,57 @@ theorem corpus_watcher_counts_zero_expected_fossils :
     expectedRecoveredFossils 200 10000 = 0 := by
   decide
 
+/-! ### 13B.4 Hybrid Endogamy vs. Outbreeding Trilemma (Population-Genetics Lemma) -/
+
+/-- Human haploid genome size (~3 billion base pairs). -/
+def humanGenomeBp : Nat := 3000000000
+
+/-- Expected base pairs inherited after `g` generations of pure outbreeding (`bp / 2^g`). -/
+def outbredExpectedBp (initialBp generations : Nat) : Nat :=
+  initialBp / (2 ^ generations)
+
+/-- Endogamous invariance: two hybrid parents with equal fraction `p` yield offspring with
+    expected fraction `(p + p) / 2 = p` (zero dilution while the clan stays closed). -/
+theorem endogamy_preserves_fraction (p : Nat) : (p + p) / 2 = p := by
+  have h : p + p = p * 2 := by omega
+  rw [h]
+  exact Nat.mul_div_cancel p (by decide)
+
+/-- Outbreeding dilution bound: after 33 generations of pure outbreeding, `2^33 > 3 × 10^9`,
+    so the expected surviving base pairs per descendant drops below 1 (`= 0`). -/
+theorem outbreeding_33_gens_sub_single_bp :
+    outbredExpectedBp humanGenomeBp 33 = 0 := by
+  decide
+
+/-- Relational model of the three-way fate of an ancient fertile hybrid population. -/
+structure HybridPopulationFate where
+  StayedEndogamous  : Prop
+  WentExtinct       : Prop
+  OutbredAndDiluted : Prop
+  DistinctModernPop : Prop
+
+/-- First-principles population-genetics laws:
+    1. If a hybrid population does not stay endogamous, it outbreeds and dilutes (`1 / 2^g`).
+    2. If it stays endogamous and does not go extinct, it persists as a distinct modern cluster. -/
+structure HybridFateLaws (f : HybridPopulationFate) : Prop where
+  non_endogamous_outbreeds : ¬ f.StayedEndogamous → f.OutbredAndDiluted
+  surviving_endogamous_distinct : f.StayedEndogamous → ¬ f.WentExtinct → f.DistinctModernPop
+
+/-- **Hybrid fate trilemma:** Any ancient fertile hybrid population obeying `HybridFateLaws`
+    must either (1) go extinct, (2) outbreed and dilute, or (3) survive as a distinct modern cluster. -/
+theorem hybrid_population_trilemma (f : HybridPopulationFate)
+    (laws : HybridFateLaws f)
+    (hDecEnd : f.StayedEndogamous ∨ ¬ f.StayedEndogamous)
+    (hDecExt : f.WentExtinct ∨ ¬ f.WentExtinct) :
+    f.WentExtinct ∨ f.OutbredAndDiluted ∨ f.DistinctModernPop := by
+  cases hDecEnd with
+  | inl hEnd =>
+      cases hDecExt with
+      | inl hExt    => exact Or.inl hExt
+      | inr hNoExt  => exact Or.inr (Or.inr (laws.surviving_endogamous_distinct hEnd hNoExt))
+  | inr hNoEnd =>
+      exact Or.inr (Or.inl (laws.non_endogamous_outbreeds hNoEnd))
+
 end GeologicRecord
 
 
@@ -2765,6 +2816,64 @@ theorem gilgamesh_majority_divine_hybrid :
   have hNotPure := hybrid_neither_pure gilgameshRatio hHyb
   exact ⟨hHyb, by decide, hNotPure.1, hNotPure.2⟩
 
+/-- Relational model of divine–human hybrid valence across Stratum 1–2 (*Gilgamesh*,
+    echoed in Stratum 4 Gen 6:4 "mighty men of old, men of renown") vs. Stratum 5
+    (*1 Enoch* 7–15 & Qumran *Book of Giants* `4Q530`, which literally names Gilgamesh
+    as a giant while writing hybrids off as cursed abominations). -/
+structure HybridValenceModel where
+  HybridExists          : Prop  -- divine–human hybrids exist (Gilgamesh / Nephilim)
+  RenownedHeroicLineage : Prop  -- Stratum 1–2 Gilgamesh & Stratum 4 Gen 6:4 ("men of renown")
+  CursedAbomination     : Prop  -- Stratum 5 1 Enoch 7–15 / 4Q530 (cannibalistic mutants/demons)
+
+def gilgameshHeroicHybridClaim : Claim HybridValenceModel where
+  source := Source.gilgameshOB
+  holds  := fun m => m.HybridExists ∧ m.RenownedHeroicLineage ∧ ¬ m.CursedAbomination
+
+def enochDemonizedNephilimClaim : Claim HybridValenceModel where
+  source := Source.dssEnoch
+  holds  := fun m => m.HybridExists ∧ m.CursedAbomination ∧ ¬ m.RenownedHeroicLineage
+
+/-- Under Stratum 1 (`gilgameshOB`) < Stratum 5 (`dssEnoch`), the earlier heroic divine–human
+    hybrid tradition defeats *1 Enoch*'s later demonization of the Nephilim as cursed mutants. -/
+theorem gilgamesh_defeats_enoch_demonized_nephilim :
+    Defeats gilgameshHeroicHybridClaim enochDemonizedNephilimClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, _, hNoAbom⟩, ⟨_, hAbom, _⟩⟩
+  exact hNoAbom hAbom
+
+def nephilimDemonization_sanitization :
+    RedactionAndCensorship.Sanitization
+      gilgameshHeroicHybridClaim enochDemonizedNephilimClaim where
+  conflicts     := gilgamesh_defeats_enoch_demonized_nephilim.1
+  earlierFirst  := gilgamesh_defeats_enoch_demonized_nephilim.2
+  uncomfortable := True  -- divine–human hybrids (Gilgamesh, Gen 6:4) were renowned heroic figures
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- 1 Enoch / 4Q530 writes hybrids off as cursed cannibalistic abominations
+  isCleanedUp   := trivial
+
+/-- Relational model of the Flood trigger: Stratum 1 (*Atrahasis* I–II: uncapped human
+    overpopulation/noise after 3 sabotaged culls) vs. Stratum 5 (*1 Enoch* 10: Watcher/Nephilim
+    corruption). -/
+structure FloodTriggerModel where
+  OverpopulationTrigger          : Prop  -- Stratum 1 Atrahasis I–II (rigmu noise after 3 culls)
+  WatcherHybridCorruptionTrigger : Prop  -- Stratum 5 1 Enoch 10 (moral purge of Watchers/Nephilim)
+
+def atrahasisOverpopFloodClaim : Claim FloodTriggerModel where
+  source := Source.atrahasis
+  holds  := fun m => m.OverpopulationTrigger ∧ ¬ m.WatcherHybridCorruptionTrigger
+
+def enochWatcherFloodClaim : Claim FloodTriggerModel where
+  source := Source.dssEnoch
+  holds  := fun m => m.WatcherHybridCorruptionTrigger ∧ ¬ m.OverpopulationTrigger
+
+/-- Under Stratum 1 (`atrahasis`) < Stratum 5 (`dssEnoch`), the overpopulation/noise Flood
+    trigger defeats *1 Enoch*'s later Watcher-corruption Flood rewrite. -/
+theorem atrahasis_overpop_defeats_enoch_watcher_flood :
+    Defeats atrahasisOverpopFloodClaim enochWatcherFloodClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, hNoWatch⟩, ⟨hWatch, _⟩⟩
+  exact hNoWatch hWatch
+
 /-! ### 15.3 Finkel's Ark Tablet (~1900–1750 BCE, Stratum 1) vs. Genesis 6:14–16 (Stratum 4) -/
 
 inductive HullShape
@@ -3561,6 +3670,172 @@ def originalSin_sanitization :
   cleanedUp     := True  -- 5th c. CE doctrine blames inherited guilt from one ancestral Fall (Rom 5:12 in quo)
   isCleanedUp   := trivial
 
+/-! ### 16.6 The Immortal Exemption & Quarantine Law (Strata -1–4: Dilmun, Mouth of the Rivers, Enoch) -/
+
+/-- Relational model of rare immortality exemptions across Strata -1–4
+    (*Pyramid Texts* `PT 217/571`, *Eridu Genesis* Segment E, *Gilgamesh* SB XI 199–208,
+    *Adapa* `EA 356`, Gen 5:24). -/
+structure ExemptionQuarantineWorld where
+  Agent                  : Type
+  MortalOrHybrid         : Agent → Prop
+  HasDivineAncestry      : Agent → Prop  -- e.g., 2/3-divine Gilgamesh
+  AssemblyDecreeExempt   : Agent → Prop  -- formal Assembly decree (Gilgamesh SB XI 207–208)
+  ExemptedFromKur        : Agent → Prop  -- granted eternal life / exempted from Kur
+  RemovedFromHumanSphere : Agent → Prop  -- relocated out of mortal society (Dilmun, Mouth of Rivers, "taken")
+
+/-- First-principles laws governing immortality exemptions:
+    1. No genetic bypass: exemption requires a formal Assembly decree (*Gilgamesh* XI 207–208).
+    2. Quarantine/removal rule: every exempted mortal is removed from normal human society. -/
+structure ExemptionQuarantineLaws (w : ExemptionQuarantineWorld) : Prop where
+  exemption_requires_assembly_decree :
+    ∀ x, w.MortalOrHybrid x → w.ExemptedFromKur x → w.AssemblyDecreeExempt x
+  exemption_requires_removal :
+    ∀ x, w.MortalOrHybrid x → w.ExemptedFromKur x → w.RemovedFromHumanSphere x
+
+/-- **Quarantine contrapositive:** Any mortal or hybrid who remains on earth in normal human
+    society (`¬ RemovedFromHumanSphere x`) is provably NOT exempted from Kur. -/
+theorem remains_among_mortals_not_exempt (w : ExemptionQuarantineWorld)
+    (laws : ExemptionQuarantineLaws w) (x : w.Agent)
+    (hM : w.MortalOrHybrid x) (hStays : ¬ w.RemovedFromHumanSphere x) :
+    ¬ w.ExemptedFromKur x :=
+  fun hEx => hStays (laws.exemption_requires_removal x hM hEx)
+
+/-- **Gilgamesh XI 207–208 theorem (no genetic bypass):** Even with divine ancestry
+    (`HasDivineAncestry x`), lacking an Assembly decree entails no exemption from Kur. -/
+theorem hybrid_without_decree_not_exempt (w : ExemptionQuarantineWorld)
+    (laws : ExemptionQuarantineLaws w) (x : w.Agent)
+    (hM : w.MortalOrHybrid x) (_hDiv : w.HasDivineAncestry x)
+    (hNoDecree : ¬ w.AssemblyDecreeExempt x) :
+    ¬ w.ExemptedFromKur x :=
+  fun hEx => hNoDecree (laws.exemption_requires_assembly_decree x hM hEx)
+
+/-- Concrete Stratum 0–2 witness (`ziusudra`, `gilgamesh`, `adapa`). -/
+inductive ExemptionAgent | ziusudra | gilgamesh | adapa
+  deriving DecidableEq, Repr
+
+def mesopotamianExemptionWorld : ExemptionQuarantineWorld where
+  Agent                  := ExemptionAgent
+  MortalOrHybrid         := fun _ => True
+  HasDivineAncestry      := fun a => a = ExemptionAgent.gilgamesh
+  AssemblyDecreeExempt   := fun a => a = ExemptionAgent.ziusudra
+  ExemptedFromKur        := fun a => a = ExemptionAgent.ziusudra
+  RemovedFromHumanSphere := fun a => a = ExemptionAgent.ziusudra
+
+theorem mesopotamianExemptionWorld_verified :
+    ExemptionQuarantineLaws mesopotamianExemptionWorld ∧
+    mesopotamianExemptionWorld.ExemptedFromKur ExemptionAgent.ziusudra ∧
+    mesopotamianExemptionWorld.RemovedFromHumanSphere ExemptionAgent.ziusudra ∧
+    ¬ mesopotamianExemptionWorld.ExemptedFromKur ExemptionAgent.gilgamesh ∧
+    ¬ mesopotamianExemptionWorld.ExemptedFromKur ExemptionAgent.adapa := by
+  refine ⟨⟨fun _ _ h => h, fun _ _ h => h⟩, rfl, rfl, ?_, ?_⟩ <;> intro h <;> cases h
+
+/-! ### 16.7 Environmental Aging Mechanism: Oxidizing Earth (Stratum -2) vs. Non-Aging Dilmun (Stratum 0) -/
+
+/-- Great Oxidation Event (~2.4 Ga, Stratum -2): Earth's atmosphere became persistently
+    oxidizing (~21% free O₂ today, driving ROS oxidative cellular aging) >2.39 Ga before humans. -/
+def greatOxidationEventAgeBP : Nat := 2400000000
+
+theorem great_oxidation_precedes_humans :
+    GeologicRecord.jebelIrhoudHumanAgeBP < greatOxidationEventAgeBP ∧
+    greatOxidationEventAgeBP < GeologicRecord.canyonDiabloEarthAgeBP := by
+  decide
+
+/-- Relational model linking environment to oxidative senescence across Stratum -2 (Earth's
+    oxidizing atmosphere) and Stratum 0 (*Enki and Ninhursag* ETCSL 1.1.1, lines 1–30: Dilmun
+    is a pure, non-aging environment where "no old woman says 'I am an old woman,' no old man
+    says 'I am an old man'").
+    Note: leaving an oxidizing environment removes *inevitable oxidative senescence*, not all
+    possibility of death (`CanStillDie` remains possible — e.g. Enki still falls ill in Dilmun
+    after eating the eight forbidden plants). -/
+structure EnvironmentAgingWorld where
+  Agent                      : Type
+  Env                        : Type
+  OxidizingAgingEnv          : Env → Prop            -- ordinary Earth (oxidizing O₂/ROS senescence)
+  NonAgingPureEnv            : Env → Prop            -- Dilmun (ETCSL 1.1.1 lines 1–30)
+  LocatedIn                  : Agent → Env → Prop
+  SuffersOxidativeSenescence : Agent → Prop          -- environment guarantees cellular aging/senescence
+  CanStillDie                : Agent → Prop          -- mortality from non-oxidative causes remains possible
+
+structure EnvironmentAgingLaws (w : EnvironmentAgingWorld) : Prop where
+  oxidizing_env_ensures_senescence :
+    ∀ x e, w.LocatedIn x e → w.OxidizingAgingEnv e → w.SuffersOxidativeSenescence x
+  env_types_exclusive :
+    ∀ e, ¬ (w.NonAgingPureEnv e ∧ w.OxidizingAgingEnv e)
+
+/-- **Environmental relocation theorem:**
+    In any world obeying `EnvironmentAgingLaws`, an agent spared from oxidative senescence
+    (`¬ SuffersOxidativeSenescence x`) cannot remain located in an oxidizing environment
+    (`ordinaryEarth`) — even though `CanStillDie x` may still hold. -/
+theorem non_senescing_cannot_remain_in_oxidizing_env (w : EnvironmentAgingWorld)
+    (laws : EnvironmentAgingLaws w) (x : w.Agent) (e : w.Env)
+    (hNoSen : ¬ w.SuffersOxidativeSenescence x) (hOx : w.OxidizingAgingEnv e) :
+    ¬ w.LocatedIn x e :=
+  fun hLoc => hNoSen (laws.oxidizing_env_ensures_senescence x e hLoc hOx)
+
+inductive CosmicEnv | ordinaryEarth | dilmun
+  deriving DecidableEq, Repr
+
+def dilmunVsEarthWorld : EnvironmentAgingWorld where
+  Agent                      := ExemptionAgent
+  Env                        := CosmicEnv
+  OxidizingAgingEnv          := fun e => e = CosmicEnv.ordinaryEarth
+  NonAgingPureEnv            := fun e => e = CosmicEnv.dilmun
+  LocatedIn                  := fun a e =>
+    (a = ExemptionAgent.ziusudra ∧ e = CosmicEnv.dilmun) ∨
+    (a ≠ ExemptionAgent.ziusudra ∧ e = CosmicEnv.ordinaryEarth)
+  SuffersOxidativeSenescence := fun a => a ≠ ExemptionAgent.ziusudra
+  CanStillDie                := fun _ => True
+
+theorem dilmunVsEarthWorld_verified :
+    EnvironmentAgingLaws dilmunVsEarthWorld ∧
+    ¬ dilmunVsEarthWorld.SuffersOxidativeSenescence ExemptionAgent.ziusudra ∧
+    dilmunVsEarthWorld.CanStillDie ExemptionAgent.ziusudra ∧
+    ¬ dilmunVsEarthWorld.LocatedIn ExemptionAgent.ziusudra CosmicEnv.ordinaryEarth ∧
+    dilmunVsEarthWorld.SuffersOxidativeSenescence ExemptionAgent.gilgamesh := by
+  refine ⟨⟨?_, ?_⟩, fun h => h rfl, trivial, ?_, fun h => by cases h⟩
+  · intro x e hLoc hOx
+    subst hOx
+    rcases hLoc with ⟨_, hEq⟩ | ⟨hNe, _⟩
+    · cases hEq
+    · exact hNe
+  · intro e ⟨hDil, hEarth⟩
+    rw [hDil] at hEarth
+    cases hEarth
+  · intro hLoc
+    rcases hLoc with ⟨_, hEq⟩ | ⟨hNe, _⟩
+    · cases hEq
+    · exact hNe rfl
+
+/-- Demographic model linking oxidative senescence (end-of-life mortality) to population growth:
+    even when every individual suffers oxidative senescence (`OxidativeMortalityHolds`), the
+    population still grows (`PopulationGrows`) whenever surviving offspring per breeding pair
+    before senescence exceeds replacement (`2 < NetOffspringPerPair`). -/
+structure DemographicGrowthModel where
+  OxidativeMortalityHolds : Prop  -- every mortal ages & dies in Earth's oxidizing atmosphere
+  NetOffspringPerPair     : Nat   -- average surviving offspring per pair before senescence
+  PopulationGrows         : Prop  -- net population expands each generation (triggers rigmu)
+
+structure DemographicLaws (d : DemographicGrowthModel) : Prop where
+  above_replacement_grows : 2 < d.NetOffspringPerPair → d.PopulationGrows
+
+/-- **Why oxidation alone failed to cap human numbers (*Atrahasis* I → III vii):**
+    Even with oxidative mortality active, if `2 < NetOffspringPerPair` before senescence,
+    the population still grows. Therefore, stabilizing human numbers (`¬ PopulationGrows`)
+    logically requires capping net reproduction to `≤ 2` (barrenness, celibate priestesses,
+    and *Pāšittu* infant mortality in *Atrahasis* III vii). -/
+theorem senescence_alone_fails_to_cap_growth (d : DemographicGrowthModel)
+    (laws : DemographicLaws d) (hOx : d.OxidativeMortalityHolds)
+    (hAbove : 2 < d.NetOffspringPerPair) :
+    d.OxidativeMortalityHolds ∧ d.PopulationGrows :=
+  ⟨hOx, laws.above_replacement_grows hAbove⟩
+
+theorem stability_requires_fertility_cap_beyond_oxidation (d : DemographicGrowthModel)
+    (laws : DemographicLaws d) (hStable : ¬ d.PopulationGrows) :
+    d.NetOffspringPerPair ≤ 2 := by
+  by_cases h : d.NetOffspringPerPair ≤ 2
+  · exact h
+  · exact False.elim (hStable (laws.above_replacement_grows (Nat.lt_of_not_le h)))
+
 end HumanBaselines
 
 
@@ -3790,6 +4065,12 @@ def rejectedClaims : List RejectedEntry :=
   , reject1 "Executive immunity from abyss banishment"
       "Later strata restrict abyss-banishment to subordinate Watchers; Stratum 0 banishes Enlil himself to Kur."
       PreHumanEpoch.prehuman_enlil_precedent_and_sanitization.2.2.2
+  , reject "Demonization of Nephilim / divine–human hybrids as cursed mutants (1 Enoch / 4Q530)"
+      "1 Enoch 7–15 & 4Q530 (which names Gilgamesh as a giant) write divine–human hybrids off as cursed abominations, defeated by Stratum 1 Gilgamesh (and echoed in Gen 6:4 'men of renown')."
+      EarlyBronzeStrata.gilgamesh_defeats_enoch_demonized_nephilim
+  , reject "Watcher/Nephilim corruption as trigger for the Flood (1 Enoch 10)"
+      "1 Enoch 10 rewrites the Flood as a moral purge of Watcher hybrids, defeated by Stratum 1 Atrahasis's overpopulation/noise trigger."
+      EarlyBronzeStrata.atrahasis_overpop_defeats_enoch_watcher_flood
   , reject1 "Post-Fall-only human fertility (Jubilees 3)"
       "Jubilees 3 delays human procreation until post-Eden; Stratum 0 womb-gestation entails Day-1 fertility."
       SumerianStratum.nammu_wombs_defeat_post_fall_breeding

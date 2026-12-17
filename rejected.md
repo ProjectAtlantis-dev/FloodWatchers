@@ -152,18 +152,32 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 - **Exact conflict:** Direct negation: `Day1Fertile` vs. `¬ Day1Fertile`.
 - **Lean proof:** `SumerianStratum.nammu_wombs_defeat_post_fall_breeding`
 
+### 19. Demonization of Nephilim / Divine–Human Hybrids as Cursed Mutants (*1 Enoch* 7–15 & *Book of Giants* `4Q530`)
+- **Defeated by:** Stratum 1 — OB *Gilgamesh* (and echoed in Stratum 4 Genesis 6:4 *"mighty men of old, men of renown"*)
+- **Later claim (Stratum 5):** Writes divine–human hybrids off as cursed, cannibalistic abominations whose disembodied spirits become demons (`HybridExists ∧ CursedAbomination ∧ ¬ RenownedHeroicLineage`) — with Qumran `4Q530` literally naming Gilgamesh as one of the giants.
+- **Earlier claim (Stratum 1):** Divine–human hybrids (2/3-divine Gilgamesh) are renowned, heroic rulers, not cursed abominations (`HybridExists ∧ RenownedHeroicLineage ∧ ¬ CursedAbomination`).
+- **Exact conflict:** Direct contradiction on `¬ CursedAbomination` vs. `CursedAbomination` (and `RenownedHeroicLineage` vs. `¬ RenownedHeroicLineage`).
+- **Lean proof:** `EarlyBronzeStrata.gilgamesh_defeats_enoch_demonized_nephilim` (sanitization record: `EarlyBronzeStrata.nephilimDemonization_sanitization`)
+
+### 20. Watcher / Nephilim Corruption as Trigger for the Flood (*1 Enoch* 10)
+- **Defeated by:** Stratum 1 — *Atrahasis* Tablets I–II (`BM 78941 + 78943`, `BM 78942 + 78971`)
+- **Later claim (Stratum 5):** Rewrites the Flood as a moral purge triggered by rebel Watchers and their hybrid offspring (`WatcherHybridCorruptionTrigger ∧ ¬ OverpopulationTrigger`).
+- **Earlier claim (Stratum 1):** The Flood is triggered by uncapped human overpopulation/noise (*rigmu*) after Enki sabotages three targeted culls (`OverpopulationTrigger ∧ ¬ WatcherHybridCorruptionTrigger`).
+- **Exact conflict:** Direct contradiction on `¬ WatcherHybridCorruptionTrigger` vs. `WatcherHybridCorruptionTrigger` (and `OverpopulationTrigger` vs. `¬ OverpopulationTrigger`).
+- **Lean proof:** `EarlyBronzeStrata.atrahasis_overpop_defeats_enoch_watcher_flood`
+
 ---
 
 ## Stratum 6 — 1st c. BCE – 2nd c. CE
 
-### 19. Gadreel in Eden (*Parables of Enoch* 69:6)
+### 21. Gadreel in Eden (*Parables of Enoch* 69:6)
 - **Defeated by:** Stratum 5 — Qumran Aramaic *1 Enoch* 6:6 (`4Q201–202`, `4Q204–206`)
 - **Later claim (Stratum 6):** A fallen Watcher (Gadreel) is already present in Eden to lead Eve astray (`WatcherInEden`).
 - **Earlier claim (Stratum 5):** The Watchers descend on Mount Hermon only in the days of Jared, generations after Eden (`WatchersOnlyFromJared`, which entails `¬ WatcherInEden`).
 - **Exact conflict:** `WatchersOnlyFromJared` rules out any Watcher presence during Eden, contradicting `WatcherInEden`.
 - **Lean proof:** `TextualPrecedence.dssEnoch_defeats_gadreel_in_eden`
 
-### 20. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
+### 22. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
 - **Defeated by:** Stratum 4 — Genesis 6–7 (and Stratum 5 Qumran *1 Enoch* / *1QapGen*)
 - **Later claim (Stratum 6):** The Flood survivor (Deucalion) is the son of the rebel benefactor (Prometheus) (`RebelLineageOnArk`).
 - **Earlier claim (Stratum 4):** The Flood purges rebel/corrupted lineage; the Ark survivor is strictly uncorrupted (`¬ RebelLineageOnArk`).
@@ -174,7 +188,7 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 
 ## Stratum 7 — Late Antiquity (4th–5th c. CE)
 
-### 21. Original Sin — *Peccatum Originale* (Augustine ~396–430 CE, Council of Carthage 418 CE)
+### 23. Original Sin — *Peccatum Originale* (Augustine ~396–430 CE, Council of Carthage 418 CE)
 - **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 50–141) & Stratum 1 — OB *Gilgamesh* Sippar Tablet (`VAT 4105 + BM 96974`, col. iii 1–14); consistent with Stratum `-1` *Pyramid Texts* (`PT 571`)
 - **Later claim (Stratum 7):** Mortality, congenital frailty, and inherited guilt enter humanity biologically through a single ancestral Fall (`InheritedGuiltFromOneFall ∧ ¬ MortalityBuiltInAtCreation ∧ ¬ FrailtyBuiltInAtCreation`), built on the Old Latin rendering of Paul’s Greek *eph' hō* ("because") in Romans 5:12 as *in quo* ("in whom [Adam] all sinned").
 - **Earlier claim (Stratum 0 / Stratum 1):** Both mortality and congenital physical frailty were built into humanity at creation, with no biologically inherited guilt (`MortalityBuiltInAtCreation ∧ FrailtyBuiltInAtCreation ∧ ¬ InheritedGuiltFromOneFall`).
