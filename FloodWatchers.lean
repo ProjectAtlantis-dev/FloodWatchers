@@ -1,0 +1,2823 @@
+/-!
+# Genesis, Eden, Flood, Numbers, Daniel, Jubilees and 1 Enoch in Lean 4
+
+These are formalizations of claims about the passages, not of the passages themselves.
+Each interpretation is stated as a set of premises, and Lean checks what follows from them.
+
+1. `Chronology`: Genesis 5 & 11 ages (MT vs. LXX), the Flood, and Genesis 6:3 (120 years).
+2. `Nephilim`: the Numbers 13:33 puzzle as a contradiction, plus models of the readings
+   that resolve it.
+3. `Creation`: "Let us make man" (Gen 1:26) versus "God created" (Gen 1:27).
+4. `RealmAndBoundary`: heaven/earth boundaries, Eden's cherubim (Gen 3:24), faithful Watchers
+   (Daniel 4), and fallen Watchers (1 Enoch 6–15, Jude 6, 2 Peter 2:4).
+5. `OriginOfSin`: reconciling Eden (Gen 3) against Azazel / the Watchers (1 Enoch 10:8, 69:6).
+6. `FloodAndSpirits`: reconciling total flesh destruction (Gen 7:23) and bound Watchers
+   (1 Enoch 10) with post-flood evil (Gen 8:21, 1 Enoch 15, Jubilees 10).
+7. `ForbiddenKnowledge`: the Hermon oath, Watcher-taught arts (1 Enoch 7–8), and the
+   denied intercession of Enoch (1 Enoch 14–16).
+8. `TextualPrecedence`: chronological weighting ("earlier text always outweighs later text")
+   resolving conflicts across Torah, Psalms/Job, 1 Enoch, Jubilees, and the Dead Sea Scrolls.
+9. `HumanCreation`: Genesis 1 vs. Genesis 2 ordering, dust-and-breath vs. Watcher spirit
+   (1 Enoch 15:4–7), Tree of Life mortality (Gen 3:22), and Qumran (`4QJub`, `4Q417`).
+10. `GreekMythos`: structural comparison of Prometheus vs. Azazel (forbidden *techne* &
+    binding/Tartarus), Pandora vs. Eden/Eve, and Deucalion's Flood vs. Noah's Ark.
+11. `MesopotamianParallels`: *Apkallu* sages vs. Watchers, Enmeduranki vs. Enoch (7th),
+    *Atrahasis* human creation & Flood vs. Genesis, and *Gilgamesh* XI's serpent & plant of youth.
+12. `RedactionAndCensorship`: *lectio difficilior* ("later texts default-assumed to clean up
+    or censor uncomfortable earlier logic"), unifying Deut 32:8, Ark lineage, Flood warner,
+    and Prometheus/Azazel.
+13. `ClayAndCommitteeBlood`: Stratum 1 *Atrahasis* I / *Enuma Elish* VI creation recipe
+    (clay + slain rebel committee member `We-ilu` / `Kingu`), deriving mortality, enduring
+    spirit (*eṭemmu*), rebellious intelligence (*ṭēmu*), and Watcher–human compatibility.
+14. `SumerianStratum`: Stratum 0 Sumerian texts (*Enki and Ninmah*, *Enki and Ninhursag*,
+    *Eridu Genesis*, *Song of the Hoe*), comparing the earliest divine-labor & Dilmun/Ninti
+    traditions against *Atrahasis* and Genesis.
+15. `EarlyBronzeStrata`: Stratum 1 first-principles rules from Ugarit (4-tier → 2-tier
+    pantheon collapse), *Gilgamesh* (2/3-divine hybrid ratio), Finkel's Ark Tablet, and
+    Maker ≠ Flood-Sender agency.
+16. `HumanBaselines`: formalizes the "earliest uncontradicted text = baseline" rule and
+    encodes the four Stratum 0–1 human baselines (*Gilgamesh* Enkidu, *Adapa*, *Kur*,
+    and *Sumerian King List* lifespan decay).
+17. `PreHumanEpoch`: strictly Stratum 0 epoch that entirely precedes humanity (`∀ x, ¬ Human x`),
+    containing Apsu, Dilmun, the Assembly of 50, senior/junior gods, womb-goddesses, and
+    the canal-digging crisis that triggers human creation.
+
+The file uses only Lean core (no Mathlib). Check it with `lean FloodWatchers.lean`.
+-/
+
+/-! ## 1. Chronology of Genesis 5 -/
+
+namespace Chronology
+
+structure Patriarch where
+  name      : String
+  ageAtNext : Nat   -- age when the next man in the line was born
+  lifespan  : Nat
+  deriving Repr, Inhabited
+
+/-- Genesis 5:3–32. For Noah, `ageAtNext` is 500 (Gen 5:32). -/
+def line : List Patriarch := [
+  ⟨"Adam",       130, 930⟩,
+  ⟨"Seth",       105, 912⟩,
+  ⟨"Enosh",       90, 905⟩,
+  ⟨"Kenan",       70, 910⟩,
+  ⟨"Mahalalel",   65, 895⟩,
+  ⟨"Jared",      162, 962⟩,
+  ⟨"Enoch",       65, 365⟩,
+  ⟨"Methuselah", 187, 969⟩,
+  ⟨"Lamech",     182, 777⟩,
+  ⟨"Noah",       500, 950⟩ ]
+
+/-- Year of birth of the `n`-th patriarch, counted from creation (Anno Mundi). -/
+def birthYear (n : Nat) : Nat :=
+  (line.take n).foldl (fun acc p => acc + p.ageAtNext) 0
+
+def deathYear (n : Nat) : Nat := birthYear n + (line[n]!).lifespan
+
+/-- Gen 7:6: Noah was 600 when the flood came. -/
+def floodYear : Nat := birthYear 9 + 600
+
+/-- Traditional dating of the flood: AM 1656. -/
+theorem flood_in_1656 : floodYear = 1656 := rfl
+
+/-- Methuselah dies in the year of the flood. -/
+theorem methuselah_dies_in_flood_year : deathYear 7 = floodYear := rfl
+
+/-- Lamech, Noah's father, dies five years before the flood. -/
+theorem lamech_dies_five_years_before : floodYear - deathYear 8 = 5 := rfl
+
+/-- Jude 14: "Enoch, the seventh from Adam" (counting Adam as first). -/
+theorem enoch_seventh_from_adam : (line[6]!).name = "Enoch" := rfl
+
+/-- 1 Enoch 6:6: the Watchers *descend* "in the days of Jared".
+    Humans already existed when they descended, since Jared is born in AM 460
+    (even though Watchers precede humans in *creation*; see `Creation.watchers_precede_humans`). -/
+theorem humans_exist_before_watchers : 0 < birthYear 5 := by decide
+
+/-- Adam is still alive when Jared is born. -/
+theorem adam_alive_at_jareds_birth : birthYear 5 < deathYear 0 := by decide
+
+/-- Enoch is taken (AM 987) 57 years after Adam's death (AM 930) and 669 years before the flood. -/
+theorem enoch_taken_between_adam_and_flood :
+    deathYear 0 < deathYear 6 ∧ deathYear 6 < floodYear := by decide
+
+/-- Jared's life overlaps both Adam and Enoch. -/
+theorem jared_overlaps_adam_and_enoch :
+    birthYear 5 < deathYear 0 ∧ birthYear 6 < deathYear 5 := by decide
+
+/-- Genesis 11:10–26 post-flood patriarch lifespans (Masoretic text). -/
+def postFloodLine : List Patriarch := [
+  ⟨"Shem",       100, 600⟩,
+  ⟨"Arpachshad",  35, 438⟩,
+  ⟨"Shelah",      30, 433⟩,
+  ⟨"Eber",        34, 464⟩,
+  ⟨"Peleg",       30, 239⟩,
+  ⟨"Reu",         32, 239⟩,
+  ⟨"Serug",       30, 230⟩,
+  ⟨"Nahor",       29, 148⟩,
+  ⟨"Terah",       70, 205⟩ ]
+
+/-- Gen 6:3 ("his days shall be 120 years") cannot be a strict post-flood lifespan cap
+    without contradicting Genesis 11 (e.g. Shem lives 600 years). -/
+theorem gen6_3_not_lifespan_cap :
+    ∃ p, p ∈ postFloodLine ∧ p.lifespan > 120 :=
+  ⟨⟨"Shem", 100, 600⟩, List.Mem.head _, by decide⟩
+
+/-- Septuagint (LXX, Codex Alexandrinus) Genesis 5 ages, where Methuselah begets Lamech at 167. -/
+def lineLXX : List Patriarch := [
+  ⟨"Adam",       230, 930⟩,
+  ⟨"Seth",       205, 912⟩,
+  ⟨"Enosh",      190, 905⟩,
+  ⟨"Kenan",      170, 910⟩,
+  ⟨"Mahalalel",  165, 895⟩,
+  ⟨"Jared",      162, 962⟩,
+  ⟨"Enoch",      165, 365⟩,
+  ⟨"Methuselah", 167, 969⟩,
+  ⟨"Lamech",     188, 753⟩,
+  ⟨"Noah",       500, 950⟩ ]
+
+def birthYearLXX (n : Nat) : Nat :=
+  (lineLXX.take n).foldl (fun acc p => acc + p.ageAtNext) 0
+
+def deathYearLXX (n : Nat) : Nat := birthYearLXX n + (lineLXX[n]!).lifespan
+
+def floodYearLXX : Nat := birthYearLXX 9 + 600
+
+/-- Famous LXX textual puzzle: Methuselah dies 14 years *after* the LXX flood (AM 2256 vs 2242). -/
+theorem lxx_methuselah_survives_flood_by_14 : deathYearLXX 7 - floodYearLXX = 14 := rfl
+
+end Chronology
+
+
+/-! ## 2. The Nephilim puzzle (Genesis 6–7 and Numbers 13:33) -/
+
+namespace Nephilim
+
+/-- What a reading of the texts must say about who is who. -/
+structure Reading where
+  Entity      : Type
+  Nephil      : Entity → Prop
+  OnArk       : Entity → Prop
+  BeforeFlood : Entity → Prop   -- alive when the flood came
+  AfterFlood  : Entity → Prop   -- alive after the flood
+
+/-- Gen 7:23: of those alive when the flood came, only those on the ark remained. -/
+def Gen7_23 (r : Reading) : Prop :=
+  ∀ x, r.BeforeFlood x → r.AfterFlood x → r.OnArk x
+
+/-- Gen 7:13: only Noah's family boarded, and none of them was a Nephil. -/
+def NoNephilOnArk (r : Reading) : Prop :=
+  ∀ x, r.Nephil x → ¬ r.OnArk x
+
+/-- The Enochic view: the Nephilim were only the pre-flood offspring of the Watchers. -/
+def OnlyPreFlood (r : Reading) : Prop :=
+  ∀ x, r.Nephil x → r.BeforeFlood x
+
+/-- Num 13:33 taken as a true report: Nephilim live in Canaan after the flood. -/
+def Num13_33 (r : Reading) : Prop :=
+  ∃ x, r.Nephil x ∧ r.AfterFlood x
+
+/-- **The puzzle.** These four premises cannot all be true together. -/
+theorem puzzle (r : Reading)
+    (h1 : Gen7_23 r) (h2 : NoNephilOnArk r) (h3 : OnlyPreFlood r) :
+    ¬ Num13_33 r := by
+  intro h
+  unfold Num13_33 at h
+  cases h with
+  | intro x hx => exact h2 x hx.1 (h1 x (h3 x hx.1) hx.2)
+
+/-- A small cast of characters, so each reading can be given a concrete model. -/
+inductive Cast
+  | noah     -- on the ark
+  | giant    -- a pre-flood Nephil
+  | ahiman   -- a son of Anak at Hebron (Num 13:22)
+  deriving DecidableEq
+
+/-- **Reading A: the spies exaggerated** (Num 13:32 calls it a "bad report").
+    Genesis and Enoch hold, so Num 13:33 is false as a statement of fact. -/
+def spiesExaggerated : Reading where
+  Entity      := Cast
+  Nephil      := fun (x : Cast) => x = Cast.giant
+  OnArk       := fun (x : Cast) => x = Cast.noah
+  BeforeFlood := fun (x : Cast) => x = Cast.noah ∨ x = Cast.giant
+  AfterFlood  := fun (x : Cast) => x = Cast.noah ∨ x = Cast.ahiman
+
+theorem spiesExaggerated_consistent :
+    Gen7_23 spiesExaggerated ∧ NoNephilOnArk spiesExaggerated ∧
+    OnlyPreFlood spiesExaggerated := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro (x : Cast) (hb : x = Cast.noah ∨ x = Cast.giant)
+      (ha : x = Cast.noah ∨ x = Cast.ahiman)
+    show x = Cast.noah
+    cases hb with
+    | inl h => exact h
+    | inr h =>
+      subst h
+      exact ha.elim id (fun h' => nomatch h')
+  · intro (x : Cast) (hn : x = Cast.giant) (ho : x = Cast.noah)
+    exact nomatch hn.symm.trans ho
+  · intro (x : Cast) (hn : x = Cast.giant)
+    exact Or.inr hn
+
+/-- In this reading the report in Num 13:33 cannot be literally true. -/
+theorem spies_report_false : ¬ Num13_33 spiesExaggerated :=
+  puzzle spiesExaggerated
+    spiesExaggerated_consistent.1
+    spiesExaggerated_consistent.2.1
+    spiesExaggerated_consistent.2.2
+
+/-- **Reading B: "and also afterward"** (Gen 6:4), or the Sethite/rulers readings,
+    where "Nephilim" names a kind of mighty man who can appear at any time.
+    `OnlyPreFlood` is dropped, and Num 13:33 can be true. -/
+def alsoAfterward : Reading where
+  Entity      := Cast
+  Nephil      := fun (x : Cast) => x = Cast.giant ∨ x = Cast.ahiman
+  OnArk       := fun (x : Cast) => x = Cast.noah
+  BeforeFlood := fun (x : Cast) => x = Cast.noah ∨ x = Cast.giant
+  AfterFlood  := fun (x : Cast) => x = Cast.noah ∨ x = Cast.ahiman
+
+theorem alsoAfterward_consistent :
+    Gen7_23 alsoAfterward ∧ NoNephilOnArk alsoAfterward ∧ Num13_33 alsoAfterward := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro (x : Cast) (hb : x = Cast.noah ∨ x = Cast.giant)
+      (ha : x = Cast.noah ∨ x = Cast.ahiman)
+    show x = Cast.noah
+    cases hb with
+    | inl h => exact h
+    | inr h =>
+      subst h
+      exact ha.elim id (fun h' => nomatch h')
+  · intro (x : Cast) (hn : x = Cast.giant ∨ x = Cast.ahiman) (ho : x = Cast.noah)
+    subst ho
+    exact hn.elim (fun h => nomatch h) (fun h => nomatch h)
+  · show ∃ x : Cast, (x = Cast.giant ∨ x = Cast.ahiman) ∧ (x = Cast.noah ∨ x = Cast.ahiman)
+    exact ⟨Cast.ahiman, Or.inr rfl, Or.inr rfl⟩
+
+/-- Reading B does break the Enochic premise. -/
+theorem alsoAfterward_not_enochic : ¬ OnlyPreFlood alsoAfterward := by
+  intro h
+  have h' : Cast.ahiman = Cast.noah ∨ Cast.ahiman = Cast.giant := h Cast.ahiman (Or.inr rfl)
+  exact h'.elim (fun e => nomatch e) (fun e => nomatch e)
+
+end Nephilim
+
+
+/-! ## 3. "Let us make man" (Gen 1:26) and "God created" (Gen 1:27) -/
+
+namespace Creation
+
+structure Scene where
+  Entity    : Type
+  Divine    : Entity → Prop   -- who counts as God in this reading
+  Angel     : Entity → Prop   -- heavenly beings, the Watchers among them
+  Addressed : Entity → Prop   -- included in the "us" of 1:26
+  Creates   : Entity → Prop   -- who performs the act of 1:27
+
+/-- Gen 1:27: whoever creates is God. Readings differ only on who "God" covers. -/
+def Gen1_27 (s : Scene) : Prop := ∀ x, s.Creates x ↔ s.Divine x
+
+/-- 1 Enoch 15: the Watchers are created beings, not God. -/
+def AngelsNotDivine (s : Scene) : Prop := ∀ x, s.Angel x → ¬ s.Divine x
+
+/-- In every reading that keeps these two premises, no Watcher is a creator. -/
+theorem watchers_not_creators (s : Scene) (h1 : Gen1_27 s) (h2 : AngelsNotDivine s) :
+    ∀ x, s.Angel x → ¬ s.Creates x :=
+  fun x ha hc => h2 x ha ((h1 x).mp hc)
+
+/-- **Divine-council reading**: God speaks to the heavenly court. -/
+inductive Court | god | michael | gabriel | watcher
+
+def divineCouncil : Scene where
+  Entity    := Court
+  Divine    := fun (x : Court) => x = Court.god
+  Angel     := fun (x : Court) => x ≠ Court.god
+  Addressed := fun _ => True
+  Creates   := fun (x : Court) => x = Court.god
+
+/-- The Watcher is among the "us" being addressed, but does not create. -/
+theorem council_watcher_addressed_not_creator :
+    divineCouncil.Addressed Court.watcher ∧ ¬ divineCouncil.Creates Court.watcher :=
+  ⟨trivial, fun (h : Court.watcher = Court.god) => nomatch h⟩
+
+/-- **Trinitarian reading**: the "us" is Father, Son and Spirit, and all three create. -/
+inductive Person | father | son | spirit
+
+def trinity : Scene where
+  Entity    := Person
+  Divine    := fun _ => True
+  Angel     := fun _ => False
+  Addressed := fun _ => True
+  Creates   := fun _ => True
+
+theorem trinity_gen1_27 : Gen1_27 trinity := fun _ => Iff.rfl
+
+theorem council_gen1_27 : Gen1_27 divineCouncil := fun _ => Iff.rfl
+
+/-- Ordering of creation across Genesis 1, Job 38:4–7, and Jubilees 2:2.
+    `none` denotes uncreated / eternal (God); `some d` denotes created on Day `d`. -/
+structure CreationOrder where
+  Entity    : Type
+  Divine    : Entity → Prop
+  Watcher   : Entity → Prop
+  Human     : Entity → Prop
+  CreatedOn : Entity → Option Nat
+
+/-- God is uncreated. -/
+def DivineUncreated (o : CreationOrder) : Prop :=
+  ∀ x, o.Divine x → o.CreatedOn x = none
+
+/-- Job 38:7 & Jubilees 2:2: Watchers / heavenly beings are created on Day 1
+    (before the foundation of the earth). -/
+def WatchersDay1 (o : CreationOrder) : Prop :=
+  ∀ x, o.Watcher x → o.CreatedOn x = some 1
+
+/-- Genesis 1:26–31 & Jubilees 2:14: Humans are created on Day 6. -/
+def HumansDay6 (o : CreationOrder) : Prop :=
+  ∀ x, o.Human x → o.CreatedOn x = some 6
+
+/-- A created being `a` precedes a created being `b` in creation order. -/
+def Precedes (o : CreationOrder) (a b : o.Entity) : Prop :=
+  ∃ da db, o.CreatedOn a = some da ∧ o.CreatedOn b = some db ∧ da < db
+
+/-- **Watchers precede humans** in creation order (Day 1 < Day 6). -/
+theorem watchers_precede_humans (o : CreationOrder)
+    (hw : WatchersDay1 o) (hh : HumansDay6 o) :
+    ∀ w h, o.Watcher w → o.Human h → Precedes o w h := by
+  intro w h hwatcher hhuman
+  exact ⟨1, 6, hw w hwatcher, hh h hhuman, by decide⟩
+
+/-- Because Watchers are created (`some 1`) and God is uncreated (`none`),
+    Watchers are strictly not divine—consistent with 1 Enoch 15. -/
+theorem created_watchers_not_divine (o : CreationOrder)
+    (hd : DivineUncreated o) (hw : WatchersDay1 o) :
+    ∀ x, o.Watcher x → ¬ o.Divine x := by
+  intro x hwatcher hdiv
+  have h1 : o.CreatedOn x = some 1 := hw x hwatcher
+  have h2 : o.CreatedOn x = none := hd x hdiv
+  exact nomatch h1.symm.trans h2
+
+/-- Reconciling Job 38:7 / Jubilees 2:2 (Watchers created before humans) with
+    1 Enoch 6:6 (Watchers descend in the days of Jared, AM 460):
+    creation order (Day 1 < Day 6) and earthly descent (AM 0 < AM 460) both hold. -/
+theorem watchers_created_before_humans_descend_after (o : CreationOrder)
+    (hw : WatchersDay1 o) (hh : HumansDay6 o) :
+    (∀ w h, o.Watcher w → o.Human h → Precedes o w h) ∧
+    0 < Chronology.birthYear 5 :=
+  ⟨watchers_precede_humans o hw hh, Chronology.humans_exist_before_watchers⟩
+
+inductive CreationCast | god | watcher | adam
+  deriving DecidableEq
+
+def genesisJubileesOrder : CreationOrder where
+  Entity    := CreationCast
+  Divine    := fun x => x = CreationCast.god
+  Watcher   := fun x => x = CreationCast.watcher
+  Human     := fun x => x = CreationCast.adam
+  CreatedOn := fun x => match x with
+    | CreationCast.god     => none
+    | CreationCast.watcher => some 1
+    | CreationCast.adam    => some 6
+
+theorem genesisJubileesOrder_valid :
+    DivineUncreated genesisJubileesOrder ∧
+    WatchersDay1 genesisJubileesOrder ∧
+    HumansDay6 genesisJubileesOrder ∧
+    Precedes genesisJubileesOrder CreationCast.watcher CreationCast.adam := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro (x : CreationCast) (h : x = CreationCast.god)
+    subst h; rfl
+  · intro (x : CreationCast) (h : x = CreationCast.watcher)
+    subst h; rfl
+  · intro (x : CreationCast) (h : x = CreationCast.adam)
+    subst h; rfl
+  · exact ⟨1, 6, rfl, rfl, by decide⟩
+
+end Creation
+
+
+/-! ## 4. Realm boundaries: Eden's Cherubim, Daniel's Watchers, and the Fallen Watchers -/
+
+namespace RealmAndBoundary
+
+inductive Realm
+  | heaven
+  | earth
+  deriving DecidableEq, Repr
+
+/-- Cosmic geography and legal status of beings across Genesis 3, Daniel 4, 1 Enoch, and Jude 6. -/
+structure World where
+  Entity         : Type
+  Watcher        : Entity → Prop   -- heavenly sentinel ('ir / egregoros)
+  Human          : Entity → Prop
+  ProperRealm    : Entity → Realm
+  SentByGod      : Entity → Prop   -- commissioned for an earthly task (Dan 4, Jub 4:15, Gen 3:24)
+  MatedWithFlesh : Entity → Prop   -- crossed the heaven/earth boundary (Gen 6:2, 1 Enoch 6–7)
+  LeftEstate     : Entity → Prop   -- Jude 6: abandoned proper domain
+  Bound          : Entity → Prop   -- 1 Enoch 10, Jude 6, 2 Pet 2:4: confined until judgment
+
+/-- 1 Enoch 15:3–7: Watchers belong to heaven; humans belong to earth. -/
+def ProperDomains (w : World) : Prop :=
+  (∀ x, w.Watcher x → w.ProperRealm x = Realm.heaven) ∧
+  (∀ x, w.Human x → w.ProperRealm x = Realm.earth)
+
+/-- Jude 6 & 1 Enoch 15: a Watcher who takes human wives has abandoned his proper estate. -/
+def MatingLeavesEstate (w : World) : Prop :=
+  ∀ x, w.Watcher x → w.MatedWithFlesh x → w.LeftEstate x
+
+/-- 1 Enoch 10:4–12, Jude 6, 2 Pet 2:4: Watchers who leave their estate are bound until judgment. -/
+def TransgressorsBound (w : World) : Prop :=
+  ∀ x, w.Watcher x → w.LeftEstate x → w.Bound x
+
+/-- Faithful Watchers (those who keep their estate) are not bound. -/
+def FaithfulUnbound (w : World) : Prop :=
+  ∀ x, w.Watcher x → ¬ w.LeftEstate x → ¬ w.Bound x
+
+/-- Daniel 4 & Jubilees 4:15: being sent to earth by God does not by itself violate one's estate,
+    provided the Watcher does not cross into fleshly union. -/
+def CommissionPreservesEstate (w : World) : Prop :=
+  ∀ x, w.SentByGod x → ¬ w.MatedWithFlesh x → ¬ w.LeftEstate x
+
+/-- Any Watcher who mates with human flesh is bound. -/
+theorem mating_watchers_bound (w : World)
+    (hm : MatingLeavesEstate w) (hb : TransgressorsBound w) :
+    ∀ x, w.Watcher x → w.MatedWithFlesh x → w.Bound x :=
+  fun x hw hmate => hb x hw (hm x hw hmate)
+
+/-- A Watcher sent by God (as in Daniel 4 or Gen 3:24's Eden guardians) who does not transgress
+    remains unbound—reconciling Daniel 4's holy Watchers with 1 Enoch's fallen Watchers. -/
+theorem faithful_sent_watcher_unbound (w : World)
+    (hc : CommissionPreservesEstate w) (hf : FaithfulUnbound w) :
+    ∀ x, w.Watcher x → w.SentByGod x → ¬ w.MatedWithFlesh x → ¬ w.Bound x :=
+  fun x hw hsent hnomate => hf x hw (hc x hsent hnomate)
+
+/-- Concrete cast reconciling Gen 3:24, Daniel 4, and 1 Enoch 6–15. -/
+inductive Being
+  | edenCherub     -- Gen 3:24: guards the boundary to the Tree of Life
+  | danielWatcher  -- Dan 4:13,17: "a watcher, a holy one" who decrees judgment
+  | semjaza        -- 1 Enoch 6:3: leader of the Hermon oath
+  | azazel         -- 1 Enoch 8:1, 10:4: bound by Raphael in Dudael
+  | adam           -- Gen 2–3: earthly human
+  deriving DecidableEq
+
+def reconciledWorld : World where
+  Entity         := Being
+  Watcher        := fun x => x = Being.edenCherub ∨ x = Being.danielWatcher ∨
+                             x = Being.semjaza ∨ x = Being.azazel
+  Human          := fun x => x = Being.adam
+  ProperRealm    := fun x => match x with
+                    | Being.adam => Realm.earth
+                    | _          => Realm.heaven
+  SentByGod      := fun x => x = Being.edenCherub ∨ x = Being.danielWatcher
+  MatedWithFlesh := fun x => x = Being.semjaza ∨ x = Being.azazel
+  LeftEstate     := fun x => x = Being.semjaza ∨ x = Being.azazel
+  Bound          := fun x => x = Being.semjaza ∨ x = Being.azazel
+
+theorem reconciledWorld_satisfies_all :
+    ProperDomains reconciledWorld ∧
+    MatingLeavesEstate reconciledWorld ∧
+    TransgressorsBound reconciledWorld ∧
+    FaithfulUnbound reconciledWorld ∧
+    CommissionPreservesEstate reconciledWorld := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · intro (x : Being) hw
+    cases x with
+    | edenCherub    => rfl
+    | danielWatcher => rfl
+    | semjaza       => rfl
+    | azazel        => rfl
+    | adam          =>
+      cases hw with
+      | inl h => exact nomatch h
+      | inr hw =>
+        cases hw with
+        | inl h => exact nomatch h
+        | inr hw =>
+          cases hw with
+          | inl h => exact nomatch h
+          | inr h => exact nomatch h
+  · intro (x : Being) hh
+    cases x with
+    | adam          => rfl
+    | edenCherub    => exact nomatch hh
+    | danielWatcher => exact nomatch hh
+    | semjaza       => exact nomatch hh
+    | azazel        => exact nomatch hh
+  · intro x _ hm
+    exact hm
+  · intro x _ hl
+    exact hl
+  · intro x _ hnl hb
+    exact hnl hb
+  · intro (x : Being) hs _ hl
+    cases x with
+    | edenCherub    => cases hl with | inl h => exact nomatch h | inr h => exact nomatch h
+    | danielWatcher => cases hl with | inl h => exact nomatch h | inr h => exact nomatch h
+    | semjaza       => cases hs with | inl h => exact nomatch h | inr h => exact nomatch h
+    | azazel        => cases hs with | inl h => exact nomatch h | inr h => exact nomatch h
+    | adam          => cases hs with | inl h => exact nomatch h | inr h => exact nomatch h
+
+end RealmAndBoundary
+
+
+/-! ## 5. Origin of Sin: Reconciling Eden (Gen 3) with the Watchers (1 Enoch 10:8, 69:6) -/
+
+namespace OriginOfSin
+
+inductive Era
+  | eden        -- AM 0: Adam & Eve in the garden (Gen 3)
+  | jaredDays   -- AM 460+: descent of the Watchers (1 Enoch 6:6)
+  | flood       -- AM 1656: judgment of the pre-flood world (Gen 7)
+  deriving DecidableEq, Repr
+
+/-- Chronological ordering of eras. -/
+def earlier : Era → Era → Prop
+  | Era.eden,      Era.jaredDays => True
+  | Era.eden,      Era.flood     => True
+  | Era.jaredDays, Era.flood     => True
+  | _,             _             => False
+
+structure FallModel where
+  SinAt               : Era → Prop   -- moral transgression exists in this era
+  CosmicCorruptionAt  : Era → Prop   -- forbidden arts / violence / hybrid corruption
+  WatcherActiveAt     : Era → Prop   -- rebellious Watchers operating in this era
+
+/-- Gen 3: sin enters humanity in Eden. -/
+def Gen3_SinInEden (m : FallModel) : Prop := m.SinAt Era.eden
+
+/-- 1 Enoch 6:6: Watchers descend in the days of Jared (not earlier). -/
+def WatchersOnlyFromJared (m : FallModel) : Prop :=
+  ¬ m.WatcherActiveAt Era.eden ∧ m.WatcherActiveAt Era.jaredDays
+
+/-- Strict literal reading of 1 Enoch 10:8 ("to Azazel ascribe all sin"):
+    sin exists in an era only if rebellious Watchers are active then. -/
+def StrictAzazelAllSin (m : FallModel) : Prop :=
+  ∀ e, m.SinAt e → m.WatcherActiveAt e
+
+/-- **The Eden vs. Azazel puzzle.**
+    Gen 3 (sin in Eden), 1 Enoch 6:6 (Watchers only from Jared's days), and a strict literal
+    reading of 1 Enoch 10:8 (all sin requires active Watchers) cannot all hold together. -/
+theorem eden_vs_strict_azazel (m : FallModel)
+    (hEden : Gen3_SinInEden m)
+    (hJared : WatchersOnlyFromJared m) :
+    ¬ StrictAzazelAllSin m := by
+  intro hStrict
+  exact hJared.1 (hStrict Era.eden hEden)
+
+/-- Softened reading of 1 Enoch 10:8: Azazel/Watchers account for the *cosmic/technological
+    corruption* that triggers the Flood, while Eden accounts for the first human sin. -/
+def WatchersCauseCosmicCorruption (m : FallModel) : Prop :=
+  ∀ e, m.CosmicCorruptionAt e → m.WatcherActiveAt e
+
+/-- **Reconciliation A (Compound / Two-Stage Fall):**
+    Eden introduces human sin in AM 0; Watchers descend in Jared's days and introduce cosmic
+    corruption. Keeps Gen 3 and 1 Enoch 6:6 by narrowing 1 Enoch 10:8 to cosmic corruption. -/
+def compoundFall : FallModel where
+  SinAt              := fun _ => True
+  CosmicCorruptionAt := fun e => e = Era.jaredDays ∨ e = Era.flood
+  WatcherActiveAt    := fun e => e = Era.jaredDays ∨ e = Era.flood
+
+theorem compoundFall_consistent :
+    Gen3_SinInEden compoundFall ∧
+    WatchersOnlyFromJared compoundFall ∧
+    WatchersCauseCosmicCorruption compoundFall ∧
+    ¬ StrictAzazelAllSin compoundFall := by
+  refine ⟨trivial, ⟨?_, Or.inl rfl⟩, ?_, ?_⟩
+  · intro h
+    cases h with
+    | inl e => exact nomatch e
+    | inr e => exact nomatch e
+  · intro e hc
+    exact hc
+  · exact eden_vs_strict_azazel compoundFall trivial
+      ⟨fun h => h.elim (fun e => nomatch e) (fun e => nomatch e), Or.inl rfl⟩
+
+/-- **Reconciliation B (1 Enoch 69:6 — Gadreel in Eden):**
+    A rebellious Watcher was already active in Eden to lead Eve astray. Keeps Gen 3 and
+    `StrictAzazelAllSin`, at the cost of dropping `WatchersOnlyFromJared`. -/
+def gadreelInEden : FallModel where
+  SinAt              := fun _ => True
+  CosmicCorruptionAt := fun e => e = Era.jaredDays ∨ e = Era.flood
+  WatcherActiveAt    := fun _ => True
+
+theorem gadreelInEden_consistent :
+    Gen3_SinInEden gadreelInEden ∧
+    StrictAzazelAllSin gadreelInEden ∧
+    ¬ WatchersOnlyFromJared gadreelInEden := by
+  refine ⟨trivial, fun _ _ => trivial, ?_⟩
+  intro h
+  exact h.1 trivial
+
+end OriginOfSin
+
+
+/-! ## 6. The Flood & Post-Flood Evil (Gen 6–8, 1 Enoch 10 & 15, Jubilees 10) -/
+
+namespace FloodAndSpirits
+
+/-- Entities and mechanisms that could carry evil across the Flood boundary. -/
+structure FloodModel where
+  Entity          : Type
+  Flesh           : Entity → Prop
+  Spirit          : Entity → Prop   -- disembodied spirit (e.g. from dead giants, 1 Enoch 15:8)
+  FallenWatcher   : Entity → Prop
+  OnArk           : Entity → Prop
+  SurvivesFlood   : Entity → Prop
+  BoundAtFlood    : Entity → Prop
+  EvilInclination : Entity → Prop   -- Gen 8:21: human heart inclined to evil
+  ActiveEvilAfter : Entity → Prop   -- actively causes/manifests evil after the Flood
+
+/-- Gen 7:23: all flesh not on the Ark perishes in the Flood. -/
+def Gen7_23_FleshWiped (m : FloodModel) : Prop :=
+  ∀ x, m.Flesh x → ¬ m.OnArk x → ¬ m.SurvivesFlood x
+
+/-- 1 Enoch 10: all fallen Watchers are bound at/before the Flood and cannot act freely after. -/
+def Enoch10_WatchersBound (m : FloodModel) : Prop :=
+  ∀ x, m.FallenWatcher x → m.BoundAtFlood x ∧ ¬ m.ActiveEvilAfter x
+
+/-- Post-flood evil still exists (Gen 8:21, Gen 9, Jubilees 10). -/
+def PostFloodEvilExists (m : FloodModel) : Prop :=
+  ∃ x, m.ActiveEvilAfter x
+
+/-- Naive "total cleansing" assumption: the Ark is sinless, no disembodied spirits act, and
+    only surviving non-ark flesh or unbound Watchers could produce evil. -/
+def NaiveTotalCleansing (m : FloodModel) : Prop :=
+  ∀ x, m.ActiveEvilAfter x →
+    (m.Flesh x ∧ ¬ m.OnArk x ∧ m.SurvivesFlood x) ∨ m.FallenWatcher x
+
+/-- **The Flood Cleansing puzzle.**
+    Under Gen 7:23 and 1 Enoch 10, `NaiveTotalCleansing` rules out any post-flood evil.
+    Therefore, to reconcile Gen 7:23 + 1 Enoch 10 + post-flood evil, at least one channel must
+    remain open: human hearts on the Ark (Gen 8:21), disembodied giant spirits (1 Enoch 15),
+    or both. -/
+theorem flood_cleansing_puzzle (m : FloodModel)
+    (hFlesh : Gen7_23_FleshWiped m)
+    (hBound : Enoch10_WatchersBound m)
+    (hNaive : NaiveTotalCleansing m) :
+    ¬ PostFloodEvilExists m := by
+  intro ⟨x, hx⟩
+  cases hNaive x hx with
+  | inl hf => exact hFlesh x hf.1 hf.2.1 hf.2.2
+  | inr hw => exact (hBound x hw).2 hx
+
+inductive Actor
+  | noahHousehold   -- human flesh on the Ark (Gen 8:21)
+  | giantBody       -- pre-flood Nephil flesh (perishes in Flood)
+  | giantSpirit     -- disembodied spirit of slain giant (1 Enoch 15:8–12, Jub 10)
+  | semjaza         -- fallen Watcher (bound under earth, 1 Enoch 10:11)
+  deriving DecidableEq
+
+/-- **Unified Reconciliation (Gen 7:23 + Gen 8:21 + 1 Enoch 10 & 15 + Jubilees 10):**
+    All outside flesh perishes, fallen Watchers are bound, yet post-flood evil persists via
+    both Noah's household's human heart (Gen 8:21) and disembodied giant spirits (1 Enoch 15). -/
+def unifiedFlood : FloodModel where
+  Entity          := Actor
+  Flesh           := fun x => x = Actor.noahHousehold ∨ x = Actor.giantBody
+  Spirit          := fun x => x = Actor.giantSpirit
+  FallenWatcher   := fun x => x = Actor.semjaza
+  OnArk           := fun x => x = Actor.noahHousehold
+  SurvivesFlood   := fun x => x = Actor.noahHousehold ∨ x = Actor.giantSpirit ∨ x = Actor.semjaza
+  BoundAtFlood    := fun x => x = Actor.semjaza
+  EvilInclination := fun x => x = Actor.noahHousehold
+  ActiveEvilAfter := fun x => x = Actor.noahHousehold ∨ x = Actor.giantSpirit
+
+theorem unifiedFlood_consistent :
+    Gen7_23_FleshWiped unifiedFlood ∧
+    Enoch10_WatchersBound unifiedFlood ∧
+    PostFloodEvilExists unifiedFlood := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro (x : Actor) hf hnoark hsurv
+    cases x with
+    | noahHousehold => exact hnoark rfl
+    | giantBody     =>
+      cases hsurv with
+      | inl h => exact nomatch h
+      | inr hsurv =>
+        cases hsurv with
+        | inl h => exact nomatch h
+        | inr h => exact nomatch h
+    | giantSpirit   => cases hf with | inl h => exact nomatch h | inr h => exact nomatch h
+    | semjaza       => cases hf with | inl h => exact nomatch h | inr h => exact nomatch h
+  · intro (x : Actor) (hw : x = Actor.semjaza)
+    subst hw
+    refine ⟨rfl, ?_⟩
+    intro (h : Actor.semjaza = Actor.noahHousehold ∨ Actor.semjaza = Actor.giantSpirit)
+    cases h with
+    | inl e => exact nomatch e
+    | inr e => exact nomatch e
+  · exact ⟨Actor.giantSpirit, Or.inr rfl⟩
+
+/-- **Jubilees 10:8–9 (Mastema's 1/10th rule):**
+    Of `10 * k` evil spirits descended from the Watchers, 9 parts are bound and 1 part remains
+    active on earth under Mastema. -/
+def boundSpirits (k : Nat) : Nat := 9 * k
+def activeSpirits (k : Nat) : Nat := k
+
+theorem jubilees10_partition (k : Nat) :
+    boundSpirits k + activeSpirits k = 10 * k := by
+  unfold boundSpirits activeSpirits
+  exact (Nat.succ_mul 9 k).symm
+
+theorem jubilees10_remnant_persists (k : Nat) (hk : 0 < k) :
+    0 < activeSpirits k := hk
+
+end FloodAndSpirits
+
+
+/-! ## 7. Forbidden Knowledge & Denied Intercession (1 Enoch 7–8, 14–16) -/
+
+namespace ForbiddenKnowledge
+
+inductive Art
+  | metallurgyAndWeapons  -- Azazel (1 Enoch 8:1)
+  | cosmeticsAndJewelry   -- Azazel (1 Enoch 8:1)
+  | enchantmentsAndRoots  -- Semjaza (1 Enoch 8:3)
+  | astrologyAndSigns     -- Baraqel, Kokabel, et al. (1 Enoch 8:3)
+  deriving DecidableEq, Repr
+
+inductive Leader
+  | semjaza
+  | azazel
+  | baraqel
+  | kokabel
+  deriving DecidableEq, Repr
+
+/-- Who taught which forbidden art (1 Enoch 8:1–3). -/
+def teaches : Leader → Art → Prop
+  | Leader.azazel,  Art.metallurgyAndWeapons => True
+  | Leader.azazel,  Art.cosmeticsAndJewelry  => True
+  | Leader.semjaza, Art.enchantmentsAndRoots => True
+  | Leader.baraqel, Art.astrologyAndSigns    => True
+  | Leader.kokabel, Art.astrologyAndSigns    => True
+  | _,              _                        => False
+
+/-- 1 Enoch 14–16: role inversion and denied intercession.
+    Normally angels intercede for humans; here Enoch (human) petitions for the Watchers,
+    but their petition for forgiveness / re-ascent to heaven is permanently denied. -/
+structure PetitionScene where
+  Agent          : Type
+  Watcher        : Agent → Prop
+  Human          : Agent → Prop
+  SworeHermonOath : Agent → Prop   -- 1 Enoch 6:4–6
+  TaughtForbidden : Agent → Prop   -- 1 Enoch 7–8
+  PetitionedFor  : Agent → Prop    -- Enoch wrote a petition on their behalf (1 Enoch 13:4)
+  AscendsAgain   : Agent → Prop    -- permitted to return to heaven (1 Enoch 14:5)
+
+/-- 1 Enoch 14:5: Watchers who swore the Hermon oath and taught forbidden secrets
+    cannot ascend to heaven again, even if interceded for. -/
+def Enoch14_5_NoAscent (s : PetitionScene) : Prop :=
+  ∀ x, s.Watcher x → s.SworeHermonOath x → ¬ s.AscendsAgain x
+
+/-- Even when Enoch petitions for a fallen Watcher, re-ascent remains denied. -/
+theorem petition_does_not_restore_ascent (s : PetitionScene)
+    (hNoAscent : Enoch14_5_NoAscent s) :
+    ∀ x, s.Watcher x → s.SworeHermonOath x → s.PetitionedFor x → ¬ s.AscendsAgain x :=
+  fun x hw ho _ => hNoAscent x hw ho
+
+def enoch14Scene : PetitionScene where
+  Agent           := Leader
+  Watcher         := fun _ => True
+  Human           := fun _ => False
+  SworeHermonOath := fun _ => True
+  TaughtForbidden := fun l => ∃ a, teaches l a
+  PetitionedFor   := fun _ => True
+  AscendsAgain    := fun _ => False
+
+theorem enoch14Scene_valid :
+    Enoch14_5_NoAscent enoch14Scene ∧
+    (∀ l : Leader, enoch14Scene.TaughtForbidden l) := by
+  refine ⟨fun _ _ _ h => h, ?_⟩
+  intro l
+  cases l with
+  | semjaza => exact ⟨Art.enchantmentsAndRoots, trivial⟩
+  | azazel  => exact ⟨Art.metallurgyAndWeapons, trivial⟩
+  | baraqel => exact ⟨Art.astrologyAndSigns, trivial⟩
+  | kokabel => exact ⟨Art.astrologyAndSigns, trivial⟩
+
+end ForbiddenKnowledge
+
+
+/-! ## 8. Textual Precedence: Earlier Texts Always Outweigh Later Texts
+    (Sumerian > Old Babylonian > Late Bronze > Archaic Greek > DSS > Bible > Post-Qumran) -/
+
+namespace TextualPrecedence
+
+/-- Textual strata ordered from earliest physical/literary witness (0) to latest (6).
+    Lower stratum number = earlier witness = higher precedence when two claims conflict. -/
+inductive Source
+  | enkiAndNinmah    -- Stratum 0: Sumerian (~2100–1900 BCE: junior gods' labor, Apsu clay)
+  | enkiAndNinhursag -- Stratum 0: Sumerian (~2000 BCE: Dilmun paradise, forbidden plants, Ninti)
+  | eriduGenesis     -- Stratum 0: Sumerian (~2000–1600 BCE: Ziusudra Flood, Enki & wall)
+  | songOfTheHoe     -- Stratum 0: Sumerian (~2000 BCE: humans sprout from earth for divine labor)
+  | enmerkar         -- Stratum 0: Sumerian (~2100 BCE: Enmerkar & Lord of Aratta, Enki confuses speech)
+  | sumerianKingList -- Stratum 0: Sumerian King List (~2100 BCE: pre-flood tens-of-thousands-year reigns)
+  | sheepAndGrain    -- Stratum 0: Sumerian (~2000 BCE: Lahar & Ashnan, naked grass-eating humans)
+  | inannaAndEnki    -- Stratum 0: Sumerian (~2000 BCE: drunken Enki gifts the me to Inanna/Uruk)
+  | enlilAndNinlil   -- Stratum 0: Sumerian (~2000 BCE: Assembly of 50 banishes Enlil to Kur)
+  | enkiWorldOrder   -- Stratum 0: Sumerian (~2000 BCE: Enki allots lands, rivers, and crafts)
+  | atrahasis        -- Stratum 1: Old Babylonian cuneiform (~1700 BCE)
+  | arkTablet        -- Stratum 1: Old Babylonian Ark Tablet (~1900–1750 BCE, Finkel)
+  | gilgamesh        -- Stratum 1: Old Babylonian cuneiform (~18th c. BCE onward)
+  | apkalluTexts     -- Stratum 1: Mesopotamian Apkallu / Bit Meseri / Erra tradition
+  | adapa            -- Stratum 2: Late Bronze Age (~1400 BCE Amarna cuneiform: Bread of Life)
+  | ugarit           -- Stratum 2: Late Bronze Age Ugaritic tablets (~1400–1200 BCE)
+  | hesiod           -- Stratum 3: Archaic Greek (~700 BCE: Theogony, Works and Days)
+  | dssEnoch         -- Stratum 4: Qumran Aramaic Enoch / Book of the Watchers (4QEn)
+  | dssGiants        -- Stratum 4: Qumran Book of Giants (4Q203, 4Q530–533), 1QapGen, CD, 11Q13
+  | dssJubilees      -- Stratum 4: Qumran Jubilees (4QJub)
+  | dssDeut32_8      -- Stratum 4: Qumran Deuteronomy (4QDeut^j, 4QDeut^q: "sons of God")
+  | genesis          -- Stratum 5: Canonical Bible (Masoretic Text)
+  | numbers          -- Stratum 5: Canonical Bible (Masoretic Text)
+  | deuteronomy      -- Stratum 5: Canonical Bible (Masoretic Text: "sons of Israel")
+  | job              -- Stratum 5: Canonical Bible (Job 38:7)
+  | psalms           -- Stratum 5: Canonical Bible (Ps 82, Ps 89, Ps 121)
+  | daniel           -- Stratum 5: Canonical Bible (Daniel 4 & 10)
+  | enochParables    -- Stratum 6: Parables of Enoch (1 Enoch 37–71, absent from Qumran)
+  | newTestament     -- Stratum 6: New Testament (Jude 6, 2 Peter 2:4)
+  deriving DecidableEq, Repr
+
+def stratum : Source → Nat
+  | Source.enkiAndNinmah    => 0
+  | Source.enkiAndNinhursag => 0
+  | Source.eriduGenesis     => 0
+  | Source.songOfTheHoe     => 0
+  | Source.enmerkar         => 0
+  | Source.sumerianKingList => 0
+  | Source.sheepAndGrain    => 0
+  | Source.inannaAndEnki    => 0
+  | Source.enlilAndNinlil   => 0
+  | Source.enkiWorldOrder   => 0
+  | Source.atrahasis        => 1
+  | Source.arkTablet        => 1
+  | Source.gilgamesh        => 1
+  | Source.apkalluTexts     => 1
+  | Source.adapa            => 2
+  | Source.ugarit           => 2
+  | Source.hesiod           => 3
+  | Source.dssEnoch         => 4
+  | Source.dssGiants        => 4
+  | Source.dssJubilees      => 4
+  | Source.dssDeut32_8      => 4
+  | Source.genesis          => 5
+  | Source.numbers          => 5
+  | Source.deuteronomy      => 5
+  | Source.job              => 5
+  | Source.psalms           => 5
+  | Source.daniel           => 5
+  | Source.enochParables    => 6
+  | Source.newTestament     => 6
+
+/-- Core precedence rule: an earlier text strictly outweighs a later text. -/
+abbrev Outweighs (earlier later : Source) : Prop :=
+  stratum earlier < stratum later
+
+/-- A textual claim over a family of models `W`, tagged with its source. -/
+structure Claim (W : Type u) where
+  source : Source
+  holds  : W → Prop
+
+/-- Two claims conflict over `W` if no model can satisfy both simultaneously. -/
+def Conflicts {W : Type u} (c1 c2 : Claim W) : Prop :=
+  ∀ w, ¬ (c1.holds w ∧ c2.holds w)
+
+/-- `c1` defeats `c2` when they conflict and `c1` comes from an earlier stratum. -/
+def Defeats {W : Type u} (c1 c2 : Claim W) : Prop :=
+  Conflicts c1 c2 ∧ Outweighs c1.source c2.source
+
+/-- Precedence is asymmetric: if `c1` defeats `c2`, `c2` cannot defeat `c1`. -/
+theorem defeats_asymmetric {W : Type u} (c1 c2 : Claim W) (h : Defeats c1 c2) :
+    ¬ Defeats c2 c1 := by
+  intro hrev
+  exact Nat.lt_asymm h.2 hrev.2
+
+/-! ### Resolution 1: Qumran Enoch (Stratum 1) defeats Gen 3 (Stratum 2) under Strict Azazel -/
+
+/-- Under the Qumran Book of the Watchers timeline (`WatchersOnlyFromJared`),
+    a strict reading of 1 Enoch 10:8 (`dssEnoch`, Stratum 1) conflicts with and outweighs
+    `Gen3_SinInEden` (`genesis`, Stratum 2).
+    (To preserve both, `OriginOfSin.compoundFall` narrows 1 Enoch 10:8 to cosmic corruption.) -/
+def strictAzazelClaim : Claim { m : OriginOfSin.FallModel // OriginOfSin.WatchersOnlyFromJared m } where
+  source := Source.dssEnoch
+  holds  := fun m => OriginOfSin.StrictAzazelAllSin m.val
+
+def gen3Claim : Claim { m : OriginOfSin.FallModel // OriginOfSin.WatchersOnlyFromJared m } where
+  source := Source.genesis
+  holds  := fun m => OriginOfSin.Gen3_SinInEden m.val
+
+theorem dssEnoch_defeats_gen3_under_strict_azazel : Defeats strictAzazelClaim gen3Claim := by
+  refine ⟨?_, by decide⟩
+  intro ⟨m, hJared⟩ ⟨hStrict, hEden⟩
+  exact OriginOfSin.eden_vs_strict_azazel m hEden hJared hStrict
+
+/-! ### Resolution 2: Qumran Enoch 6:6 (Stratum 1) defeats Parables 69:6 Gadreel-in-Eden (Stratum 3) -/
+
+def jaredDescentClaim : Claim OriginOfSin.FallModel where
+  source := Source.dssEnoch
+  holds  := OriginOfSin.WatchersOnlyFromJared
+
+def gadreelInEdenClaim : Claim OriginOfSin.FallModel where
+  source := Source.enochParables
+  holds  := fun m => m.WatcherActiveAt OriginOfSin.Era.eden
+
+theorem dssEnoch_defeats_gadreel_in_eden :
+    Defeats jaredDescentClaim gadreelInEdenClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨hJared, hGadreel⟩
+  exact hJared.1 hGadreel
+
+/-! ### Resolution 3: Qumran Enoch `OnlyPreFlood` (Stratum 1) defeats canonical `Num13_33` (Stratum 2) -/
+
+def dssOnlyPreFlood :
+    Claim { r : Nephilim.Reading // Nephilim.Gen7_23 r ∧ Nephilim.NoNephilOnArk r } where
+  source := Source.dssEnoch
+  holds  := fun r => Nephilim.OnlyPreFlood r.val
+
+def biblePostFloodGiants :
+    Claim { r : Nephilim.Reading // Nephilim.Gen7_23 r ∧ Nephilim.NoNephilOnArk r } where
+  source := Source.numbers
+  holds  := fun r => Nephilim.Num13_33 r.val
+
+theorem dssEnoch_defeats_bible_postflood_giants :
+    Defeats dssOnlyPreFlood biblePostFloodGiants := by
+  refine ⟨?_, by decide⟩
+  intro ⟨r, hGen, hNoArk⟩ ⟨hOnlyPre, hPost⟩
+  exact Nephilim.puzzle r hGen hNoArk hOnlyPre hPost
+
+/-! ### Resolution 4: 4QDeut^j (Stratum 1) defeats MT Deut 32:8 (Stratum 2) & reconciles with 4QEn -/
+
+/-- Textual variant of Deuteronomy 32:8: who are the nations numbered after? -/
+inductive Deut32_8_Reading
+  | sonsOfGod     -- 4QDeut^j / 4QDeut^q / LXX: benei elohim (heavenly council)
+  | sonsOfIsrael  -- Masoretic Text: benei yisrael
+  deriving DecidableEq, Repr
+
+def dssDeut32Claim : Claim Deut32_8_Reading where
+  source := Source.dssDeut32_8
+  holds  := fun r => r = Deut32_8_Reading.sonsOfGod
+
+def mtDeut32Claim : Claim Deut32_8_Reading where
+  source := Source.deuteronomy
+  holds  := fun r => r = Deut32_8_Reading.sonsOfIsrael
+
+/-- Under DSS > Bible precedence, 4QDeut^j ("sons of God") defeats MT ("sons of Israel"). -/
+theorem dssDeut32_defeats_mt : Defeats dssDeut32Claim mtDeut32Claim := by
+  refine ⟨?_, by decide⟩
+  intro r ⟨hDss, hMt⟩
+  exact nomatch hDss.symm.trans hMt
+
+/-- Heavenly beings after the Flood: distinguishes Hermon Watchers from Territorial Princes. -/
+structure CouncilWorld where
+  Being             : Type
+  HermonWatcher     : Being → Prop   -- 4QEn / Gen 6:2: mated with human flesh
+  TerritorialPrince : Being → Prop   -- 4QDeut^j (Deut 32:8) / Ps 82 / Dan 10: allotted nations
+  Corrupt           : Being → Prop
+  BoundAtFlood      : Being → Prop
+  ActiveAfterFlood  : Being → Prop
+
+/-- 4QDeut^j + Psalm 82: at least one corrupt territorial prince is active after the Flood. -/
+def DSSDeut32_ActivePrinces (w : CouncilWorld) : Prop :=
+  ∃ x, w.TerritorialPrince x ∧ w.Corrupt x ∧ w.ActiveAfterFlood x
+
+/-- Overly broad reading of 1 Enoch 10: *every* corrupt heavenly being is bound at the Flood. -/
+def BroadEnoch10_AllCorruptBound (w : CouncilWorld) : Prop :=
+  ∀ x, (w.HermonWatcher x ∨ w.TerritorialPrince x) → w.Corrupt x →
+    w.BoundAtFlood x ∧ ¬ w.ActiveAfterFlood x
+
+/-- Narrowed reading of 1 Enoch 10: only *Hermon Watchers* are bound at the Flood;
+    Territorial Princes remain active until final judgment (11Q13 / Ps 82). -/
+def NarrowEnoch10_HermonBound (w : CouncilWorld) : Prop :=
+  ∀ x, w.HermonWatcher x → w.Corrupt x → w.BoundAtFlood x ∧ ¬ w.ActiveAfterFlood x
+
+/-- Because both `dssDeut32_8` and `dssEnoch` are Stratum 1, neither defeats the other by date;
+    the broad reading must be narrowed so both Qumran witnesses hold together. -/
+theorem dss_peers_do_not_outweigh :
+    ¬ Outweighs Source.dssDeut32_8 Source.dssEnoch ∧
+    ¬ Outweighs Source.dssEnoch Source.dssDeut32_8 := by
+  exact ⟨by decide, by decide⟩
+
+inductive CouncilMember
+  | semjaza         -- Hermon Watcher: bound at the Flood (4QEn)
+  | princeOfPersia  -- Territorial Prince: active post-flood (4QDeut^j / Dan 10 / 11Q13)
+  deriving DecidableEq
+
+/-- Reconciled model satisfying both Stratum 1 Qumran witnesses (`4QDeut^j` and narrowed `4QEn`). -/
+def splitCouncilWorld : CouncilWorld where
+  Being             := CouncilMember
+  HermonWatcher     := fun x => x = CouncilMember.semjaza
+  TerritorialPrince := fun x => x = CouncilMember.princeOfPersia
+  Corrupt           := fun _ => True
+  BoundAtFlood      := fun x => x = CouncilMember.semjaza
+  ActiveAfterFlood  := fun x => x = CouncilMember.princeOfPersia
+
+theorem splitCouncilWorld_consistent :
+    DSSDeut32_ActivePrinces splitCouncilWorld ∧
+    NarrowEnoch10_HermonBound splitCouncilWorld := by
+  refine ⟨⟨CouncilMember.princeOfPersia, rfl, trivial, rfl⟩, ?_⟩
+  intro (x : CouncilMember) (hw : x = CouncilMember.semjaza) _
+  subst hw
+  exact ⟨rfl, fun (h : CouncilMember.semjaza = CouncilMember.princeOfPersia) => nomatch h⟩
+
+end TextualPrecedence
+
+
+/-! ## 9. Creation of Humans (Gen 1–2, 1 Enoch 15, Jubilees 3 / 4QJub, 4Q417) -/
+
+namespace HumanCreation
+
+/-! ### 9.1 Genesis 1 vs. Genesis 2: Sequence of Creation -/
+
+/-- An ordering of creation events with strict asymmetry. -/
+structure CreationSequence where
+  Event  : Type
+  Before : Event → Event → Prop
+  asymm  : ∀ a b, Before a b → ¬ Before b a
+  animals : Event
+  man     : Event
+  woman   : Event
+
+/-- Gen 1:24–27 (strict sequential reading): animals are made before man. -/
+def Gen1_AnimalsBeforeMan (s : CreationSequence) : Prop :=
+  s.Before s.animals s.man
+
+/-- Gen 2:7, 19 (strict sequential reading): man is formed before animals. -/
+def Gen2_ManBeforeAnimals (s : CreationSequence) : Prop :=
+  s.Before s.man s.animals
+
+/-- **The Gen 1 vs. Gen 2 sequence puzzle.**
+    If `animals` refers to the exact same single creation event in both chapters,
+    strict sequential readings of Gen 1 and Gen 2 cannot both hold. -/
+theorem gen1_vs_gen2_contradiction (s : CreationSequence)
+    (h1 : Gen1_AnimalsBeforeMan s) : ¬ Gen2_ManBeforeAnimals s :=
+  s.asymm s.animals s.man h1
+
+/-- **Zoom-in / Local-Eden reconciliation:**
+    Gen 1 describes the global Day 6 creation of animals before man; Gen 2 zooms into Eden
+    where animals are brought to (or locally formed for) Adam before Eve is built from his side. -/
+inductive Day6Event
+  | globalAnimals       -- Gen 1:24–25
+  | adamFormed          -- Gen 1:27 / Gen 2:7
+  | edenAnimalsBrought  -- Gen 2:19
+  | eveBuilt            -- Gen 2:22
+  deriving DecidableEq, Repr
+
+def day6Rank : Day6Event → Nat
+  | Day6Event.globalAnimals      => 1
+  | Day6Event.adamFormed         => 2
+  | Day6Event.edenAnimalsBrought => 3
+  | Day6Event.eveBuilt           => 4
+
+theorem zoomIn_reconciliation :
+    day6Rank Day6Event.globalAnimals < day6Rank Day6Event.adamFormed ∧
+    day6Rank Day6Event.adamFormed < day6Rank Day6Event.edenAnimalsBrought ∧
+    day6Rank Day6Event.edenAnimalsBrought < day6Rank Day6Event.eveBuilt := by
+  decide
+
+/-! ### 9.2 Human Constitution (Dust + Breath) vs. Watchers (Spirit Only) -/
+
+inductive Constitution
+  | dustAndBreath  -- Gen 2:7: earthly flesh animated by breath of life
+  | spiritOnly     -- 1 Enoch 15:4–7: heavenly immortal spirit
+  deriving DecidableEq, Repr
+
+structure Anthropology where
+  Entity            : Type
+  Human             : Entity → Prop
+  Watcher           : Entity → Prop
+  NatureOf          : Entity → Constitution
+  Mortal            : Entity → Prop
+  PermittedMarriage : Entity → Prop
+
+/-- Gen 2:7 & 3:19: humans are dust-and-breath and mortal. -/
+def Gen2_7_HumanConstitution (a : Anthropology) : Prop :=
+  ∀ x, a.Human x → a.NatureOf x = Constitution.dustAndBreath ∧ a.Mortal x
+
+/-- 1 Enoch 15:4–6: Watchers are spiritual and immortal. -/
+def Enoch15_WatcherConstitution (a : Anthropology) : Prop :=
+  ∀ x, a.Watcher x → a.NatureOf x = Constitution.spiritOnly ∧ ¬ a.Mortal x
+
+/-- 1 Enoch 15:6–7: marriage and reproduction are granted to mortals to preserve their line,
+    not to immortal spirits. -/
+def Enoch15_MarriageForMortalsOnly (a : Anthropology) : Prop :=
+  ∀ x, a.PermittedMarriage x ↔ a.Mortal x
+
+/-- From human vs. Watcher constitution, marriage is permitted for humans and forbidden to Watchers. -/
+theorem marriage_for_humans_not_watchers (a : Anthropology)
+    (hh : Gen2_7_HumanConstitution a)
+    (hw : Enoch15_WatcherConstitution a)
+    (hm : Enoch15_MarriageForMortalsOnly a) :
+    (∀ x, a.Human x → a.PermittedMarriage x) ∧
+    (∀ x, a.Watcher x → ¬ a.PermittedMarriage x) := by
+  refine ⟨?_, ?_⟩
+  · intro x hx
+    exact (hm x).mpr (hh x hx).2
+  · intro x hx hmar
+    exact (hw x hx).2 ((hm x).mp hmar)
+
+/-! ### 9.3 Mortality & the Tree of Life (Gen 2:7, Gen 3:22) -/
+
+structure EdenLife where
+  InherentlyImmortal : Prop
+  HasTreeAccess      : Prop
+  LivesForever       : Prop
+
+/-- Gen 3:22: barring access to the Tree of Life prevents a human from living forever. -/
+def Gen3_22_BarredFromTree (e : EdenLife) : Prop :=
+  ¬ e.HasTreeAccess → ¬ e.LivesForever
+
+/-- Definition of inherent immortality: an inherently immortal being lives forever regardless of tree access. -/
+def InherentImmortalityRule (e : EdenLife) : Prop :=
+  e.InherentlyImmortal → e.LivesForever
+
+/-- **Conditional immortality theorem:**
+    Because expulsion from the Tree of Life (Gen 3:22–24) suffices to prevent Adam from living
+    forever, Adam was not created inherently immortal—immortality was conditional on the Tree. -/
+theorem gen3_22_rules_out_inherent_immortality (e : EdenLife)
+    (hExpelled : ¬ e.HasTreeAccess)
+    (hBarred   : Gen3_22_BarredFromTree e)
+    (hInherent : InherentImmortalityRule e) :
+    ¬ e.InherentlyImmortal :=
+  fun hImm => hBarred hExpelled (hInherent hImm)
+
+def conditionalImmortalityModel : EdenLife where
+  InherentlyImmortal := False
+  HasTreeAccess      := False
+  LivesForever       := False
+
+theorem conditionalImmortalityModel_valid :
+    ¬ conditionalImmortalityModel.HasTreeAccess ∧
+    Gen3_22_BarredFromTree conditionalImmortalityModel ∧
+    InherentImmortalityRule conditionalImmortalityModel :=
+  ⟨fun h => h, fun _ h => h, fun h => h⟩
+
+/-! ### 9.4 Dead Sea Scrolls: 4QJub (Jubilees 3) & 4QInstruction (4Q417) -/
+
+/-- Jubilees 3:9 (4QJub, Stratum 1): days after creation before entering Eden. -/
+def adamEdenEntryDay : Nat := 40
+def eveEdenEntryDay  : Nat := 80
+
+theorem jubilees3_eden_entry :
+    adamEdenEntryDay < eveEdenEntryDay ∧ eveEdenEntryDay = 2 * adamEdenEntryDay := by
+  decide
+
+/-- 4QInstruction (4Q417 1 i 16–18, Qumran): distinguishes two human types—
+    the "spiritual people" (`am ruah`, patterned after the likeness of the Holy Ones, Gen 1:27)
+    and the "spirit of flesh" (`ruah basar`, lacking discernment of good and evil). -/
+inductive QumranHumanType
+  | spiritualPeople  -- 'am ruah: likeness of the Holy Ones, discerns good and evil
+  | spiritOfFlesh    -- ruah basar: fails to distinguish good and evil
+  deriving DecidableEq, Repr
+
+def discernsGoodAndEvil : QumranHumanType → Prop
+  | QumranHumanType.spiritualPeople => True
+  | QumranHumanType.spiritOfFlesh   => False
+
+def patternedAfterHolyOnes : QumranHumanType → Prop
+  | QumranHumanType.spiritualPeople => True
+  | QumranHumanType.spiritOfFlesh   => False
+
+/-- In 4Q417, bearing the likeness of the Holy Ones coincides with discerning good and evil. -/
+theorem qumran4Q417_likeness_iff_discernment (t : QumranHumanType) :
+    patternedAfterHolyOnes t ↔ discernsGoodAndEvil t := by
+  cases t with
+  | spiritualPeople => exact Iff.rfl
+  | spiritOfFlesh   => exact Iff.rfl
+
+end HumanCreation
+
+
+/-! ## 10. Greek Mythos Integration: Prometheus, Pandora, Tartarus & Deucalion vs. Eden/Watchers -/
+
+namespace GreekMythos
+
+/-! ### 10.1 Prometheus vs. Azazel: Shared Structure, Opposite Moral Valence -/
+
+/-- Structural archetype shared by Hesiod/Aeschylus (Prometheus) and 1 Enoch 7–10 (Azazel):
+    a pre-human immortal defies the supreme deity, gives forbidden crafts/knowledge to mortals,
+    and is bound in chains in a wilderness/abyss (Caucasus/Tartarus vs. Dudael). -/
+structure RebelBenefactorMyth where
+  Figure             : Type
+  PreHumanImmortal   : Figure → Prop
+  DefiesSupremeDeity : Figure → Prop
+  GivesForbiddenTech : Figure → Prop   -- fire/metallurgy/astronomy/writing
+  BoundInChains      : Figure → Prop   -- Caucasus / Tartarus (2 Pet 2:4) / Dudael (1 Enoch 10:4)
+  JudgedHeroic       : Figure → Prop   -- moral valence assigned by the text
+
+/-- The shared structural pattern independent of moral judgment. -/
+def MatchesPrometheusPattern (m : RebelBenefactorMyth) (x : m.Figure) : Prop :=
+  m.PreHumanImmortal x ∧
+  m.DefiesSupremeDeity x ∧
+  m.GivesForbiddenTech x ∧
+  m.BoundInChains x
+
+inductive MythFigure
+  | prometheus  -- Hesiod (Theogony, Works & Days) / Aeschylus (Prometheus Bound)
+  | azazel      -- 1 Enoch 8:1, 10:4–5 (Qumran 4QEn)
+  deriving DecidableEq, Repr
+
+/-- Combined comparative model containing both Prometheus and Azazel. -/
+def comparativeMyth : RebelBenefactorMyth where
+  Figure             := MythFigure
+  PreHumanImmortal   := fun _ => True
+  DefiesSupremeDeity := fun _ => True
+  GivesForbiddenTech := fun _ => True
+  BoundInChains      := fun _ => True
+  JudgedHeroic       := fun x => x = MythFigure.prometheus
+
+/-- Both Prometheus and Azazel satisfy the exact same structural archetype... -/
+theorem prometheus_and_azazel_same_pattern :
+    MatchesPrometheusPattern comparativeMyth MythFigure.prometheus ∧
+    MatchesPrometheusPattern comparativeMyth MythFigure.azazel :=
+  ⟨⟨trivial, trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial, trivial⟩⟩
+
+/-- ...but the Greek and Enochic traditions assign them opposite moral valences. -/
+theorem prometheus_and_azazel_opposite_valence :
+    comparativeMyth.JudgedHeroic MythFigure.prometheus ∧
+    ¬ comparativeMyth.JudgedHeroic MythFigure.azazel :=
+  ⟨rfl, fun (h : MythFigure.azazel = MythFigure.prometheus) => nomatch h⟩
+
+/-! ### 10.2 Eden/Eve vs. Golden Age/Pandora (Hesiod, Works and Days 42–105) -/
+
+structure ParadiseLost where
+  EffortlessBefore   : Prop   -- Eden / Hesiod's Golden Age
+  ForbiddenTrigger   : Prop   -- Tree of Knowledge / Pandora's jar (pithos)
+  ToilAndEvilAfter   : Prop   -- Gen 3:16–19 / Works & Days 90–104
+  DeityDesignedTrap  : Prop   -- Zeus intentionally crafts Pandora as punishment vs. Gen 1:31 "very good"
+
+def SharesFallStructure (p : ParadiseLost) : Prop :=
+  p.EffortlessBefore ∧ p.ForbiddenTrigger ∧ p.ToilAndEvilAfter
+
+def edenAccount : ParadiseLost where
+  EffortlessBefore  := True
+  ForbiddenTrigger  := True
+  ToilAndEvilAfter  := True
+  DeityDesignedTrap := False
+
+def pandoraAccount : ParadiseLost where
+  EffortlessBefore  := True
+  ForbiddenTrigger  := True
+  ToilAndEvilAfter  := True
+  DeityDesignedTrap := True
+
+/-- Eden and Pandora share the paradise-lost structure, but disagree on whether the
+    supreme deity intentionally designed the first woman as a trap. -/
+theorem eden_vs_pandora :
+    SharesFallStructure edenAccount ∧
+    SharesFallStructure pandoraAccount ∧
+    ¬ edenAccount.DeityDesignedTrap ∧
+    pandoraAccount.DeityDesignedTrap :=
+  ⟨⟨trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial⟩, fun h => h, trivial⟩
+
+/-! ### 10.3 Noah's Ark vs. Deucalion's Ark (Apollodorus, Bibliotheca 1.7.2) -/
+
+/-- Comparing flood survivors: Noah (purely human, warned by God/Uriel) vs.
+    Deucalion (son of the rebel Titan Prometheus, warned by Prometheus). -/
+structure FloodSurvivor where
+  Name             : String
+  OnArk            : Prop
+  RebelOffspring   : Prop   -- child of a rebellious immortal (Watcher / Titan)
+  WarnedByRebel    : Prop
+
+/-- The Genesis / 1QapGen / Enoch purity rule (`Nephilim.NoNephilOnArk`):
+    no offspring of a rebellious immortal survives on the Ark. -/
+def NoRebelOffspringOnArk (s : FloodSurvivor) : Prop :=
+  s.OnArk → ¬ s.RebelOffspring
+
+def noahSurvivor : FloodSurvivor where
+  Name           := "Noah"
+  OnArk          := True
+  RebelOffspring := False   -- Gen 6:9 & 1QapGen 2: certified human
+  WarnedByRebel  := False   -- warned by God (Gen 6:13) / Uriel (1 Enoch 10:1)
+
+def deucalionSurvivor : FloodSurvivor where
+  Name           := "Deucalion"
+  OnArk          := True
+  RebelOffspring := True    -- son of Prometheus
+  WarnedByRebel  := True    -- warned by Prometheus
+
+/-- Noah satisfies the Enoch/Genesis purity rule; Deucalion violates it. -/
+theorem noah_satisfies_deucalion_violates :
+    NoRebelOffspringOnArk noahSurvivor ∧ ¬ NoRebelOffspringOnArk deucalionSurvivor :=
+  ⟨fun _ h => h, fun h => h trivial trivial⟩
+
+/-- Under chronological precedence (Hesiod Stratum 2 < DSS Stratum 3 < Genesis Stratum 4),
+    Deucalion's Ark (rebel offspring survives on the Ark) defeats both the Qumran Enoch
+    and Genesis `NoRebelOffspringOnArk` rules whenever they are applied to the same survivor. -/
+def deucalionRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
+  source := TextualPrecedence.Source.hesiod
+  holds  := fun s => s.OnArk ∧ s.RebelOffspring
+
+def dssNoRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
+  source := TextualPrecedence.Source.dssEnoch
+  holds  := NoRebelOffspringOnArk
+
+def genesisNoRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
+  source := TextualPrecedence.Source.genesis
+  holds  := NoRebelOffspringOnArk
+
+theorem deucalion_defeats_dss_noah_purity :
+    TextualPrecedence.Defeats deucalionRebelOnArkClaim dssNoRebelOnArkClaim := by
+  refine ⟨?_, by decide⟩
+  intro s ⟨⟨hArk, hRebel⟩, hPurity⟩
+  exact hPurity hArk hRebel
+
+theorem deucalion_defeats_genesis_noah_purity :
+    TextualPrecedence.Defeats deucalionRebelOnArkClaim genesisNoRebelOnArkClaim := by
+  refine ⟨?_, by decide⟩
+  intro s ⟨⟨hArk, hRebel⟩, hPurity⟩
+  exact hPurity hArk hRebel
+
+end GreekMythos
+
+
+/-! ## 11. Mesopotamian Parallels: Apkallu, Atrahasis & Gilgamesh vs. Watchers, Eden & Flood -/
+
+namespace MesopotamianParallels
+
+/-- Chronological precedence across the ancient Mediterranean / ANE strata:
+    Mesopotamian cuneiform (1) < Archaic Greek / Hesiod (2) < Qumran / DSS (3) < Bible (4). -/
+theorem ancient_strata_chain :
+    TextualPrecedence.Outweighs TextualPrecedence.Source.atrahasis TextualPrecedence.Source.hesiod ∧
+    TextualPrecedence.Outweighs TextualPrecedence.Source.hesiod TextualPrecedence.Source.dssEnoch ∧
+    TextualPrecedence.Outweighs TextualPrecedence.Source.dssEnoch TextualPrecedence.Source.genesis := by
+  decide
+
+/-! ### 11.1 The Seven Antediluvian Apkallu vs. Watchers & Enmeduranki vs. Enoch -/
+
+/-- Structural comparison of pre-flood culture-bringers across Mesopotamia, Greece, and 1 Enoch. -/
+structure CultureBringer where
+  Tradition               : String
+  PreFlood                : Prop
+  BringsCivilizationArts  : Prop
+  BanishedToAbyssOrChains : Prop   -- Apsu (Apkallu) / Caucasus-Tartarus (Prometheus) / Dudael (Azazel)
+  OriginallyCommissioned  : Prop   -- Apkallu sent by Enki; Watchers in Jub 4:15; Prometheus rebels
+
+def apkallu : CultureBringer where
+  Tradition               := "Mesopotamian Apkallu (Bit Meseri / Erra)"
+  PreFlood                := True
+  BringsCivilizationArts  := True
+  BanishedToAbyssOrChains := True   -- banished to the subterranean Apsu
+  OriginallyCommissioned  := True   -- sent by Enki/Ea before crossing boundaries
+
+def prometheusBringer : CultureBringer where
+  Tradition               := "Greek Prometheus (Hesiod / Aeschylus)"
+  PreFlood                := True   -- before Deucalion's Flood
+  BringsCivilizationArts  := True
+  BanishedToAbyssOrChains := True   -- chained in Caucasus; Titans in Tartarus
+  OriginallyCommissioned  := False  -- acts in defiance of Zeus
+
+def watcherBringer : CultureBringer where
+  Tradition               := "Enochic Watchers (4QEn / Jubilees)"
+  PreFlood                := True
+  BringsCivilizationArts  := True
+  BanishedToAbyssOrChains := True   -- bound in Dudael / under earth
+  OriginallyCommissioned  := True   -- Jubilees 4:15: originally sent to instruct humanity
+
+/-- All three ancient traditions share the pre-flood culture-bringer + abyss/chains banishment motif. -/
+theorem three_traditions_shared_core :
+    (apkallu.PreFlood ∧ apkallu.BringsCivilizationArts ∧ apkallu.BanishedToAbyssOrChains) ∧
+    (prometheusBringer.PreFlood ∧ prometheusBringer.BringsCivilizationArts ∧ prometheusBringer.BanishedToAbyssOrChains) ∧
+    (watcherBringer.PreFlood ∧ watcherBringer.BringsCivilizationArts ∧ watcherBringer.BanishedToAbyssOrChains) :=
+  ⟨⟨trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial⟩⟩
+
+/-- Sumerian King List (WB 62 / Berossus): Enmeduranki of Sippar is the 7th pre-flood king
+    taken into the divine assembly to learn secrets—paralleling Enoch, 7th from Adam. -/
+def enmedurankiPosition : Nat := 7
+def enochPosition       : Nat := 7  -- 1-indexed (line[6] in Chronology.enoch_seventh_from_adam)
+
+theorem enmeduranki_and_enoch_both_seventh :
+    enmedurankiPosition = enochPosition ∧ (Chronology.line[6]!).name = "Enoch" :=
+  ⟨rfl, Chronology.enoch_seventh_from_adam⟩
+
+/-! ### 11.2 Human Creation: Atrahasis (Clay + Slain God's Blood) vs. Genesis 2:7 (Dust + Breath) -/
+
+structure HumanOriginMyth where
+  UsesEarthOrClay        : Prop
+  UsesDivineElement      : Prop   -- blood of We-ilu (Atrahasis) vs. breath of life (Gen 2:7)
+  ContainsRebelGodBlood  : Prop
+  CreatedToRelieveLabor  : Prop   -- Atrahasis: relieve the Igigi gods from digging canals
+
+def atrahasisHuman : HumanOriginMyth where
+  UsesEarthOrClay       := True
+  UsesDivineElement     := True
+  ContainsRebelGodBlood := True
+  CreatedToRelieveLabor := True
+
+def genesisHuman : HumanOriginMyth where
+  UsesEarthOrClay       := True
+  UsesDivineElement     := True
+  ContainsRebelGodBlood := False
+  CreatedToRelieveLabor := False
+
+/-- Both Atrahasis and Genesis form humans from earth + a divine element,
+    but disagree on rebel-god blood and whether humans were made to relieve divine labor. -/
+theorem atrahasis_vs_genesis_human :
+    (atrahasisHuman.UsesEarthOrClay ∧ atrahasisHuman.UsesDivineElement) ∧
+    (genesisHuman.UsesEarthOrClay ∧ genesisHuman.UsesDivineElement) ∧
+    (atrahasisHuman.ContainsRebelGodBlood ∧ ¬ genesisHuman.ContainsRebelGodBlood) ∧
+    (atrahasisHuman.CreatedToRelieveLabor ∧ ¬ genesisHuman.CreatedToRelieveLabor) :=
+  ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩⟩
+
+/-! ### 11.3 Flood Trigger & Dissenting Warner: Atrahasis & Deucalion vs. Genesis & 1 Enoch -/
+
+structure FloodTradition where
+  TriggeredByNoiseOrOverpop : Prop   -- Atrahasis: Enlil's disturbed sleep
+  TriggeredByMoralViolence  : Prop   -- Gen 6:11 / 1 Enoch 10
+  WarningDefiesSupremeDeity : Prop   -- Enki defies Enlil; Prometheus defies Zeus
+
+def atrahasisFlood : FloodTradition where
+  TriggeredByNoiseOrOverpop := True
+  TriggeredByMoralViolence  := False
+  WarningDefiesSupremeDeity := True   -- Enki speaks to the reed wall against Enlil's oath
+
+def deucalionFlood : FloodTradition where
+  TriggeredByNoiseOrOverpop := False
+  TriggeredByMoralViolence  := True   -- Bronze-Age human wickedness
+  WarningDefiesSupremeDeity := True   -- Prometheus warns Deucalion against Zeus
+
+def genesisEnochFlood : FloodTradition where
+  TriggeredByNoiseOrOverpop := False
+  TriggeredByMoralViolence  := True
+  WarningDefiesSupremeDeity := False  -- God Himself / Uriel warns Noah
+
+/-- Atrahasis and Deucalion both feature a dissenting immortal warning the flood hero against
+    the supreme deity's plan; Genesis/1 Enoch reverses this so the supreme deity warns Noah. -/
+theorem flood_warner_divergence :
+    atrahasisFlood.WarningDefiesSupremeDeity ∧
+    deucalionFlood.WarningDefiesSupremeDeity ∧
+    ¬ genesisEnochFlood.WarningDefiesSupremeDeity :=
+  ⟨trivial, trivial, fun h => h⟩
+
+/-- Under chronological precedence (Stratum 1 Atrahasis > Stratum 4 Genesis), if one treats
+    the dissenting-warner motif as mutually exclusive with supreme-deity warning, Atrahasis
+    precedes and outweighs the later Genesis framing. -/
+def atrahasisWarnerClaim : TextualPrecedence.Claim FloodTradition where
+  source := TextualPrecedence.Source.atrahasis
+  holds  := fun f => f.WarningDefiesSupremeDeity
+
+def genesisWarnerClaim : TextualPrecedence.Claim FloodTradition where
+  source := TextualPrecedence.Source.genesis
+  holds  := fun f => ¬ f.WarningDefiesSupremeDeity
+
+theorem atrahasis_defeats_genesis_warner :
+    TextualPrecedence.Defeats atrahasisWarnerClaim genesisWarnerClaim := by
+  refine ⟨?_, by decide⟩
+  intro f ⟨hDefies, hNotDefies⟩
+  exact hNotDefies hDefies
+
+def deucalionWarnerClaim : TextualPrecedence.Claim FloodTradition where
+  source := TextualPrecedence.Source.hesiod
+  holds  := fun f => f.WarningDefiesSupremeDeity
+
+theorem deucalion_defeats_genesis_warner :
+    TextualPrecedence.Defeats deucalionWarnerClaim genesisWarnerClaim := by
+  refine ⟨?_, by decide⟩
+  intro f ⟨hDefies, hNotDefies⟩
+  exact hNotDefies hDefies
+
+/-! ### 11.4 Eden's Serpent & Tree of Life vs. Gilgamesh XI's Serpent & Plant of Youth -/
+
+structure LostImmortalityPlant where
+  PlantGrantsImmortality : Prop   -- Tree of Life (Gen 3:22) / Plant of Rejuvenation (Gilg XI)
+  SerpentCausesLoss      : Prop   -- Serpent deceives Eve / Serpent steals plant while Gilgamesh bathes
+  HumanRemainsMortal     : Prop
+
+def gilgameshXI : LostImmortalityPlant where
+  PlantGrantsImmortality := True
+  SerpentCausesLoss      := True
+  HumanRemainsMortal     := True
+
+def genesisEdenPlant : LostImmortalityPlant where
+  PlantGrantsImmortality := True
+  SerpentCausesLoss      := True
+  HumanRemainsMortal     := True
+
+/-- Both Gilgamesh XI and Genesis 3 share the exact lost-immortality-plant + serpent motif. -/
+theorem gilgamesh_and_eden_shared_serpent_plant :
+    (gilgameshXI.PlantGrantsImmortality ∧ gilgameshXI.SerpentCausesLoss ∧ gilgameshXI.HumanRemainsMortal) ∧
+    (genesisEdenPlant.PlantGrantsImmortality ∧ genesisEdenPlant.SerpentCausesLoss ∧ genesisEdenPlant.HumanRemainsMortal) :=
+  ⟨⟨trivial, trivial, trivial⟩, ⟨trivial, trivial, trivial⟩⟩
+
+end MesopotamianParallels
+
+
+/-! ## 12. Redaction & Censorship (*Lectio Difficilior*): Later Texts Clean Up Uncomfortable Logic -/
+
+namespace RedactionAndCensorship
+
+open TextualPrecedence
+
+/-- A redaction / sanitization event: an earlier, theologically uncomfortable claim is replaced
+    by a conflicting, later, "cleaned-up" (sanitized) claim. -/
+structure Sanitization {W : Type u} (earlier later : Claim W) where
+  conflicts     : Conflicts earlier later
+  earlierFirst  : Outweighs earlier.source later.source
+  uncomfortable : Prop   -- why the earlier reading is awkward for later orthodoxy
+  hasDiscomfort : uncomfortable
+  cleanedUp     : Prop   -- how the later text smooths over or censors it
+  isCleanedUp   : cleanedUp
+
+/-- **Default redaction rule (*lectio difficilior potior*):**
+    Whenever a later text sanitizes an uncomfortable earlier claim, the earlier claim
+    automatically defeats the later sanitization (and never vice versa). -/
+theorem earlier_defeats_sanitization {W : Type u} {earlier later : Claim W}
+    (s : Sanitization earlier later) :
+    Defeats earlier later ∧ ¬ Defeats later earlier :=
+  ⟨⟨s.conflicts, s.earlierFirst⟩, defeats_asymmetric earlier later ⟨s.conflicts, s.earlierFirst⟩⟩
+
+/-! ### Four concrete sanitization cases across our corpus -/
+
+/-- Case 1: Deut 32:8 — `4QDeut^j` ("sons of God", divine council) sanitized in MT to "sons of Israel". -/
+def deut32_sanitization : Sanitization dssDeut32Claim mtDeut32Claim where
+  conflicts     := dssDeut32_defeats_mt.1
+  earlierFirst  := dssDeut32_defeats_mt.2
+  uncomfortable := True  -- implies heavenly council ruling nations under Elyon
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- replaces "sons of God" with "sons of Israel"
+  isCleanedUp   := trivial
+
+/-- Case 2: Flood Ark Lineage — Deucalion (rebel Titan's son on Ark) sanitized in Genesis to
+    purely human Noah (`NoRebelOffspringOnArk`). -/
+def arkLineage_sanitization :
+    Sanitization GreekMythos.deucalionRebelOnArkClaim GreekMythos.genesisNoRebelOnArkClaim where
+  conflicts     := GreekMythos.deucalion_defeats_genesis_noah_purity.1
+  earlierFirst  := GreekMythos.deucalion_defeats_genesis_noah_purity.2
+  uncomfortable := True  -- post-flood humanity descends from a rebellious immortal's son
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- enforces pure human lineage on the Ark (Gen 6:9 / 1QapGen 2)
+  isCleanedUp   := trivial
+
+/-- Case 3: Flood Warner — Atrahasis (Enki defies Enlil to warn hero) sanitized in Genesis so
+    the supreme deity Himself commissions the warning. -/
+def floodWarner_sanitization :
+    Sanitization MesopotamianParallels.atrahasisWarnerClaim MesopotamianParallels.genesisWarnerClaim where
+  conflicts     := MesopotamianParallels.atrahasis_defeats_genesis_warner.1
+  earlierFirst  := MesopotamianParallels.atrahasis_defeats_genesis_warner.2
+  uncomfortable := True  -- implies division/deception within the divine council
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- unifies warning and flood under one sovereign deity
+  isCleanedUp   := trivial
+
+/-- Case 4: Culture-Bringer Valence — Hesiod's heroic Prometheus (Stratum 2) sanitized in
+    Qumran Enoch (Stratum 3) into condemned Azazel to protect the supreme deity's justice. -/
+def prometheusHeroicClaim : Claim GreekMythos.RebelBenefactorMyth where
+  source := Source.hesiod
+  holds  := fun m => ∀ x, m.GivesForbiddenTech x → m.JudgedHeroic x
+
+def azazelCondemnedClaim : Claim GreekMythos.RebelBenefactorMyth where
+  source := Source.dssEnoch
+  holds  := fun m => ∃ x, m.GivesForbiddenTech x ∧ ¬ m.JudgedHeroic x
+
+def cultureBringer_sanitization :
+    Sanitization prometheusHeroicClaim azazelCondemnedClaim where
+  conflicts     := fun m ⟨hHeroic, ⟨x, hTech, hNotHeroic⟩⟩ => hNotHeroic (hHeroic x hTech)
+  earlierFirst  := by decide
+  uncomfortable := True  -- casts the rebel who defied the sky-god as humanity's hero
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- reframes the forbidden-tech bringer as a corruptor (1 Enoch 8–10)
+  isCleanedUp   := trivial
+
+/-- Case 5: Original Commission — Mesopotamian Apkallu (Stratum 1: sent by Enki to instruct
+    humanity before overstepping) sanitized in 1 Enoch 6 (Stratum 3) into uncommissioned rebels. -/
+def apkalluCommissionedClaim : Claim MesopotamianParallels.CultureBringer where
+  source := Source.apkalluTexts
+  holds  := fun c => c.OriginallyCommissioned
+
+def enochUncommissionedClaim : Claim MesopotamianParallels.CultureBringer where
+  source := Source.dssEnoch
+  holds  := fun c => ¬ c.OriginallyCommissioned
+
+def apkalluCommission_sanitization :
+    Sanitization apkalluCommissionedClaim enochUncommissionedClaim where
+  conflicts     := fun _ ⟨hComm, hNotComm⟩ => hNotComm hComm
+  earlierFirst  := by decide
+  uncomfortable := True  -- implies heavenly instructors were legitimately commissioned before falling
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- 1 Enoch 6 erases their original commission so they are rebels from the start
+  isCleanedUp   := trivial
+
+/-- Case 6: Human Creation Purpose — Atrahasis (Stratum 1: clay + rebel god's blood, made to
+    relieve divine labor) sanitized in Genesis 2 (Stratum 4: dust + breath, image-bearing stewards). -/
+def atrahasisLaborClaim : Claim MesopotamianParallels.HumanOriginMyth where
+  source := Source.atrahasis
+  holds  := fun h => h.ContainsRebelGodBlood ∧ h.CreatedToRelieveLabor
+
+def genesisStewardClaim : Claim MesopotamianParallels.HumanOriginMyth where
+  source := Source.genesis
+  holds  := fun h => ¬ h.ContainsRebelGodBlood ∧ ¬ h.CreatedToRelieveLabor
+
+def humanLabor_sanitization :
+    Sanitization atrahasisLaborClaim genesisStewardClaim where
+  conflicts     := fun _ ⟨⟨hBlood, _⟩, ⟨hNoBlood, _⟩⟩ => hNoBlood hBlood
+  earlierFirst  := by decide
+  uncomfortable := True  -- exhausted gods create humans from rebel-god blood to dig canals
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Genesis removes divine exhaustion and rebel blood
+  isCleanedUp   := trivial
+
+/-- Case 7: Human Breeding & Overpopulation — Atrahasis III (Stratum 1: breeding self-replicates
+    the workforce, overpopulation triggers the Flood, and post-flood breeding is capped)
+    sanitized in Genesis 9:1 (Stratum 4: unrestricted "be fruitful and multiply" blessing). -/
+structure BreedingModel where
+  SelfReplicatingWorkforce : Prop
+  PostFloodPopulationCapped : Prop
+
+def atrahasisBreedingClaim : Claim BreedingModel where
+  source := Source.atrahasis
+  holds  := fun b => b.SelfReplicatingWorkforce ∧ b.PostFloodPopulationCapped
+
+def genesisBreedingClaim : Claim BreedingModel where
+  source := Source.genesis
+  holds  := fun b => ¬ b.PostFloodPopulationCapped
+
+def breeding_sanitization :
+    Sanitization atrahasisBreedingClaim genesisBreedingClaim where
+  conflicts     := fun _ ⟨⟨_, hCap⟩, hNoCap⟩ => hNoCap hCap
+  earlierFirst  := by decide
+  uncomfortable := True  -- human breeding backfires into overpopulation and must be capped after the Flood
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Genesis 9:1 turns post-flood reproduction into an unrestricted blessing
+  isCleanedUp   := trivial
+
+/-- Case 8: Plural Creators ("Let us make man in our image", Gen 1:26; "like one of us", Gen 3:22) —
+    Atrahasis I (Stratum 1: Enki, Nintu & the divine assembly collaborate to create humans)
+    sanitized in Gen 1:27 (Stratum 4: singular "God created") into a lone Creator, leaving
+    Gen 1:26's "us/our" and Gen 3:22's "one of us" as un-erased fossils of the earlier council. -/
+def PluralCreators (s : Creation.Scene) : Prop :=
+  ∃ x y, x ≠ y ∧ s.Creates x ∧ s.Creates y
+
+def SingularCreator (s : Creation.Scene) : Prop :=
+  ∀ x y, s.Creates x → s.Creates y → x = y
+
+def atrahasisPluralCreatorsClaim : Claim Creation.Scene where
+  source := Source.atrahasis
+  holds  := PluralCreators
+
+def gen1_27SingularCreatorClaim : Claim Creation.Scene where
+  source := Source.genesis
+  holds  := SingularCreator
+
+def pluralCreation_sanitization :
+    Sanitization atrahasisPluralCreatorsClaim gen1_27SingularCreatorClaim where
+  conflicts     := fun _ ⟨⟨x, y, hne, hx, hy⟩, hSing⟩ => hne (hSing x y hx hy)
+  earlierFirst  := by decide
+  uncomfortable := True  -- multiple heavenly beings jointly fashion humanity ("us / our")
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Gen 1:27 switches to singular "he created"; later readings restrict the council to listening
+  isCleanedUp   := trivial
+
+/-- Concrete Stratum 1 plural-creator model (Enki + Nintu jointly creating humanity). -/
+inductive AtrahasisCreator | enki | nintu
+  deriving DecidableEq
+
+def atrahasisCreationScene : Creation.Scene where
+  Entity    := AtrahasisCreator
+  Divine    := fun _ => True
+  Angel     := fun _ => False
+  Addressed := fun _ => True
+  Creates   := fun _ => True
+
+theorem atrahasisCreationScene_is_plural :
+    PluralCreators atrahasisCreationScene :=
+  ⟨AtrahasisCreator.enki, AtrahasisCreator.nintu,
+    (fun (h : AtrahasisCreator.enki = AtrahasisCreator.nintu) => nomatch h), trivial, trivial⟩
+
+/-- **Unified verdict:** across all eight sanitization cases in the corpus, the earlier
+    uncomfortable take defeats the later cleaned-up version. -/
+theorem all_eight_sanitizations_defeated :
+    Defeats dssDeut32Claim mtDeut32Claim ∧
+    Defeats GreekMythos.deucalionRebelOnArkClaim GreekMythos.genesisNoRebelOnArkClaim ∧
+    Defeats MesopotamianParallels.atrahasisWarnerClaim MesopotamianParallels.genesisWarnerClaim ∧
+    Defeats prometheusHeroicClaim azazelCondemnedClaim ∧
+    Defeats apkalluCommissionedClaim enochUncommissionedClaim ∧
+    Defeats atrahasisLaborClaim genesisStewardClaim ∧
+    Defeats atrahasisBreedingClaim genesisBreedingClaim ∧
+    Defeats atrahasisPluralCreatorsClaim gen1_27SingularCreatorClaim :=
+  ⟨(earlier_defeats_sanitization deut32_sanitization).1,
+   (earlier_defeats_sanitization arkLineage_sanitization).1,
+   (earlier_defeats_sanitization floodWarner_sanitization).1,
+   (earlier_defeats_sanitization cultureBringer_sanitization).1,
+   (earlier_defeats_sanitization apkalluCommission_sanitization).1,
+   (earlier_defeats_sanitization humanLabor_sanitization).1,
+   (earlier_defeats_sanitization breeding_sanitization).1,
+   (earlier_defeats_sanitization pluralCreation_sanitization).1⟩
+
+end RedactionAndCensorship
+
+
+/-! ## 13. Clay Mixed with a Committee Member (Atrahasis I & Enuma Elish VI) -/
+
+namespace ClayAndCommitteeBlood
+
+/-- First-principles composition model: instead of hardcoding derived traits,
+    entities are built from components, and traits are deduced from what an entity
+    is composed of and what properties its components hold. -/
+structure CompositionWorld where
+  Entity          : Type
+  CommitteeMember : Entity → Prop
+  EarthlyMatter   : Entity → Prop
+  Rebelled        : Entity → Prop
+  HasIntellect    : Entity → Prop   -- ṭēmu (planning / agency)
+  HasSpirit       : Entity → Prop   -- eṭemmu (enduring spirit / heartbeat)
+  Mortal          : Entity → Prop
+  ComposedOf      : Entity → Entity → Prop   -- `ComposedOf x c`: `x` is formed using `c`
+  Compatible      : Entity → Entity → Prop   -- can interbreed / share biological lineage
+
+/-- General composition laws (not tied to any specific myth): -/
+structure CompositionLaws (w : CompositionWorld) : Prop where
+  /-- Anything composed of earthly matter is mortal. -/
+  earthly_yields_mortal :
+    ∀ x c, w.ComposedOf x c → w.EarthlyMatter c → w.Mortal x
+  /-- Anything composed of a donor's flesh inherits the donor's spirit. -/
+  inherits_spirit :
+    ∀ x d, w.ComposedOf x d → w.HasSpirit d → w.HasSpirit x
+  /-- Anything composed of a donor's flesh inherits the donor's intellect (ṭēmu). -/
+  inherits_intellect :
+    ∀ x d, w.ComposedOf x d → w.HasIntellect d → w.HasIntellect x
+  /-- Anything composed of a rebellious donor inherits the propensity to rebel. -/
+  inherits_rebellion :
+    ∀ x d, w.ComposedOf x d → w.Rebelled d → w.Rebelled x
+  /-- Sharing a committee-member component makes an entity compatible with committee members. -/
+  shared_committee_compat :
+    ∀ x d m, w.ComposedOf x d → w.CommitteeMember d → w.CommitteeMember m → w.Compatible x m
+
+/-- **General deduction (no hardcoded derivatives):**
+    In *any* world obeying `CompositionLaws`, if `human` is formed from `clay` (`EarthlyMatter`)
+    and `donor` (a rebellious `CommitteeMember` with `HasSpirit` and `HasIntellect`),
+    then `human` is automatically mortal, has spirit, has intellect, is rebellious,
+    and is compatible with every member of the Committee. -/
+theorem hybrid_traits_deduced (w : CompositionWorld) (laws : CompositionLaws w)
+    (human clay donor : w.Entity)
+    (hClay   : w.ComposedOf human clay ∧ w.EarthlyMatter clay)
+    (hDonor  : w.ComposedOf human donor ∧ w.CommitteeMember donor ∧
+               w.HasSpirit donor ∧ w.HasIntellect donor ∧ w.Rebelled donor) :
+    w.Mortal human ∧
+    w.HasSpirit human ∧
+    w.HasIntellect human ∧
+    w.Rebelled human ∧
+    (∀ m, w.CommitteeMember m → w.Compatible human m) :=
+  ⟨laws.earthly_yields_mortal human clay hClay.1 hClay.2,
+   laws.inherits_spirit human donor hDonor.1 hDonor.2.2.1,
+   laws.inherits_intellect human donor hDonor.1 hDonor.2.2.2.1,
+   laws.inherits_rebellion human donor hDonor.1 hDonor.2.2.2.2,
+   fun m hm => laws.shared_committee_compat human donor m hDonor.1 hDonor.2.1 hm⟩
+
+/-- **Why We-ilu was killed (Atrahasis I 208–226):**
+    A candidate donor for animating clay must simultaneously be (1) a rebel (solving the
+    assembly's need for a scapegoat/penalty for the Igigi strike) and (2) possess `ṭēmu`
+    (intellect/planning) and `eṭemmu` (spirit) so the resulting human can actually work. -/
+def ValidDonorForPrototype (w : CompositionWorld) (d : w.Entity) : Prop :=
+  w.CommitteeMember d ∧ w.Rebelled d ∧ w.HasIntellect d ∧ w.HasSpirit d
+
+/-- Any valid donor used with clay yields a working, intelligent, committee-compatible human. -/
+theorem valid_donor_yields_compatible_human (w : CompositionWorld) (laws : CompositionLaws w)
+    (human clay donor : w.Entity)
+    (hClay : w.ComposedOf human clay ∧ w.EarthlyMatter clay)
+    (hMix  : w.ComposedOf human donor)
+    (hValid : ValidDonorForPrototype w donor) :
+    w.Mortal human ∧ w.HasIntellect human ∧ w.HasSpirit human ∧
+    (∀ m, w.CommitteeMember m → w.Compatible human m) := by
+  have h := hybrid_traits_deduced w laws human clay donor hClay
+    ⟨hMix, hValid.1, hValid.2.2.2, hValid.2.2.1, hValid.2.1⟩
+  exact ⟨h.1, h.2.2.1, h.2.1, h.2.2.2.2⟩
+
+/-- Under chronological precedence (Stratum 1 Atrahasis > Stratum 4 Genesis),
+    the claim that humans have a committee-member component defeats the sanitized claim
+    that no human has a committee-member component. -/
+def committeeComponentClaim : TextualPrecedence.Claim CompositionWorld where
+  source := TextualPrecedence.Source.atrahasis
+  holds  := fun w => ∃ h d, w.ComposedOf h d ∧ w.CommitteeMember d
+
+def noCommitteeComponentClaim : TextualPrecedence.Claim CompositionWorld where
+  source := TextualPrecedence.Source.genesis
+  holds  := fun w => ∀ h d, w.ComposedOf h d → ¬ w.CommitteeMember d
+
+def committeeBlood_sanitization :
+    RedactionAndCensorship.Sanitization committeeComponentClaim noCommitteeComponentClaim where
+  conflicts     := fun _ ⟨⟨h, d, hComp, hComm⟩, hNo⟩ => hNo h d hComp hComm
+  earlierFirst  := by decide
+  uncomfortable := True  -- humanity is literally composed from a slaughtered rebel committee member
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Genesis 2:7 removes the committee-member component
+  isCleanedUp   := trivial
+
+theorem committeeBlood_defeats_sanitized_dust :
+    TextualPrecedence.Defeats committeeComponentClaim noCommitteeComponentClaim :=
+  (RedactionAndCensorship.earlier_defeats_sanitization committeeBlood_sanitization).1
+
+end ClayAndCommitteeBlood
+
+
+/-! ## 14. Stratum 0: Sumerian Texts (Enki & Ninmah, Enki & Ninhursag, Eridu Genesis) -/
+
+namespace SumerianStratum
+
+open TextualPrecedence
+
+/-- Stratum 0 (Sumerian) strictly outweighs Stratum 1 (Akkadian *Atrahasis*),
+    and therefore outweighs every later stratum in the chain. -/
+theorem sumerian_outweighs_akkadian_and_later :
+    Outweighs Source.enkiAndNinmah Source.atrahasis ∧
+    Outweighs Source.enkiAndNinhursag Source.genesis ∧
+    Outweighs Source.eriduGenesis Source.dssEnoch := by
+  decide
+
+/-! ### 14.1 Divine Labor Crisis & Whether a God Was Slain -/
+
+/-- General relational model of the pre-human divine labor crisis. -/
+structure LaborCrisisWorld where
+  Agent            : Type
+  JuniorGod        : Agent → Prop
+  Human            : Agent → Prop
+  DugCanals        : Agent → Prop
+  CreatedToRelieve : Agent → Agent → Prop   -- `h` created to relieve `j`
+  SlainForCreation : Agent → Prop           -- whether a god was executed to animate clay
+
+/-- Both Stratum 0 (*Enki and Ninmah*) and Stratum 1 (*Atrahasis*) affirm that junior gods
+    bore earthly labor and humans were created to relieve them. -/
+def JuniorGodsRelievedByHumans (w : LaborCrisisWorld) : Prop :=
+  ∃ j h, w.JuniorGod j ∧ w.DugCanals j ∧ w.Human h ∧ w.CreatedToRelieve h j
+
+/-- Stratum 0 (*Enki and Ninmah*): humans are molded from Apsu clay without slaying a god. -/
+def NoGodSlainForCreation (w : LaborCrisisWorld) : Prop :=
+  ∀ g, w.JuniorGod g → ¬ w.SlainForCreation g
+
+/-- Stratum 1 (*Atrahasis*): a junior rebel god (`We-ilu`) is slain to animate the clay. -/
+def RebelGodSlainForCreation (w : LaborCrisisWorld) : Prop :=
+  ∃ g, w.JuniorGod g ∧ w.SlainForCreation g
+
+def sumerianLaborClaim : Claim LaborCrisisWorld where
+  source := Source.enkiAndNinmah
+  holds  := JuniorGodsRelievedByHumans
+
+def genesisNoLaborClaim : Claim LaborCrisisWorld where
+  source := Source.genesis
+  holds  := fun w => ¬ JuniorGodsRelievedByHumans w
+
+/-- Stratum 0 (*Enki and Ninmah*) defeats Genesis's erasure of the divine labor crisis. -/
+theorem sumerian_labor_defeats_genesis :
+    Defeats sumerianLaborClaim genesisNoLaborClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨hLabor, hNoLabor⟩
+  exact hNoLabor hLabor
+
+def sumerianNoSlaughterClaim : Claim LaborCrisisWorld where
+  source := Source.enkiAndNinmah
+  holds  := NoGodSlainForCreation
+
+def atrahasisSlaughterClaim : Claim LaborCrisisWorld where
+  source := Source.atrahasis
+  holds  := RebelGodSlainForCreation
+
+/-- Under chronological precedence (Stratum 0 < Stratum 1), *Enki and Ninmah* (no god slain;
+    Apsu clay + drunken prototype contest) outweighs *Atrahasis*'s later slaughter of We-ilu. -/
+theorem enkiAndNinmah_defeats_atrahasis_slaughter :
+    Defeats sumerianNoSlaughterClaim atrahasisSlaughterClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨hNoSlain, ⟨g, hj, hSlain⟩⟩
+  exact hNoSlain g hj hSlain
+
+/-! ### 14.2 The Sumerian `ti` ("Rib" = "Life") Pun: Dilmun/Ninti vs. Eden/Eve -/
+
+/-- A linguistic model checking whether a language's word for "rib" is identical to its word for "life". -/
+structure RibLifeLanguage where
+  Word     : Type
+  wordRib  : Word
+  wordLife : Word
+
+abbrev HasRibLifePun (l : RibLifeLanguage) : Prop :=
+  l.wordRib = l.wordLife
+
+/-- In Sumerian (*Enki and Ninhursag*), `ti` means both "rib" and "life" (`Ninti` = Lady of Rib / Life). -/
+def sumerianLang : RibLifeLanguage where
+  Word     := String
+  wordRib  := "ti"
+  wordLife := "ti"
+
+/-- In Hebrew (Genesis 2:22 & 3:20), "rib" (`tsela`) and "life" (`chavvah`) are distinct words. -/
+def hebrewLang : RibLifeLanguage where
+  Word     := String
+  wordRib  := "tsela"
+  wordLife := "chavvah"
+
+/-- The rib/life wordplay holds in Sumerian and is lost in Hebrew translation—showing that
+    Eve ("Life") formed from Adam's rib is a fossilized Stratum 0 Sumerian pun. -/
+theorem rib_life_pun_sumerian_not_hebrew :
+    HasRibLifePun sumerianLang ∧ ¬ HasRibLifePun hebrewLang :=
+  ⟨rfl, by show "tsela" ≠ "chavvah"; decide⟩
+
+/-! ### 14.3 Generational Hierarchy & Rank Mobility (*dingir shar-shar* vs. *dingir tur-tur*) -/
+
+/-- Offices within the divine hierarchy before and after human creation / crisis resolution. -/
+inductive DivineOffice
+  | supreme          -- king of the gods (e.g. Marduk promoted in Enuma Elish)
+  | seniorCouncil    -- senior overseers (An, Enlil, Enki, Ninhursag)
+  | juniorLaborer    -- younger gods bearing the baskets (dingir tur-tur / Igigi)
+  | emancipatedAdmin -- freed from canal labor after humans are created
+  | banished         -- demoted / exiled / bound (Enlil in Enlil & Ninlil, Apkallu, Ps 82)
+  deriving DecidableEq, Repr
+
+structure PantheonWorld where
+  Being        : Type
+  Parent       : Being → Being → Prop       -- `Parent p c`: `p` begat `c`
+  BeforeHumans : Being → DivineOffice
+  AfterHumans  : Being → DivineOffice
+
+/-- General emancipation law (*Enki and Ninmah* / *Atrahasis* I / *Enuma Elish* VI):
+    once humans take over earthly toil, no unbanished junior laborer remains stuck in labor. -/
+def EmancipationLaw (p : PantheonWorld) : Prop :=
+  ∀ x, p.BeforeHumans x = DivineOffice.juniorLaborer →
+       p.AfterHumans x ≠ DivineOffice.banished →
+       p.AfterHumans x ≠ DivineOffice.juniorLaborer
+
+/-- **General theorem (not permanently junior):**
+    In *any* pantheon obeying `EmancipationLaw` with at least one unbanished junior god,
+    junior labor status is strictly non-permanent. -/
+theorem junior_not_permanent (p : PantheonWorld) (hE : EmancipationLaw p)
+    (hExists : ∃ x, p.BeforeHumans x = DivineOffice.juniorLaborer ∧
+                    p.AfterHumans x ≠ DivineOffice.banished) :
+    ¬ (∀ x, p.BeforeHumans x = DivineOffice.juniorLaborer →
+            p.AfterHumans x = DivineOffice.juniorLaborer) := by
+  intro hPerm
+  cases hExists with
+  | intro x hx => exact hE x hx.1 hx.2 (hPerm x hx.1)
+
+/-- Concrete witness model demonstrating generational descent + upward & downward mobility. -/
+inductive PantheonMember | enki | enlil | marduk | igigi | rebelGod
+  deriving DecidableEq
+
+def mesopotamianPantheon : PantheonWorld where
+  Being        := PantheonMember
+  Parent       := fun p c =>
+                    (p = PantheonMember.enki ∧ c = PantheonMember.marduk) ∨
+                    (p = PantheonMember.enlil ∧ c = PantheonMember.igigi)
+  BeforeHumans := fun x => match x with
+    | PantheonMember.enki     => DivineOffice.seniorCouncil
+    | PantheonMember.enlil    => DivineOffice.seniorCouncil
+    | PantheonMember.marduk   => DivineOffice.juniorLaborer
+    | PantheonMember.igigi    => DivineOffice.juniorLaborer
+    | PantheonMember.rebelGod => DivineOffice.juniorLaborer
+  AfterHumans  := fun x => match x with
+    | PantheonMember.enki     => DivineOffice.seniorCouncil
+    | PantheonMember.enlil    => DivineOffice.seniorCouncil
+    | PantheonMember.marduk   => DivineOffice.supreme
+    | PantheonMember.igigi    => DivineOffice.emancipatedAdmin
+    | PantheonMember.rebelGod => DivineOffice.banished
+
+theorem mesopotamianPantheon_mobility :
+    EmancipationLaw mesopotamianPantheon ∧
+    mesopotamianPantheon.Parent PantheonMember.enki PantheonMember.marduk ∧
+    mesopotamianPantheon.AfterHumans PantheonMember.marduk = DivineOffice.supreme ∧
+    mesopotamianPantheon.AfterHumans PantheonMember.igigi = DivineOffice.emancipatedAdmin ∧
+    mesopotamianPantheon.AfterHumans PantheonMember.rebelGod = DivineOffice.banished := by
+  refine ⟨?_, Or.inl ⟨rfl, rfl⟩, rfl, rfl, rfl⟩
+  intro x hBefore hNotBan hAfter
+  cases x with
+  | enki     => exact nomatch hBefore
+  | enlil    => exact nomatch hBefore
+  | marduk   => exact nomatch hAfter
+  | igigi    => exact nomatch hAfter
+  | rebelGod => exact hNotBan rfl
+
+/-! ### 14.4 Prototyping vs. "Very Good": Origin of Human Imperfection (*Enki & Ninmah* vs. Gen 1:31) -/
+
+/-- General relational model of whether human frailty/imperfection originates at creation
+    (Enki & Ninmah's drunken banquet prototypes) or only after a moral Fall (Gen 1:31 + Gen 3). -/
+structure PrototypeWorld where
+  Human            : Type
+  CreatedFlawed    : Human → Prop   -- impaired/frail at creation (e.g. Ninmah's six, Umul)
+  SinnedBeforeFlaw : Human → Prop   -- moral transgression prior to frailty
+
+/-- Stratum 0 (*Enki and Ninmah* 50–141): at least one human is created flawed/frail
+    without any prior moral sin. -/
+def SumerianPrototyping (w : PrototypeWorld) : Prop :=
+  ∃ h, w.CreatedFlawed h ∧ ¬ w.SinnedBeforeFlaw h
+
+/-- Stratum 4 (Gen 1:31 "very good"): no human is created flawed. -/
+def GenesisVeryGood (w : PrototypeWorld) : Prop :=
+  ∀ h, ¬ w.CreatedFlawed h
+
+/-- Fall-only origin of frailty: every flawed/frail human sinned prior to becoming flawed. -/
+def FallOnlyFrailty (w : PrototypeWorld) : Prop :=
+  ∀ h, w.CreatedFlawed h → w.SinnedBeforeFlaw h
+
+/-- General deduction: Stratum 0 prototyping refutes both `GenesisVeryGood` and `FallOnlyFrailty`. -/
+theorem prototyping_refutes_very_good_and_fall_only (w : PrototypeWorld)
+    (hProto : SumerianPrototyping w) :
+    ¬ GenesisVeryGood w ∧ ¬ FallOnlyFrailty w := by
+  cases hProto with
+  | intro h hh =>
+    exact ⟨fun hVG => hVG h hh.1, fun hFO => hh.2 (hFO h hh.1)⟩
+
+def sumerianPrototypingClaim : Claim PrototypeWorld where
+  source := Source.enkiAndNinmah
+  holds  := SumerianPrototyping
+
+def genesisVeryGoodClaim : Claim PrototypeWorld where
+  source := Source.genesis
+  holds  := GenesisVeryGood
+
+/-- Under Stratum 0 < Stratum 4 (*lectio difficilior*), *Enki and Ninmah*'s flawed prototypes
+    defeat Genesis 1:31's sanitized "very good" creation. -/
+theorem sumerian_prototyping_defeats_very_good :
+    Defeats sumerianPrototypingClaim genesisVeryGoodClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨hProto, hVG⟩
+  exact (prototyping_refutes_very_good_and_fall_only w hProto).1 hVG
+
+/-! ### 14.5 Stratum 0 Language Fragmentation (*Enmerkar and the Lord of Aratta*, lines 136–155) -/
+
+/-- General relational model of human speech before and after divine fragmentation,
+    grounded strictly in Stratum 0 (*Enmerkar*): one tongue → Enki alters speech → many tongues. -/
+structure SpeechWorld where
+  Agent              : Type
+  Language           : Type
+  Human              : Agent → Prop
+  Deity              : Agent → Prop
+  SpeaksBefore       : Agent → Language → Prop
+  SpeaksAfter        : Agent → Language → Prop
+  AlteredHumanSpeech : Agent → Prop
+  TriggeredByTower   : Prop
+
+/-- All humans initially share a single common language. -/
+def UnifiedBefore (w : SpeechWorld) : Prop :=
+  ∃ l, ∀ h, w.Human h → w.SpeaksBefore h l
+
+/-- After intervention, at least two humans speak distinct languages. -/
+def FragmentedAfter (w : SpeechWorld) : Prop :=
+  ∃ h1 h2 l1 l2, w.Human h1 ∧ w.Human h2 ∧
+    w.SpeaksAfter h1 l1 ∧ w.SpeaksAfter h2 l2 ∧ l1 ≠ l2
+
+/-- First-principles fragmentation law: when a deity alters human speech, unified speech
+    breaks into multiple distinct languages. -/
+def FragmentationLaw (w : SpeechWorld) : Prop :=
+  UnifiedBefore w → (∃ d, w.Deity d ∧ w.AlteredHumanSpeech d) → FragmentedAfter w
+
+/-- Concrete Stratum 0 witness (*Enmerkar* 136–155): Sumer and Aratta spoke one tongue to Enlil
+    until Enki altered their speech—with no Tower of Babel required. -/
+inductive EnmerkarAgent | enki | sumerian | arattan
+  deriving DecidableEq
+
+inductive AncientTongue | primeval | sumerianTongue | arattanTongue
+  deriving DecidableEq
+
+def enmerkarWorld : SpeechWorld where
+  Agent              := EnmerkarAgent
+  Language           := AncientTongue
+  Human              := fun a => a = EnmerkarAgent.sumerian ∨ a = EnmerkarAgent.arattan
+  Deity              := fun a => a = EnmerkarAgent.enki
+  SpeaksBefore       := fun _ l => l = AncientTongue.primeval
+  SpeaksAfter        := fun a l =>
+    (a = EnmerkarAgent.sumerian ∧ l = AncientTongue.sumerianTongue) ∨
+    (a = EnmerkarAgent.arattan  ∧ l = AncientTongue.arattanTongue)
+  AlteredHumanSpeech := fun a => a = EnmerkarAgent.enki
+  TriggeredByTower   := False
+
+theorem enmerkarWorld_valid :
+    UnifiedBefore enmerkarWorld ∧
+    FragmentedAfter enmerkarWorld ∧
+    FragmentationLaw enmerkarWorld ∧
+    ¬ enmerkarWorld.TriggeredByTower := by
+  have hFrag : FragmentedAfter enmerkarWorld :=
+    ⟨EnmerkarAgent.sumerian, EnmerkarAgent.arattan,
+     AncientTongue.sumerianTongue, AncientTongue.arattanTongue,
+     Or.inl rfl, Or.inr rfl, Or.inl ⟨rfl, rfl⟩, Or.inr ⟨rfl, rfl⟩,
+     fun h => nomatch h⟩
+  refine ⟨⟨AncientTongue.primeval, fun _ _ => rfl⟩, hFrag, fun _ _ => hFrag, fun h => h⟩
+
+/-- Under Stratum 0 (`enmerkar`) < Stratum 4 (`genesis`), *Enmerkar*'s towerless speech
+    fragmentation by Enki defeats Genesis 11's later sky-tower trigger. -/
+def enmerkarNoTowerClaim : Claim SpeechWorld where
+  source := Source.enmerkar
+  holds  := fun w => FragmentedAfter w ∧ ¬ w.TriggeredByTower
+
+def babelTowerClaim : Claim SpeechWorld where
+  source := Source.genesis
+  holds  := fun w => w.TriggeredByTower
+
+theorem enmerkar_defeats_babel_tower :
+    Defeats enmerkarNoTowerClaim babelTowerClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨⟨_, hNoTower⟩, hTower⟩
+  exact hNoTower hTower
+
+/-! ### 14.6 Nammu & the Womb-Goddesses: Day-1 Fertility (*Enki & Ninmah* 25–49, *Atrahasis* I) -/
+
+/-- Relational model of primeval human gestation via Nammu and the birth and womb-goddesses. -/
+structure GestationWorld where
+  Agent                : Type
+  PrimevalMother       : Agent → Prop          -- Nammu (gathers Apsu clay, summons womb-goddesses)
+  WombGoddess          : Agent → Prop          -- 7 birth-goddesses (Enki & Ninmah) / 14 (Atrahasis I)
+  Summoned             : Agent → Agent → Prop  -- `Summoned m g`: `m` summoned `g`
+  BaselineHuman        : Agent → Prop          -- initial working humans (prior to banquet prototypes)
+  GestatedBy           : Agent → Agent → Prop  -- `GestatedBy h g`: `h` gestated by `g`
+  FertileAtCreation    : Agent → Prop          -- capable of breeding from creation (not post-Fall)
+  BreedingRequiresFall : Prop                  -- later reading: human breeding begins only after Eden
+
+/-- First-principles gestation laws grounded in Stratum 0 (*Enki and Ninmah* 25–49): -/
+structure GestationLaws (w : GestationWorld) : Prop where
+  /-- A baseline human gestated by a womb-goddess summoned by Nammu is fertile at creation. -/
+  womb_gestation_grants_fertility :
+    ∀ m g h, w.PrimevalMother m → w.WombGoddess g → w.Summoned m g →
+             w.BaselineHuman h → w.GestatedBy h g → w.FertileAtCreation h
+  /-- If any baseline human is fertile at creation, breeding does not require a post-creation Fall. -/
+  day1_fertility_refutes_fall_gate :
+    (∃ h, w.BaselineHuman h ∧ w.FertileAtCreation h) → ¬ w.BreedingRequiresFall
+
+/-- **General deduction (Nammu's wombs → Day-1 breeding):**
+    In *any* world obeying `GestationLaws`, if Nammu summons a womb-goddess who gestates a
+    baseline human, that human is fertile from creation and breeding does not wait for a Fall. -/
+theorem nammu_wombs_entail_day1_breeding (w : GestationWorld) (laws : GestationLaws w)
+    (nammu womb human : w.Agent)
+    (hNammu : w.PrimevalMother nammu)
+    (hWomb  : w.WombGoddess womb)
+    (hSumm  : w.Summoned nammu womb)
+    (hHuman : w.BaselineHuman human)
+    (hGest  : w.GestatedBy human womb) :
+    w.FertileAtCreation human ∧ ¬ w.BreedingRequiresFall := by
+  have hFert := laws.womb_gestation_grants_fertility nammu womb human hNammu hWomb hSumm hHuman hGest
+  exact ⟨hFert, laws.day1_fertility_refutes_fall_gate ⟨human, hHuman, hFert⟩⟩
+
+/-- Under Stratum 0 (`enkiAndNinmah`) < Stratum 3 (`dssJubilees`) / Stratum 4 (`genesis`),
+    Nammu's womb-gestated Day-1 fertility defeats the later post-Fall breeding gate. -/
+def nammuDay1FertilityClaim : Claim GestationWorld where
+  source := Source.enkiAndNinmah
+  holds  := fun w => ¬ w.BreedingRequiresFall
+
+def postFallBreedingClaim : Claim GestationWorld where
+  source := Source.dssJubilees
+  holds  := fun w => w.BreedingRequiresFall
+
+theorem nammu_wombs_defeat_post_fall_breeding :
+    Defeats nammuDay1FertilityClaim postFallBreedingClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨hNoFall, hFall⟩
+  exact hNoFall hFall
+
+/-! ### 14.7 Seven as Completeness (Stratum 0 → Stratum 4 Symbolic Invariant) -/
+
+/-- Across Sumerian, Akkadian, Ugaritic, Qumran, and Biblical texts, `7` denotes
+    structural completeness (not a planetary mapping): 7 womb-goddesses, 7 Apkallu,
+    7-day Flood, 7th king/patriarch (Enmeduranki/Enoch), 7 archangels, 7 days of creation. -/
+def completeness : Nat := 7
+
+/-- A count `n` represents a complete set when `n = 7`. -/
+def IsComplete (n : Nat) : Prop := n = completeness
+
+/-- A count `n` is an amplified completeness multiple (`k * 7`, `k > 0`):
+    e.g., 14 (7 male + 7 female in Atrahasis I), 70 (sons of El in Ugarit / 4QDeut^j,
+    generations of Watcher binding in 1 Enoch 10:12), 777 (Lamech's lifespan). -/
+def IsCompleteMultiple (n : Nat) : Prop := ∃ k, 0 < k ∧ n = k * completeness
+
+/-- Every complete set (`n = 7`) is a complete multiple (`1 * 7`). -/
+theorem complete_is_multiple (n : Nat) (h : IsComplete n) : IsCompleteMultiple n :=
+  ⟨1, by decide, h.trans (Nat.one_mul completeness).symm⟩
+
+/-- Doubling a complete set (e.g. 7 male + 7 female in *Atrahasis* I = 14) preserves completeness. -/
+theorem paired_complete_is_multiple (n : Nat) (h : IsComplete n) :
+    IsCompleteMultiple (n + n) := by
+  subst h
+  exact ⟨2, by decide, rfl⟩
+
+/-- Key counts across our strata are all complete multiples of 7:
+    Enmeduranki/Enoch (7), Atrahasis pairs (14), Ugarit/4QDeut^j sons of El (70), Lamech (777). -/
+theorem corpus_sevens_are_complete :
+    IsComplete MesopotamianParallels.enmedurankiPosition ∧
+    IsCompleteMultiple 14 ∧
+    IsCompleteMultiple 70 ∧
+    IsCompleteMultiple (Chronology.line[8]!).lifespan :=
+  ⟨rfl, ⟨2, by decide, rfl⟩, ⟨10, by decide, rfl⟩, ⟨111, by decide, rfl⟩⟩
+
+/-! ### 14.8 Stratum 0 Wild-Human Baseline (*Debate Between Sheep and Grain*) -/
+
+/-- Relational model of primeval humans before and after receiving Sheep (clothing) and Grain (bread). -/
+structure SheepGrainWorld where
+  Human         : Type
+  HasSheep      : Human → Prop
+  HasGrain      : Human → Prop
+  Naked         : Human → Prop
+  EatsGrass     : Human → Prop
+  WearsClothing : Human → Prop
+  EatsBread     : Human → Prop
+  FeedsGods     : Human → Prop
+
+structure SheepGrainLaws (w : SheepGrainWorld) : Prop where
+  no_sheep_naked       : ∀ h, ¬ w.HasSheep h → w.Naked h
+  no_grain_eats_grass  : ∀ h, ¬ w.HasGrain h → w.EatsGrass h
+  sheep_gives_clothing : ∀ h, w.HasSheep h → w.WearsClothing h
+  grain_gives_bread    : ∀ h, w.HasGrain h → w.EatsBread h
+  both_feed_gods       : ∀ h, w.HasSheep h → w.HasGrain h → w.FeedsGods h
+
+/-- **General deduction (*Debate Between Sheep and Grain*):**
+    Before Sheep and Grain, humans are naked and graze like animals; receiving both
+    directly yields clothing, bread, and the capacity to feed the gods—no Fall required. -/
+theorem sheep_and_grain_transition (w : SheepGrainWorld) (laws : SheepGrainLaws w) (h : w.Human) :
+    ((¬ w.HasSheep h ∧ ¬ w.HasGrain h) → (w.Naked h ∧ w.EatsGrass h)) ∧
+    ((w.HasSheep h ∧ w.HasGrain h) → (w.WearsClothing h ∧ w.EatsBread h ∧ w.FeedsGods h)) :=
+  ⟨fun ⟨hNS, hNG⟩ => ⟨laws.no_sheep_naked h hNS, laws.no_grain_eats_grass h hNG⟩,
+   fun ⟨hS, hG⟩ => ⟨laws.sheep_gives_clothing h hS, laws.grain_gives_bread h hG, laws.both_feed_gods h hS hG⟩⟩
+
+/-! ### 14.9 Stratum 0 Transfer of Civilization (*Inanna and Enki*: Drunken Gift of the *Me*) -/
+
+/-- Relational model of how civilization's decrees (`me`) transfer from Enki to a human city. -/
+structure MeTransferWorld where
+  Deity       : Type
+  City        : Type
+  Keeper      : Deity → Prop
+  Intoxicated : Deity → Prop
+  GiftedMeTo  : Deity → City → Prop
+  RecoveredMe : Deity → City → Prop
+  CityHoldsMe : City → Prop
+  WasIllicitTheft : Prop
+
+/-- First-principles law (*Inanna and Enki*): if the intoxicated keeper gifts the *me* to a city
+    and fails to recover them, the city permanently holds civilization—not by illicit theft. -/
+def MeGiftLaw (w : MeTransferWorld) : Prop :=
+  ∀ k c, w.Keeper k → w.Intoxicated k → w.GiftedMeTo k c → ¬ w.RecoveredMe k c → w.CityHoldsMe c
+
+def inannaDrunkenGiftClaim : Claim MeTransferWorld where
+  source := Source.inannaAndEnki
+  holds  := fun w => (∃ k c, w.Keeper k ∧ w.Intoxicated k ∧ w.GiftedMeTo k c ∧
+                             ¬ w.RecoveredMe k c ∧ w.CityHoldsMe c) ∧ ¬ w.WasIllicitTheft
+
+def illicitTechTheftClaim : Claim MeTransferWorld where
+  source := Source.dssEnoch
+  holds  := fun w => w.WasIllicitTheft
+
+/-- Under Stratum 0 (`inannaAndEnki`) < Stratum 4 (`dssEnoch`), civilization arriving via
+    Enki's drunken gift of the *me* outweighs 1 Enoch's illicit Watcher-leak framing. -/
+theorem inanna_me_defeats_enoch_illicit_tech :
+    Defeats inannaDrunkenGiftClaim illicitTechTheftClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨⟨_, hNotTheft⟩, hTheft⟩
+  exact hNotTheft hTheft
+
+/-! ### 14.10 Stratum 0 Council Jurisdiction Over Its Own Boss (*Enlil and Ninlil*) -/
+
+/-- Relational model of the Assembly of 50 Great Gods policing even the chief executive. -/
+structure CouncilJurisdictionWorld where
+  Deity          : Type
+  ChiefExecutive : Deity → Prop   -- Enlil
+  SexuallyImpure : Deity → Prop
+  BanishedToKur  : Deity → Prop
+
+/-- Assembly law (*Enlil and Ninlil*): any deity judged sexually impure is banished to *Kur*,
+    with no exemption for the chief executive. -/
+def AssemblyRuleOfLaw (w : CouncilJurisdictionWorld) : Prop :=
+  ∀ d, w.SexuallyImpure d → w.BanishedToKur d
+
+/-- Hypothetical executive immunity: the chief executive can never be banished. -/
+def ExecutiveImmunity (w : CouncilJurisdictionWorld) : Prop :=
+  ∀ d, w.ChiefExecutive d → ¬ w.BanishedToKur d
+
+/-- **General deduction (*Enlil and Ninlil*):**
+    Under `AssemblyRuleOfLaw`, if the chief executive becomes impure, he is banished to *Kur*,
+    refuting `ExecutiveImmunity`. -/
+theorem chief_executive_not_above_council (w : CouncilJurisdictionWorld)
+    (hLaw : AssemblyRuleOfLaw w)
+    (e : w.Deity) (hExec : w.ChiefExecutive e) (hImpure : w.SexuallyImpure e) :
+    w.BanishedToKur e ∧ ¬ ExecutiveImmunity w :=
+  ⟨hLaw e hImpure, fun hImm => hImm e hExec (hLaw e hImpure)⟩
+
+/-! ### 14.11 Stratum 0 Territorial Allotment (*Enki and the World Order*) -/
+
+/-- Relational model of Enki assigning lands, rivers, and crafts to junior deities
+    (Stratum 0 precursor to Ugarit Stratum 2 and 4QDeut^j Deut 32:8 Stratum 4). -/
+structure WorldOrderWorld where
+  Deity           : Type
+  Land            : Type
+  AllottedTo      : Land → Deity → Prop
+  HasJurisdiction : Deity → Land → Prop
+
+def AllotmentLaw (w : WorldOrderWorld) : Prop :=
+  ∀ l d, w.AllottedTo l d → w.HasJurisdiction d l
+
+theorem enki_world_order_precedes_ugarit_and_deut :
+    Outweighs Source.enkiWorldOrder Source.ugarit ∧
+    Outweighs Source.enkiWorldOrder Source.dssDeut32_8 := by
+  decide
+
+/-! ### 14.12 Debugging Stratum 0: Internal Conflicts & Structural Fixes -/
+
+/-- **Why Stratum 0 bugs require structural fixes:**
+    Any two claims from Stratum 0 have identical stratum (`0`), so neither can defeat the
+    other by `TextualPrecedence`. -/
+theorem stratum0_peers_never_defeat {W : Type u} (c1 c2 : Claim W)
+    (h1 : stratum c1.source = 0) (h2 : stratum c2.source = 0) :
+    ¬ Defeats c1 c2 ∧ ¬ Defeats c2 c1 := by
+  refine ⟨?_, ?_⟩
+  · intro hDef
+    have hlt : stratum c1.source < stratum c2.source := hDef.2
+    rw [h1, h2] at hlt
+    exact Nat.lt_irrefl 0 hlt
+  · intro hDef
+    have hlt : stratum c2.source < stratum c1.source := hDef.2
+    rw [h1, h2] at hlt
+    exact Nat.lt_irrefl 0 hlt
+
+/-- **Fix 1 (Mechanism clash: *Enki & Ninmah* vs. *Song of the Hoe*):**
+    Literal womb gestation and literal earth-sprouting are mutually exclusive; keeping
+    `GestationWorld` (Day-1 fertility) requires selecting `wombGestated` as literal. -/
+inductive HumanOriginMechanism
+  | wombGestated   -- Enki & Ninmah (Nammu + 7 womb-goddesses)
+  | earthSprouted  -- Song of the Hoe (Enlil's pickaxe at Uzumua)
+  deriving DecidableEq, Repr
+
+theorem origin_mechanisms_exclusive :
+    HumanOriginMechanism.wombGestated ≠ HumanOriginMechanism.earthSprouted :=
+  fun h => nomatch h
+
+/-- **Fix 2 (Two-phase bootstrap: *Enki & Ninmah* + *Debate Between Sheep & Grain*):**
+    Phase 1 creates human bodies (naked, grazing); Phase 2 deploys Sheep & Grain so humans
+    can clothe themselves and feed the gods. -/
+inductive BootstrapPhase | phase1_bodies | phase2_agriculture
+  deriving DecidableEq, Repr
+
+structure BootstrapWorld where
+  HumansExistAt    : BootstrapPhase → Prop
+  HasAgriAt        : BootstrapPhase → Prop
+  CanFeedGodsAt    : BootstrapPhase → Prop
+
+def BootstrapLaws (w : BootstrapWorld) : Prop :=
+  (∀ p, w.HumansExistAt p → w.HasAgriAt p → w.CanFeedGodsAt p) ∧
+  (∀ p, ¬ w.HasAgriAt p → ¬ w.CanFeedGodsAt p)
+
+def twoPhaseBootstrap : BootstrapWorld where
+  HumansExistAt := fun _ => True
+  HasAgriAt     := fun p => p = BootstrapPhase.phase2_agriculture
+  CanFeedGodsAt := fun p => p = BootstrapPhase.phase2_agriculture
+
+theorem two_phase_bootstrap_fixes_bug :
+    BootstrapLaws twoPhaseBootstrap ∧
+    (twoPhaseBootstrap.HumansExistAt BootstrapPhase.phase1_bodies ∧
+      ¬ twoPhaseBootstrap.CanFeedGodsAt BootstrapPhase.phase1_bodies) ∧
+    twoPhaseBootstrap.CanFeedGodsAt BootstrapPhase.phase2_agriculture := by
+  refine ⟨⟨fun _ _ h => h, fun _ hna hcf => hna hcf⟩, ⟨trivial, ?_⟩, rfl⟩
+  intro (h : BootstrapPhase.phase1_bodies = BootstrapPhase.phase2_agriculture)
+  exact nomatch h
+
+/-- **Fix 3 (Temporary banishment: *Enlil & Ninlil* + *Eridu Genesis* / *Enmerkar*):**
+    Enlil cannot simultaneously be banished to *Kur* and rule as supreme executive in the same era.
+    Permanent banishment contradicts *Eridu Genesis*; temporary banishment resolves both. -/
+inductive EnlilEra | banishmentEra | floodEra
+  deriving DecidableEq, Repr
+
+structure EnlilTimeline where
+  InKurAt          : EnlilEra → Prop
+  RulesExecutiveAt : EnlilEra → Prop
+
+def ExclusivityLaw (t : EnlilTimeline) : Prop :=
+  ∀ e, t.InKurAt e → ¬ t.RulesExecutiveAt e
+
+/-- Permanent banishment makes Enlil's Flood-era rule impossible. -/
+theorem permanent_banishment_breaks_flood_rule (t : EnlilTimeline)
+    (hExcl : ExclusivityLaw t) (hPerm : ∀ e, t.InKurAt e) :
+    ¬ t.RulesExecutiveAt EnlilEra.floodEra :=
+  hExcl EnlilEra.floodEra (hPerm EnlilEra.floodEra)
+
+def temporaryBanishmentTimeline : EnlilTimeline where
+  InKurAt          := fun e => e = EnlilEra.banishmentEra
+  RulesExecutiveAt := fun e => e = EnlilEra.floodEra
+
+theorem temporary_banishment_fixes_bug :
+    ExclusivityLaw temporaryBanishmentTimeline ∧
+    temporaryBanishmentTimeline.InKurAt EnlilEra.banishmentEra ∧
+    temporaryBanishmentTimeline.RulesExecutiveAt EnlilEra.floodEra := by
+  refine ⟨?_, rfl, rfl⟩
+  intro e hKur hRule
+  exact nomatch hKur.symm.trans hRule
+
+/-- **Fix 4 (Dilmun admission: *Enki & Ninhursag* + *Eridu Genesis*):**
+    Dilmun is divine-only pre-Flood (*Enki & Ninhursag*) and admits Ziusudra post-Flood (*Eridu Genesis*). -/
+inductive DilmunEra | preFlood | postFlood
+  deriving DecidableEq, Repr
+
+def humanInDilmun : DilmunEra → Prop
+  | DilmunEra.preFlood  => False
+  | DilmunEra.postFlood => True
+
+theorem dilmun_temporal_fix :
+    ¬ humanInDilmun DilmunEra.preFlood ∧ humanInDilmun DilmunEra.postFlood :=
+  ⟨fun h => h, trivial⟩
+
+end SumerianStratum
+
+
+/-! ## 15. Early Bronze / Stratum 1 First-Principles Rules (Ugarit, Gilgamesh, Ark Tablet) -/
+
+namespace EarlyBronzeStrata
+
+open TextualPrecedence
+
+/-! ### 15.1 Ugarit's 4-Tier Pantheon → 2-Tier Collapse (Pigeonhole Necessity) -/
+
+/-- The 4-tier divine household attested in Ugaritic tablets (~1400–1200 BCE, Stratum 1):
+    El/Elyon → 70 ruling sons of El → craftsman gods (Kothar-wa-Khasis) → messenger gods (mal'akim). -/
+inductive FourTier
+  | highGod      -- Tier 1: El / Elyon
+  | rulingSons   -- Tier 2: benei elohim (territorial/ruling deities)
+  | craftsmen    -- Tier 3: specialist/craftsman deities (Kothar-wa-Khasis / Enki)
+  | messengers   -- Tier 4: mal'akim (subordinate couriers / "angels")
+  deriving DecidableEq, Repr
+
+/-- Later monotheistic 2-tier pantheon: only God on top and angels below. -/
+inductive TwoTier
+  | god
+  | angel
+  deriving DecidableEq, Repr
+
+/-- **Pigeonhole theorem (why later texts have inconsistent Watchers):**
+    *Any* mapping `f : FourTier → TwoTier` must collapse at least two distinct tiers into the
+    same category—specifically, `rulingSons` must either be merged with `highGod` (violating
+    strict monotheism) or demoted into the same bucket as `messengers` (turning ruling
+    territorial deities into subordinate "angels" or fallen Watchers). -/
+theorem four_tier_collapse_must_merge (f : FourTier → TwoTier) :
+    ∃ a b : FourTier, a ≠ b ∧ f a = f b := by
+  cases h1 : f FourTier.highGod <;>
+  cases h2 : f FourTier.rulingSons <;>
+  cases h3 : f FourTier.messengers
+  · exact ⟨FourTier.highGod, FourTier.rulingSons, (fun h => nomatch h), h1.trans h2.symm⟩
+  · exact ⟨FourTier.highGod, FourTier.rulingSons, (fun h => nomatch h), h1.trans h2.symm⟩
+  · exact ⟨FourTier.highGod, FourTier.messengers, (fun h => nomatch h), h1.trans h3.symm⟩
+  · exact ⟨FourTier.rulingSons, FourTier.messengers, (fun h => nomatch h), h2.trans h3.symm⟩
+  · exact ⟨FourTier.rulingSons, FourTier.messengers, (fun h => nomatch h), h2.trans h3.symm⟩
+  · exact ⟨FourTier.highGod, FourTier.messengers, (fun h => nomatch h), h1.trans h3.symm⟩
+  · exact ⟨FourTier.highGod, FourTier.rulingSons, (fun h => nomatch h), h1.trans h2.symm⟩
+  · exact ⟨FourTier.highGod, FourTier.rulingSons, (fun h => nomatch h), h1.trans h2.symm⟩
+
+/-- Specifically, if `f` keeps `highGod` as `god` and `messengers` as `angel`, then `rulingSons`
+    is forced into one of those two incompatible buckets. -/
+theorem ruling_sons_forced_collapse (f : FourTier → TwoTier)
+    (hHigh : f FourTier.highGod = TwoTier.god)
+    (hMsg  : f FourTier.messengers = TwoTier.angel) :
+    f FourTier.rulingSons = f FourTier.highGod ∨
+    f FourTier.rulingSons = f FourTier.messengers := by
+  cases f FourTier.rulingSons
+  · exact Or.inl hHigh.symm
+  · exact Or.inr hMsg.symm
+
+/-! ### 15.2 Divine–Human Ratio (Gilgamesh: 2/3 Divine, 1/3 Human) -/
+
+structure LineageRatio where
+  divineParts : Nat
+  humanParts  : Nat
+
+def IsPureDivine (r : LineageRatio) : Prop := r.divineParts > 0 ∧ r.humanParts = 0
+def IsPureHuman  (r : LineageRatio) : Prop := r.divineParts = 0 ∧ r.humanParts > 0
+def IsHybrid     (r : LineageRatio) : Prop := r.divineParts > 0 ∧ r.humanParts > 0
+
+/-- No hybrid can be pure divine or pure human. -/
+theorem hybrid_neither_pure (r : LineageRatio) (h : IsHybrid r) :
+    ¬ IsPureDivine r ∧ ¬ IsPureHuman r := by
+  refine ⟨?_, ?_⟩
+  · intro hd
+    have : 0 < 0 := hd.2 ▸ h.2
+    exact Nat.lt_irrefl 0 this
+  · intro hh
+    have : 0 < 0 := hh.1 ▸ h.1
+    exact Nat.lt_irrefl 0 this
+
+/-- Gilgamesh (Tablet I; also named as a giant in Qumran 4Q530): 2/3 divine, 1/3 human. -/
+def gilgameshRatio : LineageRatio := ⟨2, 1⟩
+
+theorem gilgamesh_majority_divine_hybrid :
+    IsHybrid gilgameshRatio ∧
+    gilgameshRatio.divineParts > gilgameshRatio.humanParts ∧
+    ¬ IsPureDivine gilgameshRatio ∧
+    ¬ IsPureHuman gilgameshRatio := by
+  have hHyb : IsHybrid gilgameshRatio := ⟨by decide, by decide⟩
+  have hNotPure := hybrid_neither_pure gilgameshRatio hHyb
+  exact ⟨hHyb, by decide, hNotPure.1, hNotPure.2⟩
+
+/-! ### 15.3 Finkel's Ark Tablet (~1900–1750 BCE, Stratum 1) vs. Genesis 6:14–16 (Stratum 4) -/
+
+inductive HullShape
+  | roundCoracle      -- Old Babylonian Ark Tablet: reed-and-bitumen quffa
+  | rectangularBarge  -- Genesis 6:15: 300 × 50 × 30 cubits
+  deriving DecidableEq, Repr
+
+structure ArkSpec where
+  shape            : HullShape
+  usesPitchBitumen : Prop   -- Akkadian kupru / Hebrew kopher (Gen 6:14)
+  animalsTwoByTwo  : Prop
+
+def arkTabletShapeClaim : Claim ArkSpec where
+  source := Source.arkTablet
+  holds  := fun a => a.shape = HullShape.roundCoracle
+
+def genesisArkShapeClaim : Claim ArkSpec where
+  source := Source.genesis
+  holds  := fun a => a.shape = HullShape.rectangularBarge
+
+/-- Under Stratum 1 < Stratum 4, Finkel's Old Babylonian Ark Tablet (round coracle)
+    defeats Genesis's later rectangular barge geometry. -/
+theorem arkTablet_defeats_genesis_shape :
+    Defeats arkTabletShapeClaim genesisArkShapeClaim := by
+  refine ⟨?_, by decide⟩
+  intro a ⟨hRound, hRect⟩
+  exact nomatch hRound.symm.trans hRect
+
+/-! ### 15.4 Maker ≠ Flood-Sender: Why the Flood Hero Was Tipped Off -/
+
+/-- Relational agency model of the Flood: who engineered humanity, who decreed the Flood,
+    and who tipped off the hero (Ziusudra / Atrahasis / Deucalion / Noah). -/
+structure FloodAgencyWorld where
+  Deity          : Type
+  MadeHumans     : Deity → Prop
+  OrderedFlood   : Deity → Prop
+  TippedOffHero  : Deity → Prop
+  SelfConflicted : Deity → Prop   -- acts against own decree / regrets own creation (Gen 6:6)
+
+/-- First-principles behavioral laws (not hardcoded to any myth): -/
+structure FloodAgencyLaws (w : FloodAgencyWorld) : Prop where
+  /-- The maker protects their creation by tipping off the flood hero. -/
+  maker_tips_off : ∀ d, w.MadeHumans d → w.TippedOffHero d
+  /-- A single deity who both orders the Flood and tips off the hero is self-conflicted. -/
+  same_deity_conflicted : ∀ d, w.OrderedFlood d → w.TippedOffHero d → w.SelfConflicted d
+
+/-- **Genesis merge theorem:**
+    In *any* world obeying `FloodAgencyLaws`, if the same deity both made humans and ordered
+    the Flood, that deity is logically forced to tip off the hero AND be `SelfConflicted`
+    (explaining Gen 6:6's divine regret). -/
+theorem merged_maker_and_flood_sender_forces_conflict (w : FloodAgencyWorld)
+    (laws : FloodAgencyLaws w) (d : w.Deity)
+    (hMade : w.MadeHumans d) (hFlood : w.OrderedFlood d) :
+    w.TippedOffHero d ∧ w.SelfConflicted d := by
+  have hTip := laws.maker_tips_off d hMade
+  exact ⟨hTip, laws.same_deity_conflicted d hFlood hTip⟩
+
+/-- Concrete Stratum 0/1 witness (Enki = maker & warner, Enlil = flood-sender):
+    the hero is tipped off with zero divine self-conflict. -/
+inductive FloodDeity | enki | enlil
+  deriving DecidableEq
+
+def splitAgencyWorld : FloodAgencyWorld where
+  Deity          := FloodDeity
+  MadeHumans     := fun d => d = FloodDeity.enki
+  OrderedFlood   := fun d => d = FloodDeity.enlil
+  TippedOffHero  := fun d => d = FloodDeity.enki
+  SelfConflicted := fun _ => False
+
+theorem splitAgencyWorld_no_self_conflict :
+    FloodAgencyLaws splitAgencyWorld ∧
+    splitAgencyWorld.TippedOffHero FloodDeity.enki ∧
+    (∀ d, ¬ splitAgencyWorld.SelfConflicted d) := by
+  refine ⟨⟨?_, ?_⟩, rfl, fun _ h => h⟩
+  · intro d hm; exact hm
+  · intro (d : FloodDeity) (hf : d = FloodDeity.enlil) (ht : d = FloodDeity.enki)
+    exact nomatch hf.symm.trans ht
+
+/-- Under Stratum 0 (`eriduGenesis`) < Stratum 4 (`genesis`), split agency (Maker ≠ Flood-Sender)
+    defeats the later merged-deity claim. -/
+def splitAgencyClaim : Claim FloodAgencyWorld where
+  source := Source.eriduGenesis
+  holds  := fun w => ∃ m f, m ≠ f ∧ w.MadeHumans m ∧ w.OrderedFlood f ∧ w.TippedOffHero m
+
+def mergedAgencyClaim : Claim FloodAgencyWorld where
+  source := Source.genesis
+  holds  := fun w => ∀ m f, w.MadeHumans m → w.OrderedFlood f → m = f
+
+theorem split_agency_defeats_merged_agency :
+    Defeats splitAgencyClaim mergedAgencyClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨⟨m, f, hne, hm, hf, _⟩, hMerged⟩
+  exact hne (hMerged m f hm hf)
+
+end EarlyBronzeStrata
+
+
+/-! ## 16. Human Baselines (No Preceding Text ⇒ Baseline Rule) -/
+
+namespace HumanBaselines
+
+open TextualPrecedence
+
+/-- **Baseline rule:** a claim `c` is a baseline relative to a corpus of claims if no claim
+    from an earlier stratum conflicts with it. Every Stratum 0 claim is automatically
+    undefeated by any earlier stratum. -/
+def UndefeatedByEarlier {W : Type u} (c : Claim W) : Prop :=
+  ∀ c' : Claim W, ¬ Defeats c' c
+
+theorem stratum0_always_undefeated {W : Type u} (c : Claim W) (h0 : stratum c.source = 0) :
+    UndefeatedByEarlier c := by
+  intro c' hDef
+  have hlt : stratum c'.source < 0 := h0 ▸ hDef.2
+  exact Nat.not_lt_zero (stratum c'.source) hlt
+
+/-! ### 16.1 Wild → Civilized Baseline (*Gilgamesh* I–II: Enkidu) -/
+
+/-- Relational model of human transition from wild/naked state to clothed civilization. -/
+structure CivilizationWorld where
+  Human                : Type
+  ClayFormed           : Human → Prop
+  WildWithAnimals      : Human → Prop
+  InitiatedIntoCulture : Human → Prop   -- bread, beer, clothing, sex (Shamhat)
+  SeparatedFromAnimals : Human → Prop
+  CommittedMoralSin    : Human → Prop
+
+/-- First-principles law (*Gilgamesh* I–II): cultural initiation separates a clay-formed human
+    from the wild animals, without requiring any moral transgression. -/
+def CultureSeparatesLaw (w : CivilizationWorld) : Prop :=
+  ∀ h, w.ClayFormed h → w.InitiatedIntoCulture h → w.SeparatedFromAnimals h
+
+def enkiduCultureClaim : Claim CivilizationWorld where
+  source := Source.gilgamesh
+  holds  := fun w => ∃ h, w.ClayFormed h ∧ w.InitiatedIntoCulture h ∧
+                          w.SeparatedFromAnimals h ∧ ¬ w.CommittedMoralSin h
+
+def edenSinRequiredForClothingClaim : Claim CivilizationWorld where
+  source := Source.genesis
+  holds  := fun w => ∀ h, w.SeparatedFromAnimals h → w.CommittedMoralSin h
+
+/-- Stratum 1 (*Gilgamesh* I–II) defeats the later Stratum 4 claim that leaving wild innocence
+    requires a moral sin. -/
+theorem enkidu_defeats_sin_gated_civilization :
+    Defeats enkiduCultureClaim edenSinRequiredForClothingClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨⟨h, _, _, hSep, hNoSin⟩, hReqSin⟩
+  exact hNoSin (hReqSin h hSep)
+
+/-! ### 16.2 Lost Immortality via Maker's Warning (*Myth of Adapa*, ~1400 BCE) -/
+
+/-- Relational model of humanity's missed chance at immortality (*Adapa* vs. Genesis 3). -/
+structure ImmortalityTestWorld where
+  Agent               : Type
+  Human               : Agent → Prop
+  Maker               : Agent → Prop
+  OfferedBreadOfLife  : Agent → Prop   -- Anu offers Bread & Water of Life in heaven
+  MakerWarnedRefusal  : Agent → Agent → Prop  -- Enki warns Adapa not to eat/drink
+  ObeyedMaker         : Agent → Prop
+  RefusedBreadOfLife  : Agent → Prop
+  RemainsMortal       : Agent → Prop
+
+structure AdapaLaws (w : ImmortalityTestWorld) : Prop where
+  obedient_refusal :
+    ∀ h m, w.Human h → w.Maker m → w.MakerWarnedRefusal m h →
+           w.ObeyedMaker h → w.RefusedBreadOfLife h
+  refusal_keeps_mortal :
+    ∀ h, w.OfferedBreadOfLife h → w.RefusedBreadOfLife h → w.RemainsMortal h
+
+/-- **General deduction (*Adapa* baseline):**
+    A human can lose immortality by *obeying* their maker's warning—not by disobeying. -/
+theorem obedience_to_maker_can_lose_immortality (w : ImmortalityTestWorld) (laws : AdapaLaws w)
+    (h m : w.Agent)
+    (hHum : w.Human h) (hMak : w.Maker m)
+    (hOff : w.OfferedBreadOfLife h) (hWarn : w.MakerWarnedRefusal m h)
+    (hObey : w.ObeyedMaker h) :
+    w.RefusedBreadOfLife h ∧ w.RemainsMortal h := by
+  have hRef := laws.obedient_refusal h m hHum hMak hWarn hObey
+  exact ⟨hRef, laws.refusal_keeps_mortal h hOff hRef⟩
+
+def adapaObedientLossClaim : Claim ImmortalityTestWorld where
+  source := Source.adapa
+  holds  := fun w => ∃ h, w.Human h ∧ w.ObeyedMaker h ∧ w.RemainsMortal h
+
+def genesisDisobedienceOnlyClaim : Claim ImmortalityTestWorld where
+  source := Source.genesis
+  holds  := fun w => ∀ h, w.Human h → w.RemainsMortal h → ¬ w.ObeyedMaker h
+
+/-- Stratum 1 (*Adapa*) defeats the later Stratum 4 claim that mortality only follows disobedience. -/
+theorem adapa_defeats_disobedience_only_mortality :
+    Defeats adapaObedientLossClaim genesisDisobedienceOnlyClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨⟨h, hHum, hObey, hMort⟩, hDisob⟩
+  exact hDisob h hHum hMort hObey
+
+/-! ### 16.3 Default Underworld Fate (*Kur / Irkalla*, Stratum 0–1 Baseline) -/
+
+structure AfterlifeWorld where
+  Agent            : Type
+  Mortal           : Agent → Prop
+  ExemptedByDecree : Agent → Prop   -- rare exceptions: Ziusudra/Utnapishtim, Enoch
+  DescendsToKur    : Agent → Prop   -- universal dusty underworld (no heaven/hell split)
+
+/-- Stratum 0–1 baseline law: every mortal not explicitly exempted by divine decree
+    descends to *Kur* / *Irkalla*. -/
+def UniversalKurLaw (w : AfterlifeWorld) : Prop :=
+  ∀ x, w.Mortal x → ¬ w.ExemptedByDecree x → w.DescendsToKur x
+
+theorem unexempted_mortal_to_kur (w : AfterlifeWorld) (hLaw : UniversalKurLaw w)
+    (x : w.Agent) (hM : w.Mortal x) (hNoEx : ¬ w.ExemptedByDecree x) :
+    w.DescendsToKur x :=
+  hLaw x hM hNoEx
+
+/-! ### 16.4 Lifespan Decay Across Strata (Sumerian King List → Gen 5 → Gen 11 → Ps 90) -/
+
+/-- En-men-lu-ana of Bad-tibira (Sumerian King List, Stratum 0): 43,200 years. -/
+def sklMaxPreFloodReign : Nat := 43200
+/-- Psalm 90:10 normal post-patriarchal mortal span: 80 years. -/
+def ps90Span : Nat := 80
+
+/-- Strict monotonic decay of human lifespans across the strata:
+    Sumerian King List (43,200) > Gen 5 Adam (930) > Gen 11 Shem (600) > Nahor (148) > Ps 90 (80). -/
+theorem lifespan_monotonic_decay :
+    sklMaxPreFloodReign > (Chronology.line[0]!).lifespan ∧
+    (Chronology.line[0]!).lifespan > (Chronology.postFloodLine[0]!).lifespan ∧
+    (Chronology.postFloodLine[0]!).lifespan > (Chronology.postFloodLine[7]!).lifespan ∧
+    (Chronology.postFloodLine[7]!).lifespan > ps90Span := by
+  decide
+
+end HumanBaselines
+
+
+/-! ## 17. The Pre-Human Epoch (Strictly Stratum 0: Everything Preceding Humanity) -/
+
+namespace PreHumanEpoch
+
+/-- A cosmological state evaluated for what exists before humans are created. -/
+structure EpochWorld where
+  Being         : Type
+  Human         : Being → Prop
+  SeniorGod     : Being → Prop   -- An, Nammu, Enlil, Enki, Ninmah/Ninhursag
+  JuniorGod     : Being → Prop   -- dingir tur-tur (canal laborers)
+  WombGoddess   : Being → Prop   -- the 7 birth-/womb-goddesses (Šassūrātu)
+  DigsCanals    : Being → Prop
+  ApsuExists    : Prop           -- Enki's subterranean freshwater abyss
+  DilmunExists  : Prop           -- divine paradise (prior to any human entry)
+  CouncilActive : Prop           -- Assembly of 50 Great Gods
+
+/-- The defining predicate of the pre-human stratum: **no human exists**. -/
+def IsPreHuman (w : EpochWorld) : Prop :=
+  ∀ x, ¬ w.Human x
+
+/-- **First-principles deduction:**
+    In *any* pre-human epoch, whoever digs the canals is necessarily non-human. -/
+theorem prehuman_laborers_are_nonhuman (w : EpochWorld) (hPre : IsPreHuman w) :
+    ∀ x, w.DigsCanals x → ¬ w.Human x :=
+  fun x _ => hPre x
+
+/-- **No human can trigger the labor crisis:**
+    If at least one junior god digs canals in a pre-human epoch, the labor crisis
+    strictly precedes the existence of any human. -/
+theorem labor_crisis_precedes_humans (w : EpochWorld) (hPre : IsPreHuman w)
+    (hLabor : ∃ j, w.JuniorGod j ∧ w.DigsCanals j) :
+    (∃ j, w.JuniorGod j ∧ w.DigsCanals j ∧ ¬ w.Human j) ∧ IsPreHuman w := by
+  cases hLabor with
+  | intro j hj => exact ⟨⟨j, hj.1, hj.2, hPre j⟩, hPre⟩
+
+/-- Concrete Stratum 0 witness model of the pre-human world
+    (*Enki & Ninmah*, *Enki & Ninhursag*, *Enlil & Ninlil*). -/
+inductive PreHumanBeing
+  | nammu | enki | enlil | ninmah | juniorWorker | wombGoddess
+  deriving DecidableEq, Repr
+
+def sumerianPreHumanWorld : EpochWorld where
+  Being         := PreHumanBeing
+  Human         := fun _ => False
+  SeniorGod     := fun b => b = PreHumanBeing.nammu ∨ b = PreHumanBeing.enki ∨
+                            b = PreHumanBeing.enlil ∨ b = PreHumanBeing.ninmah
+  JuniorGod     := fun b => b = PreHumanBeing.juniorWorker
+  WombGoddess   := fun b => b = PreHumanBeing.wombGoddess
+  DigsCanals    := fun b => b = PreHumanBeing.juniorWorker
+  ApsuExists    := True
+  DilmunExists  := True
+  CouncilActive := True
+
+/-- Verifies that the entire Stratum 0 pre-human setup (Apsu, divine-only Dilmun,
+    Assembly of 50, senior gods, canal-digging junior gods, and womb-goddesses)
+    is consistent with zero humans existing. -/
+theorem sumerianPreHumanWorld_valid :
+    IsPreHuman sumerianPreHumanWorld ∧
+    sumerianPreHumanWorld.ApsuExists ∧
+    sumerianPreHumanWorld.DilmunExists ∧
+    sumerianPreHumanWorld.CouncilActive ∧
+    (∃ j, sumerianPreHumanWorld.JuniorGod j ∧ sumerianPreHumanWorld.DigsCanals j) ∧
+    (∃ g, sumerianPreHumanWorld.WombGoddess g) ∧
+    ¬ SumerianStratum.humanInDilmun SumerianStratum.DilmunEra.preFlood :=
+  ⟨fun _ h => h, trivial, trivial, trivial,
+   ⟨PreHumanBeing.juniorWorker, rfl, rfl⟩,
+   ⟨PreHumanBeing.wombGoddess, rfl⟩,
+   SumerianStratum.dilmun_temporal_fix.1⟩
+
+/-- **Pre-Human Enlil Banishment & Sanitization Theorem:**
+    Combines `PreHumanEpoch` with `SumerianStratum.temporary_banishment_fixes_bug`:
+    Enlil's arrest and temporary exile to *Kur* occurs while `IsPreHuman` holds, leaving
+    him free to rule in the later Flood era—and under Stratum 0 (`enlilAndNinlil`) <
+    Stratum 4 (`dssEnoch`), the Stratum 0 rule that even the chief executive can be banished
+    for sexual impurity defeats later executive-immunity sanitization. -/
+def enlilBanishedClaim : TextualPrecedence.Claim SumerianStratum.CouncilJurisdictionWorld where
+  source := TextualPrecedence.Source.enlilAndNinlil
+  holds  := fun w => ∃ d, w.ChiefExecutive d ∧ w.BanishedToKur d
+
+def laterExecutiveImmunityClaim : TextualPrecedence.Claim SumerianStratum.CouncilJurisdictionWorld where
+  source := TextualPrecedence.Source.dssEnoch
+  holds  := SumerianStratum.ExecutiveImmunity
+
+def executiveImmunity_sanitization :
+    RedactionAndCensorship.Sanitization enlilBanishedClaim laterExecutiveImmunityClaim where
+  conflicts     := fun _ ⟨⟨d, hExec, hBan⟩, hImm⟩ => hImm d hExec hBan
+  earlierFirst  := by decide
+  uncomfortable := True  -- even the chief executive is arrested and exiled to Kur for sexual impurity
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- later strata restrict abyss-banishment exclusively to subordinate Watchers
+  isCleanedUp   := trivial
+
+theorem prehuman_enlil_precedent_and_sanitization :
+    IsPreHuman sumerianPreHumanWorld ∧
+    SumerianStratum.temporaryBanishmentTimeline.InKurAt SumerianStratum.EnlilEra.banishmentEra ∧
+    SumerianStratum.temporaryBanishmentTimeline.RulesExecutiveAt SumerianStratum.EnlilEra.floodEra ∧
+    TextualPrecedence.Defeats enlilBanishedClaim laterExecutiveImmunityClaim :=
+  ⟨sumerianPreHumanWorld_valid.1,
+   SumerianStratum.temporary_banishment_fixes_bug.2.1,
+   SumerianStratum.temporary_banishment_fixes_bug.2.2,
+   (RedactionAndCensorship.earlier_defeats_sanitization executiveImmunity_sanitization).1⟩
+
+end PreHumanEpoch

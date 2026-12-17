@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="$HOME/.elan/bin:$PATH"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+lean "$SCRIPT_DIR/FloodWatchers.lean"
+echo "FloodWatchers.lean verified successfully."
