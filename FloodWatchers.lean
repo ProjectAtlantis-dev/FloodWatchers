@@ -846,6 +846,7 @@ inductive Source
   | enochParables    -- Stratum 6: Parables of Enoch (1 Enoch 37–71, ~1st c. BCE–1st c. CE, absent from Qumran)
   | newTestament     -- Stratum 6: New Testament (Jude 6, 2 Peter 2:4, ~60–120 CE)
   | apollodorus      -- Stratum 6: Pseudo-Apollodorus, Bibliotheca 1.7.2 (~1st–2nd c. CE: Deucalion's Ark)
+  | augustine        -- Stratum 7: Late Antiquity Latin North Africa (Augustine ~396–430 CE, Council of Carthage 418 CE: peccatum originale)
   deriving DecidableEq, Repr
 
 def stratum : Source → Int
@@ -883,6 +884,7 @@ def stratum : Source → Int
   | Source.enochParables    => 6
   | Source.newTestament     => 6
   | Source.apollodorus      => 6
+  | Source.augustine        => 7
 
 /-- Core precedence rule: an earlier text strictly outweighs a later text. -/
 abbrev Outweighs (earlier later : Source) : Prop :=
@@ -3506,6 +3508,59 @@ theorem lifespan_monotonic_decay :
     (Chronology.postFloodLine[7]!).lifespan > ps90Span := by
   decide
 
+/-! ### 16.5 Rejection of Original Sin (*Peccatum Originale*, Stratum 7 — Augustine ~396–430 CE) -/
+
+/-- Relational model contrasting Stratum -1/0/1 creation-time mortality and frailty
+    (*Pyramid Texts* `PT 571`, *Enki and Ninmah* 50–141, OB *Gilgamesh* Sippar Tablet
+    `VAT 4105 + BM 96974`) against the late Stratum 7 doctrine of *peccatum originale*
+    (Augustine ~396–430 CE, Council of Carthage 418 CE; built on the Old Latin rendering
+    of Paul's Greek *eph' hō* in Rom 5:12 as Latin *in quo* — "in whom [Adam] all sinned"). -/
+structure OriginalSinModel where
+  MortalityBuiltInAtCreation : Prop  -- Stratum -1 PT 571 / Stratum 0 Enki & Ninmah / Stratum 1 Siduri
+  FrailtyBuiltInAtCreation   : Prop  -- Stratum 0 Enki & Ninmah 50–141 (6 impaired prototypes + Umul)
+  InheritedGuiltFromOneFall  : Prop  -- Stratum 7 Augustine: guilt + mortality + frailty inherited via one Fall
+
+def sumerianNoOriginalSinClaim : Claim OriginalSinModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m =>
+    m.MortalityBuiltInAtCreation ∧ m.FrailtyBuiltInAtCreation ∧ ¬ m.InheritedGuiltFromOneFall
+
+def siduriNoOriginalSinClaim : Claim OriginalSinModel where
+  source := Source.gilgameshOB
+  holds  := fun m => m.MortalityBuiltInAtCreation ∧ ¬ m.InheritedGuiltFromOneFall
+
+def augustineOriginalSinClaim : Claim OriginalSinModel where
+  source := Source.augustine
+  holds  := fun m =>
+    m.InheritedGuiltFromOneFall ∧ ¬ m.MortalityBuiltInAtCreation ∧ ¬ m.FrailtyBuiltInAtCreation
+
+/-- Under Stratum 0 (`enkiAndNinmah`) < Stratum 7 (`augustine`), creation-time frailty and
+    mortality defeat the 4th–5th c. CE doctrine of *peccatum originale*. -/
+theorem stratum0_defeats_augustine_original_sin :
+    Defeats sumerianNoOriginalSinClaim augustineOriginalSinClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, _, hNoGuilt⟩, ⟨hGuilt, _, _⟩⟩
+  exact hNoGuilt hGuilt
+
+/-- Independently, Stratum 1 (`gilgameshOB`, Siduri's decree) also defeats Stratum 7 Original Sin. -/
+theorem siduri_defeats_augustine_original_sin :
+    Defeats siduriNoOriginalSinClaim augustineOriginalSinClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, hNoGuilt⟩, ⟨hGuilt, _, _⟩⟩
+  exact hNoGuilt hGuilt
+
+/-- Verified sanitization record: Stratum 7 Original Sin shifts responsibility for mortality and
+    congenital frailty away from divine design/prototyping onto biologically inherited human guilt. -/
+def originalSin_sanitization :
+    RedactionAndCensorship.Sanitization
+      sumerianNoOriginalSinClaim augustineOriginalSinClaim where
+  conflicts     := stratum0_defeats_augustine_original_sin.1
+  earlierFirst  := stratum0_defeats_augustine_original_sin.2
+  uncomfortable := True  -- mortality and congenital frailty were built into humanity at creation
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- 5th c. CE doctrine blames inherited guilt from one ancestral Fall (Rom 5:12 in quo)
+  isCleanedUp   := trivial
+
 end HumanBaselines
 
 
@@ -3744,6 +3799,11 @@ def rejectedClaims : List RejectedEntry :=
   , reject "Rebel-titan son on the Ark (Pseudo-Apollodorus)"
       "Stratum 6 Bibliotheca 1.7.2 puts Prometheus's son Deucalion on the Ark, defeated by earlier Flood purity rules."
       GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion
+
+    -- Stratum 7 (Late Antiquity, 4th–5th c. CE) doctrines defeated by Strata -1–1
+  , reject "Original Sin (peccatum originale — inherited guilt & Fall-only mortality/frailty)"
+      "Augustine (~396–430 CE, Carthage 418 CE, Latin Rom 5:12 'in quo') attributes mortality, frailty, and inherited guilt to one Fall; defeated by Stratum 0 Enki & Ninmah and Stratum 1 Siduri."
+      HumanBaselines.stratum0_defeats_augustine_original_sin
   ]
 
 /-- **Rejected-claims soundness theorem:**

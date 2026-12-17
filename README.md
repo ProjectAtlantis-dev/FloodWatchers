@@ -23,6 +23,7 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 | 4 | Biblical (~9th–5th c. BCE) | Genesis, Numbers, pre-Masoretic Deut 32:8 (`4QDeut^j`), Job, Psalms |
 | 5 | Hellenistic / Qumran (~3rd–1st c. BCE) | Aramaic *1 Enoch* (`4Q201–202`, `4Q204–212`), *Book of Giants*, *Jubilees*, Daniel, MT Deut 32:8 |
 | 6 | 1st c. BCE – 2nd c. CE | *Parables of Enoch*, New Testament (Jude, 2 Peter), Pseudo-Apollodorus |
+| 7 | Late Antiquity (4th–5th c. CE) | Augustine of Hippo (*peccatum originale*, ~396–430 CE), Council of Carthage (418 CE) |
 
 ## Repository Files
 

@@ -169,3 +169,14 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 - **Earlier claim (Stratum 4):** The Flood purges rebel/corrupted lineage; the Ark survivor is strictly uncorrupted (`¬ RebelLineageOnArk`).
 - **Exact conflict:** Direct negation: `¬ RebelLineageOnArk` vs. `RebelLineageOnArk`.
 - **Lean proof:** `GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion`
+
+---
+
+## Stratum 7 — Late Antiquity (4th–5th c. CE)
+
+### 21. Original Sin — *Peccatum Originale* (Augustine ~396–430 CE, Council of Carthage 418 CE)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 50–141) & Stratum 1 — OB *Gilgamesh* Sippar Tablet (`VAT 4105 + BM 96974`, col. iii 1–14); consistent with Stratum `-1` *Pyramid Texts* (`PT 571`)
+- **Later claim (Stratum 7):** Mortality, congenital frailty, and inherited guilt enter humanity biologically through a single ancestral Fall (`InheritedGuiltFromOneFall ∧ ¬ MortalityBuiltInAtCreation ∧ ¬ FrailtyBuiltInAtCreation`), built on the Old Latin rendering of Paul’s Greek *eph' hō* ("because") in Romans 5:12 as *in quo* ("in whom [Adam] all sinned").
+- **Earlier claim (Stratum 0 / Stratum 1):** Both mortality and congenital physical frailty were built into humanity at creation, with no biologically inherited guilt (`MortalityBuiltInAtCreation ∧ FrailtyBuiltInAtCreation ∧ ¬ InheritedGuiltFromOneFall`).
+- **Exact conflict:** Direct contradiction on `¬ InheritedGuiltFromOneFall` vs. `InheritedGuiltFromOneFall`, `MortalityBuiltInAtCreation` vs. `¬ MortalityBuiltInAtCreation`, and `FrailtyBuiltInAtCreation` vs. `¬ FrailtyBuiltInAtCreation`.
+- **Lean proof:** `HumanBaselines.stratum0_defeats_augustine_original_sin` (also `HumanBaselines.siduri_defeats_augustine_original_sin`; sanitization record: `HumanBaselines.originalSin_sanitization`)
