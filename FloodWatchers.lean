@@ -1934,7 +1934,7 @@ theorem canal_archaeology_agnostic_on_digger_identity :
     (∃ m, prehistoricCanalsDugClaim.holds m ∧ ¬ m.DugByNonHumanOrWatcher) :=
   ⟨⟨⟨True, True⟩, trivial, trivial⟩, ⟨⟨True, False⟩, trivial, fun h => h⟩⟩
 
-/-! ### 13B.5b Global Prehistoric Infrastructure Catalog, Watcher-Fallback Rule & Difficulty-Threshold Fork -/
+/-! ### 13B.5b Global Prehistoric Infrastructure Catalog & Watcher-Fallback Rule -/
 
 /-- Functional class of a pre-literate digging, mining, or hydraulic infrastructure project. -/
 inductive InfraCategory where
@@ -2079,42 +2079,6 @@ theorem unattributed_infra_admits_watchers :
       (∃ m : CanalDiggerEpistemicModel, prehistoricCanalsDugClaim.holds m ∧ ¬ m.DugByNonHumanOrWatcher) := by
   intro _ _ _
   exact canal_archaeology_agnostic_on_digger_identity
-
-/-- **Difficulty-Threshold Fork ("humans were not needed until more difficult projects"):**
-    Tests the hypothesis cleanly against Stratum -2 and Stratum 0 by splitting its two meanings:
-    1. **Global biological fork (`NoBiologicalHumansBeforeAlluvialCanals`) — REFUTED:**
-       Both `Jebel Irhoud` (`315,000` BP) and `Nazlet Khater 4` (`31,000` BCE, direct *Homo sapiens*
-       `NK2` mining burial) strictly predate Mesopotamian alluvial canals (`Choga Mami`, `5,700` BCE)
-       by >25,000 years.
-    2. **Regional / Difficulty-Threshold fork (`DifficultyThresholdModel`) — CONSISTENT:**
-       Biological *Homo sapiens* already existed globally (`315 ka`), Watchers/junior gods could
-       execute pre-threshold or unattributed infrastructure works (`assignWorker = .watcherDefault`),
-       and a dedicated self-replicating *regional* human workforce was only needed once hydraulic
-       projects crossed into perpetual, high-silt alluvial river-basin dredging (`Choga Mami`
-       `5,700` BCE → `Eridu` 200+ primary / 4,000+ branch canals). -/
-structure DifficultyThresholdModel where
-  BiologicalHumansExistedBeforeCanals    : Prop
-  PreThresholdWorksHandledByWatchers     : Prop
-  PerpetualAlluvialDredgeTriggeredLabor  : Prop
-  RegionalHumanWorkforceMobilized        : Prop
-
-def nazletKhaterDirectHumanMiningBCE : Nat := 31000
-
-/-- **Fork 1 (Global biological reading refuted) & Fork 2 (Difficulty-threshold reading consistent):**
-    Direct human mining at `Nazlet Khater 4` (`31,000` BCE) strictly predates `Choga Mami` (`5,700` BCE)
-    by >25,000 years—refuting any claim that biological humans did not exist before alluvial canals—
-    while the difficulty-threshold model (pre-existing global humans + Watcher-handled pre-threshold
-    infrastructure + perpetual alluvial silt-dredging triggering a regional human workforce) is
-    jointly consistent with both Stratum -2 and Stratum 0. -/
-theorem difficulty_threshold_fork :
-    (chogaMamiCanalsBCE < nazletKhaterDirectHumanMiningBCE ∧
-     25000 < nazletKhaterDirectHumanMiningBCE - chogaMamiCanalsBCE) ∧
-    (∃ m : DifficultyThresholdModel,
-      m.BiologicalHumansExistedBeforeCanals ∧
-      m.PreThresholdWorksHandledByWatchers ∧
-      m.PerpetualAlluvialDredgeTriggeredLabor ∧
-      m.RegionalHumanWorkforceMobilized) :=
-  ⟨by decide, ⟨⟨True, True, True, True⟩, trivial, trivial, trivial, trivial⟩⟩
 
 /-- Pre-*Homo sapiens* / deep-Pleistocene structural engineering benchmarks (years BP,
     no builder skeleton directly tied to either structure):
@@ -5183,11 +5147,6 @@ def supersededDuplicates : List DuplicateRuleRecord :=
     , canonicalRule    := "GeologicRecord.watcher_fallback_soundness + GeologicRecord.unattributed_infra_admits_watchers"
     , canonicalStratum := -2
     , reason           := "Methodological error (example of what not to do): assuming Stratum -2 earthworks/canals prove human workers without direct skeletal/iconographic proof violates our epistemic rule; only sites with direct human proof (Nazlet Khater 4, Scorpion Macehead) are human-attributed, while the other 19 cataloged projects (including all 5 American sites) remain open to Watcher attribution." }
-  , { retiredRule      := "Global biological reading of 'humans not needed until difficult canals' (no Homo sapiens before ~5700 BCE)"
-    , retiredStratum   := -2
-    , canonicalRule    := "GeologicRecord.difficulty_threshold_fork + GeologicRecord.nazletKhaterDirectHumanMiningBCE (31000 BCE)"
-    , canonicalStratum := -2
-    , reason           := "Refuted by Stratum -2 fossils/archaeology: Jebel Irhoud (315 ka) and Nazlet Khater 4 (31,000 BCE, NK2 Homo sapiens mining burial) predate Choga Mami (5,700 BCE) by >25,000 years. Only the regional difficulty-threshold reading (Watchers handling pre-threshold works until perpetual alluvial silt-dredging required a regional human workforce) survives." }
   ]
 
 /-- **Duplicate-consolidation soundness:** every retired duplicate was replaced by a canonical
