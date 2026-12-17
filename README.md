@@ -7,6 +7,7 @@ A machine-checked reconstruction of the earliest human origins narrative, traced
 1. **Builds a logically consistent human origins story from the earliest actual artifacts.** The earliest uncontradicted primary texts establish the baseline for each topic (creation, civilization, mortality, the Flood, and post-Flood terms).
 2. **Earlier artifacts always win over later artifacts.** Whenever two texts contradict each other, the text from the earlier composition stratum strictly defeats the later one (`defeats_asymmetric`).
 3. **Later contradictory artifacts are never trusted because of possible censorship and sanitization.** Later scribes and redactors routinely smooth over, censor, or sanitize uncomfortable earlier details—so any later claim that conflicts with an earlier witness is formally rejected and logged in [rejected.md](rejected.md).
+4. **Written strata assume earlier prehistoric oral transmission.** A core assumption of this project is that whatever Stratum `-1` Egypt and Stratum `0` Sumer first wrote down about human origins (~2375–1900 BCE) was likely passed down orally from earlier prehistoric times—centuries or millennia after physical humanity (`315 ka`), canal irrigation (`~5700 BCE`), and Eridu/Uruk temple provisioning (`~3800 BCE`) were already underway. Because only surviving artifacts can be audited, texts are ranked by composition stratum while explicitly keeping prehistoric roots open.
 
 ## Strata
 
@@ -14,10 +15,10 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 
 | Stratum | Era | Key Primary Artifacts |
 |---|---|---|
-| -2 | Geologic / Physical Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon `U-Pb` (4.374 Ga), Jebel Irhoud (315 ka) — Earth precedes humans; agnostic on Watchers |
+| -2 | Geologic / Physical & Prehistoric Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon (4.374 Ga), early African *Homo* (2.8 Ma), Jebel Irhoud (315 ka), Out-of-Africa / aDNA benchmarks, Blombos / Sulawesi / Chauvet art, Göbekli Tepe, Choga Mami canals (5.7 ka BCE), Eridu/Uruk platforms, Stonehenge — Earth & humanity precede writing; agnostic on Watchers |
 | -1 | Old Kingdom Egypt (~2375–2184 BCE) | *Pyramid Texts* (Saqqara: Unas, Teti, Pepi I–II — `PT 217, 486, 527, 571, 600`) |
 | 0 | Sumerian (~2100–1900 BCE) | *Enki and Ninmah*, *Enki and Ninhursag*, *Eridu Genesis*, *Sumerian King List*, *Enmerkar*, *Sheep and Grain*, *Inanna and Enki*, *Enlil and Ninlil* |
-| 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh* |
+| 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh*, *Etana*, *Anzu*, *Code of Hammurabi* (`Sb 8`) |
 | 2 | Late Bronze Age (~1400–1100 BCE) | *Adapa* (`EA 356`), Ugaritic Baal Cycle (`KTU 1.4 VI 46`), Standard Babylonian *Gilgamesh* |
 | 3 | Early 1st Millennium BCE (~8th–7th c. BCE) | *Apkallu* texts (*Erra Epic*, *Bīt Mēseri*), Hesiod |
 | 4 | Biblical (~9th–5th c. BCE) | Genesis, Numbers, pre-Masoretic Deut 32:8 (`4QDeut^j`), Job, Psalms |

@@ -1870,20 +1870,29 @@ theorem hybrid_population_trilemma (f : HybridPopulationFate)
     - Uruk IV–III proto-cuneiform accounting tablets (barley, beer, sheep, labor rations, ~3200 BCE)
     - Old Kingdom Egypt *Pyramid Texts* (Unas, Stratum -1, ~2375 BCE)
     - Ur III multi-tiered ziggurats & Stratum 0 Sumerian literature (~2100 BCE) -/
+def kukSwampDrainageBCE    : Nat := 7500  -- Kuk Swamp (Papua New Guinea, ~8000–7000 BCE, Denham et al. Science 2003): earliest known agricultural water-channel dig on Earth
+def chogaMamiCanalsBCE     : Nat := 5700  -- Samarra culture (Choga Mami, ~6000–5500 BCE, Joan Oates): earliest Mesopotamian arid-zone irrigation canals
 def eriduTemplePlatformBCE : Nat := 3800
+def earliestWheelBCE       : Nat := 3400  -- Fast potter's wheel (~3500 BCE) & earliest wheeled carts (~3500–3200 BCE, Uruk IV / Bronocice)
 def urukAnuZigguratBCE     : Nat := 3300
 def urukProtoCuneiformBCE  : Nat := 3200
 def pyramidTextsBCE        : Nat := 2375
 def urIIIStratum0BCE       : Nat := 2100
 
-/-- **Archaeological precedence:** elevated temple platforms at Eridu & Uruk and proto-cuneiform
-    grain/sheep/beer ration archives strictly predate both Stratum -1 Egypt (*Pyramid Texts*)
-    and Stratum 0 Sumerian narrative literature by 1,000–1,700+ years. -/
+/-- **Archaeological precedence:** Kuk Swamp drainage channels (`7,500` BCE, Papua New Guinea)
+    predate Samarra irrigation canals (`5,700` BCE, Choga Mami), which predate Eridu's elevated
+    temple platforms (`3,800` BCE), the wheel (`3,400` BCE, by >2,000 years), Uruk's Anu Ziggurat
+    (`3,300` BCE), and proto-cuneiform ration archives (`3,200` BCE)—all strictly predating both
+    Stratum -1 Egypt (*Pyramid Texts*) and Stratum 0 Sumerian narrative literature. -/
 theorem temple_provisioning_archaeology_precedes_texts :
     urIIIStratum0BCE < pyramidTextsBCE ∧
     pyramidTextsBCE < urukProtoCuneiformBCE ∧
     urukProtoCuneiformBCE < urukAnuZigguratBCE ∧
-    urukAnuZigguratBCE < eriduTemplePlatformBCE := by
+    urukAnuZigguratBCE < earliestWheelBCE ∧
+    earliestWheelBCE < eriduTemplePlatformBCE ∧
+    eriduTemplePlatformBCE < chogaMamiCanalsBCE ∧
+    chogaMamiCanalsBCE < kukSwampDrainageBCE ∧
+    2000 < chogaMamiCanalsBCE - earliestWheelBCE := by
   decide
 
 /-- Relational model of what pre-literate Mesopotamian archaeology corroborates vs. leaves open:
@@ -1906,6 +1915,24 @@ theorem archaeology_corroborates_institutions_agnostic_on_deities :
     (∃ m, preLiterateArchaeologyClaim.holds m ∧ ¬ m.DeitiesLiterallyInhabitedShrine) :=
   ⟨⟨⟨True, True, True⟩, ⟨trivial, trivial⟩, trivial⟩,
    ⟨⟨True, True, False⟩, ⟨trivial, trivial⟩, fun h => h⟩⟩
+
+/-- Epistemic boundary model for prehistoric canal digging (`Kuk Swamp` `7,500` BCE,
+    `Choga Mami` `5,700` BCE): Stratum -2 physically proves only that **artificial canals were dug**;
+    it remains strictly agnostic on whether the diggers were human or non-human / Watchers. -/
+structure CanalDiggerEpistemicModel where
+  ArtificialCanalsDug    : Prop
+  DugByNonHumanOrWatcher : Prop
+
+def prehistoricCanalsDugClaim : Claim CanalDiggerEpistemicModel where
+  source := Source.geologicRecord
+  holds  := fun m => m.ArtificialCanalsDug
+
+/-- **Canal-digger agnosticism theorem:** Stratum -2 proves artificial canals were dug, while
+    both "dug by non-humans/Watchers" and "dug solely by humans" satisfy the physical record. -/
+theorem canal_archaeology_agnostic_on_digger_identity :
+    (∃ m, prehistoricCanalsDugClaim.holds m ∧ m.DugByNonHumanOrWatcher) ∧
+    (∃ m, prehistoricCanalsDugClaim.holds m ∧ ¬ m.DugByNonHumanOrWatcher) :=
+  ⟨⟨⟨True, True⟩, trivial, trivial⟩, ⟨⟨True, False⟩, trivial, fun h => h⟩⟩
 
 /-! ### 13B.6 Regional & Temporal Incompleteness of the Written Origin Record -/
 
@@ -2180,20 +2207,69 @@ def motalaSHGLightHairBCE       : Nat := 6000
 def khvalynskSteppeMaikopBCE    : Nat := 4000   -- Khvalynsk / Steppe Maikop (Volga–North Caucasus Steppe, ~4,500–3,500 BCE, Wang et al. Nat. Comm. 2019): strictly pre-Sumer (>3000 BCE)
 def yamnayaSteppeMigrationBCE   : Nat := 2800
 
-/-- Recent Out-of-Africa bottleneck & shared non-African Neanderthal admixture pulse (Green et al.,
-    *Science* 2010; mtDNA L3 / Y-DNA CT branching ~70,000–50,000 BP):
-    - Main Out-of-Africa dispersal bottleneck: ~60,000 BP (~58,000 BCE)
-    - Shared ~1–2% Neanderthal admixture pulse in the Near East before Eurasia/America split:
-      ~52,000 BP (~50,000 BCE) -/
+/-- Explicit epistemic boundary inside Stratum -2 separating:
+    1. **Direct physical fossils / artifacts / sequenced specimens** (e.g., Jebel Irhoud,
+       Afontova Gora 3, Villabruna 1, pre-existing Eurasian Neanderthals/Denisovans), vs.
+    2. **Inferred statistical demographic events** (e.g., the ~60,000 BP majority Out-of-Africa
+       expansion wave that arrived *later* into an already-occupied Eurasia). -/
+inductive PhysicalEvidenceKind
+  | directFossilOrSpecimen
+  | inferredGenomicEvent
+  deriving DecidableEq, Repr
+
+/-- Approximate split of the archaic Eurasian hominin lineage (Neanderthals / Denisovans) from
+    the modern human lineage (~600,000 BP): archaic hominins already inhabited Eurasia long before
+    the ~60,000 BP majority *Homo sapiens* expansion wave arrived. -/
+def archaicEurasianLineageBP : Nat := 600000
+
+/-- Early African vs. Asian genus *Homo* radiometric fossil benchmarks (years BP):
+    - **Ledi-Geraru (`LD 350-1`, Ethiopia, Villmoare et al. *Science* 2015):** ~2,800,000 BP (earliest genus *Homo*)
+    - **Drimolen (`DNH 134`, South Africa, Herries et al. *Science* 2020):** ~2,000,000 BP (earliest *H. erectus*)
+    - **Dmanisi (Georgia, South Caucasus, Lordkipanidze et al. *Science* 2013):** ~1,850,000 BP (earliest *Homo* outside Africa)
+    - **Lantian (China):** ~1,630,000 BP (early East Asian *H. erectus*) -/
+def lediGeraruHomoBP  : Nat := 2800000
+def drimolenErectusBP : Nat := 2000000
+def dmanisiErectusBP  : Nat := 1850000
+def lantianErectusBP  : Nat := 1630000
+
+/-- **Africa precedes Asia for genus *Homo*:**
+    African genus *Homo* (`2.80 Ma`) and African *H. erectus* (`2.00 Ma`) strictly predate the
+    earliest Eurasian/Asian *H. erectus* fossils (`Dmanisi` `1.85 Ma`, `Lantian` `1.63 Ma`),
+    which in turn strictly predate the archaic Eurasian split (`600 ka`) and *H. sapiens* (`315 ka`). -/
+theorem africa_homo_precedes_asia_homo :
+    jebelIrhoudHumanAgeBP < archaicEurasianLineageBP ∧
+    archaicEurasianLineageBP < lantianErectusBP ∧
+    lantianErectusBP < dmanisiErectusBP ∧
+    dmanisiErectusBP < drimolenErectusBP ∧
+    drimolenErectusBP < lediGeraruHomoBP := by
+  decide
+
+/-- Recent Out-of-Africa majority (~95–98%) demographic expansion & shared non-African Neanderthal
+    admixture pulse (Green et al., *Science* 2010; mtDNA L3 / Y-DNA CT branching ~70,000–50,000 BP):
+    - Inferred majority demographic bottleneck / expansion wave: ~60,000 BP (~58,000 BCE)
+    - Shared ~1–2% Neanderthal admixture pulse with pre-existing Eurasians: ~52,000 BP (~50,000 BCE)
+    *(Explicitly NOT a 100% sole-founder event into an empty Eurasia.)* -/
 def outOfAfricaBottleneckBP      : Nat := 60000
 def neanderthalAdmixturePulseBP  : Nat := 52000
 def outOfAfricaBottleneckBCE     : Nat := 58000
 def neanderthalAdmixturePulseBCE : Nat := 50000
 
+/-- **Boundary theorem (pre-existing fossils ≠ later inferred demographic wave):**
+    1. Direct fossils and inferred genomic events are distinct evidence classes.
+    2. Archaic Eurasian hominins (`600,000` BP) and African *Homo sapiens* (`315,000` BP) strictly
+       precede the later-arriving ~60,000 BP majority Out-of-Africa expansion wave—confirming it
+       entered an already-occupied Eurasia (with ~1–2% Neanderthal / regional Denisovan admixture). -/
+theorem archaic_eurasians_precede_ooa_wave :
+    PhysicalEvidenceKind.directFossilOrSpecimen ≠ PhysicalEvidenceKind.inferredGenomicEvent ∧
+    neanderthalAdmixturePulseBP < outOfAfricaBottleneckBP ∧
+    outOfAfricaBottleneckBP < jebelIrhoudHumanAgeBP ∧
+    jebelIrhoudHumanAgeBP < archaicEurasianLineageBP := by
+  decide
+
 /-- **Out-of-Africa consistency chain (zero contradiction with Anatolia, Siberia, Europe, or Peru):**
-    Every Eurasian, Anatolian, and American benchmark in Stratum -2 sits tens of thousands of years
-    strictly *downstream* of both Jebel Irhoud (`315,000` BP), the Out-of-Africa bottleneck (`60,000` BP /
-    `58,000` BCE), and the shared Near Eastern Neanderthal admixture pulse (`52,000` BP / `50,000` BCE). -/
+    Every post-50 ka Eurasian, Anatolian, and American benchmark in Stratum -2 sits tens of thousands
+    of years strictly *downstream* of both Jebel Irhoud (`315,000` BP), the ~60,000 BP majority
+    expansion wave (`58,000` BCE), and the shared Near Eastern Neanderthal pulse (`50,000` BCE). -/
 theorem out_of_africa_bottleneck_chain :
     neanderthalAdmixturePulseBP < outOfAfricaBottleneckBP ∧
     outOfAfricaBottleneckBP < jebelIrhoudHumanAgeBP ∧
@@ -2202,6 +2278,41 @@ theorem out_of_africa_bottleneck_chain :
     afontovaGora3BlondAlleleBCE < chauvetBlackPigmentBCE ∧
     chauvetBlackPigmentBCE < neanderthalAdmixturePulseBCE ∧
     neanderthalAdmixturePulseBCE < outOfAfricaBottleneckBCE := by
+  decide
+
+/-- Sahul / Australia continuous *Homo sapiens* settlement benchmarks (years BP):
+    - **Madjedbebe / widespread Sahul settlement** (Clarkson et al. *Nature* 2017; conservative
+      universally accepted floor ~50,000 BP, with earliest optically stimulated luminescence ~65,000 BP)
+    - **Lake Mungo (New South Wales, Australia):** ~42,000 BP (direct skeletal remains)
+    *(Nested inside the ~60,000 BP East African exit with ~3–6% regional Denisovan admixture;
+     blond hair in Melanesia arose via an independent `TYRP1` mutation, Kenny et al. *Science* 2012.)* -/
+def sahulConsensusSettlementBP : Nat := 50000
+def lakeMungoSahulBP           : Nat := 42000
+
+theorem sahul_downstream_of_africa_precedes_sumer :
+    sumerianStratum0AgeBP < lakeMungoSahulBP ∧
+    lakeMungoSahulBP < sahulConsensusSettlementBP ∧
+    sahulConsensusSettlementBP < outOfAfricaBottleneckBP ∧
+    outOfAfricaBottleneckBP < jebelIrhoudHumanAgeBP := by
+  decide
+
+/-- Least-controversial radiometrically dated non-written symbolic art milestones (years BCE):
+    - **Blombos Cave** (South Africa, Henshilwood et al. *Nature* 2018): ~73,000 BP (~71,000 BCE),
+      earliest consensus abstract drawing (red ochre cross-hatched silcrete flake; precedes ~60 ka OOA).
+    - **Leang Karampuang** (Sulawesi, Indonesia, Oktaviana et al. *Nature* 2024): ~51,200 BP (~49,200 BCE),
+      earliest consensus figurative cave painting (red ochre, U-series dated).
+    - **Hohlenstein-Stadel "Lion-Man"** (Germany): ~40,000 BP (~38,000 BCE), earliest consensus
+      figurative composite ivory sculpture.
+    *(Debated ~64.8 ka Spanish Neanderthal cave markings are intentionally omitted.)* -/
+def blombosCaveDrawingBCE     : Nat := 71000
+def leangKarampuangCaveArtBCE : Nat := 49200
+def hohlensteinLionManBCE     : Nat := 38000
+
+theorem earliest_symbolic_art_chain :
+    chauvetBlackPigmentBCE < hohlensteinLionManBCE ∧
+    hohlensteinLionManBCE < leangKarampuangCaveArtBCE ∧
+    leangKarampuangCaveArtBCE < outOfAfricaBottleneckBCE ∧
+    outOfAfricaBottleneckBCE < blombosCaveDrawingBCE := by
   decide
 
 /-- **Rock-solid aDNA chronology:** Derived blond (`KITLG`, `15,000` BCE), blue-eye (`HERC2`, `12,000` BCE),
@@ -4760,6 +4871,16 @@ def supersededDuplicates : List DuplicateRuleRecord :=
     , canonicalRule    := "GeologicRecord.adna_refutes_uniform_phenotype (source-free logical check)"
     , canonicalStratum := -2
     , reason           := "Strawman misattribution: Genesis never claims all humans had black hair and brown eyes (Gen 25:25 calls Esau 'red'). Replaced by a source-free logical theorem." }
+  , { retiredRule      := "Zaña Valley / Nanchoc canals (Peru, ~4700–3400 BCE) & early Chinese/Egyptian basin ditches"
+    , retiredStratum   := -2
+    , canonicalRule    := "GeologicRecord.kukSwampDrainageBCE (7500 BCE) + GeologicRecord.chogaMamiCanalsBCE (5700 BCE)"
+    , canonicalStratum := -2
+    , reason           := "Redundant later Stratum -2 water-channel benchmarks: earliest global agricultural channel digging is anchored by Kuk Swamp (Papua New Guinea, ~7500 BCE) and earliest Mesopotamian irrigation by Choga Mami (~5700 BCE)." }
+  , { retiredRule      := "Unstated human-only digger assumption on Kuk Swamp / Choga Mami (methodology anti-pattern)"
+    , retiredStratum   := -2
+    , canonicalRule    := "GeologicRecord.canal_archaeology_agnostic_on_digger_identity"
+    , canonicalStratum := -2
+    , reason           := "Methodological error (example of what not to do): assuming Stratum -2 canal archaeology proves who dug the canals violates our own epistemic agnosticism; Stratum -2 proves only that artificial canals were dug, leaving digger identity strictly open." }
   ]
 
 /-- **Duplicate-consolidation soundness:** every retired duplicate was replaced by a canonical
