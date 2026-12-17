@@ -1966,7 +1966,10 @@ def atrahasisSlaughterInCosmosClaim : Claim PrimordialCosmosModel where
   holds  := fun m => m.GodSlainForCreation
 
 /-- Under Stratum -1 (`pyramidTexts`) < Stratum 1 (`atrahasis`), Old Kingdom Egypt's non-violent
-    creation (`PT 600`, `PT 527`: no god slain) independently defeats *Atrahasis* I's *Wê-ila* slaughter. -/
+    creation (`PT 600`, `PT 527`: no god slain) defeats *Atrahasis* I's *Wê-ila* slaughter.
+    *Scope note:* This defeats only divine slaughter as a *creation mechanism* (`GodSlainForCreation`),
+    not Egyptian blood sacrifice in general (1st Dynasty Abydos retainer graves, Old Kingdom temple
+    bull slaughter, and `PT 273–274` Cannibal Hymn are non-cosmogonic). -/
 theorem pyramidTexts_defeats_atrahasis_slaughter :
     Defeats pyramidTextsCosmosClaim atrahasisSlaughterInCosmosClaim := by
   refine ⟨?_, by decide⟩

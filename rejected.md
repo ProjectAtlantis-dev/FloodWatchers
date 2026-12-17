@@ -20,6 +20,7 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 - **Later claim (Stratum 1):** A rebel junior god (*Wê-ila*) is executed so his flesh and blood can be mixed with clay (`GodSlainForCreation`).
 - **Earlier claim (Stratum `-1`):** Primordial creation proceeds from the abyss waters and Great Ennead without any god being slain (`¬ GodSlainForCreation`).
 - **Exact conflict:** Direct contradiction on `¬ GodSlainForCreation` (Stratum `-1`) vs. `GodSlainForCreation` (Stratum 1).
+- **Scope note:** This defeats **only divine slaughter as a creation mechanism** (`GodSlainForCreation`), *not* blood sacrifice in general—Egypt practiced 1st Dynasty Abydos retainer sacrifice (~3000–2890 BCE), routine Old Kingdom temple bull/ox slaughter, and even divine-slaughter imagery in Unas's *Cannibal Hymn* (`PT 273–274`), none of which are cosmogonic creation myths.
 - **Lean proof:** `NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter` *(supersedes the retired Stratum 0 duplicate `SumerianStratum.enkiAndNinmah_defeats_atrahasis_slaughter` and the retired Stratum 1 → Stratum 4 rule `ClayAndCommitteeBlood.committeeBlood_defeats_sanitized_dust`; see Retired Duplicates below)*
 
 ---
