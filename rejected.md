@@ -113,32 +113,39 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 - **Exact conflict:** Adapa’s obedient witness contradicts Stratum 4’s universal `MissedImmortality h → DisobeyedCreator h`.
 - **Lean proof:** `HumanBaselines.adapa_defeats_disobedience_only_mortality`
 
+### 14. Sober-Only Deity Sanitization — Erasing Divine Beer-Intoxication (Genesis)
+- **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 50–141) & *Inanna and Enki* (ETCSL 1.3.1); echoed in Stratum 2 *Book of the Heavenly Cow* (~1350–1290 BCE)
+- **Later claim (Stratum 4):** Erases divine beer-intoxication completely (`SoberOmniscientOnly ∧ ¬ DeityIntoxicatedByBeer`), relocating post-crisis drunkenness onto the human survivor instead (Noah, Gen 9:20–21).
+- **Earlier claim (Stratum 0):** Deities get drunk on beer and irreversibly alter human fate—Enki and Ninmah molding impaired prototypes at the creation banquet, and Enki drunkenly gifting the *me* to Inanna (`DeityIntoxicatedByBeer ∧ AltersHumanFate ∧ ¬ SoberOmniscientOnly`).
+- **Exact conflict:** Direct contradiction on `DeityIntoxicatedByBeer` vs. `¬ DeityIntoxicatedByBeer` (and `¬ SoberOmniscientOnly` vs. `SoberOmniscientOnly`).
+- **Lean proof:** `NorthAfricaStratum.sumerian_beer_defeats_genesis_sober_sanitization` (sanitization record: `NorthAfricaStratum.divineIntoxication_sanitization`)
+
 ---
 
 ## Stratum 5 — Hellenistic / Qumran (~3rd–1st c. BCE)
 
-### 14. MT Deut 32:8 "Sons of Israel" Scribal Alteration (Masoretic Text)
+### 15. MT Deut 32:8 "Sons of Israel" Scribal Alteration (Masoretic Text)
 - **Defeated by:** Stratum 4 — Pre-Masoretic Deut 32:8 (`4QDeut^j`, LXX; cf. `4QDeut^q` at Deut 32:43)
 - **Later claim (Stratum 5):** Nations are apportioned according to the number of the *"sons of Israel"* (`AllottedBySonsOfIsrael`, excluding divine-council allotment).
 - **Earlier claim (Stratum 4):** Nations are apportioned according to the number of the *"sons of God"* (`AllottedBySonsOfGod`).
 - **Exact conflict:** The two apportionment formulas are mutually exclusive (`¬ (AllottedBySonsOfGod ∧ AllottedBySonsOfIsrael)`).
 - **Lean proof:** `TextualPrecedence.dssDeut32_defeats_mt`
 
-### 15. Illicit Watcher Theft of Civilization & Arts (Aramaic *1 Enoch* 7–8)
+### 16. Illicit Watcher Theft of Civilization & Arts (Aramaic *1 Enoch* 7–8)
 - **Defeated by:** Stratum 0 — *Inanna and Enki* (ETCSL 1.3.1)
 - **Later claim (Stratum 5):** High civilization (metallurgy, arts, decrees) reaches humanity via illicit Watcher rebellion/theft (`IllicitRebelTransfer ∧ ¬ GiftedByKeeper`).
 - **Earlier claim (Stratum 0):** Enki (keeper of the *me*) drunkenly gifts the decrees of civilization to Inanna for Uruk (`GiftedByKeeper ∧ ¬ IllicitRebelTransfer`).
 - **Exact conflict:** Direct contradiction on `¬ IllicitRebelTransfer` vs. `IllicitRebelTransfer` (and `GiftedByKeeper` vs. `¬ GiftedByKeeper`).
 - **Lean proof:** `SumerianStratum.inanna_me_defeats_enoch_illicit_tech`
 
-### 16. Executive Immunity from Abyss Banishment (*1 Enoch* Watcher Paradigm)
+### 17. Executive Immunity from Abyss Banishment (*1 Enoch* Watcher Paradigm)
 - **Defeated by:** Stratum 0 — *Enlil and Ninlil* (ETCSL 1.2.1, lines 53–62)
 - **Later claim (Stratum 5):** Only subordinate Watchers can be cast into the underworld abyss; the chief executive is immune (`∀ d, ChiefExecutive d → ¬ BanishedToKur d`).
 - **Earlier claim (Stratum 0):** The Assembly of Fifty arrests chief executive Enlil himself in Nippur for sexual impurity and banishes him to Kur (`∃ d, ChiefExecutive d ∧ BanishedToKur d`).
 - **Exact conflict:** Enlil’s banishment witness `∃ d, ChiefExecutive d ∧ BanishedToKur d` directly contradicts `∀ d, ChiefExecutive d → ¬ BanishedToKur d`.
 - **Lean proof:** `PreHumanEpoch.prehuman_enlil_precedent_and_sanitization`
 
-### 17. Post-Fall-Only Human Fertility (*Jubilees* 3 / `4QJub`)
+### 18. Post-Fall-Only Human Fertility (*Jubilees* 3 / `4QJub`)
 - **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 25–49)
 - **Later claim (Stratum 5):** Human reproduction begins only after expulsion from Eden (`¬ Day1Fertile`).
 - **Earlier claim (Stratum 0):** Gestation through Nammu and the seven birth-goddesses produces viable, fertile human lines from Day One (`Day1Fertile`).
@@ -149,14 +156,14 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 
 ## Stratum 6 — 1st c. BCE – 2nd c. CE
 
-### 18. Gadreel in Eden (*Parables of Enoch* 69:6)
+### 19. Gadreel in Eden (*Parables of Enoch* 69:6)
 - **Defeated by:** Stratum 5 — Qumran Aramaic *1 Enoch* 6:6 (`4Q201–202`, `4Q204–206`)
 - **Later claim (Stratum 6):** A fallen Watcher (Gadreel) is already present in Eden to lead Eve astray (`WatcherInEden`).
 - **Earlier claim (Stratum 5):** The Watchers descend on Mount Hermon only in the days of Jared, generations after Eden (`WatchersOnlyFromJared`, which entails `¬ WatcherInEden`).
 - **Exact conflict:** `WatchersOnlyFromJared` rules out any Watcher presence during Eden, contradicting `WatcherInEden`.
 - **Lean proof:** `TextualPrecedence.dssEnoch_defeats_gadreel_in_eden`
 
-### 19. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
+### 20. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
 - **Defeated by:** Stratum 4 — Genesis 6–7 (and Stratum 5 Qumran *1 Enoch* / *1QapGen*)
 - **Later claim (Stratum 6):** The Flood survivor (Deucalion) is the son of the rebel benefactor (Prometheus) (`RebelLineageOnArk`).
 - **Earlier claim (Stratum 4):** The Flood purges rebel/corrupted lineage; the Ark survivor is strictly uncorrupted (`¬ RebelLineageOnArk`).

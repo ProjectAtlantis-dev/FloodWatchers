@@ -808,10 +808,12 @@ end ForbiddenKnowledge
 
 namespace TextualPrecedence
 
-/-- Strata ordered from physical/geological record (-1) through earliest texts (0) to latest (6).
+/-- Strata ordered from physical/geological record (-2) through North African Old Kingdom (-1)
+    and earliest Mesopotamian texts (0) to latest (6).
     Lower stratum number = earlier/more primary witness = higher precedence when two claims conflict. -/
 inductive Source
-  | geologicRecord   -- Stratum -1: Physical, geological, paleontological, genetic & archaeological record
+  | geologicRecord   -- Stratum -2: Physical/radiometric record (Canyon Diablo 4.54 Ga, Jack Hills 4.374 Ga, Jebel Irhoud 315 ka)
+  | pyramidTexts     -- Stratum -1: Old Kingdom Egypt (Saqqara: Unas ~2375 BCE, Teti, Pepi I–II ~2184 BCE; PT 217, 486, 527, 571, 600)
   | enkiAndNinmah    -- Stratum 0: Sumerian, ETCSL 1.1.2 (~2100–1900 BCE: junior gods' labor, Apsu clay)
   | enkiAndNinhursag -- Stratum 0: Sumerian, ETCSL 1.1.1 (~2000 BCE: Dilmun paradise, 8 plants, Ninti)
   | eriduGenesis     -- Stratum 0: Sumerian, ETCSL 1.7.4 / CBS 10673 (trad. ~2000 BCE; OB MS ~1600 BCE)
@@ -828,6 +830,7 @@ inductive Source
   | adapa            -- Stratum 2: Late Bronze Age, Amarna EA 356 (~1350 BCE: Bread & Water of Life)
   | ugarit           -- Stratum 2: Late Bronze Age Ugaritic tablets, KTU 1.4 VI 46 (~1400–1200 BCE)
   | gilgameshSB      -- Stratum 2: Standard Babylonian Gilgamesh Tablet XI (~12th–10th c. BCE; Nineveh MS 7th c. BCE)
+  | heavenlyCow      -- Stratum 2: New Kingdom Egypt, Book of the Heavenly Cow (~1350–1290 BCE: Sekhmet, 7,000 jars of red beer)
   | apkalluTexts     -- Stratum 3: 1st-millennium Mesopotamian Erra Epic & Bīt Mēseri (~8th–7th c. BCE)
   | hesiod           -- Stratum 3: Archaic Greek (~700 BCE: Theogony 507–616, Works & Days 42–105)
   | genesis          -- Stratum 4: Classical/Persian-era Torah composition (~6th–5th c. BCE; attested at Qumran 4QGen)
@@ -846,7 +849,8 @@ inductive Source
   deriving DecidableEq, Repr
 
 def stratum : Source → Int
-  | Source.geologicRecord   => -1
+  | Source.geologicRecord   => -2
+  | Source.pyramidTexts     => -1
   | Source.enkiAndNinmah    => 0
   | Source.enkiAndNinhursag => 0
   | Source.eriduGenesis     => 0
@@ -863,6 +867,7 @@ def stratum : Source → Int
   | Source.adapa            => 2
   | Source.ugarit           => 2
   | Source.gilgameshSB      => 2
+  | Source.heavenlyCow      => 2
   | Source.apkalluTexts     => 3
   | Source.hesiod           => 3
   | Source.genesis          => 4
@@ -1815,31 +1820,30 @@ theorem committeeBlood_defeats_sanitized_dust :
 end ClayAndCommitteeBlood
 
 
-/-! ## 13B. Stratum -1: The Geologic Record (Physical Evidence Anchor — Ahead of Stratum 0)
+/-! ## 13B. Stratum -2: The Geologic Record (Physical Evidence Anchor — Ahead of All Texts)
 
-Placing the physical/geological record at **Stratum -1** (strictly ahead of Stratum 0
-Sumerian texts) establishes the absolute floor (`stratum_ge_neg1`). Specific, named,
-dated physical datasets (cores, horizons, specimens) are added here without assuming
-that Stratum 0 memories originated locally inside Holocene Mesopotamia. -/
+Placing the physical/geological record at **Stratum -2** (strictly ahead of all written texts,
+starting with Stratum -1 Old Kingdom Egypt and Stratum 0 Sumer) establishes the absolute floor
+(`stratum_ge_neg2`). -/
 
 namespace GeologicRecord
 
 open TextualPrecedence
 
-/-- Every source in the corpus has stratum ≥ -1 (the Geologic Record is the absolute floor). -/
-theorem stratum_ge_neg1 (s : Source) : -1 ≤ stratum s := by
+/-- Every source in the corpus has stratum ≥ -2 (the Geologic Record is the absolute floor). -/
+theorem stratum_ge_neg2 (s : Source) : -2 ≤ stratum s := by
   cases s <;> decide
 
-/-- A Stratum 0 claim **survives** a Stratum -1 physical witness iff there exists a joint model
-    satisfying both the physical dataset and the Stratum 0 claim. -/
-def SurvivesGeologicRecord {W : Type u} (geo s0 : Claim W) : Prop :=
-  stratum geo.source = -1 ∧ stratum s0.source = 0 ∧ ∃ w, geo.holds w ∧ s0.holds w
+/-- A textual claim **survives** a Stratum -2 physical witness iff there exists a joint model
+    satisfying both the physical dataset and the textual claim. -/
+def SurvivesGeologicRecord {W : Type u} (geo txt : Claim W) : Prop :=
+  stratum geo.source = -2 ∧ 0 ≤ stratum txt.source ∧ ∃ w, geo.holds w ∧ txt.holds w
 
-theorem survivesGeologicRecord_not_defeated {W : Type u} (geo s0 : Claim W)
-    (h : SurvivesGeologicRecord geo s0) :
-    ¬ Conflicts geo s0 ∧ ¬ Defeats geo s0 := by
-  rcases h with ⟨_, _, w, hGeo, h0⟩
-  exact ⟨fun hConf => hConf w ⟨hGeo, h0⟩, fun hDef => hDef.1 w ⟨hGeo, h0⟩⟩
+theorem survivesGeologicRecord_not_defeated {W : Type u} (geo txt : Claim W)
+    (h : SurvivesGeologicRecord geo txt) :
+    ¬ Conflicts geo txt ∧ ¬ Defeats geo txt := by
+  rcases h with ⟨_, _, w, hGeo, hTxt⟩
+  exact ⟨fun hConf => hConf w ⟨hGeo, hTxt⟩, fun hDef => hDef.1 w ⟨hGeo, hTxt⟩⟩
 
 /-! ### 13B.1 Named Radiometric Benchmarks: Earth Precedes Humans -/
 
@@ -1886,7 +1890,7 @@ def sumerianPreHumanEarthClaim : Claim GeologicEpistemicModel where
     Jack Hills zircon (4.374 Ga) > Jebel Irhoud (315 ka). -/
 theorem earthPrecedesHumans_consistent_with_stratum0 :
     SurvivesGeologicRecord geoEarthPrecedesHumansClaim sumerianPreHumanEarthClaim := by
-  refine ⟨rfl, rfl, ⟨jackHillsZirconAgeBP, jebelIrhoudHumanAgeBP, True⟩,
+  refine ⟨rfl, by decide, ⟨jackHillsZirconAgeBP, jebelIrhoudHumanAgeBP, True⟩,
           radiometric_earth_precedes_humans.1, radiometric_earth_precedes_humans.1⟩
 
 /-! ### 13B.2 Epistemic Boundary: Stratum -1 Cannot Assert Anything About the Watchers -/
@@ -1933,6 +1937,144 @@ theorem corpus_watcher_counts_zero_expected_fossils :
   decide
 
 end GeologicRecord
+
+
+/-! ## 13C. Stratum -1: North Africa — Old Kingdom Egypt (*Pyramid Texts*, ~2375–2184 BCE)
+
+The Old Kingdom *Pyramid Texts* carved in limestone at Saqqara (Unas ~2375–2345 BCE,
+Teti, Pepi I, Merenre, Pepi II ~2184 BCE) are the **only** deciphered mythological corpus
+on Earth that strictly precedes Stratum 0 Sumerian literary tablets (~2100–1900 BCE).
+(Middle Kingdom *Coffin Texts* ~2050–1700 BCE and New Kingdom *Book of the Heavenly Cow*
+~1350 BCE are excluded from Stratum -1 because they do not precede Stratum 0.) -/
+
+namespace NorthAfricaStratum
+
+open TextualPrecedence
+
+/-- Chronological precedence chain: Geologic Record (-2) < Old Kingdom Pyramid Texts (-1) < Sumerian (0). -/
+theorem northAfrica_precedes_sumerian :
+    Outweighs Source.geologicRecord Source.pyramidTexts ∧
+    Outweighs Source.pyramidTexts Source.enkiAndNinmah ∧
+    Outweighs Source.pyramidTexts Source.eriduGenesis := by
+  decide
+
+/-! ### 13C.1 Primordial Waters (`Nun`) & Pre-Human Cosmos (`PT 571` §1466b–d, `PT 486` §1040a–d) -/
+
+/-- Relational model of the pre-human primordial-waters cosmology shared by Old Kingdom Egypt
+    (`PT 571` §1466b–d: sky & earth before humans; `PT 486`: primordial abyss `Nun`),
+    Stratum 0 Sumer (`Apsu` & `PreHumanEpoch`), and Stratum -2 Geologic Record (`EarthPrecedesHumans`). -/
+structure PrimordialCosmosModel where
+  PrimordialAbyssWaters : Prop  -- Nun (PT 486) / Apsu (Enki & Ninmah)
+  EarthPrecedesHumans   : Prop  -- PT 571 §1466b–c / PreHumanEpoch / Jack Hills > Jebel Irhoud
+  DivineCouncilPresent  : Prop  -- Great Ennead (PT 600 §1655) / Assembly of Fifty (Enlil & Ninlil)
+  GodSlainForCreation   : Prop  -- False in PT 600 & Enki & Ninmah; True in Stratum 1 Atrahasis I
+  BaselineMortality     : Prop  -- PT 571 §1466d (death intrinsic) / Kur baseline
+  RareExemptionFromDeath : Prop -- PT 217/571 royal star-ascent / Ziusudra in Dilmun
+
+def pyramidTextsCosmosClaim : Claim PrimordialCosmosModel where
+  source := Source.pyramidTexts
+  holds  := fun m =>
+    m.PrimordialAbyssWaters ∧ m.EarthPrecedesHumans ∧ m.DivineCouncilPresent ∧
+    ¬ m.GodSlainForCreation ∧ m.BaselineMortality ∧ m.RareExemptionFromDeath
+
+def sumerianCosmosCompatibilityClaim : Claim PrimordialCosmosModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m =>
+    m.PrimordialAbyssWaters ∧ m.EarthPrecedesHumans ∧ m.DivineCouncilPresent ∧
+    ¬ m.GodSlainForCreation ∧ m.BaselineMortality ∧ m.RareExemptionFromDeath
+
+/-- **Cross-stratum compatibility (Stratum -1 Egypt + Stratum 0 Sumer):**
+    Old Kingdom *Pyramid Texts* (`PT 217, 486, 527, 571, 600`) and Stratum 0 Sumerian texts
+    share a completely consistent core: primordial waters (`Nun`/`Apsu`), Earth preceding humans,
+    a plural divine council (`Ennead`/`Assembly of 50`), creation without divine slaughter,
+    and baseline mortality with rare exemption. -/
+theorem pyramidTexts_consistent_with_stratum0 :
+    ∃ m, pyramidTextsCosmosClaim.holds m ∧ sumerianCosmosCompatibilityClaim.holds m :=
+  ⟨⟨True, True, True, False, True, True⟩,
+   ⟨trivial, trivial, trivial, fun h => h, trivial, trivial⟩,
+   ⟨trivial, trivial, trivial, fun h => h, trivial, trivial⟩⟩
+
+/-! ### 13C.2 Stratum -1 Independently Defeats Later Rewrites (Divine Slaughter & Lone Creator) -/
+
+def atrahasisSlaughterInCosmosClaim : Claim PrimordialCosmosModel where
+  source := Source.atrahasis
+  holds  := fun m => m.GodSlainForCreation
+
+/-- Under Stratum -1 (`pyramidTexts`) < Stratum 1 (`atrahasis`), Old Kingdom Egypt's non-violent
+    creation (`PT 600`, `PT 527`: no god slain) independently defeats *Atrahasis* I's *Wê-ila* slaughter. -/
+theorem pyramidTexts_defeats_atrahasis_slaughter :
+    Defeats pyramidTextsCosmosClaim atrahasisSlaughterInCosmosClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, _, _, hNoSlain, _, _⟩, hSlain⟩
+  exact hNoSlain hSlain
+
+def genesisLoneCreatorInCosmosClaim : Claim PrimordialCosmosModel where
+  source := Source.genesis
+  holds  := fun m => ¬ m.DivineCouncilPresent
+
+/-- Under Stratum -1 (`pyramidTexts`) < Stratum 4 (`genesis`), the Old Kingdom Great Ennead
+    (`PT 600` §1655a–b, `PT 217` Unas ~2375 BCE) independently defeats later lone-creator erasure. -/
+theorem pyramidTexts_defeats_lone_creator :
+    Defeats pyramidTextsCosmosClaim genesisLoneCreatorInCosmosClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, _, hCouncil, _, _, _⟩, hNoCouncil⟩
+  exact hNoCouncil hCouncil
+
+/-! ### 13C.3 Divine Beer-Intoxication Motif (Stratum 0 Sumer & Stratum 2 Egypt) vs. Stratum 4 Sanitization -/
+
+/-- Cross-regional divine-intoxication model:
+    - Stratum 0 (*Enki and Ninmah* 50–141; *Inanna and Enki* ETCSL 1.3.1): deities get drunk on beer
+      and irreversibly alter human fate (congenital frailty; transfer of the *me*).
+    - Stratum 2 (*Book of the Heavenly Cow*, New Kingdom Egypt ~1350–1290 BCE): Re floods the fields
+      with 7,000 jars of red-dyed barley beer so Sekhmet gets drunk and spares humanity from plague-cull.
+    - Stratum 4 (Genesis): sanitizes divine intoxication completely (`SoberOmniscientOnly`) and shifts
+      post-crisis drunkenness onto the human survivor (Noah, Gen 9:20–21). -/
+structure DivineIntoxicationModel where
+  DeityIntoxicatedByBeer : Prop
+  AltersHumanFate        : Prop
+  SoberOmniscientOnly    : Prop
+
+def sumerianDivineBeerClaim : Claim DivineIntoxicationModel where
+  source := Source.enkiAndNinmah
+  holds  := fun m => m.DeityIntoxicatedByBeer ∧ m.AltersHumanFate ∧ ¬ m.SoberOmniscientOnly
+
+def egyptianSekhmetBeerClaim : Claim DivineIntoxicationModel where
+  source := Source.heavenlyCow
+  holds  := fun m => m.DeityIntoxicatedByBeer ∧ m.AltersHumanFate ∧ ¬ m.SoberOmniscientOnly
+
+def genesisSoberOnlySanitizationClaim : Claim DivineIntoxicationModel where
+  source := Source.genesis
+  holds  := fun m => m.SoberOmniscientOnly ∧ ¬ m.DeityIntoxicatedByBeer
+
+/-- Stratum 0 Sumer (~2100 BCE) strictly precedes New Kingdom Egypt's *Book of the Heavenly Cow*
+    (~1350 BCE), and both share a consistent divine-beer-intoxication invariant. -/
+theorem sumerian_and_egyptian_beer_motif_consistent :
+    Outweighs Source.enkiAndNinmah Source.heavenlyCow ∧
+    ∃ m, sumerianDivineBeerClaim.holds m ∧ egyptianSekhmetBeerClaim.holds m :=
+  ⟨by decide, ⟨True, True, False⟩, ⟨trivial, trivial, fun h => h⟩, ⟨trivial, trivial, fun h => h⟩⟩
+
+/-- **Stratum 0 defeats Stratum 4's sober-only sanitization:**
+    Under Stratum 0 (`enkiAndNinmah`) < Stratum 4 (`genesis`), divine beer-intoxication altering
+    human fate defeats Genesis's later erasure of divine drunkenness. -/
+theorem sumerian_beer_defeats_genesis_sober_sanitization :
+    Defeats sumerianDivineBeerClaim genesisSoberOnlySanitizationClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨hBeer, _, _⟩, ⟨_, hNoBeer⟩⟩
+  exact hNoBeer hBeer
+
+/-- Verified sanitization record: Stratum 4 erases divine beer-intoxication and relocates
+    post-crisis drunkenness onto the human survivor (Noah, Gen 9:20–21). -/
+def divineIntoxication_sanitization :
+    RedactionAndCensorship.Sanitization
+      sumerianDivineBeerClaim genesisSoberOnlySanitizationClaim where
+  conflicts     := sumerian_beer_defeats_genesis_sober_sanitization.1
+  earlierFirst  := sumerian_beer_defeats_genesis_sober_sanitization.2
+  uncomfortable := True  -- gods getting drunk on beer and altering human fate
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Genesis erases divine drunkenness and shifts intoxication to Noah (Gen 9:20–21)
+  isCleanedUp   := trivial
+
+end NorthAfricaStratum
 
 
 /-! ## 14. Stratum 0: Sumerian Texts (Enki & Ninmah, Enki & Ninhursag, Eridu Genesis) -/
@@ -3235,15 +3377,15 @@ open TextualPrecedence
 def UndefeatedByEarlier {W : Type u} (c : Claim W) : Prop :=
   ∀ c' : Claim W, ¬ Defeats c' c
 
-/-- **Absolute floor rule:** Stratum -1 (`geologicRecord`) is undefeated by any source in the corpus. -/
-theorem geologicRecord_always_undefeated {W : Type u} (c : Claim W) (h : stratum c.source = -1) :
+/-- **Absolute floor rule:** Stratum -2 (`geologicRecord`) is undefeated by any source in the corpus. -/
+theorem geologicRecord_always_undefeated {W : Type u} (c : Claim W) (h : stratum c.source = -2) :
     UndefeatedByEarlier c := by
   intro c' hDef
-  have hlt : stratum c'.source < -1 := h ▸ hDef.2
-  exact Int.not_le.mpr hlt (GeologicRecord.stratum_ge_neg1 c'.source)
+  have hlt : stratum c'.source < -2 := h ▸ hDef.2
+  exact Int.not_le.mpr hlt (GeologicRecord.stratum_ge_neg2 c'.source)
 
-/-- **Textual floor rule:** Stratum 0 is undefeated by any *written* text (`0 ≤ stratum c'.source`),
-    but CAN be defeated by Stratum -1 (`geologicRecord`). -/
+/-- **Mesopotamian textual floor rule:** Stratum 0 is undefeated by any Mesopotamian or later
+    text (`0 ≤ stratum c'.source`), though earlier strata (-2 Geologic, -1 Pyramid Texts) precede it. -/
 theorem stratum0_undefeated_by_texts {W : Type u} (c : Claim W) (h0 : stratum c.source = 0) :
     ∀ c' : Claim W, 0 ≤ stratum c'.source → ¬ Defeats c' c := by
   intro c' hText hDef
@@ -3579,6 +3721,9 @@ def rejectedClaims : List RejectedEntry :=
   , reject1 "Disobedience as sole path to lost immortality"
       "Amarna EA 356 shows Adapa loses immortality by obeying his maker Enki, defeating disobedience-only mortality."
       HumanBaselines.adapa_defeats_disobedience_only_mortality
+  , reject "Sober-only deity sanitization (erasing divine beer-intoxication)"
+      "Genesis erases divine drunkenness (shifting intoxication to Noah in Gen 9:20–21), defeated by Stratum 0 Enki & Ninmah / Inanna & Enki (and echoed in Stratum 2 Book of the Heavenly Cow)."
+      NorthAfricaStratum.sumerian_beer_defeats_genesis_sober_sanitization
 
     -- Stratum 5–6 (Hellenistic / Qumran / 1st–2nd c. CE) rewrites defeated by earlier strata
   , reject "MT Deut 32:8 'sons of Israel' scribal alteration"

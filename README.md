@@ -14,6 +14,8 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 
 | Stratum | Era | Key Primary Artifacts |
 |---|---|---|
+| -2 | Geologic / Physical Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon `U-Pb` (4.374 Ga), Jebel Irhoud (315 ka) — Earth precedes humans; agnostic on Watchers |
+| -1 | Old Kingdom Egypt (~2375–2184 BCE) | *Pyramid Texts* (Saqqara: Unas, Teti, Pepi I–II — `PT 217, 486, 527, 571, 600`) |
 | 0 | Sumerian (~2100–1900 BCE) | *Enki and Ninmah*, *Enki and Ninhursag*, *Eridu Genesis*, *Sumerian King List*, *Enmerkar*, *Sheep and Grain*, *Inanna and Enki*, *Enlil and Ninlil* |
 | 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh* |
 | 2 | Late Bronze Age (~1400–1100 BCE) | *Adapa* (`EA 356`), Ugaritic Baal Cycle (`KTU 1.4 VI 46`), Standard Babylonian *Gilgamesh* |
