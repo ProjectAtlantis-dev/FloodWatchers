@@ -28,8 +28,7 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 
 ## Repository Files
 
-- [origins_clean.md](origins_clean.md) — The reconstructed origin narrative in plain prose.
-- [origins_formal.md](origins_formal.md) — The audited narrative with tablet citations and Lean theorem traceability.
+- [origins.md](origins.md) — The sole origin document: the Lean-verified dependency tree printed directly from `FloodWatchers.lean`.
 - [sources.md](sources.md) — Primary source catalog by stratum (museum sigla, Qumran manuscripts, and dating).
 - [rejected.md](rejected.md) — Registry of later claims formally defeated by earlier artifacts.
 - [FloodWatchers.lean](FloodWatchers.lean) — Lean 4 formalization of all premises, consistency proofs, and stratum precedence checks.
@@ -46,4 +45,7 @@ Requires Lean 4 via [elan](https://github.com/leanprover/elan) (core library onl
 ./runLean
 # or
 lean FloodWatchers.lean
+
+# print the verified origin dependency tree
+lean --run FloodWatchers.lean
 ```

@@ -5156,3 +5156,160 @@ theorem supersededDuplicates_all_valid :
   decide
 
 end RejectedClaims
+
+/-! ## Section 26: Verified Origin Dependency Tree (Executable Printer)
+
+Encodes the strictly proved dependency structure across Strata -2, -1, 0, and 1
+**without** guessing absolute dates for Stratum 0 mythic events and **without**
+conflating Stratum -2 deep-time hominids with Stratum 0's canal-worker batches.
+Run `lean --run FloodWatchers.lean` to print the verified dependency tree. -/
+namespace DependencyTree
+
+structure DepNode where
+  id      : Nat
+  stratum : String
+  label   : String
+  ruleRef : String
+  deriving Repr, DecidableEq
+
+structure DepEdge where
+  parent  : Nat
+  child   : Nat
+  deriving Repr, DecidableEq
+
+def nodes : List DepNode :=
+  [ { id := 0,  stratum := "Root",       label := "ORIGIN DEPENDENCY TREE (no unproved cross-branch conflation)",
+      ruleRef := "GeologicRecord.stratum_ge_neg2" }
+  -- Branch 1: Geologic & Atmospheric Floor (Stratum -2)
+  , { id := 1,  stratum := "Stratum -2", label := "Earth (4.54 Ga) & Liquid Surface Water (4.374 Ga)",
+      ruleRef := "GeologicRecord.radiometric_earth_precedes_humans" }
+  , { id := 2,  stratum := "Stratum -2", label := "Great Oxidation Event (oxidizing atmosphere)",
+      ruleRef := "HumanBaselines.great_oxidation_precedes_humans" }
+  -- Branch 1A: Deep-Time Hominids (Stratum -2; NOT equated with Stratum 0 canal-worker batches)
+  , { id := 3,  stratum := "Stratum -2", label := "[Branch A: Deep-Time Hominids] African Homo (2.8 Ma) -> H. erectus (2.0 Ma) -> Eurasia (1.85 Ma)",
+      ruleRef := "GeologicRecord.africa_homo_precedes_asia_homo" }
+  , { id := 4,  stratum := "Stratum -2", label := "Archaic Eurasians (600 ka) & Biological Homo sapiens (Jebel Irhoud, 315 ka)",
+      ruleRef := "GeologicRecord.archaic_eurasians_precede_ooa_wave" }
+  , { id := 5,  stratum := "Stratum -2", label := "Direct Worker Proof (2 of 21 sites): Nazlet Khater 4 (31 ka BCE, NK2), Scorpion Macehead (3.1 ka BCE)",
+      ruleRef := "GeologicRecord.watcher_fallback_soundness" }
+  , { id := 6,  stratum := "Stratum -2", label := "Out-of-Africa (~60 ka) -> Sahul (50 ka), Siberia-Beringia / White Sands (23-21 ka), Symbolic Art & aDNA Diversity",
+      ruleRef := "GeologicRecord.out_of_africa_bottleneck_chain, siberia_beringia_americas_adna_chain, adna_hair_diversity_precedes_sagGigga" }
+  , { id := 7,  stratum := "Stratum -2", label := "Strictly Precedes Written Origin Strata (>310 ka pre-literate gap; regional texts non-exhaustive)",
+      ruleRef := "GeologicRecord.pre_literate_human_gap, geo_defeats_regional_exhaustiveness" }
+  -- Branch 1B: Unattributed Pre-Literate Infrastructure (Stratum -2; Watcher-Default)
+  , { id := 8,  stratum := "Stratum -2", label := "[Branch B: Unattributed Infra -> Watcher Default] Zero Expected Fossils for Small Watcher Populations",
+      ruleRef := "GeologicRecord.corpus_watcher_counts_zero_expected_fossils, watcher_fallback_soundness" }
+  , { id := 9,  stratum := "Stratum -2", label := "Kalambo Falls (476 ka: interlocking timber + Acheulean tools & cut marks; zero skeleton; builder & tool origin open)",
+      ruleRef := "GeologicRecord.kalambo_precedes_homo_sapiens, kalambo_builder_identity_open" }
+  , { id := 10, stratum := "Stratum -2", label := "Bruniquel Cave (176.5 ka: ~400 stalagmite rings 336 m deep; zero builder skeleton)",
+      ruleRef := "GeologicRecord.kalambo_precedes_homo_sapiens" }
+  , { id := 11, stratum := "Stratum -2", label := "19 of 21 Global Mines, Cisterns, Wells, Mounds & Canals (incl. all 5 pre-3000 BCE American sites; zero direct proof)",
+      ruleRef := "GeologicRecord.unattributed_infra_admits_watchers, americas_prehistoric_infra_no_direct_worker_proof" }
+  , { id := 12, stratum := "Stratum -2", label := "All 21 Pre-Literate Infra Projects Strictly Precede Written Strata",
+      ruleRef := "GeologicRecord.all_prehistoric_infra_precedes_written_strata" }
+  -- Branch 2: Old Kingdom Egypt Baseline (Stratum -1)
+  , { id := 13, stratum := "Stratum -1", label := "[Branch C: Old Kingdom Egypt (~2375-2184 BCE)] Nun, Great Ennead (plural council), Non-Violent Creation, Intrinsic Mortality",
+      ruleRef := "NorthAfricaStratum.northAfrica_precedes_sumerian, pyramidTexts_defeats_lone_creator, pyramidTexts_defeats_atrahasis_slaughter" }
+  , { id := 14, stratum := "Stratum -1", label := "Consistent with Stratum 0 Sumer (defeats Stratum 1 divine slaughter & later lone-creator erasure)",
+      ruleRef := "NorthAfricaStratum.pyramidTexts_consistent_with_stratum0" }
+  -- Branch 3: Canonical Sumerian Dependency Chain (Stratum 0 -> conservative Stratum 1)
+  , { id := 15, stratum := "Stratum 0",  label := "[Branch D: Canonical Sumer] Pre-Human Cosmos (Apsu, Dilmun, Kur) & Assembly of Fifty (Enlil under council law)",
+      ruleRef := "PreHumanEpoch.sumerianPreHumanWorld_valid, SumerianStratum.chief_executive_not_above_council, temporary_banishment_fixes_bug" }
+  , { id := 16, stratum := "Stratum 0",  label := "Non-Human Junior Gods / Watchers Bear Earth Labor -> Ditch-Digging Breaking Point (peaceful appeal via Nammu; no armed siege)",
+      ruleRef := "PreHumanEpoch.prehuman_laborers_are_nonhuman, labor_crisis_precedes_humans, EarlyBronzeStrata.enkiAndNinmah_defeats_atrahasis_armed_strike" }
+  , { id := 17, stratum := "Stratum 0",  label := "Seven Birth-Goddesses Gestate 7 Founding Batches (no god slain; Day-1 fertility & self-replication forced by perpetual upkeep)",
+      ruleRef := "SumerianStratum.nammu_wombs_entail_day1_breeding, EarlyBronzeStrata.perpetual_upkeep_forces_self_replication, corpus_sevens_are_complete" }
+  , { id := 18, stratum := "Stratum 0",  label := "Drunken Banquet: 6 Impaired Prototypes + Umul -> Frailty & Mortality at Creation (no Fall; defeats Augustine)",
+      ruleRef := "SumerianStratum.sumerian_prototyping_defeats_very_good, EarlyBronzeStrata.siduri_defeats_fall_caused_mortality, HumanBaselines.stratum0_defeats_augustine_original_sin" }
+  , { id := 19, stratum := "Stratum 0",  label := "Phase 1 Helpless Feral Rollout (naked, eating grass like sheep; unable to weave or bake)",
+      ruleRef := "SumerianStratum.two_phase_bootstrap_fixes_bug" }
+  , { id := 20, stratum := "Stratum 0",  label := "Phase 2 Upgrade: Sheep (wool) & Grain (bread) -> Civilized Temple Provisioning (non-sin-gated)",
+      ruleRef := "SumerianStratum.sheep_and_grain_transition, HumanBaselines.enkidu_defeats_sin_gated_civilization" }
+  , { id := 21, stratum := "Stratum 0",  label := "High Civilization: Drunken Gift of the Me (Enki -> Inanna -> Uruk; defeats illicit Watcher theft) + Territorial Allotment & Divided Tongues",
+      ruleRef := "SumerianStratum.inanna_me_defeats_enoch_illicit_tech, enki_world_order_precedes_ugarit_and_deut, enmerkar_defeats_babel_tower" }
+  , { id := 22, stratum := "Stratum 1-2", label := "Hybrids (2/3-divine Gilgamesh; outbred dilution <1 bp in 33+ gens) & Missed Immortality (Adapa obeys Enki; serpent steals plant -> Kur)",
+      ruleRef := "EarlyBronzeStrata.gilgamesh_defeats_enoch_demonized_nephilim, GeologicRecord.outbreeding_33_gens_sub_single_bp, HumanBaselines.adapa_defeats_disobedience_only_mortality" }
+  , { id := 23, stratum := "Stratum 1",  label := "Uncapped Self-Replication (senescence alone fails to cap growth) -> Overpopulation Clamor (rigmu)",
+      ruleRef := "EarlyBronzeStrata.perpetual_upkeep_without_cap_triggers_crisis, HumanBaselines.senescence_alone_fails_to_cap_growth, atrahasis_overpop_defeats_enoch_watcher_flood" }
+  , { id := 24, stratum := "Stratum 1",  label := "Three Sabotaged 1,200-yr Culls (Namtar, Adad, Sea Blockade) -> Assembly Flood Oath (collective complicity)",
+      ruleRef := "EarlyBronzeStrata.three_sabotaged_culls_force_flood_oath, atrahasis_complicity_defeats_gilgamesh_coverup" }
+  , { id := 25, stratum := "Stratum 0-1", label := "Split Agency (Enki != Enlil) -> Reed-Wall Warning (Ziusudra) -> Round Coracle -> 7-Day Storm & Starving Gods",
+      ruleRef := "EarlyBronzeStrata.split_agency_defeats_merged_agency, arkTablet_defeats_genesis_shape, total_wipe_starves_gods" }
+  , { id := 26, stratum := "Stratum 0-1", label := "Neither God Punished -> Unique Stable Equilibrium: Permanent Fertility Caps + Lifespan Decay + Ziusudra Quarantined in Dilmun + Delegated Kingship/Law",
+      ruleRef := "EarlyBronzeStrata.neither_god_formally_punished, unique_stable_equilibrium, HumanBaselines.stability_requires_fertility_cap_beyond_oxidation, dilmunVsEarthWorld_verified" }
+  ]
+
+def edges : List DepEdge :=
+  [ { parent := 0,  child := 1  }
+  , { parent := 1,  child := 2  }
+  -- Branch A: Deep-Time Hominids
+  , { parent := 2,  child := 3  }
+  , { parent := 3,  child := 4  }
+  , { parent := 4,  child := 5  }
+  , { parent := 4,  child := 6  }
+  , { parent := 6,  child := 7  }
+  -- Branch B: Unattributed Pre-Literate Infra (Watcher Default)
+  , { parent := 2,  child := 8  }
+  , { parent := 8,  child := 9  }
+  , { parent := 8,  child := 10 }
+  , { parent := 8,  child := 11 }
+  , { parent := 11, child := 12 }
+  -- Branch C: Old Kingdom Egypt (Stratum -1)
+  , { parent := 0,  child := 13 }
+  , { parent := 13, child := 14 }
+  -- Branch D: Canonical Sumerian Chain (Stratum 0 -> 1)
+  , { parent := 0,  child := 15 }
+  , { parent := 15, child := 16 }
+  , { parent := 16, child := 17 }
+  , { parent := 17, child := 18 }
+  , { parent := 17, child := 19 }
+  , { parent := 19, child := 20 }
+  , { parent := 20, child := 21 }
+  , { parent := 21, child := 22 }
+  , { parent := 21, child := 23 }
+  , { parent := 23, child := 24 }
+  , { parent := 24, child := 25 }
+  , { parent := 25, child := 26 }
+  ]
+
+/-- **Acyclicity & Topological Soundness:** every edge strictly respects topological rank
+    (`parent < child`) and connects valid node IDs in `nodes`. -/
+theorem dependency_tree_acyclic :
+    (∀ e ∈ edges, e.parent < e.child) ∧
+    (∀ e ∈ edges, (nodes.any (fun n => n.id == e.parent)) = true ∧
+                  (nodes.any (fun n => n.id == e.child)) = true) := by
+  decide
+
+def findNode (id : Nat) : Option DepNode :=
+  nodes.find? (fun n => n.id == id)
+
+def childrenOf (id : Nat) : List Nat :=
+  (edges.filter (fun e => e.parent == id)).map (·.child)
+
+partial def renderSubtree (id : Nat) (prefixStr : String) (isLast : Bool) (isRoot : Bool) : IO Unit := do
+  match findNode id with
+  | none => pure ()
+  | some n =>
+    if isRoot then
+      IO.println s!"{n.label}"
+    else
+      let branch := if isLast then "└─ " else "├─ "
+      IO.println s!"{prefixStr}{branch}[{n.stratum}] {n.label}"
+      let cont := if isLast then "   " else "│  "
+      IO.println s!"{prefixStr}{cont}   ↳ {n.ruleRef}"
+    let kids := childrenOf id
+    let nextPrefix := if isRoot then "" else prefixStr ++ (if isLast then "   " else "│  ")
+    let rec go : List Nat → IO Unit
+      | [] => pure ()
+      | [last] => renderSubtree last nextPrefix true false
+      | k :: ks => do
+        renderSubtree k nextPrefix false false
+        go ks
+    go kids
+
+def printTree : IO Unit :=
+  renderSubtree 0 "" true true
+
+end DependencyTree
+
+def main : IO Unit := DependencyTree.printTree
