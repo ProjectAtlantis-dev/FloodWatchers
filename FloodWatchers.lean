@@ -827,6 +827,9 @@ inductive Source
   | atrahasis        -- Stratum 1: Old Babylonian Sippar tablets (~1650–1600 BCE, Lambert & Millard)
   | arkTablet        -- Stratum 1: Old Babylonian Ark Tablet, MS 3026 (~1900–1750 BCE, ed. Finkel 2014)
   | gilgameshOB      -- Stratum 1: Old Babylonian Gilgamesh (Penn CBS 7771, Yale YBC 2178, Sippar VAT 4105 + BM 96974, ~18th–17th c. BCE)
+  | etanaOB          -- Stratum 1: Old Babylonian Etana Epic (MLC 1363 / Susa tablets, ~18th–17th c. BCE: post-Flood kingship & Plant of Birth)
+  | anzuOB           -- Stratum 1: Old Babylonian Anzu Myth (Susa MDP 18 / OB fragments, ~18th–17th c. BCE: Tablet of Destinies)
+  | hammurabiCode    -- Stratum 1: Code of Hammurabi Prologue & Epilogue (Louvre Stele Sb 8, ~1755–1750 BCE: delegated law for ṣalmāt qaqqadim)
   | adapa            -- Stratum 2: Late Bronze Age, Amarna EA 356 (~1350 BCE: Bread & Water of Life)
   | ugarit           -- Stratum 2: Late Bronze Age Ugaritic tablets, KTU 1.4 VI 46 (~1400–1200 BCE)
   | gilgameshSB      -- Stratum 2: Standard Babylonian Gilgamesh Tablet XI (~12th–10th c. BCE; Nineveh MS 7th c. BCE)
@@ -865,6 +868,9 @@ def stratum : Source → Int
   | Source.atrahasis        => 1
   | Source.arkTablet        => 1
   | Source.gilgameshOB      => 1
+  | Source.etanaOB          => 1
+  | Source.anzuOB           => 1
+  | Source.hammurabiCode    => 1
   | Source.adapa            => 2
   | Source.ugarit           => 2
   | Source.gilgameshSB      => 2
@@ -1901,6 +1907,355 @@ theorem archaeology_corroborates_institutions_agnostic_on_deities :
   ⟨⟨⟨True, True, True⟩, ⟨trivial, trivial⟩, trivial⟩,
    ⟨⟨True, True, False⟩, ⟨trivial, trivial⟩, fun h => h⟩⟩
 
+/-! ### 13B.6 Regional & Temporal Incompleteness of the Written Origin Record -/
+
+/-- Approximate ages BP of the earliest deciphered narrative origin texts:
+    - Old Kingdom *Pyramid Texts* (~2375 BCE ≈ 4,375 yrs BP)
+    - Stratum 0 Sumerian literature (~2100 BCE ≈ 4,100 yrs BP) -/
+def pyramidTextsAgeBP    : Nat := 4375
+def sumerianStratum0AgeBP : Nat := 4100
+
+/-- **310,000-year pre-literate human gap:** Even the earliest deciphered narrative origin texts
+    postdate anatomically modern *Homo sapiens* (`jebelIrhoudHumanAgeBP = 315,000` yrs BP) by
+    more than 310,000 years—proving the written origin record is temporally incomplete. -/
+theorem pre_literate_human_gap :
+    310000 < jebelIrhoudHumanAgeBP - pyramidTextsAgeBP ∧
+    310000 < jebelIrhoudHumanAgeBP - sumerianStratum0AgeBP := by
+  decide
+
+/-- Relational model of a contrastive epithet (e.g., Sumerian *sag-gíg-ga* / Akkadian
+    *ṣalmāt qaqqadim*, "the black-headed ones") applied inside an origin text's domain. -/
+structure EpithetContrastModel where
+  Entity   : Type
+  InDomain : Entity → Prop   -- beings within the author's cosmos/horizon
+  HasTrait : Entity → Prop   -- bears the distinguishing epithet (e.g., "black-headed")
+
+/-- An epithet is genuinely contrastive inside `m` iff at least one entity in the domain has
+    the trait and at least one entity in the domain lacks it. -/
+def IsContrastiveEpithet (m : EpithetContrastModel) : Prop :=
+  (∃ x, m.InDomain x ∧ m.HasTrait x) ∧ (∃ y, m.InDomain y ∧ ¬ m.HasTrait y)
+
+/-- **Contrastive-epithet incompleteness theorem:**
+    Whenever an origin text uses a genuinely contrastive epithet (like "black-headed ones"),
+    the labeled group strictly fails to exhaust the domain (`¬ ∀ x, InDomain x → HasTrait x`):
+    the text already presupposes a non-matching contrast class (either non-human beings such as
+    radiant gods/animals, or outsider human populations beyond the labeled group). -/
+theorem contrastive_epithet_implies_non_universal_scope (m : EpithetContrastModel)
+    (hCont : IsContrastiveEpithet m) :
+    ¬ (∀ x, m.InDomain x → m.HasTrait x) := by
+  intro hAll
+  rcases hCont with ⟨_, ⟨y, hyDom, hyNot⟩⟩
+  exact hyNot (hAll y hyDom)
+
+/-- First securely dated attestation of Sumerian *sag-gíg-ga* ("black-headed ones"):
+    Late Early Dynastic IIIb / Sargonic royal inscriptions (~2350 BCE, e.g. Lugalzagesi / Sargon),
+    ~850 years *after* Uruk IV proto-cuneiform (~3200 BCE) and ~250 years *before* Stratum 0
+    Ur III literary texts (~2100 BCE). -/
+def sagGiggaFirstAttestedBCE : Nat := 2350
+
+theorem sagGigga_attestation_window :
+    urIIIStratum0BCE < sagGiggaFirstAttestedBCE ∧
+    sagGiggaFirstAttestedBCE < urukProtoCuneiformBCE := by
+  decide
+
+/-- Relational model of geographic horizon completeness vs. Stratum -2 global humanity. -/
+structure HorizonCompletenessModel where
+  HumanPop      : Type
+  InTextHorizon : HumanPop → Prop  -- e.g., Sumer, Akkad, Elam, Martu, Dilmun, Magan, Meluhha
+
+def geoGlobalHumanityClaim : Claim HorizonCompletenessModel where
+  source := Source.geologicRecord
+  holds  := fun m => ∃ p, ¬ m.InTextHorizon p  -- e.g., Jebel Irhoud (Morocco) / non-ANE populations
+
+def textExhaustsGlobalHumanityClaim : Claim HorizonCompletenessModel where
+  source := Source.enkiWorldOrder
+  holds  := fun m => ∀ p, m.InTextHorizon p
+
+/-- **Regional horizon incompleteness (Stratum -2 defeats universalist readings):**
+    Because Stratum -2 proves *Homo sapiens* existed outside the Near Eastern / Indian Ocean
+    horizon (e.g., Jebel Irhoud, Morocco at ~315 ka; Stonehenge ~2950 BCE), Stratum -2 strictly
+    defeats any universalist reading claiming Stratum 0's regional list exhausts global humanity.
+    *Audit note:* *Enki and the World Order* lists its regional horizon rather than explicitly
+    denying other lands; this defeats universalist exhaustiveness claims, not an explicit denial. -/
+theorem geo_defeats_regional_exhaustiveness :
+    Defeats geoGlobalHumanityClaim textExhaustsGlobalHumanityClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨p, hOut⟩, hAll⟩
+  exact hOut (hAll p)
+
+/-! ### 13B.7 Prehistoric Pigment & Iconography Horizon (Stratum -2 Physical Record) -/
+
+/-- Named prehistoric & Early Bronze Age pigment/iconography benchmarks (approximate years BCE;
+    larger value = strictly older):
+    - Chauvet Cave charcoal-black art (~34,000 BCE / ~36,000 BP; black/ochre, no blue pigment)
+    - Mehrgarh earliest traded Badakhshan lapis lazuli (~6500 BCE; ~7000–6000 BCE)
+    - Uruk / Naqada II lapis lazuli reaches Mesopotamia & Predynastic Egypt (~3500 BCE)
+    - Tell Asmar (Eshnunna) black-bitumen-haired votive statues (~2700 BCE)
+    - Egyptian Blue (`CaCuSi₄O₁₀`, first synthetic pigment) & Royal Cemetery of Ur (`BM 121198`
+      lapis-lazuli divine bull beard, `BM 121201` Standard of Ur) (~2550 BCE) -/
+def chauvetBlackPigmentBCE   : Nat := 34000
+def muhlheimAzuriteBCE       : Nat := 11000 -- Mühlheim-Dietesheim (Germany, ~13,000 BP): ground azurite on sandstone palette (surface/application open)
+def mehrgarhLapisLazuliBCE   : Nat := 6500
+def nearEastLapisArrivalBCE  : Nat := 3500
+def tellAsmarBlackHairBCE    : Nat := 2700
+def egyptianBlueAndUrLapisBCE : Nat := 2550
+def stonehengeStage1BCE      : Nat := 2950  -- ~3000–2920 BCE: ditch, Aubrey Holes & Welsh Preseli bluestones (Parker Pearson et al.)
+def stonehengeStage2BCE      : Nat := 2550  -- ~2620–2480 BCE: sarsen trilithons & bluestone circle
+def preseliBluestoneQuarryBCE : Nat := 3200 -- ~3400–3000 BCE: Carn Goedog / Craig Rhos-y-felin quarrying in Wales
+
+/-- Explicit material distinction: Welsh Preseli "bluestones" (bluish-grey spotted dolerite/rhyolite)
+    are *not* the vivid royal-blue lapis lazuli (`za-gìn`) or synthetic Egyptian Blue (`CaCuSi₄O₁₀`)
+    referenced in Sumerian and Egyptian divine iconography. -/
+inductive BlueMaterialKind
+  | bluishGreyMegalith      -- Preseli spotted dolerite / rhyolite (Stonehenge Stage 1)
+  | vividBlueLapisOrPigment -- Badakhshan lapis lazuli (`za-gìn`) & synthetic Egyptian Blue
+  deriving DecidableEq, Repr
+
+theorem preseli_not_sumerian_vivid_blue :
+    BlueMaterialKind.bluishGreyMegalith ≠ BlueMaterialKind.vividBlueLapisOrPigment ∧
+    stonehengeStage1BCE < preseliBluestoneQuarryBCE := by
+  decide
+
+/-- **Prehistoric-to-protohistoric iconography chain:**
+    Charcoal-black cave art (`34,000` BCE) precedes Final Paleolithic ground azurite (`11,000` BCE,
+    Mühlheim-Dietesheim, application surface open), natural lapis-lazuli trade (`6,500` BCE),
+    Near Eastern lapis arrival (`3,500` BCE), black-bitumen-haired statues (`2,700` BCE), and
+    synthetic Egyptian Blue + Royal Cemetery of Ur lapis inlays (`2,550` BCE)—all strictly predating
+    both Stratum -1 *Pyramid Texts* (`2,375` BCE) and *sag-gíg-ga* (`2,350` BCE). -/
+theorem prehistoric_pigment_and_lapis_precede_texts :
+    sagGiggaFirstAttestedBCE < pyramidTextsBCE ∧
+    pyramidTextsBCE < egyptianBlueAndUrLapisBCE ∧
+    egyptianBlueAndUrLapisBCE < tellAsmarBlackHairBCE ∧
+    tellAsmarBlackHairBCE < nearEastLapisArrivalBCE ∧
+    nearEastLapisArrivalBCE < mehrgarhLapisLazuliBCE ∧
+    mehrgarhLapisLazuliBCE < muhlheimAzuriteBCE ∧
+    muhlheimAzuriteBCE < chauvetBlackPigmentBCE := by
+  decide
+
+/-- **Non-ANE radiocarbon anchor (`Stonehenge`):**
+    Organized megalithic builders in Atlantic Europe (outside Stratum 0–1's Near Eastern horizon)
+    raised Stonehenge Stage 1 (`2,950` BCE) and Stage 2 (`2,550` BCE) centuries before both
+    Stratum -1 *Pyramid Texts* (`2,375` BCE) and Stratum 0 Sumerian literature (`2,100` BCE)—
+    providing a dated physical witness for `geo_defeats_regional_exhaustiveness`. -/
+theorem stonehenge_predates_written_origin_strata :
+    urIIIStratum0BCE < pyramidTextsBCE ∧
+    pyramidTextsBCE < stonehengeStage2BCE ∧
+    stonehengeStage2BCE < stonehengeStage1BCE ∧
+    stonehengeStage1BCE < urukProtoCuneiformBCE := by
+  decide
+
+/-- Earliest documented written mention of Sumerian `za-gìn` (vivid azure-royal blue / lapis lazuli):
+    Early Dynastic IIIa lexical (*ED Stones*) and treasury tablets from Fara (Shuruppak) and
+    Abu Salabikh (~2600–2500 BCE, midpoint 2550 BCE). -/
+def zaGinFirstWrittenBCE : Nat := 2550
+
+/-- **Rock-solid lapis-lazuli chronology (material → lexical → literary):**
+    1. Physical Badakhshan lapis lazuli appears at Mehrgarh (`6,500` BCE) and reaches Mesopotamia
+       (`3,500` BCE) ~950 years *before* the first written mention of `za-gìn` (`2,550` BCE).
+    2. Written `za-gìn` (`2,550` BCE) strictly precedes Stratum 0 Sumerian literature (`2,100` BCE),
+       which in turn precedes Stratum 1 (*Atrahasis* III vi) and Stratum 2 (*Book of the Heavenly Cow*).
+    *(Note: we intentionally do **not** codify a causal link between `za-gìn` and `sag-gíg-ga`,
+     nor a strict ordering within the overlapping ~2375–2350 BCE error bar of Unas vs. Lugalzagesi;
+     what originally coined `sag-gíg-ga` is left explicitly open.)* -/
+theorem azure_blue_dependency_chain :
+    urIIIStratum0BCE < zaGinFirstWrittenBCE ∧
+    zaGinFirstWrittenBCE < nearEastLapisArrivalBCE ∧
+    nearEastLapisArrivalBCE < mehrgarhLapisLazuliBCE ∧
+    Outweighs Source.enkiWorldOrder Source.atrahasis ∧
+    Outweighs Source.atrahasis Source.heavenlyCow := by
+  decide
+
+/-- Rock-solid material-to-literature dependency: physical access to a rare material strictly
+    precedes its lexical encoding, which strictly precedes its literary motif. -/
+structure MaterialToTextDependency where
+  MaterialAccessBCE : Nat
+  LexicalTermBCE    : Nat
+  LiteraryMotifBCE  : Nat
+
+abbrev ValidMaterialToTextDependency (d : MaterialToTextDependency) : Prop :=
+  d.LiteraryMotifBCE < d.LexicalTermBCE ∧
+  d.LexicalTermBCE < d.MaterialAccessBCE
+
+def sumerianAzureDependency : MaterialToTextDependency where
+  MaterialAccessBCE := nearEastLapisArrivalBCE
+  LexicalTermBCE    := zaGinFirstWrittenBCE
+  LiteraryMotifBCE  := urIIIStratum0BCE
+
+theorem sumerianAzureDependency_valid :
+    ValidMaterialToTextDependency sumerianAzureDependency := by
+  decide
+
+/-- Strict pre-Sumer chronological gate (`> 3000` BCE): separates pre-Sumerian blue materials
+    (Badakhshan lapis lazuli, Iranian/Sinai turquoise, and early copper-glazed faience beads)
+    from later Bronze/Iron Age blue technologies (Egyptian Blue paint, cobalt glass, Celtic woad). -/
+def preSumerCutoffBCE : Nat := 3000
+
+def badakhshanLapisNearEastBCE : Nat := 3500  -- Tepe Gawra / Uruk & Naqada II (~4000–3500 BCE)
+def preSumerTurquoiseBCE       : Nat := 4200  -- Nishapur / Badarian–Naqada Egypt (~6000–3500 BCE)
+def preSumerFaienceBeadsBCE    : Nat := 4000  -- Badarian–Naqada Egypt & Ubaid–Uruk (~4400–3500 BCE)
+def huacaPrietaIndigoBCE       : Nat := 4200  -- Huaca Prieta (Peru, ~6,200 BP, Splitstoser et al. Sci. Adv. 2016): earliest indigo-dyed blue cotton textile
+def cobaltBlueGlassBCE         : Nat := 1400  -- Late Bronze Age Egypt / Uluburun (~1500–1200 BCE)
+def celticWoadBCE              : Nat := 54    -- Julius Caesar, De Bello Gallico 5.14 (~54 BCE)
+
+/-- **Pre-Sumer (>3000 BCE) blue-material filter:**
+    The verified pre-Sumerian blue sources—Near Eastern Badakhshan lapis, turquoise, early
+    copper-glazed faience, and South American Huaca Prieta indigo-dyed cotton (`4,200` BCE)—all
+    pass the `> 3000` BCE gate; synthetic Egyptian Blue (`2,550` BCE), Late Bronze cobalt glass
+    (`1,400` BCE), and Iron Age Celtic woad (`54` BCE) are strictly excluded. -/
+theorem preSumer_blue_sources_filter :
+    (preSumerCutoffBCE < badakhshanLapisNearEastBCE ∧
+     preSumerCutoffBCE < preSumerTurquoiseBCE ∧
+     preSumerCutoffBCE < preSumerFaienceBeadsBCE ∧
+     preSumerCutoffBCE < huacaPrietaIndigoBCE) ∧
+    (egyptianBlueAndUrLapisBCE < preSumerCutoffBCE ∧
+     cobaltBlueGlassBCE < preSumerCutoffBCE ∧
+     celticWoadBCE < preSumerCutoffBCE) := by
+  decide
+
+/-- Earliest South Asian written blue divine epithet: *Yajurveda* (*Śatarudrīya*, ~1000–800 BCE,
+    midpoint 900 BCE) introduces *Nīlagrīva* ("blue-throated" Rudra/Shiva), over 1,500 years after
+    Sumerian ED IIIa `za-gìn` temple records (`2,550` BCE). -/
+def yajurvedaNilagrivaBCE : Nat := 900
+
+/-- **Global chronological chain for vivid blue in ritual & divine worship:**
+    1. Pre-literate funerary/temple lapis deposits: Mehrgarh (`6,500` BCE) → Uruk/Tepe Gawra (`3,500` BCE)
+       (with Stonehenge Stage 1's bluish-grey Preseli megaliths in parallel at `2,950` BCE).
+    2. Earliest *documented* divine-worship vivid blue: ED IIIa `za-gìn` temple tablets & Great Lyre
+       of Ur (`2,550` BCE).
+    3. Earliest narrative blue-bearded/haired gods: Stratum 0 Sumer (`2,100` BCE).
+    4. Earliest South Asian written blue divine epithet: *Yajurveda* *Nīlagrīva* (`900` BCE). -/
+theorem global_blue_divine_worship_chain :
+    yajurvedaNilagrivaBCE < urIIIStratum0BCE ∧
+    urIIIStratum0BCE < zaGinFirstWrittenBCE ∧
+    zaGinFirstWrittenBCE < stonehengeStage1BCE ∧
+    stonehengeStage1BCE < nearEastLapisArrivalBCE ∧
+    nearEastLapisArrivalBCE < mehrgarhLapisLazuliBCE ∧
+    1500 < zaGinFirstWrittenBCE - yajurvedaNilagrivaBCE := by
+  decide
+
+/-! ### 13B.8 Ancient DNA (aDNA) Hair-Pigmentation Benchmarks (Stratum -2 Physical Record) -/
+
+/-- Named peer-reviewed aDNA pigmentation benchmarks (approximate years BCE; larger = older):
+    - **Afontova Gora 3** (Siberia, Ancient North Eurasian, Mathieson et al. *Nature* 2018):
+      earliest sequenced carrier of derived `KITLG` (`rs12821256`) blond-hair allele (~17,000 BP ≈ 15,000 BCE).
+    - **Motala SHG** (Sweden, Scandinavian Hunter-Gatherers, ~8,000 BP ≈ 6,000 BCE):
+      carries both `KITLG` blond and `MC1R` red-hair variants in Northern Europe.
+    - **Yamnaya / Steppe Bronze Age expansion** (~3000–2500 BCE, midpoint 2,800 BCE):
+      spreads `KITLG`/`MC1R` across the North Caucasus–Steppe interface and into Europe. -/
+def afontovaGora3BlondAlleleBCE : Nat := 15000
+def villabruna1BlueEyeAlleleBCE : Nat := 12000  -- Villabruna 1 (Italy, ~14,000 BP, Fu et al. Nature 2016): earliest HERC2 rs12913832 blue-eye allele
+def motalaSHGLightHairBCE       : Nat := 6000
+def yamnayaSteppeMigrationBCE   : Nat := 2800
+
+/-- **Rock-solid aDNA chronology:** Derived blond (`KITLG`, `15,000` BCE), blue-eye (`HERC2`, `12,000` BCE),
+    and red (`MC1R`, `6,000` BCE) alleles existed in Siberia, Europe, and the North Caucasus–Steppe
+    interface thousands of years before Stratum 0 Sumerian literature (`2,100` BCE) and before the
+    first written attestation of *sag-gíg-ga* (`2,350` BCE). -/
+theorem adna_hair_diversity_precedes_sagGigga :
+    urIIIStratum0BCE < sagGiggaFirstAttestedBCE ∧
+    sagGiggaFirstAttestedBCE < yamnayaSteppeMigrationBCE ∧
+    yamnayaSteppeMigrationBCE < motalaSHGLightHairBCE ∧
+    motalaSHGLightHairBCE < villabruna1BlueEyeAlleleBCE ∧
+    villabruna1BlueEyeAlleleBCE < afontovaGora3BlondAlleleBCE := by
+  decide
+
+/-- Conflict check model: prehistoric Stratum -2 aDNA (blue eyes `HERC2`, blond `KITLG`, red `MC1R`)
+    vs. (a) any universalist claim that all humans shared a single uniform black-haired/brown-eyed
+    phenotype until after Stratum 0/4, and (b) Stratum 0's regional Near Eastern narrative. -/
+structure GlobalPhenotypeModel where
+  Human                : Type
+  HasBlackHairBrownEyes : Human → Prop
+  RegionalNearEastOnly : Prop
+
+def adnaPrehistoricDiversityClaim : Claim GlobalPhenotypeModel where
+  source := Source.geologicRecord
+  holds  := fun m => ∃ h, ¬ m.HasBlackHairBrownEyes h
+
+def universalUniformPhenotypeClaim : Claim GlobalPhenotypeModel where
+  source := Source.genesis
+  holds  := fun m => ∀ h, m.HasBlackHairBrownEyes h
+
+def regionalSumerianScopeClaim : Claim GlobalPhenotypeModel where
+  source := Source.enkiWorldOrder
+  holds  := fun m => m.RegionalNearEastOnly
+
+/-- **Conflict result 1 (defeated):** Stratum -2 prehistoric aDNA strictly defeats any universalist
+    claim that all humanity shared one uniform dark-haired/brown-eyed phenotype (`∀ h, HasBlackHairBrownEyes h`). -/
+theorem adna_defeats_uniform_phenotype_origin :
+    Defeats adnaPrehistoricDiversityClaim universalUniformPhenotypeClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨h, hNonUniform⟩, hAll⟩
+  exact hNonUniform (hAll h)
+
+/-- **Conflict result 2 (no conflict):** Stratum -2 prehistoric diversity is completely consistent
+    with Stratum 0's regionally scoped Near Eastern narrative (`SurvivesGeologicRecord`). -/
+theorem adna_consistent_with_regional_sumer :
+    SurvivesGeologicRecord adnaPrehistoricDiversityClaim regionalSumerianScopeClaim :=
+  ⟨rfl, by decide, ⟨Unit, fun _ => False, True⟩, ⟨(), fun h => h⟩, trivial⟩
+
+/-- Epistemic boundary model for aDNA hair diversity vs. Sumerian *sag-gíg-ga*:
+    Stratum -2 aDNA proves non-black-haired Eurasian populations existed before Sumer,
+    while remaining strictly agnostic on whether Sumerian contact with them coined *sag-gíg-ga*. -/
+structure ADNAEpithetBoundaryModel where
+  NonBlackHairAllelesPrecedeSumer : Prop
+  SumerCoinedEpithetFromOutsiders : Prop
+
+def adnaHairDiversityClaim : Claim ADNAEpithetBoundaryModel where
+  source := Source.geologicRecord
+  holds  := fun m => m.NonBlackHairAllelesPrecedeSumer
+
+theorem adna_proves_existence_agnostic_on_sumerian_coining :
+    (∃ m, adnaHairDiversityClaim.holds m ∧ m.SumerCoinedEpithetFromOutsiders) ∧
+    (∃ m, adnaHairDiversityClaim.holds m ∧ ¬ m.SumerCoinedEpithetFromOutsiders) :=
+  ⟨⟨⟨True, True⟩, trivial, trivial⟩, ⟨⟨True, False⟩, trivial, fun h => h⟩⟩
+
+/-- Earliest unambiguous written attestation of blond hair in the ANE / Mediterranean corpus:
+    Archaic Greek `ξανθός` (*xanthos*, "blond / golden-haired") in Homer (*Iliad* 1.197 Achilles,
+    3.284 Menelaus, 5.500 Demeter) and Hesiod (*Theogony* 947 Ariadne) (~750–700 BCE, Stratum 3).
+    *(Audit note: South Asian *Rigveda* ~1500–1200 BCE uses `hari-keśa` "tawny/golden-haired"
+     for Indra as solar/luminous imagery, and 4th Dynasty Giza tomb reliefs of Hetepheres II
+     ~2550 BCE are painted art, not written text.)* -/
+def firstWrittenBlondGreekBCE : Nat := 750
+
+/-- **14,000-year aDNA-to-text gap & post-Sumerian arrival of written blondness:**
+    1. Unambiguous written blond hair (`750` BCE, Stratum 3) appears **>14,000 years after**
+       the earliest sequenced `KITLG` blond allele (`15,000` BCE, Afontova Gora 3).
+    2. It appears **>1,350 years after** Stratum 0 Sumerian literature (`2,100` BCE) and
+       **1,600 years after** *sag-gíg-ga* (`2,350` BCE), and Stratum 0 strictly outweighs Stratum 3. -/
+theorem written_blond_postdates_adna_and_sumer :
+    14000 < afontovaGora3BlondAlleleBCE - firstWrittenBlondGreekBCE ∧
+    1300 < urIIIStratum0BCE - firstWrittenBlondGreekBCE ∧
+    firstWrittenBlondGreekBCE < urIIIStratum0BCE ∧
+    urIIIStratum0BCE < sagGiggaFirstAttestedBCE ∧
+    Outweighs Source.enkiAndNinmah Source.hesiod := by
+  decide
+
+/-- Forensically verified physical vs. written red-hair benchmarks (approximate years BCE; larger = older):
+    - **Motala SHG** (`6,000` BCE aDNA): rock-solid pre-Sumer `MC1R` red-hair variant.
+    - **Ramesses II (`CG 61078`, ~1213 BCE):** earliest forensically confirmed natural red hair via
+      hair-shaft microscopy (pheomelanin confirmed beneath henna dye, Balout & Roubet 1985).
+      *(Note: Gebelein Man A `BM EA 32751` ~3400 BCE was retired to `RejectedClaims.supersededDuplicates`
+       because hot alkaline sand can bleach dark eumelanin toward ginger without aDNA/microscopy.)*
+    - **Xenophanes of Colophon (frag. B16, ~530 BCE):**
+      earliest unambiguous written attestation of red hair (Greek `πυρρούς`, Thracians' red-haired gods;
+      paralleled by Stratum 4 Gen 25:25 / 1 Sam 16:12 `ʾadmônî` and Herodotus 4.108 ~440 BCE). -/
+def ramessesIIRedHairBCE        : Nat := 1213
+def firstWrittenRedHairGreekBCE : Nat := 530
+
+/-- **Physical/aDNA precedence over written red-hair records:**
+    Pre-Sumer aDNA (`Motala SHG`, `6,000` BCE) strictly predates the pre-Sumer gate (`3,000` BCE)
+    and Stratum 0 Sumer (`2,100` BCE), and forensically confirmed physical red hair (`Ramesses II`,
+    `1,213` BCE) strictly predates the first written red-hair text (`530` BCE) by >650 years
+    (>5,400 years from Motala aDNA). -/
+theorem physical_red_hair_precedes_written_red_hair :
+    firstWrittenRedHairGreekBCE < ramessesIIRedHairBCE ∧
+    ramessesIIRedHairBCE < urIIIStratum0BCE ∧
+    urIIIStratum0BCE < preSumerCutoffBCE ∧
+    preSumerCutoffBCE < motalaSHGLightHairBCE ∧
+    650 < ramessesIIRedHairBCE - firstWrittenRedHairGreekBCE ∧
+    5400 < motalaSHGLightHairBCE - firstWrittenRedHairGreekBCE := by
+  decide
+
 end GeologicRecord
 
 
@@ -2054,6 +2409,54 @@ def divineIntoxication_sanitization :
   hasDiscomfort := trivial
   cleanedUp     := True  -- Genesis erases divine drunkenness and shifts intoxication to Noah (Gen 9:20–21)
   isCleanedUp   := trivial
+
+/-! ### 13C.4 Cross-Regional Divine Visual Markers (*me-lám* Radiance & Lapis-Lazuli Hair/Regalia) -/
+
+/-- Cross-regional model of divine visual iconography across Stratum 0 Sumer (*Enki and the World
+    Order*, *Inanna's Descent*, *Gilgamesh and Huwawa*), Stratum 1 *Atrahasis* III vi (Nintu's
+    lapis-lazuli fly necklace), and Stratum 2 Egypt (*Book of the Heavenly Cow*: bones of silver,
+    flesh of gold, hair of genuine lapis lazuli). -/
+structure DivineVisualMarkersModel where
+  WearsDetachableMelammuRadiance : Prop  -- Sumerian me-lám / Akkadian melammu (physical wearable aura)
+  HasLapisLazuliHairOrRegalia    : Prop  -- Sumerian su₆ za-gìn (lapis beard/hair) & Egyptian lapis hair
+  ContrastsWithBlackHeadedMortal : Prop  -- concrete non-human contrast class for sag-gíg-ga
+
+def sumerianDivineMarkersClaim : Claim DivineVisualMarkersModel where
+  source := Source.enkiWorldOrder
+  holds  := fun m =>
+    m.WearsDetachableMelammuRadiance ∧ m.HasLapisLazuliHairOrRegalia ∧
+    m.ContrastsWithBlackHeadedMortal
+
+def egyptianLapisHairClaim : Claim DivineVisualMarkersModel where
+  source := Source.heavenlyCow
+  holds  := fun m => m.HasLapisLazuliHairOrRegalia
+
+/-- **Cross-regional lapis-lazuli & radiance consistency (Stratum 0 Sumer + Stratum 2 Egypt):**
+    Both corpora independently attest lapis-lazuli divine hair/regalia (`za-gìn`), with Stratum 0
+    Sumer strictly preceding Stratum 2 *Book of the Heavenly Cow*. -/
+theorem sumerian_and_egyptian_lapis_markers_consistent :
+    Outweighs Source.enkiWorldOrder Source.heavenlyCow ∧
+    ∃ m, sumerianDivineMarkersClaim.holds m ∧ egyptianLapisHairClaim.holds m :=
+  ⟨by decide, ⟨True, True, True⟩, ⟨trivial, trivial, trivial⟩, trivial⟩
+
+/-- Concrete `EpithetContrastModel` witness showing that lapis-lazuli / *me-lám*-clad deities
+    suffice as a textually attested non-human contrast class for mortal *"black-headed ones"*
+    (`sag-gíg-ga`), satisfying `GeologicRecord.IsContrastiveEpithet`. -/
+inductive CosmosVisualAgent | blackHeadedMortal | lapisMelammuDeity
+  deriving DecidableEq
+
+def melammuContrastWitness : GeologicRecord.EpithetContrastModel where
+  Entity   := CosmosVisualAgent
+  InDomain := fun _ => True
+  HasTrait := fun a => a = CosmosVisualAgent.blackHeadedMortal
+
+theorem melammu_witnesses_contrastive_epithet :
+    GeologicRecord.IsContrastiveEpithet melammuContrastWitness ∧
+    ¬ (∀ x, melammuContrastWitness.InDomain x → melammuContrastWitness.HasTrait x) := by
+  have hCont : GeologicRecord.IsContrastiveEpithet melammuContrastWitness :=
+    ⟨⟨CosmosVisualAgent.blackHeadedMortal, trivial, rfl⟩,
+     ⟨CosmosVisualAgent.lapisMelammuDeity, trivial, fun h => nomatch h⟩⟩
+  exact ⟨hCont, GeologicRecord.contrastive_epithet_implies_non_universal_scope _ hCont⟩
 
 end NorthAfricaStratum
 
@@ -3479,6 +3882,72 @@ theorem atrahasis_birth_institutions_defeat_postfall_origin :
   intro m ⟨⟨_, _, _, hNoCurse⟩, ⟨hCurse, _⟩⟩
   exact hNoCurse hCurse
 
+/-! #### 15.9.4 Stratum 1 Delegation of Authority (*Etana*, *Anzu*, *Code of Hammurabi*) -/
+
+/-- Relational model of layered delegation of authority across Stratum 0 (*Enki and the World Order*)
+    and Stratum 1 (*Etana* OB, *Anzu* OB, *Code of Hammurabi* Louvre Stele `Sb 8` ~1755 BCE):
+    1. Senior council allots territories (Stratum 0).
+    2. Executive power inside the council is artifact-backed and transferable via the Tablet of
+       Destinies (*ṭuppi šīmāti*, *Anzu* OB)—not innate omnipotence.
+    3. Post-Flood kingship descends from the Anunnaki to human rulers (*Etana* OB: Etana of Kish,
+       whose childlessness quest fits *Atrahasis* III vii's post-Flood barrenness caps).
+    4. Civil law is delegated down the chain Anu/Enlil → patron god (Marduk) → human king
+       (Hammurabi) to govern the "black-headed people" (*ṣalmāt qaqqadim* / Sumerian *sag-gíg-ga*).
+    All three are strictly conservative over Stratum 0 and leave the Flood narrative unaltered. -/
+structure DelegationOfAuthorityModel where
+  CouncilAllotsTerritories              : Prop  -- Stratum 0: Enki and the World Order
+  ExecutivePowerArtifactBacked          : Prop  -- Stratum 1: Anzu OB (Tablet of Destinies)
+  PostFloodKingshipDelegated            : Prop  -- Stratum 1: Etana OB (scepter/crown to Kish)
+  CivilLawDelegatedForBlackHeadedPeople : Prop  -- Stratum 1: Code of Hammurabi (Louvre Sb 8)
+  AltersFloodNarrative                  : Prop  -- False: zero interference with the Flood story
+
+def sumerianAllotmentBaselineClaim : Claim DelegationOfAuthorityModel where
+  source := Source.enkiWorldOrder
+  holds  := fun m => m.CouncilAllotsTerritories ∧ ¬ m.AltersFloodNarrative
+
+def etanaKingshipClaim : Claim DelegationOfAuthorityModel where
+  source := Source.etanaOB
+  holds  := fun m => m.PostFloodKingshipDelegated ∧ ¬ m.AltersFloodNarrative
+
+def anzuArtifactAuthorityClaim : Claim DelegationOfAuthorityModel where
+  source := Source.anzuOB
+  holds  := fun m => m.ExecutivePowerArtifactBacked ∧ ¬ m.AltersFloodNarrative
+
+def hammurabiDelegationClaim : Claim DelegationOfAuthorityModel where
+  source := Source.hammurabiCode
+  holds  := fun m => m.CivilLawDelegatedForBlackHeadedPeople ∧ ¬ m.AltersFloodNarrative
+
+/-- **Conservative extension proof 4:** OB *Etana* strictly extends Stratum 0 without altering
+    Stratum 0 or the Flood narrative. -/
+theorem etanaKingship_conservative_over_stratum0 :
+    ConservativeStratum1Extension sumerianAllotmentBaselineClaim etanaKingshipClaim := by
+  refine ⟨rfl, rfl, ⟨True, True, True, True, False⟩, ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩⟩
+
+/-- **Conservative extension proof 5:** OB *Anzu* strictly extends Stratum 0 without altering
+    Stratum 0 or the Flood narrative. -/
+theorem anzuAuthority_conservative_over_stratum0 :
+    ConservativeStratum1Extension sumerianAllotmentBaselineClaim anzuArtifactAuthorityClaim := by
+  refine ⟨rfl, rfl, ⟨True, True, True, True, False⟩, ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩⟩
+
+/-- **Conservative extension proof 6:** *Code of Hammurabi* (`Sb 8`) strictly extends Stratum 0
+    without altering Stratum 0 or the Flood narrative. -/
+theorem hammurabiDelegation_conservative_over_stratum0 :
+    ConservativeStratum1Extension sumerianAllotmentBaselineClaim hammurabiDelegationClaim := by
+  refine ⟨rfl, rfl, ⟨True, True, True, True, False⟩, ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩⟩
+
+/-- **Joint consistency & zero Flood interference:** Stratum 0 territorial allotment plus all three
+    Stratum 1 delegation witnesses (*Etana*, *Anzu*, *Code of Hammurabi*) hold simultaneously in
+    a single model with `¬ AltersFloodNarrative`. -/
+theorem stratum1_delegation_jointly_consistent_no_flood_interference :
+    ∃ m, sumerianAllotmentBaselineClaim.holds m ∧
+         etanaKingshipClaim.holds m ∧
+         anzuArtifactAuthorityClaim.holds m ∧
+         hammurabiDelegationClaim.holds m ∧
+         ¬ m.AltersFloodNarrative :=
+  ⟨⟨True, True, True, True, False⟩,
+   ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩, ⟨trivial, fun h => h⟩,
+   fun h => h⟩
+
 end EarlyBronzeStrata
 
 
@@ -4184,6 +4653,11 @@ def supersededDuplicates : List DuplicateRuleRecord :=
     , canonicalRule    := "HumanBaselines.stratum0_defeats_augustine_original_sin"
     , canonicalStratum := 0
     , reason           := "Redundant Stratum 1 defeat for the exact same target (augustineOriginalSinClaim); superseded by earlier Stratum 0 Enki and Ninmah defeat." }
+  , { retiredRule      := "GeologicRecord.gebeleinManAGingerHairBCE (BM EA 32751 as genetic red-hair proof)"
+    , retiredStratum   := -2
+    , canonicalRule    := "GeologicRecord.motalaSHGLightHairBCE (aDNA) + GeologicRecord.ramessesIIRedHairBCE (CG 61078 microscopy)"
+    , canonicalStratum := -2
+    , reason           := "Taphonomic bleaching risk: dark hair buried in hot alkaline Egyptian sand can oxidize toward reddish-brown/ginger without melanosome microscopy or aDNA; replaced by rock-solid aDNA (Motala SHG, 6000 BCE) and forensically confirmed pheomelanin microscopy (Ramesses II, 1213 BCE)." }
   ]
 
 /-- **Duplicate-consolidation soundness:** every retired duplicate was replaced by a canonical

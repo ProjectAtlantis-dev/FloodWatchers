@@ -44,4 +44,4 @@ Wiping humanity out had proven unworkable, and **neither god was formally punish
 
 - The council imposed **permanent caps on human breeding** (barrenness, infant mortality, and celibate priestesses) to bring net reproduction down to replacement so human numbers would not trigger another Flood, and human lifespans shrank steadily from age to age.
 - By rare decree, **Ziusudra was exempted from Kur**, granted eternal life, and **quarantined in Dilmun**—removed from ordinary mortal earth as the first human ever admitted to the eastern land of the gods.
-- And across the rebuilt earth, the **ruling sons of the council** remained over their allotted lands and peoples.
+- And across the rebuilt earth, the **ruling sons of the council** remained over their allotted lands and peoples—delegating scepter, crown, and written civil law down to human kings to govern the "black-headed people" on the council's behalf, while even executive power upstairs remained institutional and transferable (bound to the Tablet of Destinies) rather than absolute.

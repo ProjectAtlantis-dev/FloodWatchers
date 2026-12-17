@@ -26,6 +26,25 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Uruk Anu Ziggurat / White Temple** (Warka, Uruk period, ~3500–3100 BCE): pre-ziggurat stepped mudbrick temple platform.
     - **Uruk IV–III Proto-Cuneiform Accounting Tablets** (`ATU` / `MSVO` archives, ~3200–3000 BCE): administrative ration and offering records tracking barley, beer, sheep, and corvée labor around the temple.
   - **Role in model:** Physically corroborates that elevated temple platforms at Eridu/Uruk and organized grain/sheep/beer provisioning preceded both Stratum `-1` (*Pyramid Texts*, ~2375 BCE) and Stratum `0` Sumerian literature (~2100–1900 BCE), while remaining strictly agnostic on whether deities literally inhabited the shrines (`GeologicRecord.temple_provisioning_archaeology_precedes_texts`, `GeologicRecord.archaeology_corroborates_institutions_agnostic_on_deities`).
+- **Prehistoric Pigment & Early Bronze Iconography Horizon** — `Source.geologicRecord`
+  - **Primary Specimens & Artifacts:**
+    - **Chauvet Cave** (Ardèche, France, ~36,000 BP / ~34,000 BCE): Upper Paleolithic charcoal-black and ochre art (no blue pigment).
+    - **Mühlheim-Dietesheim** (Hesse, Germany, Final Paleolithic / Magdalenian, ~13,000 BP / ~11,000 BCE): Microscopic natural **blue azurite** (`Cu₃(CO₃)₂(OH)₂`) pigment residue on a sandstone grinding palette—earliest known ground blue mineral pigment in Europe (exact application surface—e.g., body paint vs. hide/organic—remains open).
+    - **Mehrgarh** (Balochistan, Pakistan, ~7000–6000 BCE): Earliest known traded Badakhshan lapis-lazuli beads; lapis reaches Mesopotamia (Tepe Gawra / Uruk) and Predynastic Egypt (Naqada II) by ~4000–3500 BCE.
+    - **Pre-Sumer (>3000 BCE) Turquoise, Copper-Glazed Faience & Huaca Prieta Indigo:** Nishapur (Iran) & Sinai turquoise (~6000–3500 BCE), early copper-glazed blue/turquoise faience beads in Badarian/Naqada Egypt (~4400–3800 BCE) and Ubaid/Uruk Mesopotamia (~4000–3500 BCE), and **Huaca Prieta** (northern Peru, ~6,200 BP / ~4,200 BCE; Splitstoser et al., *Science Advances* 2016 — earliest known indigo-dyed blue cotton textile on Earth, strictly outside the Near Eastern horizon)—all passing the strict `> 3000` BCE pre-Sumer filter (`GeologicRecord.preSumer_blue_sources_filter`, excluding later Egyptian Blue paint ~2550 BCE, Late Bronze cobalt glass ~1400 BCE, and Iron Age Celtic woad ~54 BCE).
+    - **Tell Asmar (Eshnunna) Hoard** (~2750–2600 BCE, Oriental Institute / Iraq Museum): Human votive statues inlaid with **black bitumen hair/beards**.
+    - **Egyptian Blue (`CaCuSi₄O₁₀`, 4th Dynasty Egypt ~2600–2500 BCE):** World's first synthetic pigment, engineered to imitate lapis lazuli on painted walls/statues.
+    - **Royal Cemetery of Ur** (~2600–2500 BCE): **Great Lyre of Ur** (`BM 121198` / Penn `B17694`, lapis-lazuli divine bull beard) and **Standard of Ur** (`BM 121201`, lapis-lazuli background + black-haired/shaved Sumerians).
+    - **Stonehenge & Preseli Quarries** (Wiltshire & Pembrokeshire, Britain, radiocarbon-dated, Parker Pearson et al.): **Preseli bluestone quarrying** at Carn Goedog / Craig Rhos-y-felin (~3400–3000 BCE; bluish-grey spotted dolerite/rhyolite—distinct from Sumerian vivid royal-blue lapis lazuli), **Stage 1** (~3000–2920 BCE: ditch, Aubrey Holes & Preseli bluestones), and **Stage 2** (~2620–2480 BCE: sarsen trilithons & bluestone circle).
+  - **Role in model:** Establishes that material vivid-blue lapis divine iconography, black-haired human depictions, and non-Near-Eastern megalithic societies (Stonehenge / Preseli bluestones) physically predate both Stratum `-1` (*Pyramid Texts*, ~2375 BCE) and the first written attestation of *sag-gíg-ga* (~2350 BCE), while keeping Preseli bluish-grey dolerite formally distinct from Sumerian vivid royal-blue lapis and establishing Mesopotamia (`za-gìn`, ~2550 BCE) as the earliest documented divine-worship vivid blue ahead of later South Asian traditions (*Yajurveda* *Nīlagrīva*, ~900 BCE) (`GeologicRecord.prehistoric_pigment_and_lapis_precede_texts`, `GeologicRecord.stonehenge_predates_written_origin_strata`, `GeologicRecord.preseli_not_sumerian_vivid_blue`, `GeologicRecord.global_blue_divine_worship_chain`).
+- **Ancient DNA (aDNA) Hair- & Eye-Pigmentation Benchmarks** — `Source.geologicRecord`
+  - **Primary Sequenced Specimens:**
+    - **Afontova Gora 3** (south-central Siberia, Ancient North Eurasian, Mathieson et al. *Nature* 2018): ~17,000–16,000 BP (~15,000 BCE), earliest sequenced carrier of the derived `KITLG` (`rs12821256`) blond-hair allele.
+    - **Villabruna 1** (Northern Italy, Epigravettian hunter-gatherer, Fu et al. *Nature* 2016): ~14,000 BP (~12,000 BCE), earliest directly sequenced carrier of the derived `HERC2` (`rs12913832`) blue-eye allele (subsequently widespread across Mesolithic Western Hunter-Gatherers such as Cheddar Man, Loschbour, and La Braña 1).
+    - **Motala SHG** (Sweden, Scandinavian Hunter-Gatherers, ~8,000 BP / ~6,000 BCE): carries `HERC2` blue-eye, `KITLG` blond, and `MC1R` red-hair variants in Northern Europe.
+    - **Yamnaya / Steppe Bronze Age Expansion** (~3000–2500 BCE): spreads `HERC2`/`KITLG`/`MC1R` across the North Caucasus–Steppe interface and into Central/Western Europe (contrasting with earlier dark-haired Caucasus Hunter-Gatherers at Kotias/Satsurblia, ~13,000–9,700 BP).
+    - **Ramesses II (Cairo `CG 61078`, ~1213 BCE):** Forensically confirmed natural red hair via hair-shaft microscopy (pheomelanin verified beneath henna dye, Balout & Roubet 1985), predating the earliest written red-hair texts (Xenophanes frag. B16 ~530 BCE, Gen 25:25 / 1 Sam 16:12) by >650 years. *(Gebelein Man A `BM EA 32751` ~3400 BCE was retired to [rejected.md](rejected.md) due to unverified taphonomic sand-bleaching risk.)*
+  - **Role in model:** Proves blue-eyed and non-black-haired populations (aDNA `HERC2`/`KITLG`/`MC1R` and forensically confirmed Ramesses II red hair) existed thousands of years before Sumerian writing, *sag-gíg-ga* (~2350 BCE), and the first written blond (~750 BCE) or red-hair (~530 BCE) texts; strictly defeats any universalist single-phenotype origin claim while remaining consistent with Stratum `0`'s regional Near Eastern scope and agnostic on whether outsider contact coined *sag-gíg-ga* (`GeologicRecord.adna_hair_diversity_precedes_sagGigga`, `GeologicRecord.adna_defeats_uniform_phenotype_origin`, `GeologicRecord.adna_consistent_with_regional_sumer`, `GeologicRecord.written_blond_postdates_adna_and_sumer`, `GeologicRecord.physical_red_hair_precedes_written_red_hair`, `GeologicRecord.adna_proves_existence_agnostic_on_sumerian_coining`).
 
 ---
 
@@ -118,6 +137,21 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Sippar / Meissner–Millard Tablet:** `VAT 4105 + BM 96974`, col. iii 1–14 (Vorderasiatisches Museum, Berlin + British Museum, ~18th–17th c. BCE — Siduri's speech assigning mortality to humanity at creation).
   - **Dating:** ~18th–17th c. BCE (ed. A. R. George 2003).
   - **Role in model:** Sinless cultural transition (Enkidu); creation-assigned human mortality (Siduri's speech), conservatively extending Stratum 0 and defeating Fall-only mortality.
+
+- ***Old Babylonian Etana Epic*** — `Source.etanaOB`
+  - **Catalog & Witnesses:** Old Babylonian tablets from Susa and the Morgan Library Collection (`MLC 1363`, ~18th–17th c. BCE; ed. Kinnier Wilson / Haul).
+  - **Dating:** ~18th–17th c. BCE (Old Babylonian).
+  - **Role in model:** Post-Flood delegation of kingship (scepter, crown, tiara) from the Anunnaki to human rulers (Etana of Kish, matching `WB 444`), and Etana's sky-ascent quest for the Plant of Birth to overcome childlessness (`EarlyBronzeStrata.etanaKingship_conservative_over_stratum0`).
+
+- ***Old Babylonian Anzu Myth*** — `Source.anzuOB`
+  - **Catalog & Witnesses:** Susa tablet (`MDP 18`) and Old Babylonian fragments (~18th–17th c. BCE; ed. Vogelzang / Annus).
+  - **Dating:** ~18th–17th c. BCE (Old Babylonian).
+  - **Role in model:** Shows executive authority inside the council is backed by a physical, transferable artifact—the **Tablet of Destinies** (*ṭuppi šīmāti*)—rather than innate omnipotence, with younger-god promotion (Ninurta/Ningirsu) upon recovering it (`EarlyBronzeStrata.anzuAuthority_conservative_over_stratum0`).
+
+- ***Code of Hammurabi* (Prologue & Epilogue)** — `Source.hammurabiCode`
+  - **Catalog & Witnesses:** Diorite stele, **Louvre `Sb 8`** (originally erected in Sippar/Babylon, excavated at Susa; ~1755–1750 BCE).
+  - **Dating:** ~1755–1750 BCE (reign of Hammurabi of Babylon).
+  - **Role in model:** Monumental dated witness to layered delegation of authority—Anu and Enlil grant regional mandate to Marduk and civil law (under Shamash) to Hammurabi to govern the **"black-headed people"** (*ṣalmāt qaqqadim* / Sumerian *sag-gíg-ga*, standard idiom for humankind) (`EarlyBronzeStrata.hammurabiDelegation_conservative_over_stratum0`).
 
 ---
 
