@@ -2853,6 +2853,108 @@ theorem atrahasisPostFloodEquilibrium_stable :
     fun _ h => False.elim (h trivial)⟩,
    ⟨fun h => h, fun h => h, fun h => h⟩⟩
 
+/-! ### 15.8 Detailed Cull Mechanics: Worship Boycott, Blockade Bug & Gilgamesh XI Irony -/
+
+/-- The 1,200-year (*Atrahasis* I 352, II i 1) noise-threshold cycle between culls. -/
+def cullCycleYears : Nat := 1200
+
+/-- Three 1,200-year cycles span 3,600 years (one Sumerian *sar*) before the Flood. -/
+theorem three_cull_cycles_eq_one_sar : 3 * cullCycleYears = 3600 := rfl
+
+/-- Relational model of a single-enforcer slow cull (Cull #1 Namtar's plague; Cull #2 Adad's drought). -/
+structure SingleEnforcerCullWorld where
+  Enforcer         : Type
+  Assigned         : Enforcer → Prop  -- Namtar (plague) or Adad (drought)
+  NeedsOfferings   : Enforcer → Prop  -- hungry / offering-dependent god
+  SlowCull         : Prop             -- enough time for humans to organize a worship boycott
+  MakerCoaches     : Prop             -- Enki coaches Atrahasis to run an exclusive-offering strike
+  EnforcerDefects  : Enforcer → Prop  -- shamed/bribed by exclusive offerings, lifts plague / sends dew
+  CullSucceeds     : Prop
+
+/-- First-principles laws of the *Atrahasis* worship-boycott mechanic: -/
+structure BoycottLaws (w : SingleEnforcerCullWorld) : Prop where
+  /-- If a slow cull is run by an offering-dependent enforcer and Enki coaches a worship boycott,
+      exclusive offerings shame/bribe the enforcer into defecting. -/
+  boycott_flips_enforcer :
+    w.SlowCull → w.MakerCoaches → ∀ e, w.Assigned e → w.NeedsOfferings e → w.EnforcerDefects e
+  /-- If the assigned enforcer defects, the cull fails. -/
+  defection_breaks_cull :
+    ∀ e, w.Assigned e → w.EnforcerDefects e → ¬ w.CullSucceeds
+
+/-- **Logic check 1 (Boycott theorem — Culls #1 & #2):**
+    Any slow, single-enforcer cull delegated to an offering-dependent god (Namtar or Adad)
+    provably fails whenever Enki coaches humanity to run an exclusive-offering boycott. -/
+theorem slow_single_enforcer_cull_fails (w : SingleEnforcerCullWorld)
+    (laws : BoycottLaws w) (e : w.Enforcer)
+    (hSlow : w.SlowCull) (hCoach : w.MakerCoaches)
+    (hAss : w.Assigned e) (hNeed : w.NeedsOfferings e) :
+    w.EnforcerDefects e ∧ ¬ w.CullSucceeds := by
+  have hDef := laws.boycott_flips_enforcer hSlow hCoach e hAss hNeed
+  exact ⟨hDef, laws.defection_breaks_cull e hAss hDef⟩
+
+/-- Concrete witness for Culls #1 (Namtar) and #2 (Adad). -/
+inductive CullEnforcer | namtar | adad
+  deriving DecidableEq, Repr
+
+def atrahasisBoycottWorld : SingleEnforcerCullWorld where
+  Enforcer        := CullEnforcer
+  Assigned        := fun _ => True
+  NeedsOfferings  := fun _ => True
+  SlowCull        := True
+  MakerCoaches    := True
+  EnforcerDefects := fun _ => True
+  CullSucceeds    := False
+
+theorem namtar_and_adad_both_flipped :
+    BoycottLaws atrahasisBoycottWorld ∧
+    atrahasisBoycottWorld.EnforcerDefects CullEnforcer.namtar ∧
+    atrahasisBoycottWorld.EnforcerDefects CullEnforcer.adad ∧
+    ¬ atrahasisBoycottWorld.CullSucceeds :=
+  ⟨⟨fun _ _ _ _ _ => trivial, fun _ _ _ h => h⟩, trivial, trivial, fun h => h⟩
+
+/-- The three cosmic domains locked down in Cull #3 (*Atrahasis* II iv–vi). -/
+inductive CosmicDomain | sky | earth | sea
+  deriving DecidableEq, Repr
+
+/-- Relational model of Cull #3 (multi-domain blockade: Anu+Adad on sky, Enlil on earth,
+    Enki on the sea-bolt). -/
+structure BlockadeWorld where
+  Guard          : Type
+  GuardsDomain   : CosmicDomain → Guard → Prop
+  MadeHumans     : Guard → Prop
+  GuardLoyal     : CosmicDomain → Prop
+  BlockadeHolds  : Prop
+
+/-- First-principles blockade laws (*Atrahasis* II iv–vi): -/
+structure BlockadeLaws (w : BlockadeWorld) : Prop where
+  /-- A multi-domain blockade holds only if every cosmic domain's guard stays loyal. -/
+  weakest_link : w.BlockadeHolds → ∀ d : CosmicDomain, w.GuardLoyal d
+  /-- Assigning the Maker of humanity to guard a domain compromises that domain's loyalty. -/
+  maker_defects_on_watch : ∀ d g, w.GuardsDomain d g → w.MadeHumans g → ¬ w.GuardLoyal d
+
+/-- **Logic check 2 (Enlil's Cull #3 architectural bug):**
+    Putting the Maker (Enki) in charge of the sea-bolt guarantees the multi-domain blockade
+    cannot hold—even if sky and earth guards remain completely loyal. -/
+theorem putting_maker_on_watch_breaks_blockade (w : BlockadeWorld)
+    (laws : BlockadeLaws w) (g : w.Guard)
+    (hSea : w.GuardsDomain CosmicDomain.sea g) (hMaker : w.MadeHumans g) :
+    ¬ w.GuardLoyal CosmicDomain.sea ∧ ¬ w.BlockadeHolds := by
+  have hDisloyal := laws.maker_defects_on_watch CosmicDomain.sea g hSea hMaker
+  exact ⟨hDisloyal, fun hHolds => hDisloyal (laws.weakest_link hHolds CosmicDomain.sea)⟩
+
+/-- **Logic check 3 (*Gilgamesh* XI vs. *Atrahasis* I–II irony):**
+    In *Gilgamesh* SB XI 180–195, Enki tells Enlil to use targeted checks (plague/famine)
+    instead of a Flood—yet in *Atrahasis* I–II, Enki himself sabotaged both plague and famine!
+    Under `BoycottLaws`, a slow single-enforcer check (`CullSucceeds`) can ONLY succeed if
+    Enki stops coaching boycotts (`¬ MakerCoaches`). -/
+theorem gilgamesh_targeted_checks_require_enki_truce (w : SingleEnforcerCullWorld)
+    (laws : BoycottLaws w) (e : w.Enforcer)
+    (hSlow : w.SlowCull) (hAss : w.Assigned e) (hNeed : w.NeedsOfferings e)
+    (hWorks : w.CullSucceeds) :
+    ¬ w.MakerCoaches := by
+  intro hCoach
+  exact (slow_single_enforcer_cull_fails w laws e hSlow hCoach hAss hNeed).2 hWorks
+
 end EarlyBronzeStrata
 
 
