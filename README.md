@@ -45,7 +45,7 @@ with a date or a reading, you can change the premise and see what changes in the
 
 ## Contents
 
-`FloodWatchers.lean` (~2,800 lines, 112 theorems) is organized into these sections:
+`FloodWatchers.lean` (~3,000 lines, 117 theorems) is organized into these sections:
 
 1. **Chronology**: Genesis 5 and 11 ages (Masoretic vs. Septuagint), the Flood year, and Genesis 6:3
 2. **Nephilim**: the Numbers 13:33 puzzle and the readings that resolve it

@@ -34,13 +34,13 @@ When the sage **Adapa** was summoned to heaven and offered the Bread and Water o
 
 ---
 
-In time, the seven founding lines succeeded too well. Humanity multiplied until their clamor robbed Enlil—now back on the executive throne—of sleep. Enlil persuaded the Assembly to send a **Flood** and wipe them out.
+In time, the seven founding lines succeeded too well. Humanity multiplied until their clamor robbed Enlil—now back on the executive throne—of sleep. Enlil drove the Assembly into passing a **Flood** decree and bound the great gods by oath—including Nintu, who consented, and Enki, who protested before being bound anyway.
 
-Because the Maker and the Flood-Sender were not the same god, Enki moved to save his creation without contradicting himself. Bound by council oath not to speak directly to a mortal, he stood outside a reed wall and whispered the coming storm to the reeds, knowing **Ziusudra** was listening on the other side.
+Because the Maker and the Flood-Sender were not the same god, Enki moved to save his creation without contradicting himself. Bound by the council oath not to speak directly to a mortal, he stood outside a reed wall and whispered the coming storm to the reeds, knowing **Ziusudra** was listening on the other side.
 
 Following Enki’s blueprint, Ziusudra tore down his house and built a massive **round reed-and-bitumen coracle**, loading animals aboard to preserve life. For seven days and seven nights the storm swept the land. When the waters receded and Ziusudra lit his offering, the starving gods crowded around the smoke like flies.
 
-There was no unconditional vow never to flood the earth again. Instead, the mother goddess lifted her **lapis-lazuli fly necklace** and swore never to forget the horror, barring Enlil from the offering for acting without counsel. Enki rebuked Enlil to his face, demanding that in the future the gods use targeted checks—lions, famine, or plague—rather than indiscriminate annihilation. Humanity survived under revised terms:
+There was no unconditional vow never to flood the earth again, and **neither god was formally punished**—unlike Enlil’s earlier banishment to Kur. Having already confessed her own share in the Assembly’s vote, the mother goddess lifted her **lapis-lazuli fly necklace**, swore never to forget the horror, and barred Enlil from the offering for railroading a reckless decree; because the Assembly itself had authorized the Flood, he kept his throne. When Enlil discovered a survivor and accused Enki of breaking the oath, Enki beat the charge on his reed-wall technicality and rebuked Enlil to his face, demanding targeted checks—lions, famine, or plague—instead of indiscriminate annihilation. Rather than punishing Enki, the council put him and the mother goddess in charge of the revised terms, and **humanity paid the permanent price**:
 
 - The council imposed **permanent caps on human breeding** (barrenness, infant mortality, and celibate priestesses) so human numbers would not trigger another Flood, and human lifespans shrank steadily from age to age.
 - By rare decree, **Ziusudra was exempted from Kur**, granted eternal life, and settled in **Dilmun**—the first human ever admitted to the eastern land of the gods.

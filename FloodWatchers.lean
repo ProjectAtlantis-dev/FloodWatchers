@@ -2620,6 +2620,127 @@ theorem atrahasis_postflood_defeats_unconditional_rainbow :
   intro s ⟨⟨_, _, hNoUncond⟩, ⟨_, hUncond, _⟩⟩
   exact hNoUncond hUncond
 
+/-! ### 15.6 Flood Assembly Complicity, Post-Event Cover-Up & Accountability -/
+
+/-- Relational model of council consent and post-Flood blame across *Eridu Genesis* (Stratum 0),
+    *Atrahasis* II–III (Stratum 1), and *Gilgamesh* SB XI (Stratum 2). -/
+structure FloodConsentModel where
+  AssemblyVotedFlood            : Prop  -- Eridu Genesis & Atrahasis II vii–viii: formal council decree & oath
+  MotherGoddessAdmitsComplicity : Prop  -- Atrahasis III iii–iv: Nintu confesses she consented in Assembly
+  EnlilScapegoatedAsSolo        : Prop  -- Gilg SB XI 168–170: omits Nintu's confession, blames Enlil alone
+
+def atrahasisCollectiveComplicityClaim : Claim FloodConsentModel where
+  source := Source.atrahasis
+  holds  := fun m =>
+    m.AssemblyVotedFlood ∧ m.MotherGoddessAdmitsComplicity ∧ ¬ m.EnlilScapegoatedAsSolo
+
+def gilgameshSoloScapegoatClaim : Claim FloodConsentModel where
+  source := Source.gilgameshSB
+  holds  := fun m => m.EnlilScapegoatedAsSolo ∧ ¬ m.MotherGoddessAdmitsComplicity
+
+/-- **Post-Flood cover-up defeated (*Atrahasis* > *Gilgamesh* SB XI):**
+    Under Stratum 1 < Stratum 2, the earlier record—that the Assembly formally voted the Flood
+    oath and Nintu herself confessed complicity (*Atrahasis* III iii–iv)—defeats the later
+    cover-up in *Gilgamesh* SB XI that erases her confession and scapegoats Enlil as acting alone. -/
+theorem atrahasis_complicity_defeats_gilgamesh_coverup :
+    Defeats atrahasisCollectiveComplicityClaim gilgameshSoloScapegoatClaim := by
+  refine ⟨?_, by decide⟩
+  intro m ⟨⟨_, hAdmits, _⟩, ⟨_, hNoAdmits⟩⟩
+  exact hNoAdmits hAdmits
+
+/-- Verified sanitization / cover-up record: Stratum 2 *Gilgamesh* SB XI cleans up the Assembly's
+    collective complicity by dropping Nintu's confession and pinning the Flood on Enlil alone. -/
+def floodComplicity_coverup_sanitization :
+    RedactionAndCensorship.Sanitization
+      atrahasisCollectiveComplicityClaim gilgameshSoloScapegoatClaim where
+  conflicts     := atrahasis_complicity_defeats_gilgamesh_coverup.1
+  earlierFirst  := atrahasis_complicity_defeats_gilgamesh_coverup.2
+  uncomfortable := True  -- the whole divine council (including Nintu) voted for the Flood oath
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- later narrative drops Nintu's confession and blames Enlil alone
+  isCleanedUp   := trivial
+
+/-- Relational accountability model: who pushed the Flood, who saved humanity, who was formally
+    punished by the council, and who actually paid the permanent cost. -/
+structure FloodAccountabilityWorld where
+  Deity                     : Type
+  PushedFlood               : Deity → Prop   -- Enlil
+  WarnedHero                : Deity → Prop   -- Enki
+  AssemblyAuthorized        : Prop           -- Flood was a formal Assembly decree/oath
+  DirectOathBreach          : Deity → Prop   -- spoke directly to a mortal, breaking the oath
+  IndirectLoophole          : Deity → Prop   -- spoke to a reed wall / sent a dream
+  FormallyPunished          : Deity → Prop   -- arrested/banished/chained (cf. Enlil & Ninlil; Prometheus)
+  RituallyBarredFromOffering : Deity → Prop  -- Nintu bars Enlil from the sacrifice (fly-necklace oath)
+  HumanityPaysPermanentCost : Prop           -- mass death + permanent post-Flood breeding caps
+
+/-- First-principles institutional laws of the divine Assembly: -/
+structure FloodAccountabilityLaws (w : FloodAccountabilityWorld) : Prop where
+  /-- If the Assembly itself authorized the Flood, the executive who pushed it cannot be
+      formally banished/prosecuted by the council (unlike *Enlil and Ninlil*). -/
+  assembly_shields_executive :
+    w.AssemblyAuthorized → ∀ d, w.PushedFlood d → ¬ w.FormallyPunished d
+  /-- Warning via an indirect loophole (reed wall / dream) avoids a direct oath breach. -/
+  loophole_avoids_direct_breach :
+    ∀ d, w.IndirectLoophole d → ¬ w.DirectOathBreach d
+  /-- A dissenting warner is formally punished only if convicted of a direct oath breach. -/
+  warner_punished_only_if_direct_breach :
+    ∀ d, w.WarnedHero d → w.FormallyPunished d → w.DirectOathBreach d
+
+/-- **General accountability theorem:**
+    In *any* world obeying `FloodAccountabilityLaws`, if the Assembly authorized the Flood,
+    the flood-sender pushed it, and the maker warned the hero via an indirect loophole,
+    then **neither god is formally punished**. -/
+theorem neither_god_formally_punished (w : FloodAccountabilityWorld)
+    (laws : FloodAccountabilityLaws w)
+    (hAuth : w.AssemblyAuthorized)
+    (e k : w.Deity) (hPush : w.PushedFlood e)
+    (hWarn : w.WarnedHero k) (hLoop : w.IndirectLoophole k) :
+    ¬ w.FormallyPunished e ∧ ¬ w.FormallyPunished k := by
+  refine ⟨laws.assembly_shields_executive hAuth e hPush, ?_⟩
+  intro hPunK
+  exact laws.loophole_avoids_direct_breach k hLoop
+    (laws.warner_punished_only_if_direct_breach k hWarn hPunK)
+
+/-- Concrete Stratum 0/1 witness (*Eridu Genesis* + *Atrahasis*): Enlil is only ritually barred
+    from the offering (not banished), Enki escapes via the reed-wall loophole (and is put in
+    charge of the post-Flood redesign), and humanity absorbs the permanent cost. -/
+def mesopotamianFloodAccountability : FloodAccountabilityWorld where
+  Deity                      := FloodDeity
+  PushedFlood                := fun d => d = FloodDeity.enlil
+  WarnedHero                 := fun d => d = FloodDeity.enki
+  AssemblyAuthorized         := True
+  DirectOathBreach           := fun _ => False
+  IndirectLoophole           := fun d => d = FloodDeity.enki
+  FormallyPunished           := fun _ => False
+  RituallyBarredFromOffering := fun d => d = FloodDeity.enlil
+  HumanityPaysPermanentCost  := True
+
+theorem mesopotamianFloodAccountability_consistent :
+    FloodAccountabilityLaws mesopotamianFloodAccountability ∧
+    ¬ mesopotamianFloodAccountability.FormallyPunished FloodDeity.enlil ∧
+    ¬ mesopotamianFloodAccountability.FormallyPunished FloodDeity.enki ∧
+    mesopotamianFloodAccountability.RituallyBarredFromOffering FloodDeity.enlil ∧
+    mesopotamianFloodAccountability.HumanityPaysPermanentCost := by
+  refine ⟨⟨fun _ _ _ h => h, fun _ _ h => h, fun _ _ h => h⟩,
+          fun h => h, fun h => h, rfl, trivial⟩
+
+/-- Precedence on the warner's fate: Stratum 1 (*Atrahasis*: Enki escapes formal punishment via
+    loophole and negotiates the post-Flood settlement) defeats Stratum 3 (*Hesiod*: Prometheus
+    is chained and punished by Zeus for defying him on humanity's behalf). -/
+def atrahasisWarnerUnpunishedClaim : Claim FloodAccountabilityWorld where
+  source := Source.atrahasis
+  holds  := fun w => ∃ k, w.WarnedHero k ∧ ¬ w.FormallyPunished k
+
+def hesiodWarnerPunishedClaim : Claim FloodAccountabilityWorld where
+  source := Source.hesiod
+  holds  := fun w => ∀ k, w.WarnedHero k → w.FormallyPunished k
+
+theorem atrahasis_unpunished_warner_defeats_hesiod :
+    Defeats atrahasisWarnerUnpunishedClaim hesiodWarnerPunishedClaim := by
+  refine ⟨?_, by decide⟩
+  intro w ⟨⟨k, hWarn, hNotPun⟩, hAllPun⟩
+  exact hNotPun (hAllPun k hWarn)
+
 end EarlyBronzeStrata
 
 
