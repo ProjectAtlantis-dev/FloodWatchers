@@ -2669,7 +2669,7 @@ structure FloodAccountabilityWorld where
   AssemblyAuthorized        : Prop           -- Flood was a formal Assembly decree/oath
   DirectOathBreach          : Deity → Prop   -- spoke directly to a mortal, breaking the oath
   IndirectLoophole          : Deity → Prop   -- spoke to a reed wall / sent a dream
-  FormallyPunished          : Deity → Prop   -- arrested/banished/chained (cf. Enlil & Ninlil; Prometheus)
+  FormallyPunished          : Deity → Prop   -- arrested/banished by the council (cf. Enlil & Ninlil)
   RituallyBarredFromOffering : Deity → Prop  -- Nintu bars Enlil from the sacrifice (fly-necklace oath)
   HumanityPaysPermanentCost : Prop           -- mass death + permanent post-Flood breeding caps
 
@@ -2723,23 +2723,6 @@ theorem mesopotamianFloodAccountability_consistent :
     mesopotamianFloodAccountability.HumanityPaysPermanentCost := by
   refine ⟨⟨fun _ _ _ h => h, fun _ _ h => h, fun _ _ h => h⟩,
           fun h => h, fun h => h, rfl, trivial⟩
-
-/-- Precedence on the warner's fate: Stratum 1 (*Atrahasis*: Enki escapes formal punishment via
-    loophole and negotiates the post-Flood settlement) defeats Stratum 3 (*Hesiod*: Prometheus
-    is chained and punished by Zeus for defying him on humanity's behalf). -/
-def atrahasisWarnerUnpunishedClaim : Claim FloodAccountabilityWorld where
-  source := Source.atrahasis
-  holds  := fun w => ∃ k, w.WarnedHero k ∧ ¬ w.FormallyPunished k
-
-def hesiodWarnerPunishedClaim : Claim FloodAccountabilityWorld where
-  source := Source.hesiod
-  holds  := fun w => ∀ k, w.WarnedHero k → w.FormallyPunished k
-
-theorem atrahasis_unpunished_warner_defeats_hesiod :
-    Defeats atrahasisWarnerUnpunishedClaim hesiodWarnerPunishedClaim := by
-  refine ⟨?_, by decide⟩
-  intro w ⟨⟨k, hWarn, hNotPun⟩, hAllPun⟩
-  exact hNotPun (hAllPun k hWarn)
 
 end EarlyBronzeStrata
 
