@@ -15,7 +15,7 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 
 | Stratum | Era | Key Primary Artifacts |
 |---|---|---|
-| -2 | Geologic / Physical & Prehistoric Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon (4.374 Ga), early African *Homo* (2.8 Ma), Jebel Irhoud (315 ka), Out-of-Africa / aDNA benchmarks, Blombos / Sulawesi / Chauvet art, Göbekli Tepe, Choga Mami canals (5.7 ka BCE), Eridu/Uruk platforms, Stonehenge — Earth & humanity precede writing; agnostic on Watchers |
+| -2 | Geologic / Physical & Prehistoric Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon (4.374 Ga), early African *Homo* (2.8 Ma), Jebel Irhoud (315 ka), Out-of-Africa / aDNA benchmarks, Blombos / Sulawesi / Chauvet art, Kalambo Falls (476 ka wood joinery), Bruniquel Cave (176.5 ka), 21 global pre-literate digging/hydraulic/earthwork projects (Ngwenya, Nazlet Khater `NK2`, Quintana Roo (`La Mina` / `Camilo Mina` / `Monkey Dust`), San Ramón 15, Göbekli Tepe cisterns, Mylouthkia, Jericho, Kuk Swamp, Keweenaw, Choga Mami, Eridu canals, Zaña Valley, Budj Bim, Jawa, Watson Brake, Liangzhu, Scorpion Macehead), Eridu/Uruk platforms, Stonehenge — Earth & humanity precede writing; unattributed infra stays open to Watchers |
 | -1 | Old Kingdom Egypt (~2375–2184 BCE) | *Pyramid Texts* (Saqqara: Unas, Teti, Pepi I–II — `PT 217, 486, 527, 571, 600`) |
 | 0 | Sumerian (~2100–1900 BCE) | *Enki and Ninmah*, *Enki and Ninhursag*, *Eridu Genesis*, *Sumerian King List*, *Enmerkar*, *Sheep and Grain*, *Inanna and Enki*, *Enlil and Ninlil* |
 | 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh*, *Etana*, *Anzu*, *Code of Hammurabi* (`Sb 8`) |

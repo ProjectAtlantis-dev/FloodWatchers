@@ -1934,6 +1934,250 @@ theorem canal_archaeology_agnostic_on_digger_identity :
     (∃ m, prehistoricCanalsDugClaim.holds m ∧ ¬ m.DugByNonHumanOrWatcher) :=
   ⟨⟨⟨True, True⟩, trivial, trivial⟩, ⟨⟨True, False⟩, trivial, fun h => h⟩⟩
 
+/-! ### 13B.5b Global Prehistoric Infrastructure Catalog, Watcher-Fallback Rule & Difficulty-Threshold Fork -/
+
+/-- Functional class of a pre-literate digging, mining, or hydraulic infrastructure project. -/
+inductive InfraCategory where
+  | subterraneanMining        -- shafts, galleries, trenches for ochre or chert
+  | rockCutCisternsChannels   -- bedrock rainwater-harvesting channels & cisterns
+  | subterraneanWells         -- bedrock-cut, desert, or stone-lined water wells
+  | floodDiversionDitch       -- rock-cut perimeter ditch / moat / flood barrier
+  | agriculturalDrainage      -- wetland drainage channels
+  | wadiCheckDams             -- stone masonry wadi barrages / basin irrigation
+  | alluvialIrrigationCanals  -- perpetual, silt-prone river-basin irrigation canals
+  | aquacultureChannels       -- stone-lined eel-trap channels, weirs, and ponds
+  | masonryDamReservoirs      -- flood-capture masonry dam & diversion canals
+  | stateHydraulicNetwork     -- multi-dam, levee, and urban canal complex
+  | earthworkMoundComplex     -- monumental earthwork mounds & connecting ridges
+  deriving DecidableEq, Repr
+
+/-- Direct physical evidence linking the workforce of a prehistoric infrastructure project.
+    Under our epistemic rule, we do NOT assume humans worked a site unless there is direct
+    skeletal or explicit inscriptional/iconographic proof tied to the dig; otherwise,
+    Watcher / non-human execution remains permitted (and serves as the fallback attribution). -/
+inductive WorkerEvidence where
+  | directHumanProof      -- direct Homo sapiens burial with digging tools or explicit human depiction
+  | noDirectWorkerProof   -- physical earthwork/channel only; dirt alone does not force human-only labor
+  deriving DecidableEq, Repr
+
+/-- Resulting worker attribution under the explicit Watcher-fallback rule. -/
+inductive WorkerAttribution where
+  | attestedHuman
+  | watcherDefault
+  deriving DecidableEq, Repr
+
+/-- A dated Stratum -2 prehistoric infrastructure / digging project. -/
+structure PrehistoricInfraProject where
+  name                   : String
+  region                 : String
+  dateBCE                : Nat
+  category               : InfraCategory
+  perpetualAlluvialDredge : Bool   -- true iff flat-delta siltation forces endless seasonal dredging
+  workerEvidence         : WorkerEvidence
+  deriving Repr
+
+/-- **Watcher-fallback attribution function:** attribute a prehistoric infrastructure project
+    to humans *only* when direct physical proof ties humans to the dig; otherwise fall back
+    to Watcher / non-human attribution. -/
+def assignWorker (p : PrehistoricInfraProject) : WorkerAttribution :=
+  match p.workerEvidence with
+  | .directHumanProof    => .attestedHuman
+  | .noDirectWorkerProof => .watcherDefault
+
+/-- Global catalog of major Stratum -2 pre-literate digging, mining, and hydraulic
+    infrastructure projects worldwide (all strictly predating Stratum -1 Egypt `2375` BCE
+    and Stratum 0 Sumer `2100` BCE).
+    - **Direct human proof (2):**
+      1. `Nazlet Khater 4` (~33,000 BP / ~31,000 BCE, Nile Valley, Egypt; Vermeersch et al.):
+         vertical shafts, wadi trenches, and underground chert galleries directly associated
+         with anatomically modern *Homo sapiens* burial `NK2` + bifacial stone mining axe.
+      2. `Scorpion Macehead` (~3,100 BCE, Hierakonpolis, Egypt; Ashmolean Museum):
+         Predynastic royal relief depicting a human king holding a hoe opening an irrigation canal.
+    - **No direct worker proof (19, open to Watcher attribution):**
+      `Lion Cavern / Ngwenya` (~46,000 BCE), `Quintana Roo` submerged cave ochre mines (`La Mina` /
+      Sagitario, `Camilo Mina`, `Monkey Dust`, ~10,000 BCE, MacDonald et al. *Science Advances* 2020),
+      `San Ramón 15` Chile ochre mine (~10,000 BCE,
+      Salazar et al.), `Göbekli Tepe` rock-cut cisterns/channels (~8,500 BCE),
+      `Kissonerga-Mylouthkia` wells (~8,300 BCE), `Jericho` rock-cut ditch (~8,000 BCE),
+      `Kuk Swamp` drainage (~7,500 BCE), `Wadi Abu Tulayha` barrages (~7,500 BCE),
+      `Nabta Playa` desert wells (~7,500 BCE), `Bashidang` ring-ditch (~7,000 BCE),
+      `Atlit-Yam` stone-lined wells (~6,500 BCE), `Keweenaw / Old Copper` mining pits (~6,500 BCE,
+      Michigan; Isle Royale ~4,500 BCE), `Choga Mami` canals (~5,700 BCE), `Eridu` regional canal
+      network (200+ primary, 4,000+ branch canals, ~5,500 BCE, Jotheri et al. *Antiquity* 2025),
+      `Zaña Valley / Nanchoc` canals (~4,700 BCE, Peru), `Budj Bim` aquaculture channels (~4,600 BCE),
+      `Jawa` dam & reservoirs (~3,500 BCE), `Watson Brake` mound complex (~3,500 BCE, Louisiana),
+      and `Liangzhu` state hydraulic network (~3,100 BCE). -/
+def prehistoricInfraCatalog : List PrehistoricInfraProject :=
+  [ ⟨"Lion Cavern (Ngwenya)",      "Eswatini",         46000, .subterraneanMining,       false, .noDirectWorkerProof⟩
+  , ⟨"Nazlet Khater 4 (NK2)",      "Egypt (Nile)",     31000, .subterraneanMining,       false, .directHumanProof⟩
+  , ⟨"Quintana Roo Mines (La Mina)", "Americas (Mex.)", 10000, .subterraneanMining,       false, .noDirectWorkerProof⟩
+  , ⟨"San Ramón 15 (Taltal)",      "Americas (Chile)", 10000, .subterraneanMining,       false, .noDirectWorkerProof⟩
+  , ⟨"Göbekli Tepe Cisterns",      "SE Anatolia",       8500, .rockCutCisternsChannels,  false, .noDirectWorkerProof⟩
+  , ⟨"Kissonerga-Mylouthkia",      "Cyprus",            8300, .subterraneanWells,        false, .noDirectWorkerProof⟩
+  , ⟨"Jericho Rock-Cut Ditch",     "Jordan Valley",     8000, .floodDiversionDitch,      false, .noDirectWorkerProof⟩
+  , ⟨"Kuk Swamp Drainage",         "Papua New Guinea",  7500, .agriculturalDrainage,     false, .noDirectWorkerProof⟩
+  , ⟨"Wadi Abu Tulayha Barrages",  "Southern Jordan",   7500, .wadiCheckDams,            false, .noDirectWorkerProof⟩
+  , ⟨"Nabta Playa Desert Wells",   "Egypt (Nubia)",     7500, .subterraneanWells,        false, .noDirectWorkerProof⟩
+  , ⟨"Bashidang Ring-Ditch",       "Hunan, China",      7000, .floodDiversionDitch,      false, .noDirectWorkerProof⟩
+  , ⟨"Atlit-Yam Stone Wells",      "Carmel, Israel",    6500, .subterraneanWells,        false, .noDirectWorkerProof⟩
+  , ⟨"Keweenaw Old Copper Pits",   "Americas (Mich.)",  6500, .subterraneanMining,       false, .noDirectWorkerProof⟩
+  , ⟨"Choga Mami Canals",          "Central Iraq",      5700, .alluvialIrrigationCanals, true,  .noDirectWorkerProof⟩
+  , ⟨"Eridu Canal Network",        "Southern Iraq",     5500, .alluvialIrrigationCanals, true,  .noDirectWorkerProof⟩
+  , ⟨"Zaña Valley / Nanchoc",      "Americas (Peru)",   4700, .alluvialIrrigationCanals, false, .noDirectWorkerProof⟩
+  , ⟨"Budj Bim Eel Channels",      "Victoria, Aus.",    4600, .aquacultureChannels,      false, .noDirectWorkerProof⟩
+  , ⟨"Jawa Dam & Reservoirs",      "NE Jordan",         3500, .masonryDamReservoirs,     false, .noDirectWorkerProof⟩
+  , ⟨"Watson Brake Mounds",        "Americas (La.)",    3500, .earthworkMoundComplex,    false, .noDirectWorkerProof⟩
+  , ⟨"Liangzhu Hydraulic System",  "Yangtze, China",    3100, .stateHydraulicNetwork,    true,  .noDirectWorkerProof⟩
+  , ⟨"Scorpion Macehead Canal",    "Hierakonpolis",     3100, .alluvialIrrigationCanals, true,  .directHumanProof⟩
+  ]
+
+/-- **Universal pre-literate precedence:** every project in the global Stratum -2
+    infrastructure catalog strictly predates both Stratum -1 Egypt (`2375` BCE) and
+    Stratum 0 Sumerian literature (`2100` BCE). -/
+theorem all_prehistoric_infra_precedes_written_strata :
+    ∀ p ∈ prehistoricInfraCatalog,
+      urIIIStratum0BCE < p.dateBCE ∧ pyramidTextsBCE < p.dateBCE := by
+  decide
+
+/-- **Watcher-fallback soundness:** under the explicit epistemic rule, a project receives
+    `attestedHuman` attribution *if and only if* it carries `directHumanProof`; otherwise
+    it defaults to `watcherDefault`. In the 21-project catalog, exactly 2 carry direct human
+    proof (`Nazlet Khater 4` and `Scorpion Macehead`) and 19 default to Watchers. -/
+theorem watcher_fallback_soundness :
+    (∀ p, assignWorker p = .attestedHuman ↔ p.workerEvidence = .directHumanProof) ∧
+    (∀ p, assignWorker p = .watcherDefault ↔ p.workerEvidence = .noDirectWorkerProof) ∧
+    (prehistoricInfraCatalog.filter (fun p => assignWorker p == .attestedHuman)).length = 2 ∧
+    (prehistoricInfraCatalog.filter (fun p => assignWorker p == .watcherDefault)).length = 19 := by
+  refine ⟨?_, ?_, by decide, by decide⟩
+  · intro p; cases h : p.workerEvidence <;> simp [assignWorker, h]
+  · intro p; cases h : p.workerEvidence <;> simp [assignWorker, h]
+
+/-- Helper predicate identifying American sites in `prehistoricInfraCatalog` (kernel-reducible). -/
+def isAmericasInfra (p : PrehistoricInfraProject) : Bool :=
+  p.region == "Americas (Mex.)" || p.region == "Americas (Chile)" ||
+  p.region == "Americas (Mich.)" || p.region == "Americas (Peru)" ||
+  p.region == "Americas (La.)"
+
+/-- **Americas pre-literate worker-proof audit:** all 5 cataloged pre-3000 BCE American
+    infrastructure projects (`La Mina`, `San Ramón 15`, `Keweenaw Old Copper Pits`,
+    `Zaña Valley / Nanchoc`, and `Watson Brake`)—4 of which strictly predate Watson Brake—
+    lack direct physical worker proof (`watcherDefault`). -/
+theorem americas_prehistoric_infra_no_direct_worker_proof :
+    (prehistoricInfraCatalog.filter isAmericasInfra).length = 5 ∧
+    (∀ p ∈ prehistoricInfraCatalog,
+      isAmericasInfra p = true → assignWorker p = .watcherDefault) := by
+  decide
+
+/-- **Generalized infrastructure agnosticism:** for every project in `prehistoricInfraCatalog`
+    lacking direct worker proof, Stratum -2 admits both a Watcher-built world and a human-built
+    world (generalizing `canal_archaeology_agnostic_on_digger_identity` to all 15 unattributed
+    infrastructure sites). -/
+theorem unattributed_infra_admits_watchers :
+    ∀ p ∈ prehistoricInfraCatalog,
+      p.workerEvidence = .noDirectWorkerProof →
+      (∃ m : CanalDiggerEpistemicModel, prehistoricCanalsDugClaim.holds m ∧ m.DugByNonHumanOrWatcher) ∧
+      (∃ m : CanalDiggerEpistemicModel, prehistoricCanalsDugClaim.holds m ∧ ¬ m.DugByNonHumanOrWatcher) := by
+  intro _ _ _
+  exact canal_archaeology_agnostic_on_digger_identity
+
+/-- **Difficulty-Threshold Fork ("humans were not needed until more difficult projects"):**
+    Tests the hypothesis cleanly against Stratum -2 and Stratum 0 by splitting its two meanings:
+    1. **Global biological fork (`NoBiologicalHumansBeforeAlluvialCanals`) — REFUTED:**
+       Both `Jebel Irhoud` (`315,000` BP) and `Nazlet Khater 4` (`31,000` BCE, direct *Homo sapiens*
+       `NK2` mining burial) strictly predate Mesopotamian alluvial canals (`Choga Mami`, `5,700` BCE)
+       by >25,000 years.
+    2. **Regional / Difficulty-Threshold fork (`DifficultyThresholdModel`) — CONSISTENT:**
+       Biological *Homo sapiens* already existed globally (`315 ka`), Watchers/junior gods could
+       execute pre-threshold or unattributed infrastructure works (`assignWorker = .watcherDefault`),
+       and a dedicated self-replicating *regional* human workforce was only needed once hydraulic
+       projects crossed into perpetual, high-silt alluvial river-basin dredging (`Choga Mami`
+       `5,700` BCE → `Eridu` 200+ primary / 4,000+ branch canals). -/
+structure DifficultyThresholdModel where
+  BiologicalHumansExistedBeforeCanals    : Prop
+  PreThresholdWorksHandledByWatchers     : Prop
+  PerpetualAlluvialDredgeTriggeredLabor  : Prop
+  RegionalHumanWorkforceMobilized        : Prop
+
+def nazletKhaterDirectHumanMiningBCE : Nat := 31000
+
+/-- **Fork 1 (Global biological reading refuted) & Fork 2 (Difficulty-threshold reading consistent):**
+    Direct human mining at `Nazlet Khater 4` (`31,000` BCE) strictly predates `Choga Mami` (`5,700` BCE)
+    by >25,000 years—refuting any claim that biological humans did not exist before alluvial canals—
+    while the difficulty-threshold model (pre-existing global humans + Watcher-handled pre-threshold
+    infrastructure + perpetual alluvial silt-dredging triggering a regional human workforce) is
+    jointly consistent with both Stratum -2 and Stratum 0. -/
+theorem difficulty_threshold_fork :
+    (chogaMamiCanalsBCE < nazletKhaterDirectHumanMiningBCE ∧
+     25000 < nazletKhaterDirectHumanMiningBCE - chogaMamiCanalsBCE) ∧
+    (∃ m : DifficultyThresholdModel,
+      m.BiologicalHumansExistedBeforeCanals ∧
+      m.PreThresholdWorksHandledByWatchers ∧
+      m.PerpetualAlluvialDredgeTriggeredLabor ∧
+      m.RegionalHumanWorkforceMobilized) :=
+  ⟨by decide, ⟨⟨True, True, True, True⟩, trivial, trivial, trivial, trivial⟩⟩
+
+/-- Pre-*Homo sapiens* / deep-Pleistocene structural engineering benchmarks (years BP,
+    no builder skeleton directly tied to either structure):
+    - **Kalambo Falls (Zambia, ~476,000 ± 23,000 BP; Barham et al., *Nature* 2023):**
+      Deliberately notched, interlocking shaped wooden logs preserved by permanent anoxic
+      waterlogging and dated by feldspar luminescence (pIRIR)—>160,000 years older than
+      anatomically modern *Homo sapiens* (`Jebel Irhoud`, `315,000` BP), exposing an immense
+      organic preservation blind spot ("Wood Age").
+    - **Bruniquel Cave (France, ~176,500 ± 2,100 BP; Jaubert et al., *Nature* 2016):**
+      ~400 broken stalagmites arranged into ring structures 336 m deep inside a dark cave
+      with traces of fire, U-series dated. -/
+def kalamboFallsWoodJoineryBP : Nat := 476000
+def bruniquelCaveRingsBP      : Nat := 176500
+
+/-- **Pre-*Homo sapiens* engineering precedence:** Kalambo Falls interlocking wooden joinery
+    (`476,000` BP) strictly predates anatomically modern *Homo sapiens* (`Jebel Irhoud`,
+    `315,000` BP) by >160,000 years, while Bruniquel Cave's subterranean stalagmite rings
+    (`176,500` BP) strictly predate the ~60,000 BP Out-of-Africa expansion. -/
+theorem kalambo_precedes_homo_sapiens :
+    100000 < bruniquelCaveRingsBP ∧
+    bruniquelCaveRingsBP < jebelIrhoudHumanAgeBP ∧
+    jebelIrhoudHumanAgeBP < kalamboFallsWoodJoineryBP ∧
+    160000 < kalamboFallsWoodJoineryBP - jebelIrhoudHumanAgeBP := by
+  decide
+
+/-- Epistemic boundary model for Kalambo Falls (`476,000` BP) & Bruniquel Cave (`176,500` BP):
+    Stratum -2 physically proves *something* engineered interlocking wooden joinery at 476 ka
+    with associated Acheulean stone tools and stone-tool cut marks on the wood (and deep-cave
+    stalagmite rings at 176.5 ka), while zero builder skeletons exist at either site—leaving
+    builder identity (archaic *Homo* vs. non-human / Watchers) formally open unless an explicit
+    tool-attribution rule is supplied. -/
+structure PreSapiensBuilderModel where
+  DeliberateStructureBuilt : Prop
+  AcheuleanToolsFound      : Prop
+  StoneToolCutMarksOnWood  : Prop
+  BuiltByArchaicHomo       : Prop
+  BuiltByNonHumanOrWatcher : Prop
+
+def kalamboStructureBuiltClaim : Claim PreSapiensBuilderModel where
+  source := Source.geologicRecord
+  holds  := fun m =>
+    m.DeliberateStructureBuilt ∧ m.AcheuleanToolsFound ∧ m.StoneToolCutMarksOnWood
+
+/-- **"Something built Kalambo Falls with Acheulean stone tools, but we cannot prove what":**
+    Stratum -2 proves the 476 ka wooden structure was deliberately engineered with associated
+    Acheulean stone tools and stone-tool cut marks, while still admitting both an archaic
+    *Homo* builder model and a non-human/Watcher builder model without an extra tool rule. -/
+theorem kalambo_builder_identity_open :
+    (∃ m, kalamboStructureBuiltClaim.holds m ∧ m.BuiltByArchaicHomo ∧ ¬ m.BuiltByNonHumanOrWatcher) ∧
+    (∃ m, kalamboStructureBuiltClaim.holds m ∧ ¬ m.BuiltByArchaicHomo ∧ m.BuiltByNonHumanOrWatcher) :=
+  ⟨⟨⟨True, True, True, True, False⟩, ⟨trivial, trivial, trivial⟩, trivial, fun h => h⟩,
+   ⟨⟨True, True, True, False, True⟩, ⟨trivial, trivial, trivial⟩, fun h => h, trivial⟩⟩
+
+/-- **Conditional tool-attribution rule for Kalambo Falls:** Builder identity closes to
+    archaic *Homo* only if an explicit inductive bridge rule (`AcheuleanToolsFound → BuiltByArchaicHomo`)
+    is added as a premise. -/
+theorem kalambo_builder_if_acheulean_rule :
+    ∀ m : PreSapiensBuilderModel,
+      kalamboStructureBuiltClaim.holds m →
+      (m.AcheuleanToolsFound → m.BuiltByArchaicHomo) →
+      m.BuiltByArchaicHomo :=
+  fun _ hKalambo hRule => hRule hKalambo.2.1
+
 /-! ### 13B.6 Regional & Temporal Incompleteness of the Written Origin Record -/
 
 /-- Approximate ages BP of the earliest deciphered narrative origin texts:
@@ -2295,6 +2539,69 @@ theorem sahul_downstream_of_africa_precedes_sumer :
     sahulConsensusSettlementBP < outOfAfricaBottleneckBP ∧
     outOfAfricaBottleneckBP < jebelIrhoudHumanAgeBP := by
   decide
+
+/-- Siberia → Beringia → Americas ancient DNA (aDNA) benchmarks (years BP):
+    - **Mal'ta (`MA-1`, south-central Siberia, ~24,000 BP; Raghavan et al. *Nature* 2014):**
+      Ancient North Eurasian (ANE) genome contributing ~14–38% of Native American ancestry
+      (proving dual ANE + East Asian admixture formed in Siberia prior to American dispersal).
+    - **Beringian Split (~25,000–20,000 BP, midpoint 22,000 BP; Moreno-Mayar et al. *Nature* 2018):**
+      Divergence of Ancient Beringians from Northern/Southern Native American ancestors.
+    - **Ust-Kyakhta-3 (`UKY`, Lake Baikal, Siberia, ~14,000 BP):** Siberian ANE + East Asian
+      sister lineage to ancestral Native Americans.
+    - **Anzick-1 (Montana, ~12,800 BP; Rasmussen et al. *Nature* 2014):** Clovis infant carrying
+      the exact Siberian/Beringian dual ancestry, directly ancestral to modern Central/South
+      American Indigenous populations.
+    - **Upward Sun River (`USR1`, central Alaska, ~11,500 BP; Moreno-Mayar et al. *Nature* 2018):**
+      Ancient Beringian basal sister branch to all other Native Americans.
+    - **Kolyma1 (Duvanny Yar, NE Siberia, ~9,800 BP; Sikora et al. *Nature* 2019):**
+      Ancient Paleosiberian (APS) Old World sister lineage.
+    *(Note: Amazonian "Population Y" [Skoglund et al. *Nature* 2015] adds a ~1–2% Australasian-like
+     affinity nested inside the Asian/OOA tree, not a non-Asian origin.)* -/
+def maltaMA1SiberiaBP     : Nat := 24000
+def beringianSplitBP      : Nat := 22000
+def whiteSandsFootprintsBP : Nat := 22000  -- White Sands National Park, NM (~23,000–21,000 BP; Bennett et al. Science 2021; Pigati et al. Science 2023; Holliday et al. Science Advances 2025): triple-verified bare human footprints (no aDNA)
+def ustKyakhta3SiberiaBP  : Nat := 14000
+def anzick1MontanaBP      : Nat := 12800
+def upwardSunRiverUSR1BP  : Nat := 11500
+def kolyma1DuvannyYarBP   : Nat := 9800
+
+/-- **Siberia → Beringia → Americas aDNA chain & White Sands presence floor:**
+    All sequenced Siberian donor/sister genomes and earliest American genomes sit strictly
+    downstream of the ~60,000 BP Out-of-Africa exit and strictly upstream of Stratum 0 Sumer
+    (`4,100` BP). Meanwhile, triple-verified human footprints at White Sands (`22,000` BP)
+    establish physical human presence in North America >9,000 years before Clovis (`Anzick-1`,
+    `12,800` BP) and concurrent with the Beringian split (`~22,000` BP). -/
+theorem siberia_beringia_americas_adna_chain :
+    sumerianStratum0AgeBP < kolyma1DuvannyYarBP ∧
+    kolyma1DuvannyYarBP < upwardSunRiverUSR1BP ∧
+    upwardSunRiverUSR1BP < anzick1MontanaBP ∧
+    anzick1MontanaBP < ustKyakhta3SiberiaBP ∧
+    ustKyakhta3SiberiaBP < beringianSplitBP ∧
+    beringianSplitBP < maltaMA1SiberiaBP ∧
+    maltaMA1SiberiaBP < outOfAfricaBottleneckBP ∧
+    9000 < whiteSandsFootprintsBP - anzick1MontanaBP ∧
+    whiteSandsFootprintsBP = beringianSplitBP := by
+  decide
+
+/-- Epistemic boundary for Beringia + White Sands (~23,000–21,000 BP, no recovered aDNA):
+    Stratum -2 establishes BOTH (1) direct physical human presence at White Sands (~22,000 BP)
+    and (2) that all *sequenced* ancient and modern Indigenous American lineages descend from
+    the Siberian/Beringian founding wave—while remaining strictly open to other unsampled
+    pre-LGM human groups who left no surviving DNA. -/
+structure AmericasPeoplingEpistemicModel where
+  PhysicalHumansAtWhiteSands22ka        : Prop
+  SequencedAmericansFromSiberiaBeringia : Prop
+  OtherUnsampledPreLGMGroupsPresent     : Prop
+
+def siberiaBeringiaGenomicClaim : Claim AmericasPeoplingEpistemicModel where
+  source := Source.geologicRecord
+  holds  := fun m => m.PhysicalHumansAtWhiteSands22ka ∧ m.SequencedAmericansFromSiberiaBeringia
+
+theorem americas_unsampled_prelgm_epistemic_boundary :
+    (∃ m, siberiaBeringiaGenomicClaim.holds m ∧ m.OtherUnsampledPreLGMGroupsPresent) ∧
+    (∃ m, siberiaBeringiaGenomicClaim.holds m ∧ ¬ m.OtherUnsampledPreLGMGroupsPresent) :=
+  ⟨⟨⟨True, True, True⟩, ⟨trivial, trivial⟩, trivial⟩,
+   ⟨⟨True, True, False⟩, ⟨trivial, trivial⟩, fun h => h⟩⟩
 
 /-- Least-controversial radiometrically dated non-written symbolic art milestones (years BCE):
     - **Blombos Cave** (South Africa, Henshilwood et al. *Nature* 2018): ~73,000 BP (~71,000 BCE),
@@ -4871,16 +5178,16 @@ def supersededDuplicates : List DuplicateRuleRecord :=
     , canonicalRule    := "GeologicRecord.adna_refutes_uniform_phenotype (source-free logical check)"
     , canonicalStratum := -2
     , reason           := "Strawman misattribution: Genesis never claims all humans had black hair and brown eyes (Gen 25:25 calls Esau 'red'). Replaced by a source-free logical theorem." }
-  , { retiredRule      := "Zaña Valley / Nanchoc canals (Peru, ~4700–3400 BCE) & early Chinese/Egyptian basin ditches"
+  , { retiredRule      := "Unstated human-only digger assumption on prehistoric infrastructure (methodology anti-pattern)"
     , retiredStratum   := -2
-    , canonicalRule    := "GeologicRecord.kukSwampDrainageBCE (7500 BCE) + GeologicRecord.chogaMamiCanalsBCE (5700 BCE)"
+    , canonicalRule    := "GeologicRecord.watcher_fallback_soundness + GeologicRecord.unattributed_infra_admits_watchers"
     , canonicalStratum := -2
-    , reason           := "Redundant later Stratum -2 water-channel benchmarks: earliest global agricultural channel digging is anchored by Kuk Swamp (Papua New Guinea, ~7500 BCE) and earliest Mesopotamian irrigation by Choga Mami (~5700 BCE)." }
-  , { retiredRule      := "Unstated human-only digger assumption on Kuk Swamp / Choga Mami (methodology anti-pattern)"
+    , reason           := "Methodological error (example of what not to do): assuming Stratum -2 earthworks/canals prove human workers without direct skeletal/iconographic proof violates our epistemic rule; only sites with direct human proof (Nazlet Khater 4, Scorpion Macehead) are human-attributed, while the other 19 cataloged projects (including all 5 American sites) remain open to Watcher attribution." }
+  , { retiredRule      := "Global biological reading of 'humans not needed until difficult canals' (no Homo sapiens before ~5700 BCE)"
     , retiredStratum   := -2
-    , canonicalRule    := "GeologicRecord.canal_archaeology_agnostic_on_digger_identity"
+    , canonicalRule    := "GeologicRecord.difficulty_threshold_fork + GeologicRecord.nazletKhaterDirectHumanMiningBCE (31000 BCE)"
     , canonicalStratum := -2
-    , reason           := "Methodological error (example of what not to do): assuming Stratum -2 canal archaeology proves who dug the canals violates our own epistemic agnosticism; Stratum -2 proves only that artificial canals were dug, leaving digger identity strictly open." }
+    , reason           := "Refuted by Stratum -2 fossils/archaeology: Jebel Irhoud (315 ka) and Nazlet Khater 4 (31,000 BCE, NK2 Homo sapiens mining burial) predate Choga Mami (5,700 BCE) by >25,000 years. Only the regional difficulty-threshold reading (Watchers handling pre-threshold works until perpetual alluvial silt-dredging required a regional human workforce) survives." }
   ]
 
 /-- **Duplicate-consolidation soundness:** every retired duplicate was replaced by a canonical
