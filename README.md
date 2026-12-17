@@ -1,4 +1,4 @@
-# FloodWatchers
+# Origin Story in Lean 4
 
 A machine-checked reconstruction of the earliest human origins narrative, traced from the Hebrew Bible, Dead Sea Scrolls, and 1 Enoch back through Greek, Ugaritic, Babylonian, and Sumerian artifacts. Every deduction is verified in [Lean 4](https://lean-lang.org/).
 

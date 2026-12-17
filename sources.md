@@ -1,12 +1,12 @@
 # Primary Sources by Stratum (Asserted Witnesses)
 
-This document catalogs the **asserted primary witnesses** organized by stratum as formalized in `FloodWatchers.lean` (`TextualPrecedence.Source` and `TextualPrecedence.stratum`). It includes **only sources contributing positive assertions** to the model; sources and claims that are formally defeated/rejected are tracked separately in [rejected.md](rejected.md).
+This document catalogs the **asserted primary witnesses** organized by stratum as formalized in `FloodWatchers.lean` (`TextualPrecedence.Source` and `TextualPrecedence.stratum`). **Rejections are deliberately omitted:** this file includes only sources contributing positive assertions to the model, while all formally defeated/rejected sources and claims are tracked separately in [rejected.md](rejected.md).
 
 ## Scope & Methodological Notes
 
 - **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, Pseudo-Apollodorus `Source.apollodorus`, and Augustine `Source.augustine`) and rejected sub-claims from otherwise retained texts are excluded here and logged in [rejected.md](rejected.md).
 - **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
-- **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchers.lean` without their own `Source` constructor (*Inanna's Descent*, *4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
+- **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchers.lean` without their own `Source` constructor (*4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
 
 ---
 
@@ -94,11 +94,6 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Catalog & Witnesses:** ETCSL `1.1.3`; `CBS 4562`, `CBS 6888`, `CBS 6901`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Enki's allotment of lands, rivers, and crafts across Sumer, Akkad, Elam, Martu, Dilmun, Magan, and Meluhha.
-
-- ***Inanna's Descent to the Netherworld*** — *Auxiliary reference* (`origins_formal.md` §1)
-  - **Catalog & Witnesses:** ETCSL `1.4.1`; `CBS 9800`, `CBS 15212`, `Ni 368`.
-  - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Cosmology of **Kur** (the dusty underworld beneath the earth).
 
 ---
 
@@ -259,17 +254,6 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Catalog & Witnesses:** Greek New Testament (`P72`, Codex Sinaiticus, Codex Vaticanus, etc.); **Jude 6** (angels who left their proper estate, bound in chains), **Jude 14** (*"Enoch, the seventh from Adam"*), and **2 Peter 2:4** (angels cast into *Tartarus*).
   - **Dating:** ~60–120 CE.
   - **Role in model:** Reception of Watcher realm-boundary theology, Tartarus terminology, and Enoch's seventh-generation lineage.
-
----
-
-## Stratum 7 — Late Antiquity (4th–5th c. CE)
-
-*Late Antique patristic systematization of inherited guilt (*peccatum originale*).*
-
-- **Augustine of Hippo & Council of Carthage** — `Source.augustine`
-  - **Catalog & Witnesses:** Augustine, *Ad Simplicianum* (396 CE), *De peccatorum meritis et remissione* (411–412 CE), *De civitate Dei* XIII–XIV (413–426 CE), and Canons 1–3 of the **Council of Carthage (418 CE)**; exegetically anchored in the Old Latin (*Vetus Latina* / Vulgate) rendering of Paul's Greek *eph' hō* ("because") in Romans 5:12 as Latin *in quo* ("in whom [Adam] all sinned").
-  - **Dating:** ~396–430 CE.
-  - **Role in model:** Formalized as Stratum 7 (`OriginalSinModel`); defeated by Stratum 0 (*Enki and Ninmah* creation-time frailty and mortality, `HumanBaselines.stratum0_defeats_augustine_original_sin`).
 
 ---
 

@@ -4071,6 +4071,18 @@ def rejectedClaims : List RejectedEntry :=
   , reject1 "Post-Fall-only human fertility (Jubilees 3)"
       "Jubilees 3 delays human procreation until post-Eden; Stratum 0 womb-gestation entails Day-1 fertility."
       SumerianStratum.nammu_wombs_defeat_post_fall_breeding
+  , reject1 "Condemned culture-bringer valence (1 Enoch 8–10 Azazel vs. Hesiod's Prometheus)"
+      "1 Enoch 8–10 sanitizes the forbidden-tech benefactor into condemned Azazel, defeated by Stratum 3 Hesiod's heroic Prometheus."
+      (RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.cultureBringer_sanitization).1
+  , reject "Uncommissioned rebel Watchers (1 Enoch 6 vs. commissioned Apkallu)"
+      "1 Enoch 6 erases the original divine commission of heavenly instructors, defeated by Stratum 3 Apkallu texts (Erra / Bīt Mēseri)."
+      (RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.apkalluCommission_sanitization).1
+  , reject "Strict all-sin-from-Azazel reading (1 Enoch 10:8 vs. Genesis 3)"
+      "Under WatchersOnlyFromJared, a strict reading attributing all sin to Azazel (1 Enoch 10:8) is defeated by Stratum 4 Genesis 3 (sin in Eden)."
+      TextualPrecedence.gen3_defeats_strict_azazel
+  , reject1 "Strictly pre-Flood-only Nephilim (1 Enoch vs. Numbers 13:33)"
+      "Under Gen 7:23 and NoNephilOnArk, 1 Enoch's strictly pre-Flood Nephilim constraint is defeated by Stratum 4 Numbers 13:33."
+      TextualPrecedence.numbers_defeats_dss_only_preflood
   , reject "Gadreel in Eden (Parables of Enoch 69:6)"
       "Stratum 6 Parables retrojects a Watcher into Eden, defeated by Stratum 5 Qumran Enoch (descent in Jared's days)."
       TextualPrecedence.dssEnoch_defeats_gadreel_in_eden

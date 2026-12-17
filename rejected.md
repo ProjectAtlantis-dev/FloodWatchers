@@ -173,18 +173,46 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 - **Exact conflict:** Direct contradiction on `¬ WatcherHybridCorruptionTrigger` vs. `WatcherHybridCorruptionTrigger` (and `OverpopulationTrigger` vs. `¬ OverpopulationTrigger`).
 - **Lean proof:** `EarlyBronzeStrata.atrahasis_overpop_defeats_enoch_watcher_flood`
 
+### 22. Condemned Culture-Bringer Valence (*1 Enoch* 8–10 Azazel vs. Hesiod's Prometheus)
+- **Defeated by:** Stratum 3 — Hesiod (*Theogony* 507–616, *Works and Days* 42–105, ~700 BCE)
+- **Later claim (Stratum 5):** Reframes the forbidden-tech bringer as a condemned corruptor rather than humanity's benefactor (`∃ x, GivesForbiddenTech x ∧ ¬ JudgedHeroic x`).
+- **Earlier claim (Stratum 3):** The culture-bringer who defies the sky-god to give humanity forbidden tech is judged heroic (`∀ x, GivesForbiddenTech x → JudgedHeroic x`).
+- **Exact conflict:** The existential witness `∃ x, GivesForbiddenTech x ∧ ¬ JudgedHeroic x` contradicts the universal `∀ x, GivesForbiddenTech x → JudgedHeroic x`.
+- **Lean proof:** `(RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.cultureBringer_sanitization).1`
+
+### 23. Uncommissioned Rebel Watchers (*1 Enoch* 6 vs. Commissioned *Apkallu*)
+- **Defeated by:** Stratum 3 — *Apkallu* texts (*Erra Epic* I 147, 162 & *Bīt Mēseri*, ~8th–7th c. BCE)
+- **Later claim (Stratum 5):** Erases any prior divine commission so the Watchers are uncommissioned rebels from the start (`¬ OriginallyCommissioned`).
+- **Earlier claim (Stratum 3):** The heavenly culture-bringers (*apkallū*) were legitimately commissioned by Enki to instruct humanity before later overstepping (`OriginallyCommissioned`).
+- **Exact conflict:** Direct negation: `OriginallyCommissioned` vs. `¬ OriginallyCommissioned`.
+- **Lean proof:** `(RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.apkalluCommission_sanitization).1`
+
+### 24. Strict All-Sin-from-Azazel Reading (*1 Enoch* 10:8 vs. Genesis 3)
+- **Defeated by:** Stratum 4 — Genesis 3
+- **Later claim (Stratum 5):** Under `WatchersOnlyFromJared` (Watchers descend only in Jared's days), a strict literal reading of *1 Enoch* 10:8 (*"to Azazel ascribe all sin"*) requires active Watchers for any sin (`StrictAzazelAllSin`).
+- **Earlier claim (Stratum 4):** Sin already enters humanity in Eden (`Gen3_SinInEden`), generations before Jared's days.
+- **Exact conflict:** Under `WatchersOnlyFromJared`, `Gen3_SinInEden` and `StrictAzazelAllSin` cannot both hold (`OriginOfSin.eden_vs_strict_azazel`).
+- **Lean proof:** `TextualPrecedence.gen3_defeats_strict_azazel`
+
+### 25. Strictly Pre-Flood-Only Nephilim (*1 Enoch* vs. Numbers 13:33)
+- **Defeated by:** Stratum 4 — Numbers 13:33
+- **Later claim (Stratum 5):** Under `Gen7_23` (all non-Ark flesh perishes) and `NoNephilOnArk`, the Enochic view restricts Nephilim strictly to the pre-Flood era (`OnlyPreFlood`).
+- **Earlier claim (Stratum 4):** Numbers 13:33 taken as a literal report attests Nephilim living in Canaan after the Flood (`Num13_33`).
+- **Exact conflict:** Under `Gen7_23 ∧ NoNephilOnArk`, `Num13_33` and `OnlyPreFlood` cannot both hold (`Nephilim.puzzle`).
+- **Lean proof:** `TextualPrecedence.numbers_defeats_dss_only_preflood`
+
 ---
 
 ## Stratum 6 — 1st c. BCE – 2nd c. CE
 
-### 22. Gadreel in Eden (*Parables of Enoch* 69:6)
+### 26. Gadreel in Eden (*Parables of Enoch* 69:6)
 - **Defeated by:** Stratum 5 — Qumran Aramaic *1 Enoch* 6:6 (`4Q201–202`, `4Q204–206`)
 - **Later claim (Stratum 6):** A fallen Watcher (Gadreel) is already present in Eden to lead Eve astray (`WatcherInEden`).
 - **Earlier claim (Stratum 5):** The Watchers descend on Mount Hermon only in the days of Jared, generations after Eden (`WatchersOnlyFromJared`, which entails `¬ WatcherInEden`).
 - **Exact conflict:** `WatchersOnlyFromJared` rules out any Watcher presence during Eden, contradicting `WatcherInEden`.
 - **Lean proof:** `TextualPrecedence.dssEnoch_defeats_gadreel_in_eden`
 
-### 23. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
+### 27. Rebel-Titan Son on the Ark (Pseudo-Apollodorus, *Bibliotheca* 1.7.2)
 - **Defeated by:** Stratum 4 — Genesis 6–7 (and Stratum 5 Qumran *1 Enoch* / *1QapGen*)
 - **Later claim (Stratum 6):** The Flood survivor (Deucalion) is the son of the rebel benefactor (Prometheus) (`RebelLineageOnArk`).
 - **Earlier claim (Stratum 4):** The Flood purges rebel/corrupted lineage; the Ark survivor is strictly uncorrupted (`¬ RebelLineageOnArk`).
@@ -195,7 +223,7 @@ Entries are organized by the **stratum of the rejected claim** (Stratum 1 throug
 
 ## Stratum 7 — Late Antiquity (4th–5th c. CE)
 
-### 24. Original Sin — *Peccatum Originale* (Augustine ~396–430 CE, Council of Carthage 418 CE)
+### 28. Original Sin — *Peccatum Originale* (Augustine ~396–430 CE, Council of Carthage 418 CE)
 - **Defeated by:** Stratum 0 — *Enki and Ninmah* (ETCSL 1.1.2, lines 50–141) & Stratum 1 — OB *Gilgamesh* Sippar Tablet (`VAT 4105 + BM 96974`, col. iii 1–14); consistent with Stratum `-1` *Pyramid Texts* (`PT 571`)
 - **Later claim (Stratum 7):** Mortality, congenital frailty, and inherited guilt enter humanity biologically through a single ancestral Fall (`InheritedGuiltFromOneFall ∧ ¬ MortalityBuiltInAtCreation ∧ ¬ FrailtyBuiltInAtCreation`), built on the Old Latin rendering of Paul’s Greek *eph' hō* ("because") in Romans 5:12 as *in quo* ("in whom [Adam] all sinned").
 - **Earlier claim (Stratum 0 / Stratum 1):** Both mortality and congenital physical frailty were built into humanity at creation, with no biologically inherited guilt (`MortalityBuiltInAtCreation ∧ FrailtyBuiltInAtCreation ∧ ¬ InheritedGuiltFromOneFall`).
