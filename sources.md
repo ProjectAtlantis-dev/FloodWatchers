@@ -1,11 +1,36 @@
-# Primary Sources by Stratum
+# Primary Sources by Stratum (Asserted Witnesses)
 
-This document catalogs the primary ancient sources organized by the **composition / textual-era strata** formalized in `FloodWatchers.lean` (`TextualPrecedence.Source` and `TextualPrecedence.stratum`).
+This document catalogs the **asserted primary witnesses** organized by stratum as formalized in `FloodWatchers.lean` (`TextualPrecedence.Source` and `TextualPrecedence.stratum`). It includes **only sources contributing positive assertions** to the model; sources and claims that are formally defeated/rejected are tracked separately in [rejected.md](rejected.md).
 
 ## Scope & Methodological Notes
 
-- **Composition date vs. manuscript date:** Strata are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 Middle Babylonian compositions survive primarily on 7th c. BCE Neo-Assyrian copies from Nineveh or Assur. Both dates are listed where they differ.
-- **Modeled vs. auxiliary sources:** Each entry indicates its exact Lean constructor in `TextualPrecedence.Source` (31 constructors total). Primary texts directly referenced in `FloodWatchers.lean` without their own `Source` constructor (*Enuma Elish*, *4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
+- **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, Pseudo-Apollodorus `Source.apollodorus`, and Augustine `Source.augustine`) and rejected sub-claims from otherwise retained texts are excluded here and logged in [rejected.md](rejected.md).
+- **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
+- **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchers.lean` without their own `Source` constructor (*Inanna's Descent*, *4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
+
+---
+
+## Stratum -2 — Geologic / Physical Record (Pre-Textual Floor)
+
+*Named, radiometrically dated physical benchmarks establishing the absolute floor (`GeologicRecord.stratum_ge_neg2`). Formally asserts only that Earth strictly precedes humans; provably agnostic on the Watchers (`GeologicRecord.geologic_agnostic_on_watchers`, `corpus_watcher_counts_zero_expected_fossils`).*
+
+- **Radiometric Earth & Hominin Benchmarks** — `Source.geologicRecord`
+  - **Primary Specimens & Measurements:**
+    - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): **~4,540,000,000 yrs BP** (Earth formation).
+    - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral).
+    - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al., *Nature* 2017): **~315,000 yrs BP** (earliest known anatomically modern *Homo sapiens*).
+  - **Role in model:** Establishes `EarthPrecedesHumans` (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (`PreHumanEpoch`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200).
+
+---
+
+## Stratum -1 — North Africa: Old Kingdom Egypt (~2375–2184 BCE)
+
+*Old Kingdom royal funerary inscriptions carved in limestone at Saqqara — the earliest deciphered mythological corpus, strictly preceding Stratum 0 Sumerian literary tablets (~2100–1900 BCE).*
+
+- ***Pyramid Texts*** — `Source.pyramidTexts`
+  - **Catalog & Witnesses:** Saqqara royal pyramids of **Unas** (~2375–2345 BCE), **Teti**, **Pepi I** (~2332–2283 BCE), **Merenre**, and **Pepi II** (~2278–2184 BCE); specifically **`PT 217`** (Unas), **`PT 486`** (§1040a–d, Pepi I), **`PT 527`** (§1248a–d, Pepi I), **`PT 571`** (§1466b–d, Pepi I), and **`PT 600`** (§1652a–1655b, Pepi II).
+  - **Dating:** ~2375–2184 BCE (5th–6th Dynasties, Old Kingdom Egypt).
+  - **Role in model:** Primordial abyssal waters (`Nun`), pre-human cosmos (sky & earth preceding humans in `PT 571`), plural divine council (Great Ennead in `PT 600`, `PT 217`), creation without divine slaughter (`PT 527`, `PT 600`), and baseline mortality with rare exemption (`PT 571`, `PT 217`).
 
 ---
 
@@ -64,6 +89,11 @@ This document catalogs the primary ancient sources organized by the **compositio
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Enki's allotment of lands, rivers, and crafts across Sumer, Akkad, Elam, Martu, Dilmun, Magan, and Meluhha.
 
+- ***Inanna's Descent to the Netherworld*** — *Auxiliary reference* (`origins_formal.md` §1)
+  - **Catalog & Witnesses:** ETCSL `1.4.1`; `CBS 9800`, `CBS 15212`, `Ni 368`.
+  - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
+  - **Role in model:** Cosmology of **Kur** (the dusty underworld beneath the earth).
+
 ---
 
 ## Stratum 1 — Old Babylonian (~1900–1600 BCE)
@@ -73,7 +103,7 @@ This document catalogs the primary ancient sources organized by the **compositio
 - ***Atrahasis*** — `Source.atrahasis`
   - **Catalog & Witnesses:** Old Babylonian Sippar tablets, Ku-Aya (Ipiq-Aya) recension (reign of Ammi-saduqa, ~1646–1626 BCE): `BM 78941 + 78943` (Tablet I), `BM 78942 + 78971` (Tablets II–III), British Museum (ed. Lambert & Millard 1969, *CT* 46).
   - **Dating:** Composition ~18th–17th c. BCE; dated colophons ~1646–1626 BCE.
-  - **Role in model:** Creation-time birth-brick (*libittu*), 10-month gestation, and marriage institutions (I 260–305); overpopulation noise (*rigmu*), three 1,200-year sabotaged culls (Namtar, Adad, blockade), Assembly Flood oath, Nintu's complicity confession (III iii–iv), lapis-lazuli fly necklace, and permanent post-Flood reproductive caps (III vi–vii). *(Armed Igigi siege [I 38–189] and Wê-ila's slaughter [I 208–230] are defeated by Stratum 0 in `FloodWatchers.lean`.)*
+  - **Role in model:** Creation-time birth-brick (*libittu*), 10-month gestation, and marriage institutions (I 260–305); overpopulation noise (*rigmu*), three 1,200-year sabotaged culls (Namtar, Adad, blockade), Assembly Flood oath, Nintu's complicity confession (III iii–iv), lapis-lazuli fly necklace, and permanent post-Flood reproductive caps (III vi–vii).
 
 - ***Old Babylonian Ark Tablet*** — `Source.arkTablet`
   - **Catalog & Witnesses:** `MS 3026` (Schøyen Collection, ed. Irving Finkel 2014).
@@ -111,14 +141,12 @@ This document catalogs the primary ancient sources organized by the **compositio
     - **Tablet XI (Flood Tablet):** `K 3375` (Kuyunjik Collection, British Museum; Nineveh MS, 7th c. BCE).
     - **Tablet I (Gilgamesh's 2/3-divine lineage, I 48):** Reconstructed from Nineveh, Assur, and Babylonian MSS (ed. A. R. George 2003).
   - **Dating:** Composition ~12th–10th c. BCE (Middle Babylonian); principal Nineveh MSS 7th c. BCE.
-  - **Role in model:** Gilgamesh's 2/3-divine, 1/3-human hybrid ratio (I 48); serpent stealing the rejuvenation plant (XI); Enki's dream/reed-wall defense and rebuke of Enlil (XI 180–198). *(Solo-Enlil scapegoat cover-up [XI 168–170] is defeated by Stratum 1 Atrahasis in `FloodWatchers.lean`.)*
+  - **Role in model:** Gilgamesh's 2/3-divine, 1/3-human hybrid ratio (I 48); serpent stealing the rejuvenation plant (XI); Enki's dream/reed-wall defense and rebuke of Enlil (XI 180–198).
 
-### Auxiliary Reference (Stratum 2)
-
-- ***Enuma Elish*** — *Auxiliary reference* (`FloodWatchers.lean` §13)
-  - **Catalog & Witnesses:** Tablet VI (creation of humans from the blood of slain rebel god Qingu); preserved in Neo-Assyrian and Neo-Babylonian MSS from Assur (e.g., `VAT 9676` / `KAR 164`) and Nineveh (e.g., `K 12000b`+).
-  - **Dating:** Composition ~12th c. BCE (Middle Babylonian / reign of Nebuchadnezzar I, ~1125–1104 BCE; ed. Lambert 2013); surviving MSS 1st millennium BCE.
-  - **Role in model:** Referenced alongside *Atrahasis* I for the clay + slain-rebel-god creation recipe and Marduk's promotion in the divine hierarchy.
+- ***Book of the Heavenly Cow*** *(Destruction of Mankind)* — `Source.heavenlyCow`
+  - **Catalog & Witnesses:** New Kingdom Egyptian royal tombs of **Tutankhamun** (gilded shrine), **Seti I** (`KV 17`), **Ramesses II**, **Ramesses III**, and **Ramesses VI**.
+  - **Dating:** ~1350–1290 BCE (18th–19th Dynasties, New Kingdom Egypt).
+  - **Role in model:** Cross-regional attestation of the divine beer-intoxication motif (Re flooding the fields with 7,000 jars of red-dyed barley beer so Sekhmet passes out and humanity is spared from plague-cull), consistent with Stratum 0 (*Enki and Ninmah*, *Inanna and Enki*).
 
 ---
 
@@ -149,7 +177,7 @@ This document catalogs the primary ancient sources organized by the **compositio
     - **Masoretic Text (MT):** Gen 1–11 (attested in Qumran fragments `4QGen` / `4Q1–12`; complete codices: Aleppo & Leningrad).
     - **Septuagint (LXX):** Old Greek translation (~3rd c. BCE), specifically Codex Alexandrinus for the Genesis 5 chronology variant (Methuselah surviving the Flood by 14 years).
   - **Dating:** Torah composition/redaction ~6th–5th c. BCE.
-  - **Role in model:** Chronologies (Gen 5 & 11), Creation (Gen 1–2), Eden & Fall (Gen 3), Nephilim (Gen 6:1–4), Flood & Rainbow Covenant (Gen 6–9), Babel (Gen 11:1–9).
+  - **Role in model:** Chronologies (Gen 5 & 11), plural council language ("Let us make man", Gen 1:26), dust-and-breath constitution (Gen 2:7), Eden & Tree of Life mortality (Gen 3:22), and Nephilim (Gen 6:1–4).
 
 - **Numbers** — `Source.numbers`
   - **Catalog & Witnesses:** MT / LXX; Num 13:22, 13:32–33.
@@ -196,17 +224,12 @@ This document catalogs the primary ancient sources organized by the **compositio
 - ***Jubilees*** — `Source.dssJubilees`
   - **Catalog & Witnesses:** Qumran Cave 4 Hebrew MSS `4Q216–224` (`4QJub`), supplemented by Ethiopic (Ge'ez) and Latin translations.
   - **Dating:** Composition ~160–150 BCE.
-  - **Role in model:** Day-1 creation of angels (Jub 2:2); post-Eden human fertility (Jub 3, defeated by Stratum 0); faithful Watchers initially sent to instruct (Jub 4:15); Mastema's 1/10th rule for post-Flood evil spirits (Jub 10:8–9).
+  - **Role in model:** Day-1 creation of angels (Jub 2:2); faithful Watchers initially sent to instruct (Jub 4:15); Mastema's 1/10th rule for post-Flood evil spirits (Jub 10:8–9).
 
 - **Daniel** — `Source.daniel`
   - **Catalog & Witnesses:** MT / Qumran (`4QDan`) / LXX–Theodotion; Dan 4 (*"watcher, a holy one"*) & Dan 10 (*"prince of the kingdom of Persia"*).
   - **Dating:** Final redaction ~165 BCE (Hellenistic / Maccabean crisis).
   - **Role in model:** Faithful Watchers commissioned by God (Dan 4) and active post-Flood territorial princes (Dan 10).
-
-- **Deuteronomy 32:8 (Masoretic Scribal Variant)** — `Source.deuteronomy`
-  - **Catalog & Witnesses:** Masoretic Text (`bĕnê yiśrāʾēl`, *"sons of Israel"*).
-  - **Dating:** Post-dating the pre-Masoretic Stratum 4 reading; assigned Stratum 5 as a later theological smoothing.
-  - **Role in model:** Defeated by `Source.dssDeut32_8` (`TextualPrecedence.dssDeut32_defeats_mt`) and modeled as a *lectio difficilior* sanitization (`RedactionAndCensorship.deut32_sanitization`).
 
 ### Auxiliary References (Stratum 5)
 
@@ -224,22 +247,12 @@ This document catalogs the primary ancient sources organized by the **compositio
 
 ## Stratum 6 — 1st c. BCE – 2nd c. CE
 
-*Late Second Temple / Early Roman period texts post-dating the Qumran Enochic core.*
-
-- ***Parables of Enoch* (*Similitudes*)** — `Source.enochParables`
-  - **Catalog & Witnesses:** *1 Enoch* 37–71 (specifically 69:6, Gadreel leading Eve astray in Eden); completely absent from Qumran; preserved in Ethiopic (Ge'ez) MSS.
-  - **Dating:** ~1st c. BCE – 1st c. CE.
-  - **Role in model:** Retrojects a fallen Watcher (Gadreel) into Eden; defeated by Stratum 5 Aramaic *1 Enoch* 6:6 (`TextualPrecedence.dssEnoch_defeats_gadreel_in_eden`).
+*Early Roman period texts attesting the reception of earlier Watcher and Enochic traditions.*
 
 - **New Testament (Jude & 2 Peter)** — `Source.newTestament`
   - **Catalog & Witnesses:** Greek New Testament (`P72`, Codex Sinaiticus, Codex Vaticanus, etc.); **Jude 6** (angels who left their proper estate, bound in chains), **Jude 14** (*"Enoch, the seventh from Adam"*), and **2 Peter 2:4** (angels cast into *Tartarus*).
   - **Dating:** ~60–120 CE.
   - **Role in model:** Reception of Watcher realm-boundary theology, Tartarus terminology, and Enoch's seventh-generation lineage.
-
-- **Pseudo-Apollodorus, *Bibliotheca*** — `Source.apollodorus`
-  - **Catalog & Witnesses:** *Bibliotheca* 1.7.2 (Deucalion as son of Prometheus surviving Zeus's Flood in a chest); medieval Greek manuscript tradition.
-  - **Dating:** ~1st–2nd c. CE.
-  - **Role in model:** Places the rebel benefactor's offspring on the Ark; defeated by Stratum 4 Genesis 6–7 (`GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion`).
 
 ---
 
@@ -252,12 +265,13 @@ This document catalogs the primary ancient sources organized by the **compositio
 | `EA` | El-Amarna Letters (Tell el-Amarna, Egypt) |
 | `ETCSL` | Electronic Text Corpus of Sumerian Literature (University of Oxford) |
 | `K` | Kuyunjik Collection (Library of Ashurbanipal, Nineveh), British Museum |
-| `KAR` | *Keilschrifttexte aus Assur religiösen Inhalts* (Assur texts) |
 | `KTU` | *Keilalphabetische Texte aus Ugarit* (Ras Shamra, Syria) |
+| `KV` | Valley of the Kings (Thebes, Egypt) |
 | `LXX` | Septuagint (Old Greek translation of the Hebrew Bible) |
 | `MS` | Manuscript (here `MS 3026`, Schøyen Collection, Oslo/London) |
 | `MT` | Masoretic Text (traditional Hebrew Bible) |
-| `N` | Nippur collection, Penn Museum (Philadelphia) |
+| `N` / `Ni` | Nippur collections (Penn Museum, Philadelphia; Archaeological Museums, Istanbul) |
+| `PT` | *Pyramid Texts* Utterance (Old Kingdom Saqqara, Sethe / Allen numbering) |
 | `VAT` | Vorderasiatisches Museum, Berlin |
 | `WB` | Weld-Blundell Collection, Ashmolean Museum, Oxford |
 | `YBC` | Yale Babylonian Collection, New Haven |
