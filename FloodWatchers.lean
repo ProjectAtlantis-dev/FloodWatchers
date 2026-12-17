@@ -2133,6 +2133,38 @@ theorem global_blue_divine_worship_chain :
     1500 < zaGinFirstWrittenBCE - yajurvedaNilagrivaBCE := by
   decide
 
+/-- Neolithic Anatolian monumental/bull-horn benchmarks and Early Dynastic → Sargonic horned-crown
+    progression (approximate years BCE; larger = older):
+    - **Göbekli Tepe** (SE Anatolia, Euphrates headwaters, ~9600–8200 BCE, midpoint 9,000 BCE):
+      monumental T-shaped anthropomorphic pillars with bulls, serpents, scorpions, vultures.
+    - **Çatalhöyük** (Central Anatolia, ~7400–6000 BCE, midpoint 6,700 BCE):
+      plastered bull-horn shrines (*bucrania*) mounted in rows on walls (architectural, not worn).
+    - **Stele of the Vultures** (Louvre `AO 50`, ED IIIb Lagash ~2450 BCE):
+      early single-pair horned divine headdress (contemporary with ED IIIa–b seals ~2600–2450 BCE).
+    - **Adda Seal** (`BM 89115`, Akkadian/Sargonic ~2300 BCE):
+      stacked multi-tiered horned crowns on Enki, Inanna, and Shamash.
+    - **Victory Stele of Naram-Sin** (Louvre `Sb 4`, ~2250 BCE):
+      first human king claiming divinity via a horned helmet. -/
+def gobekliTepeBCE               : Nat := 9000
+def catalhoyukBucraniaBCE        : Nat := 6700
+def steleOfVulturesSingleHornBCE : Nat := 2450
+def addaSealStackedHornsBCE      : Nat := 2300
+def naramSinHornedHelmetBCE      : Nat := 2250
+
+/-- **Anatolia → Eridu → Early Dynastic/Sargonic horned-crown chain:**
+    Neolithic Anatolian monumental ritual architecture (`Göbekli Tepe` `9,000` BCE) and wall-mounted
+    bull-horn shrines (`Çatalhöyük` `6,700` BCE) strictly predate Eridu's temple platforms (`3,800` BCE),
+    which predate ED III single-pair horned divine headdresses (`2,450` BCE), Sargonic stacked
+    multi-tiered council crowns (`Adda Seal` `2,300` BCE), and Ur III Stratum 0 literature (`2,100` BCE). -/
+theorem anatolia_and_ed_horned_crown_chain :
+    urIIIStratum0BCE < naramSinHornedHelmetBCE ∧
+    naramSinHornedHelmetBCE < addaSealStackedHornsBCE ∧
+    addaSealStackedHornsBCE < steleOfVulturesSingleHornBCE ∧
+    steleOfVulturesSingleHornBCE < eriduTemplePlatformBCE ∧
+    eriduTemplePlatformBCE < catalhoyukBucraniaBCE ∧
+    catalhoyukBucraniaBCE < gobekliTepeBCE := by
+  decide
+
 /-! ### 13B.8 Ancient DNA (aDNA) Hair-Pigmentation Benchmarks (Stratum -2 Physical Record) -/
 
 /-- Named peer-reviewed aDNA pigmentation benchmarks (approximate years BCE; larger = older):
@@ -2145,46 +2177,71 @@ theorem global_blue_divine_worship_chain :
 def afontovaGora3BlondAlleleBCE : Nat := 15000
 def villabruna1BlueEyeAlleleBCE : Nat := 12000  -- Villabruna 1 (Italy, ~14,000 BP, Fu et al. Nature 2016): earliest HERC2 rs12913832 blue-eye allele
 def motalaSHGLightHairBCE       : Nat := 6000
+def khvalynskSteppeMaikopBCE    : Nat := 4000   -- Khvalynsk / Steppe Maikop (Volga–North Caucasus Steppe, ~4,500–3,500 BCE, Wang et al. Nat. Comm. 2019): strictly pre-Sumer (>3000 BCE)
 def yamnayaSteppeMigrationBCE   : Nat := 2800
 
+/-- Recent Out-of-Africa bottleneck & shared non-African Neanderthal admixture pulse (Green et al.,
+    *Science* 2010; mtDNA L3 / Y-DNA CT branching ~70,000–50,000 BP):
+    - Main Out-of-Africa dispersal bottleneck: ~60,000 BP (~58,000 BCE)
+    - Shared ~1–2% Neanderthal admixture pulse in the Near East before Eurasia/America split:
+      ~52,000 BP (~50,000 BCE) -/
+def outOfAfricaBottleneckBP      : Nat := 60000
+def neanderthalAdmixturePulseBP  : Nat := 52000
+def outOfAfricaBottleneckBCE     : Nat := 58000
+def neanderthalAdmixturePulseBCE : Nat := 50000
+
+/-- **Out-of-Africa consistency chain (zero contradiction with Anatolia, Siberia, Europe, or Peru):**
+    Every Eurasian, Anatolian, and American benchmark in Stratum -2 sits tens of thousands of years
+    strictly *downstream* of both Jebel Irhoud (`315,000` BP), the Out-of-Africa bottleneck (`60,000` BP /
+    `58,000` BCE), and the shared Near Eastern Neanderthal admixture pulse (`52,000` BP / `50,000` BCE). -/
+theorem out_of_africa_bottleneck_chain :
+    neanderthalAdmixturePulseBP < outOfAfricaBottleneckBP ∧
+    outOfAfricaBottleneckBP < jebelIrhoudHumanAgeBP ∧
+    huacaPrietaIndigoBCE < gobekliTepeBCE ∧
+    gobekliTepeBCE < afontovaGora3BlondAlleleBCE ∧
+    afontovaGora3BlondAlleleBCE < chauvetBlackPigmentBCE ∧
+    chauvetBlackPigmentBCE < neanderthalAdmixturePulseBCE ∧
+    neanderthalAdmixturePulseBCE < outOfAfricaBottleneckBCE := by
+  decide
+
 /-- **Rock-solid aDNA chronology:** Derived blond (`KITLG`, `15,000` BCE), blue-eye (`HERC2`, `12,000` BCE),
-    and red (`MC1R`, `6,000` BCE) alleles existed in Siberia, Europe, and the North Caucasus–Steppe
-    interface thousands of years before Stratum 0 Sumerian literature (`2,100` BCE) and before the
-    first written attestation of *sag-gíg-ga* (`2,350` BCE). -/
+    and red (`MC1R`, `6,000` BCE) alleles were already present on the Volga–North Caucasus Steppe
+    (`Khvalynsk / Steppe Maikop`, `4,000` BCE) strictly *before* the pre-Sumer gate (`3,000` BCE),
+    before *sag-gíg-ga* (`2,350` BCE), and before Stratum 0 Sumerian literature (`2,100` BCE). -/
 theorem adna_hair_diversity_precedes_sagGigga :
     urIIIStratum0BCE < sagGiggaFirstAttestedBCE ∧
     sagGiggaFirstAttestedBCE < yamnayaSteppeMigrationBCE ∧
-    yamnayaSteppeMigrationBCE < motalaSHGLightHairBCE ∧
+    yamnayaSteppeMigrationBCE < preSumerCutoffBCE ∧
+    preSumerCutoffBCE < khvalynskSteppeMaikopBCE ∧
+    khvalynskSteppeMaikopBCE < motalaSHGLightHairBCE ∧
     motalaSHGLightHairBCE < villabruna1BlueEyeAlleleBCE ∧
     villabruna1BlueEyeAlleleBCE < afontovaGora3BlondAlleleBCE := by
   decide
 
 /-- Conflict check model: prehistoric Stratum -2 aDNA (blue eyes `HERC2`, blond `KITLG`, red `MC1R`)
-    vs. (a) any universalist claim that all humans shared a single uniform black-haired/brown-eyed
-    phenotype until after Stratum 0/4, and (b) Stratum 0's regional Near Eastern narrative. -/
+    vs. (a) any hypothetical single-phenotype claim (`∀ h, HasBlackHairBrownEyes h` — NOT attributed
+    to Genesis, since Gen 25:25 calls Esau "red"; the former false `Source.genesis` attribution is
+    logged in `RejectedClaims.supersededDuplicates`), and (b) Stratum 0's regional Near Eastern scope. -/
 structure GlobalPhenotypeModel where
-  Human                : Type
+  Human                 : Type
   HasBlackHairBrownEyes : Human → Prop
-  RegionalNearEastOnly : Prop
+  RegionalNearEastOnly  : Prop
 
 def adnaPrehistoricDiversityClaim : Claim GlobalPhenotypeModel where
   source := Source.geologicRecord
   holds  := fun m => ∃ h, ¬ m.HasBlackHairBrownEyes h
 
-def universalUniformPhenotypeClaim : Claim GlobalPhenotypeModel where
-  source := Source.genesis
-  holds  := fun m => ∀ h, m.HasBlackHairBrownEyes h
-
 def regionalSumerianScopeClaim : Claim GlobalPhenotypeModel where
   source := Source.enkiWorldOrder
   holds  := fun m => m.RegionalNearEastOnly
 
-/-- **Conflict result 1 (defeated):** Stratum -2 prehistoric aDNA strictly defeats any universalist
-    claim that all humanity shared one uniform dark-haired/brown-eyed phenotype (`∀ h, HasBlackHairBrownEyes h`). -/
-theorem adna_defeats_uniform_phenotype_origin :
-    Defeats adnaPrehistoricDiversityClaim universalUniformPhenotypeClaim := by
-  refine ⟨?_, by decide⟩
-  intro m ⟨⟨h, hNonUniform⟩, hAll⟩
+/-- **Conflict result 1 (source-free logical check):** Stratum -2 prehistoric aDNA refutes any
+    model in which all humanity shared one uniform dark-haired/brown-eyed phenotype. -/
+theorem adna_refutes_uniform_phenotype (m : GlobalPhenotypeModel)
+    (hDiv : adnaPrehistoricDiversityClaim.holds m) :
+    ¬ (∀ h, m.HasBlackHairBrownEyes h) := by
+  intro hAll
+  rcases hDiv with ⟨h, hNonUniform⟩
   exact hNonUniform (hAll h)
 
 /-- **Conflict result 2 (no conflict):** Stratum -2 prehistoric diversity is completely consistent
@@ -2331,24 +2388,28 @@ theorem pyramidTexts_defeats_atrahasis_slaughter :
   intro m ⟨⟨_, _, _, hNoSlain, _, _⟩, hSlain⟩
   exact hNoSlain hSlain
 
-def genesisLoneCreatorInCosmosClaim : Claim PrimordialCosmosModel where
-  source := Source.genesis
+/-- *Stratum 5 Masoretic council-erasure:* Because Gen 1:26 ("Let us make") and Gen 3:22 ("like one
+    of us") still preserve council fossils, lone-creator erasure (`¬ DivineCouncilPresent`) is
+    attributed to Stratum 5 Masoretic redaction (`Source.deuteronomy`, matching MT Deut 32:8). -/
+def mtLoneCreatorInCosmosClaim : Claim PrimordialCosmosModel where
+  source := Source.deuteronomy
   holds  := fun m => ¬ m.DivineCouncilPresent
 
-/-- Under Stratum -1 (`pyramidTexts`) < Stratum 4 (`genesis`), the Old Kingdom Great Ennead
-    (`PT 600` §1655a–b, `PT 217` Unas ~2375 BCE) is the canonical earliest defeat of later
-    lone-creator erasure (superseding the retired Stratum 1 duplicate in `RedactionAndCensorship`). -/
+/-- Under Stratum -1 (`pyramidTexts`) < Stratum 5 (`deuteronomy` MT council-erasure), the Old
+    Kingdom Great Ennead (`PT 600` §1655a–b, `PT 217` Unas ~2375 BCE) is the canonical earliest
+    defeat of later lone-creator erasure. -/
 theorem pyramidTexts_defeats_lone_creator :
-    Defeats pyramidTextsCosmosClaim genesisLoneCreatorInCosmosClaim := by
+    Defeats pyramidTextsCosmosClaim mtLoneCreatorInCosmosClaim := by
   refine ⟨?_, by decide⟩
   intro m ⟨⟨_, _, hCouncil, _, _, _⟩, hNoCouncil⟩
   exact hNoCouncil hCouncil
 
 /-- Canonical sanitization record: Stratum -1 plural divine council (`Ennead`) sanitized in
-    Stratum 4 into a lone creator (leaving Gen 1:26 "us/our" and Gen 3:22 "one of us" as fossils). -/
+    Stratum 5 Masoretic/monotheistic redaction into a lone creator (leaving Gen 1:26 "us/our"
+    and Gen 3:22 "one of us" as un-erased fossils). -/
 def pluralCreation_sanitization :
     RedactionAndCensorship.Sanitization
-      pyramidTextsCosmosClaim genesisLoneCreatorInCosmosClaim where
+      pyramidTextsCosmosClaim mtLoneCreatorInCosmosClaim where
   conflicts     := pyramidTexts_defeats_lone_creator.1
   earlierFirst  := pyramidTexts_defeats_lone_creator.2
   uncomfortable := True  -- plural divine council collaborates at creation
@@ -3782,8 +3843,11 @@ def siduriMortalityDecreeClaim : Claim MortalityOriginModel where
   holds  := fun m =>
     m.MortalityAssignedAtInit ∧ m.LifeRetainedByGods ∧ ¬ m.CreatedImmortalUntilSin
 
+/-- *Stratum 7 attribution:* Gen 3:22 ("lest he take of the Tree of Life and live forever") already
+    implies baseline mortality without the Tree; the doctrine that humans were created immortal until
+    a moral Fall belongs to Stratum 7 Late Antiquity (`Source.augustine`). -/
 def fallCausedMortalityClaim : Claim MortalityOriginModel where
-  source := Source.genesis
+  source := Source.augustine
   holds  := fun m => m.CreatedImmortalUntilSin ∧ ¬ m.MortalityAssignedAtInit
 
 /-- **Conservative extension proof 1:** Siduri's Stratum 1 mortality decree (`VAT 4105 + BM 96974`)
@@ -3862,8 +3926,11 @@ def atrahasisBirthInstitutionsClaim : Claim BirthInstitutionModel where
     m.TenMonthLunarGestation ∧ m.NineDayBirthBrickRitual ∧
     m.MarriageAtCreation ∧ ¬ m.ChildbirthIsPostFallCurse
 
-def genesisPostFallChildbirthClaim : Claim BirthInstitutionModel where
-  source := Source.genesis
+/-- *Stratum 5 attribution:* Gen 1:28 ("be fruitful and multiply") is pre-Fall and Gen 3:16 only
+    intensifies pain; *Jubilees* 3 (`Source.dssJubilees`, Stratum 5) is the text that delays
+    procreation and childbirth institutions until post-Eden. -/
+def jubileesPostFallChildbirthClaim : Claim BirthInstitutionModel where
+  source := Source.dssJubilees
   holds  := fun m => m.ChildbirthIsPostFallCurse ∧ ¬ m.NineDayBirthBrickRitual
 
 /-- **Conservative extension proof 3:** *Atrahasis* I 260–305's 10-month gestation, 9-day
@@ -3874,10 +3941,10 @@ theorem atrahasisInstitutions_conservative_over_stratum0 :
   refine ⟨rfl, rfl, ⟨True, True, True, True, False⟩,
           ⟨trivial, fun h => h⟩, ⟨trivial, trivial, trivial, fun h => h⟩⟩
 
-/-- Under Stratum 1 (`atrahasis`) < Stratum 4 (`genesis`), creation-time birth and marriage
-    institutions defeat any reading that originates childbirth/family order as a post-Fall curse. -/
+/-- Under Stratum 1 (`atrahasis`) < Stratum 5 (`dssJubilees`), creation-time birth and marriage
+    institutions defeat post-Fall-only origins of childbirth/family order. -/
 theorem atrahasis_birth_institutions_defeat_postfall_origin :
-    Defeats atrahasisBirthInstitutionsClaim genesisPostFallChildbirthClaim := by
+    Defeats atrahasisBirthInstitutionsClaim jubileesPostFallChildbirthClaim := by
   refine ⟨?_, by decide⟩
   intro m ⟨⟨_, _, _, hNoCurse⟩, ⟨hCurse, _⟩⟩
   exact hNoCurse hCurse
@@ -4486,10 +4553,7 @@ def rejectedClaims : List RejectedEntry :=
       "Gilgamesh SB XI 168–170 drops Nintu's Assembly confession and blames Enlil alone."
       EarlyBronzeStrata.atrahasis_complicity_defeats_gilgamesh_coverup
 
-    -- Stratum 4 (Biblical / Torah) rewrites defeated by Strata -1–2
-  , reject "Lone-creator erasure of the plural divine council"
-      "Later lone-creator readings erase the plural divine council at creation, defeated by Stratum -1 Pyramid Texts (Great Ennead, PT 600 / PT 217)."
-      NorthAfricaStratum.pyramidTexts_defeats_lone_creator
+    -- Stratum 4 (Biblical / Torah) rewrites defeated by Strata 0–2
   , reject1 "Erasure of divine labor crisis (stewardship rewrite)"
       "Genesis reframes human creation as garden stewardship instead of canal-labor relief for junior gods."
       SumerianStratum.sumerian_labor_defeats_genesis
@@ -4508,12 +4572,6 @@ def rejectedClaims : List RejectedEntry :=
   , reject "Unconditional post-Flood rainbow covenant"
       "Gen 9:11–17 replaces Nintu's lapis-lazuli fly necklace + permanent breeding caps with an unconditional vow."
       EarlyBronzeStrata.atrahasis_postflood_defeats_unconditional_rainbow
-  , reject "Humans created immortal until a moral Fall"
-      "Fall-only mortality is defeated by Siduri's Stratum 1 decree (VAT 4105 + BM 96974) that death was set aside at creation."
-      EarlyBronzeStrata.siduri_defeats_fall_caused_mortality
-  , reject "Childbirth & family institutions as post-Fall curse"
-      "Gen 3:16's post-Fall childbirth origin is defeated by Atrahasis I 260–305's creation-time gestation, birth-brick, and marriage."
-      EarlyBronzeStrata.atrahasis_birth_institutions_defeat_postfall_origin
   , reject1 "Sin-gated clothing and civilization"
       "Gen 3:7's sin-triggered clothing is defeated by OB Gilgamesh's Enkidu wild-to-civilized cultural initiation."
       HumanBaselines.enkidu_defeats_sin_gated_civilization
@@ -4524,7 +4582,10 @@ def rejectedClaims : List RejectedEntry :=
       "Genesis erases divine drunkenness (shifting intoxication to Noah in Gen 9:20–21), defeated by Stratum 0 Enki & Ninmah / Inanna & Enki (and echoed in Stratum 2 Book of the Heavenly Cow)."
       NorthAfricaStratum.sumerian_beer_defeats_genesis_sober_sanitization
 
-    -- Stratum 5–6 (Hellenistic / Qumran / 1st–2nd c. CE) rewrites defeated by earlier strata
+    -- Stratum 5–6 (Hellenistic / Qumran / Masoretic / 1st–2nd c. CE) rewrites defeated by earlier strata
+  , reject "Lone-creator erasure of the plural divine council (MT redaction)"
+      "Stratum 5 Masoretic council-erasure collapses creation to a lone creator (leaving Gen 1:26 'us' as a fossil), defeated by Stratum -1 Pyramid Texts (Great Ennead, PT 600 / PT 217)."
+      NorthAfricaStratum.pyramidTexts_defeats_lone_creator
   , reject "MT Deut 32:8 'sons of Israel' scribal alteration"
       "Masoretic Deut 32:8 erases the Divine Council ('sons of God') attested in 4QDeut^j / LXX (cf. 4QDeut^q at 32:43)."
       TextualPrecedence.dssDeut32_defeats_mt
@@ -4543,6 +4604,9 @@ def rejectedClaims : List RejectedEntry :=
   , reject1 "Post-Fall-only human fertility (Jubilees 3)"
       "Jubilees 3 delays human procreation until post-Eden; Stratum 0 womb-gestation entails Day-1 fertility."
       SumerianStratum.nammu_wombs_defeat_post_fall_breeding
+  , reject "Childbirth & family institutions as post-Fall origin (Jubilees 3)"
+      "Post-Fall childbirth origin (Jubilees 3) is defeated by Atrahasis I 260–305's creation-time gestation, birth-brick, and marriage."
+      EarlyBronzeStrata.atrahasis_birth_institutions_defeat_postfall_origin
   , reject1 "Condemned culture-bringer valence (1 Enoch 8–10 Azazel vs. Hesiod's Prometheus)"
       "1 Enoch 8–10 sanitizes the forbidden-tech benefactor into condemned Azazel, defeated by Stratum 3 Hesiod's heroic Prometheus."
       (RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.cultureBringer_sanitization).1
@@ -4563,6 +4627,9 @@ def rejectedClaims : List RejectedEntry :=
       GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion
 
     -- Stratum 7 (Late Antiquity, 4th–5th c. CE) doctrines defeated by Strata -1–1
+  , reject "Humans created immortal until a moral Fall (Late Antiquity / Augustine)"
+      "Fall-only mortality (Stratum 7; Gen 3:22 itself presupposes mortality without the Tree of Life) is defeated by Siduri's Stratum 1 decree (VAT 4105 + BM 96974)."
+      EarlyBronzeStrata.siduri_defeats_fall_caused_mortality
   , reject "Original Sin (peccatum originale — inherited guilt & Fall-only mortality/frailty)"
       "Augustine (~396–430 CE, Carthage 418 CE, Latin Rom 5:12 'in quo') attributes mortality, frailty, and inherited guilt to one Fall; defeated by Stratum 0 Enki & Ninmah and Stratum 1 Siduri."
       HumanBaselines.stratum0_defeats_augustine_original_sin
@@ -4584,7 +4651,7 @@ theorem all_canonical_sanitizations_defeated :
     Defeats TextualPrecedence.dssDeut32Claim TextualPrecedence.mtDeut32Claim ∧
     Defeats RedactionAndCensorship.prometheusHeroicClaim RedactionAndCensorship.azazelCondemnedClaim ∧
     Defeats RedactionAndCensorship.apkalluCommissionedClaim RedactionAndCensorship.enochUncommissionedClaim ∧
-    Defeats NorthAfricaStratum.pyramidTextsCosmosClaim NorthAfricaStratum.genesisLoneCreatorInCosmosClaim ∧
+    Defeats NorthAfricaStratum.pyramidTextsCosmosClaim NorthAfricaStratum.mtLoneCreatorInCosmosClaim ∧
     Defeats NorthAfricaStratum.sumerianDivineBeerClaim NorthAfricaStratum.genesisSoberOnlySanitizationClaim ∧
     Defeats SumerianStratum.sumerianLaborClaim SumerianStratum.genesisNoLaborClaim ∧
     Defeats EarlyBronzeStrata.splitAgencyClaim EarlyBronzeStrata.mergedAgencyClaim ∧
@@ -4658,6 +4725,41 @@ def supersededDuplicates : List DuplicateRuleRecord :=
     , canonicalRule    := "GeologicRecord.motalaSHGLightHairBCE (aDNA) + GeologicRecord.ramessesIIRedHairBCE (CG 61078 microscopy)"
     , canonicalStratum := -2
     , reason           := "Taphonomic bleaching risk: dark hair buried in hot alkaline Egyptian sand can oxidize toward reddish-brown/ginger without melanosome microscopy or aDNA; replaced by rock-solid aDNA (Motala SHG, 6000 BCE) and forensically confirmed pheomelanin microscopy (Ramesses II, 1213 BCE)." }
+  , { retiredRule      := "Karelia/Samara EHG (~8000–5500 BCE) & Cheddar Man/Loschbour/La Braña WHG (~8000–5000 BCE)"
+    , retiredStratum   := -2
+    , canonicalRule    := "GeologicRecord.afontovaGora3BlondAlleleBCE (15000 BCE) + GeologicRecord.villabruna1BlueEyeAlleleBCE (12000 BCE) + GeologicRecord.motalaSHGLightHairBCE (6000 BCE)"
+    , canonicalStratum := -2
+    , reason           := "Redundant intermediate Stratum -2 aDNA benchmarks: KITLG blond and HERC2 blue-eye alleles are already anchored strictly earlier by Afontova Gora 3 (15000 BCE) and Villabruna 1 (12000 BCE), and combined HERC2/KITLG/MC1R by Motala SHG (6000 BCE)." }
+  , { retiredRule      := "El Sidrón / Monte Lessini Neanderthals (~45000 BCE, independent MC1R Arg307Gly)"
+    , retiredStratum   := -2
+    , canonicalRule    := "GeologicRecord.motalaSHGLightHairBCE (6000 BCE, Homo sapiens MC1R)"
+    , canonicalStratum := -2
+    , reason           := "Outgroup exclusion: independent Neanderthal MC1R mutation (Lalueza-Fox et al. Science 2007) not inherited by modern Homo sapiens." }
+  , { retiredRule      := "Queen Hetepheres II painted relief (Giza G 7530–7540, ~2550 BCE, as unambiguous blond hair)"
+    , retiredStratum   := -1
+    , canonicalRule    := "GeologicRecord.afontovaGora3BlondAlleleBCE (15000 BCE aDNA) + KV 17 Seti I Libyans (~1290 BCE unambiguous painting)"
+    , canonicalStratum := -2
+    , reason           := "Iconographic ambiguity: modern Egyptologists debate whether the yellow/red-striped depiction shows blond hair or a ceremonial linen headcloth/wig." }
+  , { retiredRule      := "Pyramids as pre-Flood knowledge vaults (Medieval King Saurid / Al-Mas'udi / Akhbar al-Zaman, ~9th–15th c. CE)"
+    , retiredStratum   := 8
+    , canonicalRule    := "NorthAfricaStratum.pyramidTextsCosmosClaim (Stratum -1 Pyramid Texts: royal resurrection & star-ascent, no Flood myth)"
+    , canonicalStratum := -1
+    , reason           := "Late medieval legend (~3300+ years after Old Kingdom pyramids) fusing Josephus's two Sethian pillars with Giza; strictly defeated by Stratum -1 Pyramid Texts." }
+  , { retiredRule      := "Norse Edda Ymir slaughter & Bergelmir blood-deluge (~1220–1270 CE)"
+    , retiredStratum   := 8
+    , canonicalRule    := "NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter (Stratum -1 non-violent creation)"
+    , canonicalStratum := -1
+    , reason           := "Medieval Christian-era Icelandic record (~3300+ years after Stratum 0 Sumer) outside the ANE/Mediterranean baseline; slain-primordial-being creation is defeated by Stratum -1." }
+  , { retiredRule      := "Archbishop Ussher ~2350 BCE global Flood bottleneck (1650 CE; formerly misattributed to Source.genesis)"
+    , retiredStratum   := 8
+    , canonicalRule    := "GeologicRecord.out_of_africa_bottleneck_chain (Stratum -2 genomics: ~60000 BP OOA bottleneck)"
+    , canonicalStratum := -2
+    , reason           := "Anachronistic misattribution: Genesis gives only relative AM 1656, not 2350 BCE (which is Ussher 1650 CE). A 2350 BCE single-family global bottleneck is defeated by Stratum -2 genomics." }
+  , { retiredRule      := "GeologicRecord.universalUniformPhenotypeClaim (Source.genesis misattribution)"
+    , retiredStratum   := 4
+    , canonicalRule    := "GeologicRecord.adna_refutes_uniform_phenotype (source-free logical check)"
+    , canonicalStratum := -2
+    , reason           := "Strawman misattribution: Genesis never claims all humans had black hair and brown eyes (Gen 25:25 calls Esau 'red'). Replaced by a source-free logical theorem." }
   ]
 
 /-- **Duplicate-consolidation soundness:** every retired duplicate was replaced by a canonical
