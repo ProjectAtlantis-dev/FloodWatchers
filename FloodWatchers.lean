@@ -2724,6 +2724,135 @@ theorem mesopotamianFloodAccountability_consistent :
   refine ⟨⟨fun _ _ _ h => h, fun _ _ h => h, fun _ _ h => h⟩,
           fun h => h, fun h => h, rfl, trivial⟩
 
+/-! ### 15.7 Pre-Flood Escalation, God-Starvation Dependency & Unique Stable Equilibrium -/
+
+/-- The three targeted pre-Flood culls attempted by Enlil in *Atrahasis* I–II (each spaced
+    1,200 years apart) before resorting to the binding Assembly Flood oath. -/
+inductive PreFloodCull
+  | plague    -- Namtar's plague (sabotaged via targeted offerings to Namtar)
+  | drought   -- Adad's drought (sabotaged via targeted offerings to Adad)
+  | blockade  -- total sky/earth/sea blockade (sabotaged by Enki loosening the sea-bolt at night)
+  deriving DecidableEq, Repr
+
+/-- Relational model of the *Atrahasis* pre-Flood escalation loop. -/
+structure EscalationWorld where
+  Attempted      : PreFloodCull → Prop
+  SabotagedByEnki : PreFloodCull → Prop
+  OverpopRemains : Prop
+  ForcesFloodOath : Prop
+
+/-- First-principles escalation law (*Atrahasis* I–II): if every targeted cull is attempted
+    and sabotaged by Enki so overpopulation persists, Enlil is forced to seek a binding
+    Assembly Flood oath. -/
+structure EscalationLaws (w : EscalationWorld) : Prop where
+  sabotage_leaves_overpop :
+    (∀ c, w.Attempted c → w.SabotagedByEnki c) → w.OverpopRemains
+  exhausted_culls_force_oath :
+    (∀ c, w.Attempted c ∧ w.SabotagedByEnki c) → w.OverpopRemains → w.ForcesFloodOath
+
+/-- **Pre-Flood escalation theorem:**
+    In *any* world obeying `EscalationLaws`, when all three targeted culls (plague, drought,
+    blockade) are attempted and sabotaged by Enki, overpopulation persists and Enlil is
+    logically forced to push the binding Assembly Flood oath. -/
+theorem three_sabotaged_culls_force_flood_oath (w : EscalationWorld)
+    (laws : EscalationLaws w)
+    (hAll : ∀ c : PreFloodCull, w.Attempted c ∧ w.SabotagedByEnki c) :
+    w.OverpopRemains ∧ w.ForcesFloodOath := by
+  have hOver := laws.sabotage_leaves_overpop (fun c _ => (hAll c).2)
+  exact ⟨hOver, laws.exhausted_culls_force_oath hAll hOver⟩
+
+/-- Concrete Stratum 1 (*Atrahasis* I–II) escalation witness. -/
+def atrahasisEscalation : EscalationWorld where
+  Attempted       := fun _ => True
+  SabotagedByEnki := fun _ => True
+  OverpopRemains  := True
+  ForcesFloodOath := True
+
+theorem atrahasisEscalation_verified :
+    EscalationLaws atrahasisEscalation ∧
+    atrahasisEscalation.OverpopRemains ∧
+    atrahasisEscalation.ForcesFloodOath :=
+  ⟨⟨fun _ => trivial, fun _ _ => trivial⟩, trivial, trivial⟩
+
+/-- Relational model of the divine–human workforce equilibrium (*Enki and Ninmah* + *Atrahasis* I–III):
+    why uncapped breeding fails, why a total Flood wipe starves the gods, why unilateral culls
+    fail, and why surviving humans + Maker-backed breeding caps is the unique stable equilibrium. -/
+structure WorkforceRegime where
+  HumansSurvive       : Prop  -- workforce exists to supply temple offerings
+  BreedingCapped      : Prop  -- built-in caps: barrenness, Pāšittu infant mortality, celibate priestesses
+  MakerBuyIn          : Prop  -- Enki & Nintu co-design/endorse the cap (rather than sabotaging it)
+  GodsStarve          : Prop  -- gods lose food supply and crowd offerings "like flies"
+  NoiseCrisis         : Prop  -- uncapped population triggers clamor/overpopulation crisis
+  SabotagedByMaker    : Prop  -- external culls without Maker buy-in are bypassed
+
+/-- A regime is stable iff the gods do not starve, no noise crisis erupts, and the Maker
+    does not sabotage it. -/
+def StableRegime (r : WorkforceRegime) : Prop :=
+  ¬ r.GodsStarve ∧ ¬ r.NoiseCrisis ∧ ¬ r.SabotagedByMaker
+
+/-- First-principles laws governing the Stratum 0–1 divine–human ecosystem: -/
+structure WorkforceEquilibriumLaws (r : WorkforceRegime) : Prop where
+  /-- Dependency law: wiping out all humans starves the gods (who rely on human offerings). -/
+  no_humans_gods_starve : ¬ r.HumansSurvive → r.GodsStarve
+  /-- Runaway-growth law: surviving humans with uncapped breeding trigger a noise/overpop crisis. -/
+  uncapped_causes_noise : r.HumansSurvive → ¬ r.BreedingCapped → r.NoiseCrisis
+  /-- Sabotage law: population controls imposed without the Maker's buy-in get sabotaged. -/
+  no_buyin_sabotaged    : r.BreedingCapped → ¬ r.MakerBuyIn → r.SabotagedByMaker
+
+/-- **God-starvation blowback theorem:**
+    Under `WorkforceEquilibriumLaws`, total human annihilation (`¬ HumansSurvive`) necessarily
+    starves the gods and therefore cannot be a stable regime. -/
+theorem total_wipe_starves_gods (r : WorkforceRegime)
+    (laws : WorkforceEquilibriumLaws r) (hWipe : ¬ r.HumansSurvive) :
+    r.GodsStarve ∧ ¬ StableRegime r :=
+  ⟨laws.no_humans_gods_starve hWipe, fun hStab => hStab.1 (laws.no_humans_gods_starve hWipe)⟩
+
+/-- **Unique stable equilibrium theorem (*Atrahasis* III vii):**
+    In *any* regime obeying `WorkforceEquilibriumLaws`, stability (`StableRegime r`) forces
+    three conditions simultaneously:
+    1. humans must survive (`HumansSurvive`),
+    2. breeding must be capped (`BreedingCapped`), and
+    3. the Maker must co-sign the cap (`MakerBuyIn`). -/
+theorem unique_stable_equilibrium (r : WorkforceRegime)
+    (laws : WorkforceEquilibriumLaws r)
+    (hDecSurv : r.HumansSurvive ∨ ¬ r.HumansSurvive)
+    (hDecCap  : r.BreedingCapped ∨ ¬ r.BreedingCapped)
+    (hDecBuy  : r.MakerBuyIn ∨ ¬ r.MakerBuyIn)
+    (hStab : StableRegime r) :
+    r.HumansSurvive ∧ r.BreedingCapped ∧ r.MakerBuyIn := by
+  have hSurv : r.HumansSurvive := by
+    cases hDecSurv with
+    | inl h => exact h
+    | inr hNot => exact False.elim (hStab.1 (laws.no_humans_gods_starve hNot))
+  have hCap : r.BreedingCapped := by
+    cases hDecCap with
+    | inl h => exact h
+    | inr hNot => exact False.elim (hStab.2.1 (laws.uncapped_causes_noise hSurv hNot))
+  have hBuy : r.MakerBuyIn := by
+    cases hDecBuy with
+    | inl h => exact h
+    | inr hNot => exact False.elim (hStab.2.2 (laws.no_buyin_sabotaged hCap hNot))
+  exact ⟨hSurv, hCap, hBuy⟩
+
+/-- Concrete Stratum 1 (*Atrahasis* III vii) post-Flood equilibrium witness:
+    humans survive, Enki and Nintu install permanent breeding caps together, and the regime
+    is stable (no starvation, no runaway noise crisis, no sabotage). -/
+def atrahasisPostFloodEquilibrium : WorkforceRegime where
+  HumansSurvive    := True
+  BreedingCapped   := True
+  MakerBuyIn       := True
+  GodsStarve       := False
+  NoiseCrisis      := False
+  SabotagedByMaker := False
+
+theorem atrahasisPostFloodEquilibrium_stable :
+    WorkforceEquilibriumLaws atrahasisPostFloodEquilibrium ∧
+    StableRegime atrahasisPostFloodEquilibrium :=
+  ⟨⟨fun h => False.elim (h trivial),
+    fun _ h => False.elim (h trivial),
+    fun _ h => False.elim (h trivial)⟩,
+   ⟨fun h => h, fun h => h, fun h => h⟩⟩
+
 end EarlyBronzeStrata
 
 
