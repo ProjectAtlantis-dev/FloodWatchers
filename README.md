@@ -6,7 +6,7 @@ A machine-checked reconstruction of the earliest human origins narrative, traced
 
 1. **Builds a logically consistent human origins story from the earliest actual artifacts.** The earliest uncontradicted primary texts establish the baseline for each topic (creation, civilization, mortality, the Flood, and post-Flood terms).
 2. **Earlier artifacts always win over later artifacts.** Whenever two texts contradict each other, the text from the earlier composition stratum strictly defeats the later one (`defeats_asymmetric`).
-3. **Later contradictory artifacts are never trusted.** Any later claim that conflicts with an earlier witness is formally rejected as a rewrite, redaction, or sanitization—and logged in [rejected.md](rejected.md).
+3. **Later contradictory artifacts are never trusted because of possible censorship and sanitization.** Later scribes and redactors routinely smooth over, censor, or sanitize uncomfortable earlier details—so any later claim that conflicts with an earlier witness is formally rejected and logged in [rejected.md](rejected.md).
 
 ## Strata
 
