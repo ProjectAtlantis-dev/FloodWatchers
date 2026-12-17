@@ -256,6 +256,17 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ---
 
+## Stratum 7 — Late Antiquity (4th–5th c. CE)
+
+*Late Antique patristic systematization of inherited guilt (*peccatum originale*).*
+
+- **Augustine of Hippo & Council of Carthage** — `Source.augustine`
+  - **Catalog & Witnesses:** Augustine, *Ad Simplicianum* (396 CE), *De peccatorum meritis et remissione* (411–412 CE), *De civitate Dei* XIII–XIV (413–426 CE), and Canons 1–3 of the **Council of Carthage (418 CE)**; exegetically anchored in the Old Latin (*Vetus Latina* / Vulgate) rendering of Paul's Greek *eph' hō* ("because") in Romans 5:12 as Latin *in quo* ("in whom [Adam] all sinned").
+  - **Dating:** ~396–430 CE.
+  - **Role in model:** Formalized as Stratum 7 (`OriginalSinModel`); defeated by Stratum 0 (*Enki and Ninmah* creation-time frailty and mortality, `HumanBaselines.stratum0_defeats_augustine_original_sin`).
+
+---
+
 ## Abbreviations & Museum Sigla
 
 | Siglum | Collection / Corpus |

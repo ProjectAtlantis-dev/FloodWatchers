@@ -1328,20 +1328,13 @@ def deucalionRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
   source := TextualPrecedence.Source.apollodorus
   holds  := fun s => s.OnArk ∧ s.RebelOffspring
 
-def dssNoRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
-  source := TextualPrecedence.Source.dssEnoch
-  holds  := NoRebelOffspringOnArk
-
 def genesisNoRebelOnArkClaim : TextualPrecedence.Claim FloodSurvivor where
   source := TextualPrecedence.Source.genesis
   holds  := NoRebelOffspringOnArk
 
-theorem dss_noah_purity_defeats_apollodorus_deucalion :
-    TextualPrecedence.Defeats dssNoRebelOnArkClaim deucalionRebelOnArkClaim := by
-  refine ⟨?_, by decide⟩
-  intro s ⟨hPurity, ⟨hArk, hRebel⟩⟩
-  exact hPurity hArk hRebel
-
+/-- Canonical earliest defeat of Pseudo-Apollodorus's Deucalion-on-Ark claim (Stratum 4 < Stratum 6).
+    (The later Stratum 5 duplicate `dss_noah_purity_defeats_apollodorus_deucalion` is retired and
+     recorded in `RejectedClaims.supersededDuplicates`.) -/
 theorem genesis_noah_purity_defeats_apollodorus_deucalion :
     TextualPrecedence.Defeats genesisNoRebelOnArkClaim deucalionRebelOnArkClaim := by
   refine ⟨?_, by decide⟩
@@ -1469,29 +1462,19 @@ theorem flood_warner_divergence :
     ¬ genesisEnochFlood.WarningDefiesSupremeDeity :=
   ⟨trivial, trivial, fun h => h⟩
 
-/-- Under chronological precedence (Stratum 1 Atrahasis > Stratum 4 Genesis), if one treats
-    the dissenting-warner motif as mutually exclusive with supreme-deity warning, Atrahasis
-    precedes and outweighs the later Genesis framing. -/
-def atrahasisWarnerClaim : TextualPrecedence.Claim FloodTradition where
-  source := TextualPrecedence.Source.atrahasis
-  holds  := fun f => f.WarningDefiesSupremeDeity
-
+/-- Negative-direction check: because Pseudo-Apollodorus (Stratum 6) is later than Genesis (Stratum 4),
+    Apollodorus's Prometheus-warns-Deucalion account does *not* outweigh Genesis.
+    (The positive Stratum 1 duplicate `atrahasis_defeats_genesis_warner` is retired in favor of the
+     earliest Stratum 0 proof `EarlyBronzeStrata.split_agency_defeats_merged_agency`, recorded in
+     `RejectedClaims.supersededDuplicates`.) -/
 def genesisWarnerClaim : TextualPrecedence.Claim FloodTradition where
   source := TextualPrecedence.Source.genesis
   holds  := fun f => ¬ f.WarningDefiesSupremeDeity
-
-theorem atrahasis_defeats_genesis_warner :
-    TextualPrecedence.Defeats atrahasisWarnerClaim genesisWarnerClaim := by
-  refine ⟨?_, by decide⟩
-  intro f ⟨hDefies, hNotDefies⟩
-  exact hNotDefies hDefies
 
 def deucalionWarnerClaim : TextualPrecedence.Claim FloodTradition where
   source := TextualPrecedence.Source.apollodorus
   holds  := fun f => f.WarningDefiesSupremeDeity
 
-/-- Because Pseudo-Apollodorus (Stratum 6) is later than Genesis (Stratum 4), Apollodorus's
-    Prometheus-warns-Deucalion account does *not* outweigh Genesis (unlike Stratum 1 Atrahasis). -/
 theorem apollodorus_deucalion_does_not_defeat_genesis_warner :
     ¬ TextualPrecedence.Defeats deucalionWarnerClaim genesisWarnerClaim := by
   intro hDef
@@ -1549,9 +1532,13 @@ theorem earlier_defeats_sanitization {W : Type u} {earlier later : Claim W}
     Defeats earlier later ∧ ¬ Defeats later earlier :=
   ⟨⟨s.conflicts, s.earlierFirst⟩, defeats_asymmetric earlier later ⟨s.conflicts, s.earlierFirst⟩⟩
 
-/-! ### Seven verified sanitization cases across our corpus
-    (Note: Deucalion's Ark was removed from this list after auditing Pseudo-Apollodorus
-     *Bibliotheca* 1.7.2 as 1st–2nd c. CE, Stratum 6—later than Genesis.) -/
+/-! ### Core Stratum 3–4 sanitization cases in this section
+    (Four earlier Stratum 1 duplicates formerly listed here—`floodWarner_sanitization`,
+     `humanLabor_sanitization`, `breeding_sanitization`, and `pluralCreation_sanitization`—have been
+     consolidated onto their canonical earliest-stratum proofs in `NorthAfricaStratum`,
+     `SumerianStratum`, and `EarlyBronzeStrata`, and are logged in
+     `RejectedClaims.supersededDuplicates`. See `RejectedClaims.all_canonical_sanitizations_defeated`
+     for the full cross-stratum suite.) -/
 
 /-- Case 1: Deut 32:8 — `4QDeut^j` (Stratum 4, "sons of God") sanitized in MT (Stratum 5) to "sons of Israel". -/
 def deut32_sanitization : Sanitization dssDeut32Claim mtDeut32Claim where
@@ -1562,19 +1549,10 @@ def deut32_sanitization : Sanitization dssDeut32Claim mtDeut32Claim where
   cleanedUp     := True  -- replaces "sons of God" with "sons of Israel"
   isCleanedUp   := trivial
 
-/-- Case 2: Flood Warner — Atrahasis (Stratum 1: Enki defies Enlil to warn hero) sanitized in
-    Genesis (Stratum 4) so the supreme deity Himself commissions the warning. -/
-def floodWarner_sanitization :
-    Sanitization MesopotamianParallels.atrahasisWarnerClaim MesopotamianParallels.genesisWarnerClaim where
-  conflicts     := MesopotamianParallels.atrahasis_defeats_genesis_warner.1
-  earlierFirst  := MesopotamianParallels.atrahasis_defeats_genesis_warner.2
-  uncomfortable := True  -- implies division/deception within the divine council
-  hasDiscomfort := trivial
-  cleanedUp     := True  -- unifies warning and flood under one sovereign deity
-  isCleanedUp   := trivial
-
-/-- Case 3: Culture-Bringer Valence — Hesiod's heroic Prometheus (Stratum 3) sanitized in
-    Qumran Enoch (Stratum 5) into condemned Azazel to protect the supreme deity's justice. -/
+/-- Case 2 (Valence angle): Culture-Bringer Valence — Hesiod's heroic Prometheus (Stratum 3)
+    sanitized in Qumran Enoch (Stratum 5) into condemned Azazel to protect the supreme deity's justice.
+    (Kept distinct from Case 3's commission angle and Stratum 0's `inanna_me_defeats_enoch_illicit_tech`
+     transfer-mechanism angle.) -/
 def prometheusHeroicClaim : Claim GreekMythos.RebelBenefactorMyth where
   source := Source.hesiod
   holds  := fun m => ∀ x, m.GivesForbiddenTech x → m.JudgedHeroic x
@@ -1592,9 +1570,9 @@ def cultureBringer_sanitization :
   cleanedUp     := True  -- reframes the forbidden-tech bringer as a corruptor (1 Enoch 8–10)
   isCleanedUp   := trivial
 
-/-- Case 4: Original Commission — 1st-millennium Mesopotamian Apkallu (*Erra* / *Bīt Mēseri*,
-    Stratum 3: sent by Enki to instruct humanity before overstepping) sanitized in 1 Enoch 6
-    (Stratum 5) into uncommissioned rebels. -/
+/-- Case 3 (Commission angle): Original Commission — 1st-millennium Mesopotamian Apkallu
+    (*Erra* / *Bīt Mēseri*, Stratum 3: sent by Enki to instruct humanity before overstepping)
+    sanitized in 1 Enoch 6 (Stratum 5) into uncommissioned rebels. -/
 def apkalluCommissionedClaim : Claim MesopotamianParallels.CultureBringer where
   source := Source.apkalluTexts
   holds  := fun c => c.OriginallyCommissioned
@@ -1612,109 +1590,15 @@ def apkalluCommission_sanitization :
   cleanedUp     := True  -- 1 Enoch 6 erases their original commission so they are rebels from the start
   isCleanedUp   := trivial
 
-/-- Case 5: Human Creation Purpose — Atrahasis (Stratum 1: clay + rebel god's blood, made to
-    relieve divine labor) sanitized in Genesis 2 (Stratum 4: dust + breath, image-bearing stewards). -/
-def atrahasisLaborClaim : Claim MesopotamianParallels.HumanOriginMyth where
-  source := Source.atrahasis
-  holds  := fun h => h.ContainsRebelGodBlood ∧ h.CreatedToRelieveLabor
-
-def genesisStewardClaim : Claim MesopotamianParallels.HumanOriginMyth where
-  source := Source.genesis
-  holds  := fun h => ¬ h.ContainsRebelGodBlood ∧ ¬ h.CreatedToRelieveLabor
-
-def humanLabor_sanitization :
-    Sanitization atrahasisLaborClaim genesisStewardClaim where
-  conflicts     := fun _ ⟨⟨hBlood, _⟩, ⟨hNoBlood, _⟩⟩ => hNoBlood hBlood
-  earlierFirst  := by decide
-  uncomfortable := True  -- exhausted gods create humans from rebel-god blood to dig canals
-  hasDiscomfort := trivial
-  cleanedUp     := True  -- Genesis removes divine exhaustion and rebel blood
-  isCleanedUp   := trivial
-
-/-- Case 7: Human Breeding & Overpopulation — Atrahasis III (Stratum 1: breeding self-replicates
-    the workforce, overpopulation triggers the Flood, and post-flood breeding is capped)
-    sanitized in Genesis 9:1 (Stratum 4: unrestricted "be fruitful and multiply" blessing). -/
-structure BreedingModel where
-  SelfReplicatingWorkforce : Prop
-  PostFloodPopulationCapped : Prop
-
-def atrahasisBreedingClaim : Claim BreedingModel where
-  source := Source.atrahasis
-  holds  := fun b => b.SelfReplicatingWorkforce ∧ b.PostFloodPopulationCapped
-
-def genesisBreedingClaim : Claim BreedingModel where
-  source := Source.genesis
-  holds  := fun b => ¬ b.PostFloodPopulationCapped
-
-def breeding_sanitization :
-    Sanitization atrahasisBreedingClaim genesisBreedingClaim where
-  conflicts     := fun _ ⟨⟨_, hCap⟩, hNoCap⟩ => hNoCap hCap
-  earlierFirst  := by decide
-  uncomfortable := True  -- human breeding backfires into overpopulation and must be capped after the Flood
-  hasDiscomfort := trivial
-  cleanedUp     := True  -- Genesis 9:1 turns post-flood reproduction into an unrestricted blessing
-  isCleanedUp   := trivial
-
-/-- Case 8: Plural Creators ("Let us make man in our image", Gen 1:26; "like one of us", Gen 3:22) —
-    Atrahasis I (Stratum 1: Enki, Nintu & the divine assembly collaborate to create humans)
-    sanitized in Gen 1:27 (Stratum 4: singular "God created") into a lone Creator, leaving
-    Gen 1:26's "us/our" and Gen 3:22's "one of us" as un-erased fossils of the earlier council. -/
-def PluralCreators (s : Creation.Scene) : Prop :=
-  ∃ x y, x ≠ y ∧ s.Creates x ∧ s.Creates y
-
-def SingularCreator (s : Creation.Scene) : Prop :=
-  ∀ x y, s.Creates x → s.Creates y → x = y
-
-def atrahasisPluralCreatorsClaim : Claim Creation.Scene where
-  source := Source.atrahasis
-  holds  := PluralCreators
-
-def gen1_27SingularCreatorClaim : Claim Creation.Scene where
-  source := Source.genesis
-  holds  := SingularCreator
-
-def pluralCreation_sanitization :
-    Sanitization atrahasisPluralCreatorsClaim gen1_27SingularCreatorClaim where
-  conflicts     := fun _ ⟨⟨x, y, hne, hx, hy⟩, hSing⟩ => hne (hSing x y hx hy)
-  earlierFirst  := by decide
-  uncomfortable := True  -- multiple heavenly beings jointly fashion humanity ("us / our")
-  hasDiscomfort := trivial
-  cleanedUp     := True  -- Gen 1:27 switches to singular "he created"; later readings restrict the council to listening
-  isCleanedUp   := trivial
-
-/-- Concrete Stratum 1 plural-creator model (Enki + Nintu jointly creating humanity). -/
-inductive AtrahasisCreator | enki | nintu
-  deriving DecidableEq
-
-def atrahasisCreationScene : Creation.Scene where
-  Entity    := AtrahasisCreator
-  Divine    := fun _ => True
-  Angel     := fun _ => False
-  Addressed := fun _ => True
-  Creates   := fun _ => True
-
-theorem atrahasisCreationScene_is_plural :
-    PluralCreators atrahasisCreationScene :=
-  ⟨AtrahasisCreator.enki, AtrahasisCreator.nintu,
-    (fun (h : AtrahasisCreator.enki = AtrahasisCreator.nintu) => nomatch h), trivial, trivial⟩
-
-/-- **Unified verdict:** across all seven verified sanitization cases in the corpus, the earlier
-    uncomfortable take defeats the later cleaned-up version. -/
-theorem all_seven_sanitizations_defeated :
+/-- **Section verdict:** all three core sanitization cases defined in this section are defeated.
+    (See `RejectedClaims.all_canonical_sanitizations_defeated` for the unified cross-stratum suite.) -/
+theorem core_sanitizations_defeated :
     Defeats dssDeut32Claim mtDeut32Claim ∧
-    Defeats MesopotamianParallels.atrahasisWarnerClaim MesopotamianParallels.genesisWarnerClaim ∧
     Defeats prometheusHeroicClaim azazelCondemnedClaim ∧
-    Defeats apkalluCommissionedClaim enochUncommissionedClaim ∧
-    Defeats atrahasisLaborClaim genesisStewardClaim ∧
-    Defeats atrahasisBreedingClaim genesisBreedingClaim ∧
-    Defeats atrahasisPluralCreatorsClaim gen1_27SingularCreatorClaim :=
+    Defeats apkalluCommissionedClaim enochUncommissionedClaim :=
   ⟨(earlier_defeats_sanitization deut32_sanitization).1,
-   (earlier_defeats_sanitization floodWarner_sanitization).1,
    (earlier_defeats_sanitization cultureBringer_sanitization).1,
-   (earlier_defeats_sanitization apkalluCommission_sanitization).1,
-   (earlier_defeats_sanitization humanLabor_sanitization).1,
-   (earlier_defeats_sanitization breeding_sanitization).1,
-   (earlier_defeats_sanitization pluralCreation_sanitization).1⟩
+   (earlier_defeats_sanitization apkalluCommission_sanitization).1⟩
 
 end RedactionAndCensorship
 
@@ -1795,29 +1679,12 @@ theorem valid_donor_yields_compatible_human (w : CompositionWorld) (laws : Compo
     ⟨hMix, hValid.1, hValid.2.2.2, hValid.2.2.1, hValid.2.1⟩
   exact ⟨h.1, h.2.2.1, h.2.1, h.2.2.2.2⟩
 
-/-- Under chronological precedence (Stratum 1 Atrahasis > Stratum 4 Genesis),
-    the claim that humans have a committee-member component defeats the sanitized claim
-    that no human has a committee-member component. -/
-def committeeComponentClaim : TextualPrecedence.Claim CompositionWorld where
-  source := TextualPrecedence.Source.atrahasis
-  holds  := fun w => ∃ h d, w.ComposedOf h d ∧ w.CommitteeMember d
-
-def noCommitteeComponentClaim : TextualPrecedence.Claim CompositionWorld where
-  source := TextualPrecedence.Source.genesis
-  holds  := fun w => ∀ h d, w.ComposedOf h d → ¬ w.CommitteeMember d
-
-def committeeBlood_sanitization :
-    RedactionAndCensorship.Sanitization committeeComponentClaim noCommitteeComponentClaim where
-  conflicts     := fun _ ⟨⟨h, d, hComp, hComm⟩, hNo⟩ => hNo h d hComp hComm
-  earlierFirst  := by decide
-  uncomfortable := True  -- humanity is literally composed from a slaughtered rebel committee member
-  hasDiscomfort := trivial
-  cleanedUp     := True  -- Genesis 2:7 removes the committee-member component
-  isCleanedUp   := trivial
-
-theorem committeeBlood_defeats_sanitized_dust :
-    TextualPrecedence.Defeats committeeComponentClaim noCommitteeComponentClaim :=
-  (RedactionAndCensorship.earlier_defeats_sanitization committeeBlood_sanitization).1
+/-! *Precedence note:* `ClayAndCommitteeBlood` is strictly a conditional Stratum-1-internal model
+    exploring what follows *if* one assumes *Atrahasis* I's slain-god recipe. Because Stratum -1
+    (*Pyramid Texts*, `NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter`) defeats
+    Stratum 1 divine slaughter, the former Stratum 1 → Stratum 4 defeat
+    (`committeeBlood_defeats_sanitized_dust` / `committeeBlood_sanitization`) has been retired
+    and logged in `RejectedClaims.supersededDuplicates`. -/
 
 end ClayAndCommitteeBlood
 
@@ -2066,12 +1933,25 @@ def genesisLoneCreatorInCosmosClaim : Claim PrimordialCosmosModel where
   holds  := fun m => ¬ m.DivineCouncilPresent
 
 /-- Under Stratum -1 (`pyramidTexts`) < Stratum 4 (`genesis`), the Old Kingdom Great Ennead
-    (`PT 600` §1655a–b, `PT 217` Unas ~2375 BCE) independently defeats later lone-creator erasure. -/
+    (`PT 600` §1655a–b, `PT 217` Unas ~2375 BCE) is the canonical earliest defeat of later
+    lone-creator erasure (superseding the retired Stratum 1 duplicate in `RedactionAndCensorship`). -/
 theorem pyramidTexts_defeats_lone_creator :
     Defeats pyramidTextsCosmosClaim genesisLoneCreatorInCosmosClaim := by
   refine ⟨?_, by decide⟩
   intro m ⟨⟨_, _, hCouncil, _, _, _⟩, hNoCouncil⟩
   exact hNoCouncil hCouncil
+
+/-- Canonical sanitization record: Stratum -1 plural divine council (`Ennead`) sanitized in
+    Stratum 4 into a lone creator (leaving Gen 1:26 "us/our" and Gen 3:22 "one of us" as fossils). -/
+def pluralCreation_sanitization :
+    RedactionAndCensorship.Sanitization
+      pyramidTextsCosmosClaim genesisLoneCreatorInCosmosClaim where
+  conflicts     := pyramidTexts_defeats_lone_creator.1
+  earlierFirst  := pyramidTexts_defeats_lone_creator.2
+  uncomfortable := True  -- plural divine council collaborates at creation
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- later redaction collapses creation to a lone creator
+  isCleanedUp   := trivial
 
 /-! ### 13C.3 Divine Beer-Intoxication Motif (Stratum 0 Sumer & Stratum 2 Egypt) vs. Stratum 4 Sanitization -/
 
@@ -2179,28 +2059,31 @@ def genesisNoLaborClaim : Claim LaborCrisisWorld where
   source := Source.genesis
   holds  := fun w => ¬ JuniorGodsRelievedByHumans w
 
-/-- Stratum 0 (*Enki and Ninmah*) defeats Genesis's erasure of the divine labor crisis. -/
+/-- Stratum 0 (*Enki and Ninmah*) is the canonical earliest defeat of Genesis's erasure of the
+    divine labor crisis (superseding the retired Stratum 1 duplicate in `RedactionAndCensorship`). -/
 theorem sumerian_labor_defeats_genesis :
     Defeats sumerianLaborClaim genesisNoLaborClaim := by
   refine ⟨?_, by decide⟩
   intro w ⟨hLabor, hNoLabor⟩
   exact hNoLabor hLabor
 
-def sumerianNoSlaughterClaim : Claim LaborCrisisWorld where
-  source := Source.enkiAndNinmah
-  holds  := NoGodSlainForCreation
+/-- Canonical sanitization record: Stratum 0 canal-labor relief (*Enki and Ninmah*) sanitized in
+    Stratum 4 (Genesis 1–2) into garden stewardship without divine exhaustion. -/
+def humanLabor_sanitization :
+    RedactionAndCensorship.Sanitization sumerianLaborClaim genesisNoLaborClaim where
+  conflicts     := sumerian_labor_defeats_genesis.1
+  earlierFirst  := sumerian_labor_defeats_genesis.2
+  uncomfortable := True  -- exhausted junior gods need humans created to dig canals
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Genesis removes divine exhaustion and reframes creation as stewardship
+  isCleanedUp   := trivial
 
-def atrahasisSlaughterClaim : Claim LaborCrisisWorld where
-  source := Source.atrahasis
-  holds  := RebelGodSlainForCreation
-
-/-- Under chronological precedence (Stratum 0 < Stratum 1), *Enki and Ninmah* (no god slain;
-    Apsu clay + drunken prototype contest) outweighs *Atrahasis*'s later slaughter of We-ilu. -/
-theorem enkiAndNinmah_defeats_atrahasis_slaughter :
-    Defeats sumerianNoSlaughterClaim atrahasisSlaughterClaim := by
-  refine ⟨?_, by decide⟩
-  intro w ⟨hNoSlain, ⟨g, hj, hSlain⟩⟩
-  exact hNoSlain g hj hSlain
+/-! *Note on divine slaughter:* Stratum 0 (*Enki and Ninmah*) molds humans from Apsu clay without
+    mentioning any slain god and is consistent with Stratum -1 (*Pyramid Texts*,
+    `NorthAfricaStratum.pyramidTexts_consistent_with_stratum0`). The former Stratum 0 duplicate
+    defeat (`enkiAndNinmah_defeats_atrahasis_slaughter`) has been retired in favor of the strictly
+    earlier Stratum -1 canonical proof `NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter`
+    and logged in `RejectedClaims.supersededDuplicates`. -/
 
 /-! ### 14.2 The Sumerian `ti` ("Rib" = "Life") Pun: Dilmun/Ninti vs. Eden/Eve -/
 
@@ -2968,6 +2851,18 @@ theorem split_agency_defeats_merged_agency :
   intro w ⟨⟨m, f, hne, hm, hf, _⟩, hMerged⟩
   exact hne (hMerged m f hm hf)
 
+/-- Canonical sanitization record: Stratum 0 split agency (*Eridu Genesis*: Enki warns hero while
+    Enlil/Assembly decrees the Flood) sanitized in Stratum 4 (Genesis) into a single merged deity.
+    (Supersedes the retired Stratum 1 `FloodTradition` duplicate in `RedactionAndCensorship`.) -/
+def floodWarner_sanitization :
+    RedactionAndCensorship.Sanitization splitAgencyClaim mergedAgencyClaim where
+  conflicts     := split_agency_defeats_merged_agency.1
+  earlierFirst  := split_agency_defeats_merged_agency.2
+  uncomfortable := True  -- implies division/deception within the divine council (Maker ≠ Flood-Sender)
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- unifies warning and flood under one sovereign deity
+  isCleanedUp   := trivial
+
 /-! ### 15.5 Post-Flood Settlement: Lapis-Lazuli Necklace & Targeted Caps vs. Unconditional Covenant -/
 
 /-- Relational model of the post-Flood divine settlement across *Atrahasis* III vi–vii (Stratum 1),
@@ -2994,6 +2889,20 @@ theorem atrahasis_postflood_defeats_unconditional_rainbow :
   refine ⟨?_, by decide⟩
   intro s ⟨⟨_, _, hNoUncond⟩, ⟨_, hUncond, _⟩⟩
   exact hNoUncond hUncond
+
+/-- Canonical sanitization record: Stratum 1 post-Flood population caps + memorial necklace
+    (*Atrahasis* III vi–vii) sanitized in Stratum 4 (Genesis 9:1, 11–17) into an unrestricted
+    reproduction blessing and unconditional rainbow covenant.
+    (Supersedes the retired `BreedingModel` duplicate in `RedactionAndCensorship`.) -/
+def postFloodSettlement_sanitization :
+    RedactionAndCensorship.Sanitization
+      atrahasisSettlementClaim genesisRainbowCovenantClaim where
+  conflicts     := atrahasis_postflood_defeats_unconditional_rainbow.1
+  earlierFirst  := atrahasis_postflood_defeats_unconditional_rainbow.2
+  uncomfortable := True  -- human breeding backfires into overpopulation and must be permanently capped
+  hasDiscomfort := trivial
+  cleanedUp     := True  -- Genesis 9 replaces caps with unrestricted blessing and unconditional rainbow vow
+  isCleanedUp   := trivial
 
 /-! ### 15.6 Flood Assembly Complicity, Post-Event Cover-Up & Accountability -/
 
@@ -3634,28 +3543,19 @@ def sumerianNoOriginalSinClaim : Claim OriginalSinModel where
   holds  := fun m =>
     m.MortalityBuiltInAtCreation ∧ m.FrailtyBuiltInAtCreation ∧ ¬ m.InheritedGuiltFromOneFall
 
-def siduriNoOriginalSinClaim : Claim OriginalSinModel where
-  source := Source.gilgameshOB
-  holds  := fun m => m.MortalityBuiltInAtCreation ∧ ¬ m.InheritedGuiltFromOneFall
-
 def augustineOriginalSinClaim : Claim OriginalSinModel where
   source := Source.augustine
   holds  := fun m =>
     m.InheritedGuiltFromOneFall ∧ ¬ m.MortalityBuiltInAtCreation ∧ ¬ m.FrailtyBuiltInAtCreation
 
-/-- Under Stratum 0 (`enkiAndNinmah`) < Stratum 7 (`augustine`), creation-time frailty and
-    mortality defeat the 4th–5th c. CE doctrine of *peccatum originale*. -/
+/-- Canonical earliest defeat of Stratum 7 *peccatum originale* (Stratum 0 < Stratum 7):
+    creation-time frailty and mortality (*Enki and Ninmah*) defeat Augustine's doctrine.
+    (The later Stratum 1 duplicate `siduri_defeats_augustine_original_sin` is retired and
+     recorded in `RejectedClaims.supersededDuplicates`.) -/
 theorem stratum0_defeats_augustine_original_sin :
     Defeats sumerianNoOriginalSinClaim augustineOriginalSinClaim := by
   refine ⟨?_, by decide⟩
   intro m ⟨⟨_, _, hNoGuilt⟩, ⟨hGuilt, _, _⟩⟩
-  exact hNoGuilt hGuilt
-
-/-- Independently, Stratum 1 (`gilgameshOB`, Siduri's decree) also defeats Stratum 7 Original Sin. -/
-theorem siduri_defeats_augustine_original_sin :
-    Defeats siduriNoOriginalSinClaim augustineOriginalSinClaim := by
-  refine ⟨?_, by decide⟩
-  intro m ⟨⟨_, hNoGuilt⟩, ⟨hGuilt, _, _⟩⟩
   exact hNoGuilt hGuilt
 
 /-- Verified sanitization record: Stratum 7 Original Sin shifts responsibility for mortality and
@@ -4011,16 +3911,19 @@ def rejectedClaims : List RejectedEntry :=
     reject "Igigi armed strike & night siege of Ekur"
       "Atrahasis I 38–189 turns peaceful weeping-to-Nammu-in-the-Apsu into an armed siege of Ekur to set up rebel execution."
       EarlyBronzeStrata.enkiAndNinmah_defeats_atrahasis_armed_strike
-  , reject1 "Slaughter of rebel god Wê-ila to animate clay"
-      "Atrahasis I 208–230 adds divine blood-sacrifice to Apsu clay; Stratum 0 molds humans with no god slain."
-      SumerianStratum.enkiAndNinmah_defeats_atrahasis_slaughter
+  , reject "Slaughter of rebel god Wê-ila to animate clay"
+      "Atrahasis I 208–230 adds divine blood-sacrifice to Apsu clay; Stratum -1 Pyramid Texts (PT 600, PT 527; consistent with Stratum 0 Enki & Ninmah) mold creation with no god slain."
+      NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter
 
     -- Stratum 2 (Late Bronze Age) cover-ups defeated by Stratum 1 (Old Babylonian)
   , reject "Solo-Enlil Flood scapegoat cover-up"
       "Gilgamesh SB XI 168–170 drops Nintu's Assembly confession and blames Enlil alone."
       EarlyBronzeStrata.atrahasis_complicity_defeats_gilgamesh_coverup
 
-    -- Stratum 4 (Biblical / Torah) rewrites defeated by Strata 0–2
+    -- Stratum 4 (Biblical / Torah) rewrites defeated by Strata -1–2
+  , reject "Lone-creator erasure of the plural divine council"
+      "Later lone-creator readings erase the plural divine council at creation, defeated by Stratum -1 Pyramid Texts (Great Ennead, PT 600 / PT 217)."
+      NorthAfricaStratum.pyramidTexts_defeats_lone_creator
   , reject1 "Erasure of divine labor crisis (stewardship rewrite)"
       "Genesis reframes human creation as garden stewardship instead of canal-labor relief for junior gods."
       SumerianStratum.sumerian_labor_defeats_genesis
@@ -4096,5 +3999,88 @@ theorem rejectedClaims_all_verified :
       Conflicts e.earlierClaim e.laterClaim := by
   intro e _
   exact ⟨e.earlierMatches ▸ e.laterMatches ▸ e.proof.2, e.proof.1⟩
+
+/-- **Unified canonical sanitization verdict:** every canonical `Sanitization` record across
+    Strata -1 through 7 is defeated by its earliest witness. -/
+theorem all_canonical_sanitizations_defeated :
+    Defeats TextualPrecedence.dssDeut32Claim TextualPrecedence.mtDeut32Claim ∧
+    Defeats RedactionAndCensorship.prometheusHeroicClaim RedactionAndCensorship.azazelCondemnedClaim ∧
+    Defeats RedactionAndCensorship.apkalluCommissionedClaim RedactionAndCensorship.enochUncommissionedClaim ∧
+    Defeats NorthAfricaStratum.pyramidTextsCosmosClaim NorthAfricaStratum.genesisLoneCreatorInCosmosClaim ∧
+    Defeats NorthAfricaStratum.sumerianDivineBeerClaim NorthAfricaStratum.genesisSoberOnlySanitizationClaim ∧
+    Defeats SumerianStratum.sumerianLaborClaim SumerianStratum.genesisNoLaborClaim ∧
+    Defeats EarlyBronzeStrata.splitAgencyClaim EarlyBronzeStrata.mergedAgencyClaim ∧
+    Defeats EarlyBronzeStrata.atrahasisSettlementClaim EarlyBronzeStrata.genesisRainbowCovenantClaim ∧
+    Defeats EarlyBronzeStrata.atrahasisCollectiveComplicityClaim EarlyBronzeStrata.gilgameshSoloScapegoatClaim ∧
+    Defeats HumanBaselines.sumerianNoOriginalSinClaim HumanBaselines.augustineOriginalSinClaim :=
+  ⟨(RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.deut32_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.cultureBringer_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization RedactionAndCensorship.apkalluCommission_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization NorthAfricaStratum.pluralCreation_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization NorthAfricaStratum.divineIntoxication_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization SumerianStratum.humanLabor_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization EarlyBronzeStrata.floodWarner_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization EarlyBronzeStrata.postFloodSettlement_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization EarlyBronzeStrata.floodComplicity_coverup_sanitization).1,
+   (RedactionAndCensorship.earlier_defeats_sanitization HumanBaselines.originalSin_sanitization).1⟩
+
+/-- Audit record of a retired duplicate or superseded formalization, preserving traceability
+    rather than silently dropping older rules when consolidating onto earliest strata. -/
+structure DuplicateRuleRecord where
+  retiredRule       : String
+  retiredStratum    : Int
+  canonicalRule     : String
+  canonicalStratum  : Int
+  reason            : String
+
+/-- Registry of all retired duplicate / superseded rules consolidated onto earliest strata. -/
+def supersededDuplicates : List DuplicateRuleRecord :=
+  [ { retiredRule      := "ClayAndCommitteeBlood.committeeBlood_defeats_sanitized_dust (+ committeeBlood_sanitization)"
+    , retiredStratum   := 1
+    , canonicalRule    := "NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter"
+    , canonicalStratum := -1
+    , reason           := "Internal tension: treated Stratum 1 slain-god blood (Wê-ila) as winning over Genesis even though Stratum -1 Pyramid Texts already defeat divine slaughter. ClayAndCommitteeBlood remains strictly conditional." }
+  , { retiredRule      := "SumerianStratum.enkiAndNinmah_defeats_atrahasis_slaughter"
+    , retiredStratum   := 0
+    , canonicalRule    := "NorthAfricaStratum.pyramidTexts_defeats_atrahasis_slaughter"
+    , canonicalStratum := -1
+    , reason           := "Duplicate slaughter defeat on LaborCrisisWorld; superseded by strictly earlier Stratum -1 Pyramid Texts (Stratum 0 remains consistent via pyramidTexts_consistent_with_stratum0)." }
+  , { retiredRule      := "RedactionAndCensorship.humanLabor_sanitization (HumanOriginMyth)"
+    , retiredStratum   := 1
+    , canonicalRule    := "SumerianStratum.sumerian_labor_defeats_genesis (+ SumerianStratum.humanLabor_sanitization)"
+    , canonicalStratum := 0
+    , reason           := "Duplicate labor-crisis defeat anchored to Stratum 1 Atrahasis (and coupled to defeated ContainsRebelGodBlood); consolidated onto Stratum 0 Enki and Ninmah." }
+  , { retiredRule      := "MesopotamianParallels.atrahasis_defeats_genesis_warner (+ RedactionAndCensorship.floodWarner_sanitization)"
+    , retiredStratum   := 1
+    , canonicalRule    := "EarlyBronzeStrata.split_agency_defeats_merged_agency (+ EarlyBronzeStrata.floodWarner_sanitization)"
+    , canonicalStratum := 0
+    , reason           := "Duplicate dissenting-warner defeat on FloodTradition (Stratum 1); consolidated onto Stratum 0 Eridu Genesis FloodAgencyWorld." }
+  , { retiredRule      := "RedactionAndCensorship.breeding_sanitization (BreedingModel)"
+    , retiredStratum   := 1
+    , canonicalRule    := "EarlyBronzeStrata.atrahasis_postflood_defeats_unconditional_rainbow (+ EarlyBronzeStrata.postFloodSettlement_sanitization)"
+    , canonicalStratum := 1
+    , reason           := "Duplicate post-Flood breeding-cap defeat on BreedingModel; merged into PostFloodSettlement so there is one canonical post-Flood settlement rule." }
+  , { retiredRule      := "RedactionAndCensorship.pluralCreation_sanitization (Creation.Scene)"
+    , retiredStratum   := 1
+    , canonicalRule    := "NorthAfricaStratum.pyramidTexts_defeats_lone_creator (+ NorthAfricaStratum.pluralCreation_sanitization)"
+    , canonicalStratum := -1
+    , reason           := "Duplicate plural-creator defeat anchored to Stratum 1 Atrahasis; consolidated onto Stratum -1 Pyramid Texts (Great Ennead)." }
+  , { retiredRule      := "GreekMythos.dss_noah_purity_defeats_apollodorus_deucalion"
+    , retiredStratum   := 5
+    , canonicalRule    := "GreekMythos.genesis_noah_purity_defeats_apollodorus_deucalion"
+    , canonicalStratum := 4
+    , reason           := "Redundant Stratum 5 defeat for the exact same target (deucalionRebelOnArkClaim); superseded by earlier Stratum 4 Genesis defeat." }
+  , { retiredRule      := "HumanBaselines.siduri_defeats_augustine_original_sin"
+    , retiredStratum   := 1
+    , canonicalRule    := "HumanBaselines.stratum0_defeats_augustine_original_sin"
+    , canonicalStratum := 0
+    , reason           := "Redundant Stratum 1 defeat for the exact same target (augustineOriginalSinClaim); superseded by earlier Stratum 0 Enki and Ninmah defeat." }
+  ]
+
+/-- **Duplicate-consolidation soundness:** every retired duplicate was replaced by a canonical
+    rule at an equal or strictly earlier stratum. -/
+theorem supersededDuplicates_all_valid :
+    ∀ d ∈ supersededDuplicates, d.canonicalStratum ≤ d.retiredStratum := by
+  decide
 
 end RejectedClaims
