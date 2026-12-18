@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Query solaris.db (`depends_on`, `assumed_start_stratum`, `active`) directly from SQLite."""
+
+from __future__ import annotations
+
+import re
+import sqlite3
+import sys
+from pathlib import Path
+from typing import List, Tuple
+
+import seed
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = ROOT_DIR / "solaris.db"
+
+
+def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
+    if not argv:
+        raise SystemExit(
+            'Usage:\n'
+            '  ./askDb "depends_on(enki, ?What)"\n'
+            '  ./askDb "assumed_start_stratum(?X, -4)"\n'
+            '  ./askDb "active(free_o2)"\n'
+            '  ./askDb "is_human(enki)"'
+        )
+    joined = " ".join(argv).strip()
+    m = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\s*\((.*)\)\s*\.?", joined)
+    if m:
+        pred = m.group(1)
+        raw_args = [a.strip().strip("'\"") for a in m.group(2).split(",") if a.strip()]
+        return pred, tuple(raw_args)
+    return argv[0], tuple(argv[1:])
+
+
+def is_var(term: str) -> bool:
+    return term.startswith("?") or term == "_"
+
+
+def main() -> int:
+    seed.ensure_fresh_db(DB_PATH)
+    pred, args = parse_query(sys.argv[1:])
+
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON;")
+    try:
+        populated_strata = [r[0] for r in conn.execute("SELECT DISTINCT stratum FROM nodes ORDER BY stratum")]
+
+        if pred == "depends_on" and len(args) == 2:
+            clauses, params = [], []
+            if not is_var(args[0]):
+                clauses.append("v.node_id = ?")
+                params.append(args[0])
+            if not is_var(args[1]):
+                clauses.append("v.depends_on_id = ?")
+                params.append(args[1])
+            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+            rows = conn.execute(
+                f"""SELECT v.node_id, v.depends_on_id,
+                           CASE WHEN d.node_id IS NOT NULL THEN 'direct FK row' ELSE 'transitive (v_depends_on)' END AS via
+                    FROM v_depends_on v
+                    LEFT JOIN dependencies d ON d.node_id = v.node_id AND d.depends_on_id = v.depends_on_id
+                    {where}
+                    ORDER BY v.node_id, v.depends_on_id""",
+                params,
+            ).fetchall()
+            if not rows:
+                print(f"FALSE: depends_on({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for depends_on({', '.join(args)}):")
+            for r in rows:
+                print(f"  • depends_on({r['node_id']}, {r['depends_on_id']})  [{r['via']}]")
+            return 0
+
+        if pred == "assumed_start_stratum" and len(args) == 2:
+            clauses, params = [], []
+            if not is_var(args[0]):
+                clauses.append("node_id = ?")
+                params.append(args[0])
+            if not is_var(args[1]):
+                clauses.append("'-4' = ?")
+                params.append(args[1])
+            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+            rows = conn.execute(f"SELECT node_id FROM v_roots {where}", params).fetchall()
+            if not rows:
+                print(f"FALSE: assumed_start_stratum({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for assumed_start_stratum({', '.join(args)}):")
+            for r in rows:
+                print(f"  • assumed_start_stratum({r['node_id']}, -4)  [zero incoming dependencies]")
+            return 0
+
+        if pred == "active" and len(args) == 1:
+            if is_var(args[0]):
+                rows = conn.execute("SELECT id, stratum FROM nodes ORDER BY stratum, id").fetchall()
+                print(f"TRUE ({len(rows)} match(es)) for active({args[0]}):")
+                for r in rows:
+                    print(f"  • active({r['id']})  [stratum {r['stratum']}]")
+                return 0
+            row = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (args[0],)).fetchone()
+            if row:
+                print(f"TRUE: active({row['id']})  [stratum {row['stratum']}]")
+            else:
+                print(f"FALSE: active({args[0]})")
+            return 0
+
+        if pred == "is_human" and len(args) == 1:
+            has_human_stratum = conn.execute("SELECT COUNT(*) FROM nodes WHERE stratum >= -2").fetchone()[0] > 0
+            if not has_human_stratum:
+                print(
+                    f"UNDEFINED: query 'is_human' is not defined yet "
+                    f"(currently populated strata: {populated_strata})."
+                )
+                return 0
+            if is_var(args[0]):
+                rows = conn.execute("SELECT node_id FROM v_is_human ORDER BY node_id").fetchall()
+                if not rows:
+                    print(f"FALSE: is_human({args[0]})")
+                    return 0
+                print(f"TRUE ({len(rows)} match(es)) for is_human({args[0]}):")
+                for r in rows:
+                    print(f"  • is_human({r['node_id']})  [Stratum >= -2; depends_on great_oxidation & labor_breaking_point]")
+                return 0
+            target = args[0]
+            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            if not node:
+                print(f"FALSE: is_human({target})  [unknown/absent entity at strata {populated_strata}]")
+                return 0
+            match = conn.execute("SELECT 1 FROM v_is_human WHERE node_id = ?", (target,)).fetchone()
+            if match:
+                print(f"TRUE: is_human({target})  [stratum {node['stratum']}; depends on great_oxidation & labor_breaking_point]")
+            else:
+                print(f"FALSE: is_human({target})  [stratum {node['stratum']}; lacks post-GOE labor-relief human lineage]")
+            return 0
+
+        print(
+            f"UNDEFINED: query '{pred}' is not defined yet "
+            f"(currently populated strata: {populated_strata})."
+        )
+        return 0
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

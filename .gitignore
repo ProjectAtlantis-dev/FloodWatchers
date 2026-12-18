@@ -3,3 +3,8 @@ build/
 *.olean
 *.ilean
 .DS_Store
+db/__pycache__/
+solaris.db
+*.db-wal
+*.db-shm
+solaris.db
