@@ -219,10 +219,13 @@ inductive Event
 /-- Canonical Stratum 0–2 timeline trace (excludes mutually exclusive `songOfTheHoeEarthSprout`,
     which is verified in the negative/exclusivity test suite). -/
 def allEvents : List Event :=
-  [ .volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib
+  [ .volcanicOutgassing, .earthAndWater
+  , .preHumanCosmos, .watchersBearEarthLabor
   , .enlilBanished, .enlilRestored, .anzuTabletOfDestinies
-  , .watchersBearEarthLabor, .kalamboFalls
-  , .bruniquelCave, .globalUnattributedInfra, .laborBreakingPoint
+  , .cyanobacteriaInWater, .greatOxidation
+  , .dilmunPlantsRib
+  , .kalamboFalls, .bruniquelCave, .globalUnattributedInfra
+  , .laborBreakingPoint
   , .humanCreationFeral, .earlyAfricanHomo, .archaicEurasians, .homoSapiens
   , .nazletKhater, .phase2Agriculture, .adapaMissedImmortality
   , .enkiWorldOrderAllotment, .drunkenWager
@@ -245,7 +248,7 @@ def infraSpec (src : Source) (directHuman : Option Fluent) (label : String) : Ac
   match directHuman with
   | none =>
     { src := src
-    , preTrue := [.watchersExist], preFalse := []
+    , preTrue := [.watchersExist, .aerobicAtmosphere], preFalse := []
     , addEffects := [], delEffects := [], label := label }
   | some f =>
     { src := src
@@ -275,9 +278,9 @@ def specOf : Event → ActionSpec
     , label := "[Obs -4 -> -3 Boundary] Great Oxidation Event (opens Post-Oxidation Pre-Human Stratum -3)" }
   | .preHumanCosmos =>
     { src := .enkiAndNinmah
-    , preTrue := [], preFalse := [.humansExist]
+    , preTrue := [.earthWaterReady], preFalse := [.humansExist, .aerobicAtmosphere]
     , addEffects := [.councilActive, .enlilExecutiveActive], delEffects := []
-    , label := "[Stratum 0 / Obs -1] Pre-Human Cosmos & Plural Council (Nun/Apsu/Nammu's Sea, Dilmun, Kur, Assembly of 50)" }
+    , label := "[Stratum 0 / Obs -1] Nammu Births Pre-Human Cosmos & Plural Council (pre-GOE: Abzu, Dilmun, Kur, Assembly of 50)" }
   | .dilmunPlantsRib =>
     { src := .enkiAndNinhursag
     , preTrue := [.aerobicAtmosphere, .councilActive], preFalse := [.humansExist]
@@ -300,9 +303,9 @@ def specOf : Event → ActionSpec
     , label := "[Stratum 1] Anzu & Tablet of Destinies (executive power is transferable artifact; Ninurta promoted)" }
   | .watchersBearEarthLabor =>
     { src := .enkiAndNinmah
-    , preTrue := [.earthWaterReady, .councilActive], preFalse := [.humansExist]
+    , preTrue := [.earthWaterReady, .councilActive], preFalse := [.humansExist, .aerobicAtmosphere]
     , addEffects := [.watchersExist, .watchersWorking, .divineFoodAndBeer], delEffects := []
-    , label := "[Stratum 0] Watchers / dingir tur-tur Bear Earth Labor (parentage open)" }
+    , label := "[Stratum 0 / Obs -4] Watchers / dingir tur-tur Bear Pre-GOE Earth Labor (parentage open)" }
   | .kalamboFalls =>
     { src := .geologicPreHuman
     , preTrue := [.watchersExist, .aerobicAtmosphere], preFalse := []
@@ -525,14 +528,15 @@ def walkedChildren (hasse : List (Event × Event)) (u : Event) : List Event :=
 /-! ## Part IV: Positive & Adversarial Test Suite (Full Stratum 0–2 Coverage) -/
 
 /-- **Test 1 (Canonical Stratum 0–2 Trace, Exact Roots, & Final World State):**
-    1. Executing all 34 Stratum 0–2 events succeeds (`validTrace = true`).
-    2. Only `earthAndWater` and `preHumanCosmos` have 0 causal parents.
+    1. Executing all 35 Stratum 0–2 events succeeds (`validTrace = true`).
+    2. Single unified root: only `volcanicOutgassing` (`-> earthAndWater` / Nammu) has 0 causal parents,
+       uniting geology and the Sumerian cosmos under one tree.
     3. Final world reaches stable equilibrium (`¬ watchersWorking`, `¬ enlilInKur`,
        `enlilExecutiveActive`, `breedingCapped`, `roundCoracleUsed`, `codifiedCivilLaw`,
        `dividedTongues`, `gilgameshInKur`, `¬ overpopActive`). -/
 theorem test_canonical_trace_valid_and_stable :
     validTrace allEvents = true ∧
-    walkedRoots (hasseCausalEdges allEvents) = [.volcanicOutgassing, .preHumanCosmos] ∧
+    walkedRoots (hasseCausalEdges allEvents) = [.volcanicOutgassing] ∧
     (match runTrace [] allEvents with
      | some w =>
        !(holds w .watchersWorking) &&
@@ -562,7 +566,7 @@ theorem test_canonical_trace_valid_and_stable :
     - Stratum 0 `deathOfBilgames` does not causally depend on Stratum 2 `serpentStealsPlant`. -/
 theorem test_causal_isolation_verified :
     causallyPrecedes allEvents .dilmunPlantsRib .laborBreakingPoint = true ∧
-    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib] with
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .cyanobacteriaInWater, .greatOxidation, .dilmunPlantsRib] with
      | some wDilmun =>
        holds wDilmun .dilmunHealed &&
        holds wDilmun .eightHealingGodsBorn &&
@@ -638,6 +642,9 @@ theorem test_adversarial_traces_rejected :
     validTrace (swapToBefore .cyanobacteriaInWater .earthAndWater allEvents) = false ∧
     validTrace (swapToAfter .cyanobacteriaInWater .greatOxidation allEvents) = false ∧
     validTrace (swapToBefore .greatOxidation .cyanobacteriaInWater allEvents) = false ∧
+    validTrace (swapToBefore .preHumanCosmos .earthAndWater allEvents) = false ∧
+    validTrace (swapToAfter .preHumanCosmos .greatOxidation allEvents) = false ∧
+    validTrace (swapToAfter .watchersBearEarthLabor .greatOxidation allEvents) = false ∧
     validTrace (swapToBefore .dilmunPlantsRib .greatOxidation allEvents) = false ∧
     validTrace (swapToBefore .laborBreakingPoint .greatOxidation allEvents) = false ∧
     validTrace (allEvents.filter (· != .enlilRestored)) = false ∧
@@ -816,7 +823,7 @@ def actorsOfClassInStratum (textStratum : Int) (w : World) (c : AgentClass) (xs 
     if inferActorInStratum textStratum w e == some c then some e.actorName else none
 
 theorem test_dilmun_transfer_and_oxidation :
-    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor] with
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .cyanobacteriaInWater, .greatOxidation] with
      | some wBefore =>
        let watcherWhileDigging : AgentEnvState :=
          { divineParts := 1, humanParts := 0
@@ -880,7 +887,7 @@ theorem test_dilmun_transfer_and_oxidation :
   decide
 
 theorem test_uniform_stratum_actor_inference :
-    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib, .watchersBearEarthLabor],
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .cyanobacteriaInWater, .greatOxidation, .dilmunPlantsRib],
            runTrace [] (allEvents.takeWhile (· != .phase2Agriculture)),
            runTrace [] (allEvents.takeWhile (· != .postFloodEquilibrium)),
            runTrace [] allEvents with
@@ -1022,7 +1029,9 @@ theorem test_watcher_adversarial_and_lifecycle_suite :
     validTrace (swapToAfter .greatOxidation .humanCreationFeral allEvents) = false ∧
     validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor] = true ∧
     validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .kalamboFalls] = false ∧
-    validTrace [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor, .kalamboFalls] = true ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos] = false ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .cyanobacteriaInWater, .greatOxidation, .watchersBearEarthLabor] = false ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .cyanobacteriaInWater, .greatOxidation, .kalamboFalls] = true ∧
     validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint] = false ∧
     validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral] = false ∧
     -- 5. Before `greatOxidation`, Earth has liquid water with NO substantial O2 (`!(holds wPreGOE .aerobicAtmosphere)`) and zero oxidative work distress
@@ -1038,7 +1047,7 @@ theorem test_watcher_adversarial_and_lifecycle_suite :
     -- 7. Watchers stay alive (`watchersExist = true`), permanently relieved (`watchersWorking = false`),
     --    and transition from self-sustaining pre-human economy -> Phase 1 relief -> Flood starvation -> Equilibrium
     (match runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor],
-           runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral],
+           runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .cyanobacteriaInWater, .greatOxidation, .dilmunPlantsRib, .laborBreakingPoint, .humanCreationFeral],
            runTrace [] (allEvents.takeWhile (· != .postFloodEquilibrium)),
            runTrace [] allEvents with
      | some wPreHuman, some wPhase1, some wDuringFlood, some wEquilibrium =>
@@ -1399,7 +1408,7 @@ theorem test_eight_post_oxidation_deities_house_ready :
     -- Regardless of whether the 8 tolerate O2 or fit the ecological "house-ready" take, they precede complaints & humans
     causallyPrecedes allEvents .dilmunPlantsRib .laborBreakingPoint = true ∧
     causallyPrecedes allEvents .dilmunPlantsRib .humanCreationFeral = true ∧
-    validTrace [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral] = false := by
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .cyanobacteriaInWater, .greatOxidation, .laborBreakingPoint, .humanCreationFeral] = false := by
   decide
 
 /-! ## Executable Causal Tree Printer -/
@@ -1562,15 +1571,15 @@ def plainTitle : Event → String
 
 def plainProse : Event → String
   | .volcanicOutgassing =>
-    "Volcanic activity releases steam and volatiles under an anoxic primordial atmosphere containing no substantial free oxygen."
+    "Before *Nammu*'s primeval waters or any gods exist, volcanic activity releases steam and volatiles onto the barren crustal rock (*Kur* / primordial landmass baseline) under an anoxic atmosphere with no substantial free oxygen."
   | .earthAndWater =>
-    "Volcanic water vapor condenses into Earth's liquid surface waters—the primeval Sea, corresponding to Sumerian **Nammu** (geologic baseline, ~4.54–4.374 Ga)—still without substantial oxygen in the atmosphere, forming the physical prerequisite for Earth canals, cyanobacteria, and Sumerian cosmology."
+    "Volcanic steam condenses into Earth's liquid surface ocean—corresponding directly to **Nammu**, the Sumerian Primeval Sea (*\"the mother who gave birth to heaven, earth, and the great gods\"*, *Enki and Ninmah* / ~4.54–4.374 Ga zircon crust baseline)—still without substantial atmospheric oxygen, birthing *Abzu* (Enki's submerged anoxic freshwater sanctuary), the divine council, and aquatic cyanobacteria."
   | .cyanobacteriaInWater =>
-    "Cyanobacteria evolving inside those liquid surface waters (*Nammu* / the primeval sea) carry out oxygenic photosynthesis, creating free oxygen that gradually saturates oceanic sinks."
+    "Inside *Nammu*'s liquid waters, early oxygenic cyanobacteria generate free oxygen (saturating marine sinks before venting into the air)—establishing the biological analog behind *ETCSL 1.1.1*'s unexpected sprouted flora that transforms the primeval environment."
   | .greatOxidation =>
-    "Oxygen generated by cyanobacteria in Earth's water accumulates into the atmosphere, marking the physical **stratum boundary** between the pre-oxidation anoxic Stratum -4 world (~4.54–2.45 Ga) and the **post-oxidation, pre-human Stratum -3 world**—a new reactive gas that initially poisons the old anaerobic world (and enables aerobic terrestrial wood/plant ecosystems) before humans exist, and later serves as the aerobic power source required for human biology."
+    "Free oxygen from *Nammu*'s cyanobacteria floods the atmosphere, crossing the physical **stratum boundary** from the anoxic pre-oxidation world (Stratum -4) into the post-oxidation pre-human world (Stratum -3). Because this new reactive gas poisons non-aerobic life, it explains why Sumerian tradition anchors **Enki** inside his submerged freshwater **Abzu/Engur** (avoiding surface O₂ contact), keeps **Dilmun** as a non-oxidizing refuge, injures Enki when eating unfamiliar surface flora (*dilmunPlantsRib`), and later forces O₂-distressed Watchers to seek oxygen-adapted human workers."
   | .preHumanCosmos =>
-    "Before any humans appear, the cosmos already contains the primordial waters (*Nun* / *Apsu* and *Nammu*'s primeval sea), Dilmun—a non-oxidizing refuge from Earth's oxidation where beings avoid oxygen-driven aging and Earth death while still remaining finite and vulnerable to acute non-oxidative harm—the underworld (Kur), and a plural governing council (the Assembly of Fifty). Governance is institutional rather than solitary."
+    "Born directly out of *Nammu*'s anoxic primeval waters (alongside Egyptian *Nun*) strictly **before** Earth's air oxidizes, the old gods' pre-human cosmos comprises **Enki** submerged in his freshwater **Abzu**, **Dilmun** (a non-oxidizing refuge from Earth's oxidation where occupants avoid oxygen-driven aging while remaining mortal to acute harm), **Kur** (the underworld), and the plural **Assembly of Fifty**. Governance is institutional from the start."
   | .dilmunPlantsRib =>
     "Mirroring the Great Oxidation poisoning the old anaerobic world, Ninhursag plants Enki's own seed into watery Dilmun soil, sprouting eight previously unknown plants that Enki eats without having decreed their destinies. Struck with eight acute sicknesses (head, hair, nose, mouth, throat, arm, rib *ti*, and side)—confirming pre-human gods remain vulnerable to acute harm even outside chronic Earth aging—Enki is cured when the healer **Ninhursag** births **eight new deities** strictly **before** Watchers complain and before humans exist: **Abu** (*king of the grasses*), **Ninsikila** (*lord of Magan*), **Ninkiriutu/Ningiriutud** (*marries Ninazu*), **Ninkasi** (*beer / satisfies the heart*), **Nazi** (*marries Nindara*, widely identified with dream-and-justice goddess **Nanshe**), **Azimua** (*marries Ninĝišzida*), **Ninti** (*\"Lady of the Rib\" / \"lady of the month\"*), and **Ensag** (*lord of Dilmun*). Only Ensag stays assigned strictly to Dilmun, while whether these eight tolerate Earth's oxygen or specifically make the post-oxidation surface livable before humans stays open."
   | .enlilBanished =>
