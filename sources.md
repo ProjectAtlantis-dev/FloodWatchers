@@ -4,26 +4,49 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ## Scope & Methodological Notes
 
-- **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, Pseudo-Apollodorus `Source.apollodorus`, and Augustine `Source.augustine`) and rejected sub-claims from otherwise retained texts are excluded here and logged in [rejected.md](rejected.md).
+- **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, Pseudo-Apollodorus `Source.apollodorus`, Augustine `Source.augustine`, and **Stratum 8** Qur'an `Source.quran` overrides) and rejected sub-claims from otherwise retained texts are excluded here and logged in [rejected.md](rejected.md).
 - **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
 - **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchersOrig.lean` without their own `Source` constructor (*4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
 
 ---
 
-## Stratum -2 — Geologic / Physical Record (Pre-Textual Floor)
+## Stratum -4 — Pre-Oxidation Anoxic Geologic Record (~4.54–2.45 Ga)
 
-*Named, radiometrically dated physical benchmarks establishing the absolute floor (`GeologicRecord.stratum_ge_neg2`). Formally asserts only that Earth strictly precedes humans; provably agnostic on the Watchers (`GeologicRecord.geologic_agnostic_on_watchers`, `corpus_watcher_counts_zero_expected_fossils`).*
+*Deep physical floor prior to the **Great Oxidation Event** stratum boundary (`~2.45–2.32 Ga`). Covers planetary accretion, volcanic outgassing, liquid surface waters (the primeval sea / **Nammu**) under an anoxic atmosphere with no substantial free oxygen, and early oceanic oxygenic cyanobacteria before O₂ accumulates in the air.*
 
-- **Radiometric Earth & Hominin Benchmarks** — `Source.geologicRecord`
-  - **Primary Specimens & Measurements:**
+- **Planetary Formation, Crustal Water & Anoxic Baselines** — `Source.geologicPreOxidation`
+  - **Primary Specimens & Physical Thresholds:**
     - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): **~4,540,000,000 yrs BP** (Earth formation).
-    - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral).
+    - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral / liquid surface water inference).
+    - **Anoxic Volcanic Outgassing & Primeval Sea (`Nammu`):** Surface water forms under volcanic volatiles with zero substantial atmospheric free oxygen.
+    - **Cyanobacteria in Water:** Oxygenic photosynthesis produces O₂ inside oceanic sinks prior to atmospheric oxidation.
+  - **Boundary Out (`Great Oxidation Event`, ~2.45–2.32 Ga):** Cyanobacterial O₂ overwhelms sinks and oxidizes Earth's atmosphere, crossing cleanly from `Stratum -4` (anoxic) to `Stratum -3` (post-oxidation, pre-human).
+
+---
+
+## Stratum -3 — Post-Oxidation, Pre-Human Geologic & Ecological Era (~2.45 Ga – Pre-Human)
+
+*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending at the `humanCreationFeral` boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (`dilmunPlantsRib` / `laborBreakingPoint`), and aerobic terrestrial vegetation/timber before *Homo sapiens* (`Kalambo Falls`, ~476 ka).*
+
+- **Great Oxidation Threshold & Pre-Human Timber Horizon** — `Source.geologicPreHuman`
+  - **Primary Thresholds & Pre-Human Sites:**
+    - **Great Oxidation Event Boundary** (~2.45–2.32 Ga): Atmospheric oxygen accumulation poisoning old anaerobic regimes, triggering non-aerobic Watcher/Dilmun oxidative distress (`dilmunPlantsRib`, `laborBreakingPoint`), and enabling complex aerobic land flora/fauna.
+    - **Kalambo Falls** (Zambia, ~476,000 ± 23,000 BP; Barham et al., *Nature* 2023; pIRIR feldspar luminescence): Deliberately notched, interlocking shaped wooden logs (aerobic land timber) with stone-tool cut marks and associated **Acheulean stone tools**, preserved by permanent anoxic waterlogging—>160,000 years older than *Homo sapiens* (`Jebel Irhoud`, 315 ka); zero builder skeleton tied to the logs (`NoDirectWorkerProof`, assigned to post-GOE pre-human Watchers: `GeologicRecord.kalambo_precedes_homo_sapiens`, `GeologicRecord.kalambo_builder_identity_open`).
+  - **Boundary Out (`Human Creation`, `humanCreationFeral`):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -3` (post-oxidation pre-human) into `Stratum -2` (human biological & archaeological record).
+
+---
+
+## Stratum -2 — Post-Human Geologic & Archaeological Record (Pre-Textual Floor)
+
+*Post-creation biological, archaeological, and ancient DNA record (`GeologicRecord.stratum_ge_neg2`), strictly downstream of both the Great Oxidation Event and human creation, and preceding written strata (`Stratum -1` onward). Formally asserts Earth and human lineages precede writing while remaining agnostic on the Watchers (`GeologicRecord.geologic_agnostic_on_watchers`, `corpus_watcher_counts_zero_expected_fossils`).*
+
+- **Radiometric Hominin Benchmarks** — `Source.geologicRecord`
+  - **Primary Specimens & Measurements:**
     - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al., *Nature* 2017): **~315,000 yrs BP** (earliest known anatomically modern *Homo sapiens*).
-  - **Role in model:** Establishes `EarthPrecedesHumans` (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (`PreHumanEpoch`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200).
+  - **Role in model:** Establishes `EarthPrecedesHumans` across the Stratum `-4` $\rightarrow$ `-3` $\rightarrow$ `-2` oxidation and creation boundaries (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (`PreHumanEpoch`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200).
 - **Pre-Literate Global Infrastructure, Hydraulic & Temple-Provisioning Archaeology** — `Source.geologicRecord`
   - **Epistemic Worker-Attribution Rule (`GeologicRecord.watcher_fallback_soundness`):** Physical earthworks, mines, wells, dams, and canals prove *that* infrastructure was built, not *who* built it. Sites are attributed to humans **only** when direct physical proof ties *Homo sapiens* to the dig (**2 of 21** sites below); the remaining **19 of 21** (including all **5** pre-3000 BCE American sites: `GeologicRecord.americas_prehistoric_infra_no_direct_worker_proof`) lack direct worker proof and remain open to Watcher / non-human attribution (`GeologicRecord.unattributed_infra_admits_watchers`).
-  - **Primary Sites & Archives (Pre-*Homo sapiens* Structures + 21 Cataloged Pre-Literate Infrastructure Projects + Temple Archives):**
-    - **Kalambo Falls** (Zambia, ~476,000 ± 23,000 BP; Barham et al., *Nature* 2023; pIRIR feldspar luminescence): Deliberately notched, interlocking shaped wooden logs with stone-tool cut marks and associated **Acheulean stone tools**, preserved by permanent anoxic waterlogging—>160,000 years older than *Homo sapiens* (`Jebel Irhoud`, 315 ka) and exposing a massive organic preservation blind spot ("Wood Age"); zero builder skeleton tied to the logs (`NoDirectWorkerProof` — proves *something* built interlocking wooden joinery with Acheulean tools at 476 ka while leaving builder identity formally open unless an explicit tool-attribution rule is supplied: `GeologicRecord.kalambo_precedes_homo_sapiens`, `GeologicRecord.kalambo_builder_identity_open`, `GeologicRecord.kalambo_builder_if_acheulean_rule`).
+  - **Primary Sites & Archives (Post-GOE 21 Cataloged Pre-Literate Infrastructure Projects + Temple Archives):**
     - **Bruniquel Cave** (France, ~176,500 ± 2,100 BP; Jaubert et al., *Nature* 2016; U-series): ~400 broken stalagmites arranged into ring structures 336 m deep inside a dark cave with controlled fire; zero builder skeleton inside the cave (`NoDirectWorkerProof`).
     - **Lion Cavern, Ngwenya** (Eswatini, ~48,000–43,000 BP / ~46,000 BCE): Intensive hematite/specularite ochre mining—earliest known systematic mining (`NoDirectWorkerProof`).
     - **Nazlet Khater 4** (Nile Valley, Egypt, ~33,000 BP / ~31,000 BCE; Vermeersch et al.): Surface wadi trenches, vertical shafts, and underground chert-mining galleries directly associated with anatomically modern *Homo sapiens* skeleton `NK2` buried with a bifacial stone mining axe, matching ~38 ± 6 ka ESR date, and heavy-hauling cervical/hand bone pathology (**`DirectHumanProof`**).
@@ -82,6 +105,9 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Yamnaya / Steppe Bronze Age Expansion** (~3000–2500 BCE): spreads `HERC2`/`KITLG`/`MC1R` across the North Caucasus–Steppe interface and into Central/Western Europe (contrasting with earlier dark-haired Caucasus Hunter-Gatherers at Kotias/Satsurblia, ~13,000–9,700 BP).
     - **Ramesses II (Cairo `CG 61078`, ~1213 BCE):** Forensically confirmed natural red hair via hair-shaft microscopy (pheomelanin verified beneath henna dye, Balout & Roubet 1985), predating the earliest written red-hair texts (Xenophanes frag. B16 ~530 BCE, Gen 25:25 / 1 Sam 16:12) by >650 years. *(Gebelein Man A `BM EA 32751` ~3400 BCE was retired to [rejected.md](rejected.md) due to unverified taphonomic sand-bleaching risk.)*
   - **Role in model:** Proves blue-eyed and non-black-haired populations (aDNA `HERC2`/`KITLG`/`MC1R` and forensically confirmed Ramesses II red hair) existed thousands of years before Sumerian writing, *sag-gíg-ga* (~2350 BCE), and the first written blond (~750 BCE) or red-hair (~530 BCE) texts; refutes any single-phenotype origin model while remaining consistent with Stratum `0`'s regional Near Eastern scope and agnostic on whether outsider contact coined *sag-gíg-ga* (`GeologicRecord.adna_hair_diversity_precedes_sagGigga`, `GeologicRecord.adna_refutes_uniform_phenotype`, `GeologicRecord.adna_consistent_with_regional_sumer`, `GeologicRecord.written_blond_postdates_adna_and_sumer`, `GeologicRecord.physical_red_hair_precedes_written_red_hair`, `GeologicRecord.adna_proves_existence_agnostic_on_sumerian_coining`).
+- **First Inscriptional Attestation of Semites (~2600–2334 BCE, ED III → Old Akkadian):**
+  - **Abu Salabikh & Kish (~2600–2500 BCE, Early Dynastic IIIa):** Earliest cuneiform appearance of East Semitic (Proto-Akkadian) personal names in colophons and northern Babylonian archives—strictly distinct from non-Semitic **Sumerian** (a linguistic isolate).
+  - **Ebla Archives (`Tell Mardikh`, ~2400–2300 BCE, ED IIIb):** Earliest extensive continuous texts written in a Semitic language (**Eblaite**), feeding into imperial **Old Akkadian (~2334 BCE)** and later **Stratum 1** Old Babylonian & **Stratum 2** Northwest Semitic (Ugaritic).
 
 ---
 
@@ -220,11 +246,14 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~1350–1290 BCE (18th–19th Dynasties, New Kingdom Egypt).
   - **Role in model:** Cross-regional attestation of the divine beer-intoxication motif (Re flooding the fields with 7,000 jars of red-dyed barley beer so Sekhmet passes out and humanity is spared from plague-cull), consistent with Stratum 0 (*Enki and Ninmah*, *Inanna and Enki*).
 
+- **First Extrabiblical Attestation of Israelites (`Merneptah Stele`, ~1208 BCE)** — *Archaeological/epigraphic benchmark (`Cairo CG 34025`)*
+  - **Role in model:** Pharaoh Merneptah's Year 5 victory stele marks the earliest extrabiblical occurrence of **"Israel"** (*ysrỉꜣr*) with the hieroglyphic determinative for a *people/tribal group* in Canaan—establishing **Israelite** emergence strictly downstream of Sumerian (`Stratum 0`) and early East Semitic (`~2600–2400 BCE`) origins, yet still centuries prior to Iron Age monarchy (`Tel Dan`) and post-Exilic Judaism (`Stratum 4`).
+
 ---
 
-## Stratum 3 — Early 1st Millennium BCE (~8th–7th c. BCE)
+## Stratum 3 — Early 1st Millennium BCE (~10th–7th c. BCE, Incl. Pre-Genesis Israelite Writings)
 
-*Iron Age Mesopotamian sage traditions and Archaic Greek epic.*
+*Iron Age Mesopotamian sage traditions, Archaic Greek epic, and **early / pre-Genesis Israelite writings** (Archaic Biblical Hebrew poetry & 8th-c. pre-exilic prophets strictly predating Exilic/Persian `Genesis` final synthesis).*
 
 - ***Apkallu* Texts (*Erra Epic* & *Bīt Mēseri*)** — `Source.apkalluTexts`
   - **Catalog & Witnesses:**
@@ -238,45 +267,57 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~700 BCE (Archaic Greek).
   - **Role in model:** Structural parallels with Azazel/Prometheus (culture-bringer valence) and Eve/Pandora (paradise lost). *(Note: Aeschylus's *Prometheus Bound* [5th c. BCE] is referenced as a later classical parallel in `FloodWatchersOrig.lean` §§10–11.)*
 
+- **Iron Age Israelite Monarchy & Pre-Exilic Yahwism (`Tel Dan Stele`, ~9th c. BCE)** — *Epigraphic horizon*
+  - **Role in model:** Aramaic Tel Dan Stele attests both the royal kingdoms of *"Israel"* and the *"House of David"* (`bytdwd`). Epigraphically and archaeologically, First-Temple **Israelite Yahwism** still featured regional polytheism/henotheism (Yahweh alongside Asherah/Baal and divine-council plurality preserved in pre-exilic Psalms/`4QDeut^j`), distinct from post-Exilic **Judaism**.
+
+- **Deuteronomy 32:8 (Archaic Song of Moses, Pre-Masoretic Reading)** — `Source.dssDeut32_8`
+  - **Catalog & Witnesses:** **`4QDeut^j`** (`4Q37`, Qumran Cave 4) and the **Septuagint (LXX)** (*angelōn theou* / *huiōn theou*), preserving *"according to the number of the sons of God"* (*bĕnê ʾĕlōhîm*).
+  - **Dating:** Archaic Biblical Hebrew poetic stratum (~12th–8th c. BCE, predating Exilic/Persian `Genesis` synthesis); manuscript witness `4QDeut^j` copied ~1st c. BCE–1st c. CE.
+  - **Role in model:** Divine-council territorial allotment of nations (`ʾElyôn` + *bĕnê ʾĕlōhîm*); defeats the later MT scribal alteration *"sons of Israel"* (Stratum 5) and precedes Stratum 4's unified *Genesis* redaction.
+  - **Audit note (`4QDeut^j` vs. `4QDeut^q`):** `4QDeut^j` (`4Q37`) is the Qumran manuscript that preserves **Deut 32:8**. `4QDeut^q` (`4Q44`) does **not** preserve 32:8; it preserves **Deut 32:37–43**, providing a parallel pre-Masoretic divine-council reading at **Deut 32:43** (*"bow down to him, all you gods"*, matching LXX). Both are frequently cited together for Song of Moses textual criticism, but only `4QDeut^j` directly attests 32:8.
+
+- **Archaic & Monarchic Psalms (`Ps 29`, `Ps 82`, `Ps 89`)** — `Source.psalms`
+  - **Catalog & Witnesses:** MT / LXX; `Ps 29` (*bĕnê ʾēlîm* storm-theophany), `Ps 82` (divine council *ʿēdat-ʾēl* sentencing gods to die like mortals), & `Ps 89:6–8`.
+  - **Dating:** Archaic / Pre-Exilic monarchic Israelite poetry (~10th–7th c. BCE, Ugaritic grammatical & council continuity).
+  - **Role in model:** Preserves pre-Genesis West-Semitic divine council plurality and mortal-sentenced gods without `Genesis 2–3` Fall doctrine.
+
+- **Pre-Genesis Northern / Pre-Exilic Prophets (*Amos*, *Hosea* & ABH Core)** — `Source.preGenesisIsraelite`
+  - **Catalog & Witnesses:** `Amos 9:7` (Exodus-initiated origin without Abraham/Eden preamble), `Hosea 12:3–4` (independent Jacob vs. Moses traditions), plus archaic poetic witnesses (*Exod 15*, *Judg 5*).
+  - **Dating:** ~10th–8th c. BCE (predating Exilic/Persian `Genesis` final synthesis).
+  - **Role in model:** Demonstrates that early pre-exilic Israelite tradition lacked the unified `Genesis 1–50` preamble later added in Stratum 4 (Case `37` in [rejected.md](rejected.md)).
+
 ---
 
-## Stratum 4 — Biblical / Pre-Exilic to Persian Era (~9th–5th c. BCE)
+## Stratum 4 — Genesis & Post-Genesis Exilic / Persian Era (~6th–5th c. BCE, Exile 597–539 BCE & Yehud Judaism)
 
-*Classical Hebrew Bible compositions (Torah final redaction ~6th–5th c. BCE; poetic/wisdom strata ~9th–5th c. BCE) and pre-Masoretic textual witnesses.*
+*Biblical compositions shaped in or after the **Babylonian Exile** (`597–586–539 BCE`) and the **Persian province of *Yehud*** (`539–332 BCE`)—distinct from **pre-Genesis Archaic/Monarchic Israelite texts at Stratum 3**. Pivots on the Exile: Strata `0–2` depict built-in mortal frailty (*Enki & Ninmah*, Siduri) and obedient/sinless mortality without a moral "Fall," and Stratum `3` preserves archaic council plurality without `Gen 2–3`, whereas around the Exile—when Jerusalem and Solomon's Temple fell (`586 BCE`)—exilic **Ezekiel** (`28:11–19`) and the exilic/Persian final shaping of **Genesis** (`Gen 1–11` + `Gen 12–50` preamble) first crystallized **human fallenness / Eden expulsion** and the **Abrahamic boundary**. Under **Persian *Yehud*** (Second Temple rebuilt ~`516 BCE`, Torah canonization/public reading), ancient **Israelite religion** formally transitions into **Second Temple Judaism** (*Yehudim*): strict monotheism, eradication of consort/polytheistic cults, and Torah/Sabbath observance—before Hellenistic post-Alexander fragmentation at Stratum 5.*
+
+- **2 Samuel 7 & Exilic/Post-Exilic Prophets (Davidic Restoration & Ezekiel 28)** — `Source.prophetsExilic`
+  - **Catalog & Witnesses:** `2 Samuel 7` (Nathan's oracle, late monarchic/exilic ~7th–6th c. BCE shaping), **Isaiah 9 & 11**, **Jeremiah 23:5–6**, **Ezekiel 28, 34, 37 & 40–48**, **Amos 9:11**, and **Zechariah**.
+  - **Role in model:** First explicit exilic/post-exilic pairing of Sanctuary/Eden fallenness (`Ezek 28`) with earthly Davidic royal restoration (`586 BCE` aftermath); treated as later than Strata `0–2` creation/delegated-kingship baselines (Case `29` in [rejected.md](rejected.md)), while serving as the **first-occurrence restoration baseline** against subsequent post-Alexander Stratum `5–6` apocalyptic/messianic divergences (Case `30`).
 
 - **Genesis** — `Source.genesis`
   - **Catalog & Witnesses:**
-    - **Masoretic Text (MT):** Gen 1–11 (attested in Qumran fragments `4QGen` / `4Q1–12`; complete codices: Aleppo & Leningrad).
+    - **Masoretic Text (MT):** Gen 1–11 + Gen 12–50 (attested in Qumran fragments `4QGen` / `4Q1–12`; complete codices: Aleppo & Leningrad).
     - **Septuagint (LXX):** Old Greek translation (~3rd c. BCE), specifically Codex Alexandrinus for the Genesis 5 chronology variant (Methuselah surviving the Flood by 14 years).
-  - **Dating:** Torah composition/redaction ~6th–5th c. BCE.
-  - **Role in model:** Chronologies (Gen 5 & 11), plural council language ("Let us make man", Gen 1:26), dust-and-breath constitution (Gen 2:7), Eden & Tree of Life mortality (Gen 3:22), and Nephilim (Gen 6:1–4).
+  - **Dating:** Torah composition/redaction ~6th–5th c. BCE (exilic / immediate post-exilic synthesis following the Babylonian Exile `597–539 BCE`; zero contemporary Bronze Age inscriptions attest Abraham, and the *"Ur of the Chaldeans"* phrasing reflects 1st-millennium editorial updating).
+  - **Role in model:** Chronologies (Gen 5 & 11), plural council language ("Let us make man", Gen 1:26), dust-and-breath constitution (Gen 2:7), temple-garden **Eden expulsion & human fallenness** (Gen 2–3, mirroring Judah's exile past the Temple's cherubim alongside contemporary exilic **Ezekiel 28**), Nephilim (Gen 6:1–4), and the **Abrahamic Stratum Boundary** (`Gen 11:27–12:1`: departing Ur for Canaan, splitting universal ANE-parallel Primeval History `Gen 1–11` from particular Abrahamic covenant history `Gen 12+`, including `Gen 17:19` Isaac lineage vs. Stratum 8 `Q 2:127`).
 
 - **Numbers** — `Source.numbers`
   - **Catalog & Witnesses:** MT / LXX; Num 13:22, 13:32–33.
   - **Dating:** Torah composition/redaction ~6th–5th c. BCE.
   - **Role in model:** Post-Flood Nephilim / Anakim report (Num 13:33) and the Readings A/B resolution (`Nephilim`).
 
-- **Deuteronomy 32:8 (Pre-Masoretic Reading)** — `Source.dssDeut32_8`
-  - **Catalog & Witnesses:** **`4QDeut^j`** (`4Q37`, Qumran Cave 4) and the **Septuagint (LXX)** (*angelōn theou* / *huiōn theou*), preserving *"according to the number of the sons of God"* (*bĕnê ʾĕlōhîm*).
-  - **Dating:** Archaic poetic stratum (Song of Moses, pre-exilic); manuscript witness `4QDeut^j` copied ~1st c. BCE–1st c. CE.
-  - **Role in model:** Divine-council territorial allotment of nations; defeats the later MT scribal alteration *"sons of Israel"* (Stratum 5).
-  - **Audit note (`4QDeut^j` vs. `4QDeut^q`):** `4QDeut^j` (`4Q37`) is the Qumran manuscript that preserves **Deut 32:8**. `4QDeut^q` (`4Q44`) does **not** preserve 32:8; it preserves **Deut 32:37–43**, providing a parallel pre-Masoretic divine-council reading at **Deut 32:43** (*"bow down to him, all you gods"*, matching LXX). Both are frequently cited together for Song of Moses textual criticism, but only `4QDeut^j` directly attests 32:8.
-
 - **Job** — `Source.job`
   - **Catalog & Witnesses:** MT / LXX; Job 38:4–7.
-  - **Dating:** Pre-exilic to Persian era (~6th–5th c. BCE).
+  - **Dating:** Exilic / Persian-era prose framing (~6th–5th c. BCE).
   - **Role in model:** *"Morning stars"* and *"sons of God"* present at the foundation of the earth (heavenly beings created before humans).
-
-- **Psalms** — `Source.psalms`
-  - **Catalog & Witnesses:** MT / LXX; Ps 82, Ps 89, Ps 121.
-  - **Dating:** Pre-exilic to Persian era (~9th–5th c. BCE).
-  - **Role in model:** Divine council assembly and judgment of corrupt territorial deities (Ps 82, 89).
 
 ---
 
-## Stratum 5 — Hellenistic / Qumran (~3rd–1st c. BCE)
+## Stratum 5 — Hellenistic / Qumran (~3rd–1st c. BCE, Post-Alexander the Great)
 
-*Second Temple Jewish apocalyptic/wisdom texts from Qumran, Hellenistic Daniel, Babylonian-Greek historiography, and later MT scribal variants.*
+*Opened by the conquests of **Alexander the Great** (`332–323 BCE`, conquering Judea/Levant in `332 BCE` and Babylon in `331 BCE`) and subsequent Ptolemaic/Seleucid Hellenistic rule. Merging Greek, Mesopotamian, and Judean scribal horizons catalyzed Second Temple apocalypticism, the Septuagint (`LXX` in Alexandria), Berossus's Greek-language `Babyloniaca` for the Seleucid court, and the Qumran Watcher/Giant/Daniel texts (`~3rd–1st c. BCE`, including MT scribal alterations at Stratum 5). Under Hellenistic pressure, exilic Davidic restoration hopes harden into diverse explicitly **messianic** expectations of an anointed Davidic deliverer inaugurating a new age.*
 
 ### Modeled Sources
 
@@ -299,7 +340,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Role in model:** Day-1 creation of angels (Jub 2:2); faithful Watchers initially sent to instruct (Jub 4:15); Mastema's 1/10th rule for post-Flood evil spirits (Jub 10:8–9).
 
 - **Daniel** — `Source.daniel`
-  - **Catalog & Witnesses:** MT / Qumran (`4QDan`) / LXX–Theodotion; Dan 4 (*"watcher, a holy one"*) & Dan 10 (*"prince of the kingdom of Persia"*).
+  - **Catalog & Witnesses:** MT / Qumran (`4QDan`) / LXX–Theodotion; Dan 4 (*"watcher, a holy one"*), Dan 7–11 (four-kingdom & Seleucid crisis anchored directly on **Alexander the Great** and his Diadochi successors), & Dan 10 (*"prince of the kingdom of Persia"*).
   - **Dating:** Final redaction ~165 BCE (Hellenistic / Maccabean crisis).
   - **Role in model:** Faithful Watchers commissioned by God (Dan 4) and active post-Flood territorial princes (Dan 10).
 
@@ -319,12 +360,18 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ## Stratum 6 — 1st c. BCE – 2nd c. CE
 
-*Early Roman period texts attesting the reception of earlier Watcher and Enochic traditions.*
+*Early Roman period texts attesting the reception of earlier Watcher and Enochic traditions alongside varied Roman-era Second Temple **messianic** expectations of a Davidic deliverer and new age.*
 
 - **New Testament (Jude & 2 Peter)** — `Source.newTestament`
   - **Catalog & Witnesses:** Greek New Testament (`P72`, Codex Sinaiticus, Codex Vaticanus, etc.); **Jude 6** (angels who left their proper estate, bound in chains), **Jude 14** (*"Enoch, the seventh from Adam"*), and **2 Peter 2:4** (angels cast into *Tartarus*).
   - **Dating:** ~60–120 CE.
   - **Role in model:** Reception of Watcher realm-boundary theology, Tartarus terminology, and Enoch's seventh-generation lineage.
+
+---
+
+## Stratum 7–8 — Late Antiquity & Early Islamic Reception (~4th–7th c. CE, Tracked in `rejected.md`)
+
+*Both **Stratum 7** (Augustine, ~4th–5th c. CE) and **Stratum 8** (**Qur'an**, ~610–632 CE, `Source.quran`) sit strictly downstream of Strata `0–6`. Under the `"always take earlier"` rule, conflicting later claims are logged in [rejected.md](rejected.md) (Cases `27–28` for Stratum 7; Cases `31–36` for Stratum 8—covering angels ordered to bow to Adam, fiery jinn *Iblīs*, *Hārūt & Mārūt* in Babylon, nailed-plank ark / *tannūr* / Mount Jūdī / drowned son, categorical denial of divine-mortal hybrids, and Abraham/Ishmael building the Meccan Kaʿbah against `Gen 17:19`—while noting Stratum 8's agreement with Strata `0–2` on rejecting inherited Original Sin [`Q` 2:37, 35:18] and preserving freshwater rain/springs [`Q` 54:11]).*
 
 ---
 

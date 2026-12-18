@@ -23,7 +23,7 @@ with zero raw-date edges and strict separation between:
      `preTrue := [.watchersExist]` and zero causal edges to or from human nodes.
   5. **Witness Stratification (`stratum ≥ 1` only):** Whenever two witnesses contradict
      (`discoverContradictions`), `resolveContradictions` always takes the earlier stratum
-     (`0 < stratum later && stratum earlier < stratum later`) across Strata `1–7`, while
+     (`0 < stratum later && stratum earlier < stratum later`) across Strata `1–8`, while
      keeping Stratum `≤ 0` checks strictly for logic and structural mutual exclusion.
 
 Run with:
@@ -38,6 +38,8 @@ namespace FloodWatchers
 /-! ## Part I: Sources & Witness Stratification (Stratum ≥ 1 Only) -/
 
 inductive Source
+  | geologicPreOxidation
+  | geologicPreHuman
   | geologicRecord
   | pyramidTexts
   | enkiAndNinmah
@@ -62,11 +64,13 @@ inductive Source
   | heavenlyCow
   | apkalluTexts
   | hesiod
+  | dssDeut32_8
+  | psalms
+  | preGenesisIsraelite
   | genesis
   | numbers
-  | dssDeut32_8
   | job
-  | psalms
+  | prophetsExilic
   | dssEnoch
   | dssGiants
   | dssJubilees
@@ -76,10 +80,13 @@ inductive Source
   | parablesEnoch
   | apollodorus
   | augustine
+  | quran
   deriving Repr, DecidableEq
 
 def stratum : Source → Int
-  | .geologicRecord     => -2
+  | .geologicPreOxidation => -4
+  | .geologicPreHuman     => -3
+  | .geologicRecord       => -2
   | .pyramidTexts       => -1
   | .enkiAndNinmah      => 0
   | .enkiAndNinhursag   => 0
@@ -101,13 +108,15 @@ def stratum : Source → Int
   | .ugarit             => 2
   | .gilgameshSB        => 2
   | .heavenlyCow        => 2
-  | .apkalluTexts       => 3
-  | .hesiod             => 3
-  | .genesis            => 4
-  | .numbers            => 4
-  | .dssDeut32_8        => 4
-  | .job                => 4
-  | .psalms             => 4
+  | .apkalluTexts        => 3
+  | .hesiod              => 3
+  | .dssDeut32_8         => 3
+  | .psalms              => 3
+  | .preGenesisIsraelite => 3
+  | .genesis             => 4
+  | .numbers             => 4
+  | .job                 => 4
+  | .prophetsExilic      => 4
   | .dssEnoch           => 5
   | .dssGiants          => 5
   | .dssJubilees        => 5
@@ -117,6 +126,7 @@ def stratum : Source → Int
   | .parablesEnoch      => 6
   | .apollodorus        => 6
   | .augustine          => 7
+  | .quran              => 8
 
 /-- Witness-defeat ordering applies strictly above Stratum 0 (`0 < stratum later`). -/
 def witnessDefeats (earlier later : Source) : Bool :=
@@ -125,13 +135,16 @@ def witnessDefeats (earlier later : Source) : Bool :=
 /-! ## Part II: Genuine World Fluents & Stratum 0–2 Action Specs -/
 
 inductive Fluent
+  | volcanicVolatileDegassing -- volcanic outgassing under anoxic primordial atmosphere
   | earthWaterReady
+  | oxygenicPhotosynthesis    -- cyanobacteria in liquid water generating free O2
   | aerobicAtmosphere
   | councilActive
   | enlilInKur             -- true while Enlil is banished to Kur; must be false at Flood/Anzu
   | enlilExecutiveActive   -- true once Enlil returns from Kur under council law
   | artifactBackedExec     -- Tablet of Destinies (Anzu): executive authority is artifact-backed
   | dilmunHealed
+  | eightHealingGodsBorn   -- Ninhursag births 8 new healing deities (incl. Ninkasi, Ninti, Ensag) before Watchers complain
   | watchersExist
   | watchersWorking        -- true during Watchers canal toil, false once humans relieve them
   | appealToMaker          -- Nammu/junior Watchers appeal to Enki for substitute workers
@@ -165,7 +178,9 @@ inductive Fluent
   deriving Repr, DecidableEq
 
 inductive Event
+  | volcanicOutgassing
   | earthAndWater
+  | cyanobacteriaInWater
   | greatOxidation
   | preHumanCosmos
   | dilmunPlantsRib
@@ -204,16 +219,16 @@ inductive Event
 /-- Canonical Stratum 0–2 timeline trace (excludes mutually exclusive `songOfTheHoeEarthSprout`,
     which is verified in the negative/exclusivity test suite). -/
 def allEvents : List Event :=
-  [ .earthAndWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib
+  [ .volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib
   , .enlilBanished, .enlilRestored, .anzuTabletOfDestinies
   , .watchersBearEarthLabor, .kalamboFalls
   , .bruniquelCave, .globalUnattributedInfra, .laborBreakingPoint
   , .humanCreationFeral, .earlyAfricanHomo, .archaicEurasians, .homoSapiens
   , .nazletKhater, .phase2Agriculture, .adapaMissedImmortality
-  , .inannaMeToUruk, .enkiWorldOrderAllotment, .enmerkarDividedTongues
-  , .drunkenWager, .scorpionMacehead
+  , .enkiWorldOrderAllotment, .drunkenWager
   , .overpopulationClamor, .threeSabotagedCulls, .flood
-  , .postFloodEquilibrium, .postFloodKingshipEtana, .hammurabiDelegatedCode
+  , .postFloodEquilibrium, .postFloodKingshipEtana
+  , .inannaMeToUruk, .enmerkarDividedTongues, .scorpionMacehead, .hammurabiDelegatedCode
   , .gilgamesh, .serpentStealsPlant, .deathOfBilgames
   ]
 
@@ -238,26 +253,36 @@ def infraSpec (src : Source) (directHuman : Option Fluent) (label : String) : Ac
     , addEffects := [], delEffects := [], label := label }
 
 def specOf : Event → ActionSpec
+  | .volcanicOutgassing =>
+    { src := .geologicPreOxidation
+    , preTrue := [], preFalse := [.aerobicAtmosphere]
+    , addEffects := [.volcanicVolatileDegassing], delEffects := []
+    , label := "[Obs -4] Volcanic Outgassing (anoxic primordial atmosphere; no substantial O2)" }
   | .earthAndWater =>
-    { src := .geologicRecord
-    , preTrue := [], preFalse := []
+    { src := .geologicPreOxidation
+    , preTrue := [.volcanicVolatileDegassing], preFalse := [.aerobicAtmosphere]
     , addEffects := [.earthWaterReady], delEffects := []
-    , label := "[Obs -2] Earth & Liquid Surface Water" }
+    , label := "[Obs -4 / Stratum 0] Liquid Surface Water Condenses -> Primeval Sea / Nammu (still no substantial O2)" }
+  | .cyanobacteriaInWater =>
+    { src := .geologicPreOxidation
+    , preTrue := [.earthWaterReady], preFalse := [.aerobicAtmosphere]
+    , addEffects := [.oxygenicPhotosynthesis], delEffects := []
+    , label := "[Obs -4] Cyanobacteria in Liquid Water Produce Oxygen (oxygenic photosynthesis)" }
   | .greatOxidation =>
-    { src := .geologicRecord
-    , preTrue := [.earthWaterReady], preFalse := []
+    { src := .geologicPreHuman
+    , preTrue := [.earthWaterReady, .oxygenicPhotosynthesis], preFalse := []
     , addEffects := [.aerobicAtmosphere], delEffects := []
-    , label := "[Obs -2] Great Oxidation Event (oxidizing atmosphere)" }
+    , label := "[Obs -4 -> -3 Boundary] Great Oxidation Event (opens Post-Oxidation Pre-Human Stratum -3)" }
   | .preHumanCosmos =>
     { src := .enkiAndNinmah
     , preTrue := [], preFalse := [.humansExist]
     , addEffects := [.councilActive, .enlilExecutiveActive], delEffects := []
-    , label := "[Stratum 0 / Obs -1] Pre-Human Cosmos & Plural Council (Nun/Apsu, Dilmun, Kur, Assembly of 50)" }
+    , label := "[Stratum 0 / Obs -1] Pre-Human Cosmos & Plural Council (Nun/Apsu/Nammu's Sea, Dilmun, Kur, Assembly of 50)" }
   | .dilmunPlantsRib =>
     { src := .enkiAndNinhursag
-    , preTrue := [.councilActive], preFalse := [.humansExist]
-    , addEffects := [.dilmunHealed], delEffects := []
-    , label := "[Stratum 0] Dilmun 8-Plants & Rib/Ninti (Enki & Ninhursag: pre-human)" }
+    , preTrue := [.aerobicAtmosphere, .councilActive], preFalse := [.humansExist]
+    , addEffects := [.dilmunHealed, .eightHealingGodsBorn], delEffects := []
+    , label := "[Stratum 0 / Obs -3] Dilmun 8-Plants & Rib/Ninti (Enki poisoned; healer births 8 new gods incl. Ninkasi/Ensag pre-human)" }
   | .enlilBanished =>
     { src := .enlilAndNinlil
     , preTrue := [.councilActive], preFalse := [.humansExist, .enlilInKur]
@@ -279,8 +304,10 @@ def specOf : Event → ActionSpec
     , addEffects := [.watchersExist, .watchersWorking, .divineFoodAndBeer], delEffects := []
     , label := "[Stratum 0] Watchers / dingir tur-tur Bear Earth Labor (parentage open)" }
   | .kalamboFalls =>
-    infraSpec .geologicRecord none
-      "[Obs -2] [Watcher-Default] Kalambo Falls (interlocking timber + Acheulean tools; zero human remains)"
+    { src := .geologicPreHuman
+    , preTrue := [.watchersExist, .aerobicAtmosphere], preFalse := []
+    , addEffects := [], delEffects := []
+    , label := "[Obs -3] [Watcher-Default] Kalambo Falls (476 ka post-GOE timber + Acheulean tools; zero human remains)" }
   | .bruniquelCave =>
     infraSpec .geologicRecord none
       "[Obs -2] [Watcher-Default] Bruniquel Cave (~400 stalagmite rings; zero human remains)"
@@ -289,16 +316,16 @@ def specOf : Event → ActionSpec
       "[Obs -2] [Watcher-Default] 19 of 21 Global Infra Sites (zero direct human proof)"
   | .laborBreakingPoint =>
     { src := .enkiAndNinmah
-    , preTrue := [.watchersWorking, .councilActive], preFalse := [.humansExist]
+    , preTrue := [.watchersWorking, .aerobicAtmosphere, .councilActive, .eightHealingGodsBorn], preFalse := [.humansExist]
     , addEffects := [.appealToMaker], delEffects := []
-    , label := "[Stratum 0] Ditch-Digging Breaking Point (peaceful appeal via Nammu; no armed siege)" }
+    , label := "[Stratum 0 / Obs -3] Oxidative Labor Breaking Point (8 healing gods already exist; post-GOE air + toil -> appeal via Nammu)" }
   | .humanCreationFeral =>
     { src := .enkiAndNinmah
     , preTrue := [.aerobicAtmosphere, .councilActive, .appealToMaker]
     , preFalse := []
     , addEffects := [.humansExist, .wombGestated, .feralStage]
     , delEffects := [.watchersWorking]
-    , label := "[Stratum 0 / Obs -1] Human Creation = Phase 1 Helpless Feral Rollout (7 wombs; Watchers relieved)" }
+    , label := "[Stratum 0 -> Obs -2 Boundary] Human Creation = Phase 1 Helpless Feral Rollout (7 wombs; opens Human Stratum -2 & relieves Watchers)" }
   | .songOfTheHoeEarthSprout =>
     { src := .songOfTheHoe
     , preTrue := [.councilActive], preFalse := [.wombGestated]
@@ -334,9 +361,9 @@ def specOf : Event → ActionSpec
     , label := "[Stratum 2] Eridu & Adapa (baker/priest obeys Enki; missed immortality without disobedience)" }
   | .inannaMeToUruk =>
     { src := .inannaAndEnki
-    , preTrue := [.agrarianReady, .templeProvisioning, .councilActive], preFalse := []
+    , preTrue := [.agrarianReady, .templeProvisioning, .councilActive, .postFloodKishKingship], preFalse := []
     , addEffects := [.urbanCivilization, .kingshipAndCrafts], delEffects := []
-    , label := "[Stratum 0] Inanna & Enki: Drunken Gift of the Me (Eridu -> Uruk; kingship & crafts; defeats Watcher theft)" }
+    , label := "[Stratum 0] Inanna & Enki: Drunken Gift of the Me (Eridu -> post-Flood Uruk; kingship & crafts; defeats Watcher theft)" }
   | .enkiWorldOrderAllotment =>
     { src := .enkiWorldOrder
     , preTrue := [.earthWaterReady, .agrarianReady, .councilActive], preFalse := []
@@ -344,15 +371,15 @@ def specOf : Event → ActionSpec
     , label := "[Stratum 0] Enki & the World Order: Allotment of Lands, Rivers & Crafts" }
   | .enmerkarDividedTongues =>
     { src := .enmerkar
-    , preTrue := [.urbanCivilization, .territorialAllotment], preFalse := []
+    , preTrue := [.urbanCivilization, .territorialAllotment, .postFloodKishKingship], preFalse := []
     , addEffects := [.dividedTongues], delEffects := []
-    , label := "[Stratum 0] Enmerkar & Lord of Aratta: Enki Alters Primeval Single Speech (no Babel tower)" }
+    , label := "[Stratum 0] Enmerkar & Lord of Aratta (Post-Flood Uruk I): Enki Alters Primeval Single Speech (no Babel tower)" }
   | .drunkenWager =>
     { src := .enkiAndNinmah
-    , preTrue := [.councilActive, .divineFoodAndBeer, .humansExist, .sheepAndWeaving, .kingshipAndCrafts]
+    , preTrue := [.councilActive, .divineFoodAndBeer, .humansExist, .sheepAndWeaving, .templeProvisioning]
     , preFalse := []
     , addEffects := [], delEffects := []
-    , label := "[Stratum 0 / Obs -1] Drunken Wager (Enki & Ninmah): 6 Impaired Humans + Umul in Urban Society" }
+    , label := "[Stratum 0 / Obs -1] Drunken Wager (Enki & Ninmah): 6 Impaired Humans + Umul in Antediluvian Agrarian Society" }
   | .scorpionMacehead =>
     infraSpec .geologicRecord (some .kingshipAndCrafts)
       "[Obs -2] Direct Human Proof: Scorpion Macehead Canal (royal hydraulic state)"
@@ -370,7 +397,8 @@ def specOf : Event → ActionSpec
     { src := .eriduGenesis
     , preTrue := [.cullsFailed, .councilActive, .enlilExecutiveActive, .templeProvisioning]
     , preFalse := []
-    , addEffects := [.floodOccurred, .roundCoracleUsed, .ziusudraInDilmun], delEffects := [.templeProvisioning]
+    , addEffects := [.floodOccurred, .roundCoracleUsed, .ziusudraInDilmun]
+    , delEffects := [.templeProvisioning, .divineFoodAndBeer]
     , label := "[Stratum 0-1] Split Agency (Enki != Enlil) -> Round Coracle (MS 3026) -> 7-Day Storm & Halted Offerings" }
   | .postFloodEquilibrium =>
     { src := .atrahasis
@@ -504,7 +532,7 @@ def walkedChildren (hasse : List (Event × Event)) (u : Event) : List Event :=
        `dividedTongues`, `gilgameshInKur`, `¬ overpopActive`). -/
 theorem test_canonical_trace_valid_and_stable :
     validTrace allEvents = true ∧
-    walkedRoots (hasseCausalEdges allEvents) = [.earthAndWater, .preHumanCosmos] ∧
+    walkedRoots (hasseCausalEdges allEvents) = [.volcanicOutgassing, .preHumanCosmos] ∧
     (match runTrace [] allEvents with
      | some w =>
        !(holds w .watchersWorking) &&
@@ -513,6 +541,7 @@ theorem test_canonical_trace_valid_and_stable :
        holds w .artifactBackedExec &&
        holds w .humansExist &&
        holds w .dilmunHealed &&
+       holds w .eightHealingGodsBorn &&
        holds w .archaicEurasiansBuilt &&
        holds w .breedingCapped &&
        holds w .roundCoracleUsed &&
@@ -523,16 +552,24 @@ theorem test_canonical_trace_valid_and_stable :
      | none => false) = true := by
   decide
 
-/-- **Test 2 (Causal Isolation: Dilmun, Kalambo, Archaic Eurasians, Bilgames & Anzu):**
-    - `dilmunPlantsRib` does not causally precede `humanCreationFeral` or `serpentStealsPlant`.
+/-- **Test 2 (Mechanism Isolation & Strict Pre-Complaint Ordering of Dilmun Healing):**
+    - `dilmunPlantsRib` births 8 new gods (`eightHealingGodsBorn`) BEFORE `laborBreakingPoint` (the complaining starts),
+      while setting ZERO human (`humansExist = false`), Eve-rib (`wombGestated = false`), or serpent (`serpentPresent = false`) flags.
     - `kalamboFalls`, `bruniquelCave`, and `globalUnattributedInfra` depend ONLY on Watchers
       and have zero causal link with any human/hominid event.
     - `archaicEurasians` is parallel to (not ancestor of) Moroccan `homoSapiens`.
     - `flood` does not precede `anzuTabletOfDestinies`.
     - Stratum 0 `deathOfBilgames` does not causally depend on Stratum 2 `serpentStealsPlant`. -/
 theorem test_causal_isolation_verified :
-    causallyPrecedes allEvents .dilmunPlantsRib .humanCreationFeral = false ∧
-    causallyPrecedes allEvents .dilmunPlantsRib .serpentStealsPlant = false ∧
+    causallyPrecedes allEvents .dilmunPlantsRib .laborBreakingPoint = true ∧
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib] with
+     | some wDilmun =>
+       holds wDilmun .dilmunHealed &&
+       holds wDilmun .eightHealingGodsBorn &&
+       !(holds wDilmun .humansExist) &&
+       !(holds wDilmun .wombGestated) &&
+       !(holds wDilmun .serpentPresent)
+     | none => false) = true ∧
     causallyPrecedes allEvents .watchersBearEarthLabor .kalamboFalls = true ∧
     causallyPrecedes allEvents .kalamboFalls .humanCreationFeral = false ∧
     causallyPrecedes allEvents .humanCreationFeral .kalamboFalls = false ∧
@@ -540,21 +577,35 @@ theorem test_causal_isolation_verified :
     causallyPrecedes allEvents .kalamboFalls .homoSapiens = false ∧
     causallyPrecedes allEvents .archaicEurasians .homoSapiens = false ∧
     causallyPrecedes allEvents .flood .anzuTabletOfDestinies = false ∧
+    causallyPrecedes allEvents .cyanobacteriaInWater .watchersBearEarthLabor = false ∧
+    causallyPrecedes allEvents .flood .inannaMeToUruk = true ∧
+    causallyPrecedes allEvents .flood .enmerkarDividedTongues = true ∧
     causallyPrecedes allEvents .serpentStealsPlant .deathOfBilgames = false := by
   decide
 
 /-- **Test 3 (Walked Stratum 0–2 Causal Paths):**
     - `enlilBanished -> enlilRestored -> (anzuTabletOfDestinies, threeSabotagedCulls) -> flood`
-    - `inannaMeToUruk` & `enkiWorldOrderAllotment -> enmerkarDividedTongues`
-    - `postFloodEquilibrium -> postFloodKingshipEtana -> hammurabiDelegatedCode`
+    - `phase2Agriculture -> drunkenWager` (inside antediluvian agrarian court society before Flood)
+    - `postFloodEquilibrium -> postFloodKingshipEtana -> inannaMeToUruk -> enmerkarDividedTongues`
+    - `postFloodEquilibrium -> postFloodKingshipEtana -> inannaMeToUruk -> hammurabiDelegatedCode`
     - `flood -> postFloodEquilibrium -> gilgamesh -> (serpentStealsPlant, deathOfBilgames)` -/
 theorem test_walked_causal_paths :
+    causallyPrecedes allEvents .volcanicOutgassing .earthAndWater = true ∧
+    causallyPrecedes allEvents .earthAndWater .cyanobacteriaInWater = true ∧
+    causallyPrecedes allEvents .cyanobacteriaInWater .greatOxidation = true ∧
+    causallyPrecedes allEvents .greatOxidation .dilmunPlantsRib = true ∧
+    causallyPrecedes allEvents .dilmunPlantsRib .laborBreakingPoint = true ∧
+    causallyPrecedes allEvents .greatOxidation .laborBreakingPoint = true ∧
+    causallyPrecedes allEvents .earthAndWater .laborBreakingPoint = true ∧
+    causallyPrecedes allEvents .greatOxidation .humanCreationFeral = true ∧
+    causallyPrecedes allEvents .earthAndWater .humanCreationFeral = true ∧
     causallyPrecedes allEvents .enlilBanished .enlilRestored = true ∧
     causallyPrecedes allEvents .enlilRestored .anzuTabletOfDestinies = true ∧
     causallyPrecedes allEvents .enlilRestored .threeSabotagedCulls = true ∧
+    causallyPrecedes allEvents .phase2Agriculture .drunkenWager = true ∧
+    causallyPrecedes allEvents .postFloodKingshipEtana .inannaMeToUruk = true ∧
     causallyPrecedes allEvents .inannaMeToUruk .enmerkarDividedTongues = true ∧
     causallyPrecedes allEvents .enkiWorldOrderAllotment .enmerkarDividedTongues = true ∧
-    causallyPrecedes allEvents .inannaMeToUruk .drunkenWager = true ∧
     causallyPrecedes allEvents .postFloodEquilibrium .postFloodKingshipEtana = true ∧
     causallyPrecedes allEvents .postFloodKingshipEtana .hammurabiDelegatedCode = true ∧
     causallyPrecedes allEvents .gilgamesh .serpentStealsPlant = true ∧
@@ -573,23 +624,36 @@ def swapToBefore (target anchor : Event) (xs : List Event) : List Event :=
     Every historical or structural inversion fails `validTrace` (`= false`):
     1. Permanent Enlil banishment (removing `enlilRestored`) -> breaks Anzu, Culls, Flood.
     2. Mixing `Song of the Hoe` earth-sprouting alongside `Enki & Ninmah` womb-gestation -> fails.
-    3. Ordering Phase 2 (`phase2Agriculture` or `inannaMeToUruk`) before `humanCreationFeral` -> fails
-       from real `feralStage` dependencies without baking Phase 2 fluents into `humanCreationFeral.preFalse`.
+    3. Ordering Phase 2 (`phase2Agriculture`), `inannaMeToUruk`, or `enmerkarDividedTongues` before
+       their true predecessors (`humanCreationFeral`, `postFloodKingshipEtana`, `flood`) -> fails.
     4. `enmerkarDividedTongues` before `enkiWorldOrderAllotment` or `hammurabiDelegatedCode` before Kish -> fails.
     5. `deathOfBilgames` before `gilgamesh` -> fails.
-    6. `dilmunPlantsRib` after `humanCreationFeral` or `serpentStealsPlant` -> fails from `humansExist` alone.
-    7. `drunkenWager` before `inannaMeToUruk`, `gilgamesh` before `flood`, or second clamor post-Equilibrium -> fails. -/
+    6. `dilmunPlantsRib` (healer creating 8 new gods) after `laborBreakingPoint`, `humanCreationFeral`, or `serpentStealsPlant` -> fails.
+    7. `drunkenWager` before `phase2Agriculture` or during/after `flood` (`divineFoodAndBeer` lost) -> fails.
+    8. `gilgamesh` before `flood` or second clamor post-Equilibrium -> fails. -/
 theorem test_adversarial_traces_rejected :
+    validTrace (swapToBefore .earthAndWater .volcanicOutgassing allEvents) = false ∧
+    validTrace (swapToAfter .volcanicOutgassing .greatOxidation allEvents) = false ∧
+    validTrace (swapToAfter .earthAndWater .greatOxidation allEvents) = false ∧
+    validTrace (swapToBefore .cyanobacteriaInWater .earthAndWater allEvents) = false ∧
+    validTrace (swapToAfter .cyanobacteriaInWater .greatOxidation allEvents) = false ∧
+    validTrace (swapToBefore .greatOxidation .cyanobacteriaInWater allEvents) = false ∧
+    validTrace (swapToBefore .dilmunPlantsRib .greatOxidation allEvents) = false ∧
+    validTrace (swapToBefore .laborBreakingPoint .greatOxidation allEvents) = false ∧
     validTrace (allEvents.filter (· != .enlilRestored)) = false ∧
     validTrace (swapToAfter .songOfTheHoeEarthSprout .humanCreationFeral (allEvents ++ [.songOfTheHoeEarthSprout])) = false ∧
     validTrace (swapToBefore .phase2Agriculture .humanCreationFeral allEvents) = false ∧
     validTrace (swapToBefore .inannaMeToUruk .humanCreationFeral allEvents) = false ∧
+    validTrace (swapToBefore .inannaMeToUruk .postFloodKingshipEtana allEvents) = false ∧
+    validTrace (swapToBefore .enmerkarDividedTongues .flood allEvents) = false ∧
     validTrace (swapToBefore .enmerkarDividedTongues .enkiWorldOrderAllotment allEvents) = false ∧
     validTrace (swapToBefore .hammurabiDelegatedCode .postFloodKingshipEtana allEvents) = false ∧
     validTrace (swapToBefore .deathOfBilgames .gilgamesh allEvents) = false ∧
+    validTrace (swapToAfter .dilmunPlantsRib .laborBreakingPoint allEvents) = false ∧
     validTrace (swapToAfter .dilmunPlantsRib .humanCreationFeral allEvents) = false ∧
     validTrace (swapToAfter .dilmunPlantsRib .serpentStealsPlant allEvents) = false ∧
-    validTrace (swapToBefore .drunkenWager .inannaMeToUruk allEvents) = false ∧
+    validTrace (swapToBefore .drunkenWager .phase2Agriculture allEvents) = false ∧
+    validTrace (swapToAfter .drunkenWager .flood allEvents) = false ∧
     validTrace (swapToBefore .gilgamesh .flood allEvents) = false ∧
     validTrace (allEvents ++ [.overpopulationClamor]) = false := by
   decide
@@ -601,6 +665,14 @@ def conservativeBirthBrickConsistent (hasWombGestation hasMarriageBirthBrick : B
 
 /-- **Test 5 (Stratum 0–2 Witness Stratification, Conservative Extension, & Schedule Flexibility):** -/
 theorem test_stratum0_to_2_witness_checks :
+    stratum .geologicPreOxidation = -4 ∧
+    stratum .geologicPreHuman = -3 ∧
+    stratum .geologicRecord = -2 ∧
+    stratum .pyramidTexts = -1 ∧
+    stratum .geologicPreOxidation < stratum .geologicPreHuman ∧
+    stratum .geologicPreHuman < stratum .geologicRecord ∧
+    witnessDefeats .geologicPreOxidation .geologicPreHuman = false ∧
+    witnessDefeats .geologicPreHuman .geologicRecord = false ∧
     witnessDefeats .geologicRecord .pyramidTexts = false ∧
     witnessDefeats .pyramidTexts .enkiAndNinmah = false ∧
     witnessDefeats .enkiAndNinmah .atrahasis = true ∧
@@ -643,8 +715,108 @@ def relocateToDilmun (a : AgentEnvState) : Option AgentEnvState :=
 def suffersOxidation (w : World) (a : AgentEnvState) : Bool :=
   holds w .aerobicAtmosphere && a.loc == .earth
 
+/-- Dilmun residents / Watchers lack aerobic Earth biology, so working on oxidized
+    Earth inflicts acute oxidative distress and forces Dilmun withdrawal once relieved. -/
+def suffersAerobicWorkDistress (w : World) (a : AgentEnvState) : Bool :=
+  suffersOxidation w a && !a.aerobicEarthBiology
+
+/-- Humans are engineered with aerobic biology to run on oxygenated Earth air
+    and take over surface work, even though Earth O2 still brings chronic aging. -/
+def suitedForAerobicEarthLabor (w : World) (a : AgentEnvState) : Bool :=
+  suffersOxidation w a && a.aerobicEarthBiology
+
+/-- Leaving Earth's oxidizing environment removes Earth oxidative senescence/death,
+    not all mortality (e.g., Enki still suffers life-threatening ailments inside Dilmun). -/
+def subjectToEarthDeath (w : World) (a : AgentEnvState) : Bool :=
+  suffersOxidation w a
+
+def stillMortalNonOxidative (_a : AgentEnvState) : Bool := true
+
+/-- Earth (including terrestrial human homes like Gen 2–3's Tigris–Euphrates Eden)
+    is humanity's natural habitat; Dilmun was NOT built as a human home. -/
+def isHumanHome : CosmicEnv → Bool
+  | .earth  => true
+  | .dilmun => false
+
+/-- World-state epoch strata partitioned purely by physical/causal thresholds
+    (including the Flood simply as a stratum boundary). -/
+inductive EpochStratum
+  | preOxidation
+  | postOxidationPreHuman
+  | preFloodHuman
+  | floodStratum
+  | postFloodStratum
+  deriving Repr, DecidableEq
+
+def worldEpochStratum (w : World) : EpochStratum :=
+  if !(holds w .aerobicAtmosphere) then .preOxidation
+  else if !(holds w .humansExist) then .postOxidationPreHuman
+  else if !(holds w .floodOccurred) then .preFloodHuman
+  else if !(holds w .postFloodKishKingship) then .floodStratum
+  else .postFloodStratum
+
+/-- Unified classification output inferred purely from observable textual evidence,
+    active world epoch, and textual stratum (`watcher` includes gods/Watchers). -/
+inductive AgentClass | watcher | hybrid | human | stratumConflict
+  deriving Repr, DecidableEq
+
+/-- Observable textual evidence ONLY (zero pre-baked `humanParts` or `aerobicBiology` answers). -/
+structure TextualEvidence where
+  actorName               : String
+  firstWitnessStratum     : Int
+  introducedBy            : Fluent
+  actedBeforeHumans       : Bool   -- text observes actor active prior to `humanCreationFeral`
+  requiresElevationToLive : Bool   -- newly granted "life like a god" / Dilmun, missed life, or Earth mortality
+  dualDivineMortalText    : Bool   -- text explicitly asserts BOTH divine and human parentage
+  deriving Repr, DecidableEq
+
+/-- Uniform inference engine run across ALL corpus actors given `(textStratum, w)`:
+    derives biological/ontological status without any actor-name check or one-off Ziusudra hack. -/
+def inferActorInStratum (textStratum : Int) (w : World) (e : TextualEvidence) : Option AgentClass :=
+  if textStratum < e.firstWitnessStratum || !(holds w e.introducedBy) then
+    none
+  else if e.actedBeforeHumans then
+    if e.requiresElevationToLive || e.dualDivineMortalText then
+      some .stratumConflict
+    else
+      some .watcher
+  else if e.dualDivineMortalText then
+    if 8 ≤ textStratum then
+      some .stratumConflict
+    else if !(holds w .hybridsExist) && !(holds w .floodOccurred) && textStratum < 4 then
+      some .stratumConflict
+    else
+      some .hybrid
+  else if e.requiresElevationToLive then
+    -- Mortal post-creation being needing elevation for Dilmun (e.g. Ziusudra) or dying on Earth
+    -- must lack free non-aerobic Dilmun self-entry (`aerobicEarthBiology := true`).
+    let unexempted : AgentEnvState := ⟨0, 1, true, false, false, .earth⟩
+    if (relocateToDilmun unexempted).isNone then some .human else some .stratumConflict
+  else
+    some .stratumConflict
+
+def allCorpusActors : List TextualEvidence :=
+  [ ⟨"An & Enlil",                  0, .councilActive,         true,  false, false⟩
+  , ⟨"Enki (Abzu / Dilmun)",        0, .councilActive,         true,  false, false⟩
+  , ⟨"Ninhursag / Ninmah",          0, .councilActive,         true,  false, false⟩
+  , ⟨"Nammu (Primeval Sea)",        0, .councilActive,         true,  false, false⟩
+  , ⟨"Watchers (dingir tur-tur)",   0, .watchersExist,         true,  false, false⟩
+  , ⟨"Eight Healing Deities",       0, .eightHealingGodsBorn,  true,  false, false⟩
+  , ⟨"Phase 1 Feral Humans",        0, .feralStage,            false, true,  false⟩
+  , ⟨"Adapa (Eridu)",               2, .humanBreadAndGrain,    false, true,  false⟩
+  , ⟨"Ziusudra (Shuruppak)",        0, .ziusudraInDilmun,       false, true,  false⟩
+  , ⟨"Etana (Kish)",                1, .postFloodKishKingship, false, true,  false⟩
+  , ⟨"Enkidu (Uruk steppes)",       1, .hybridsExist,          false, true,  false⟩
+  , ⟨"Gilgamesh (2/3 divine)",      0, .hybridsExist,          false, true,  true ⟩
+  , ⟨"Pre-Flood Nephilim (Gen 6)",  4, .feralStage,            false, true,  true ⟩
+  ]
+
+def actorsOfClassInStratum (textStratum : Int) (w : World) (c : AgentClass) (xs : List TextualEvidence) : List String :=
+  xs.filterMap fun e =>
+    if inferActorInStratum textStratum w e == some c then some e.actorName else none
+
 theorem test_dilmun_transfer_and_oxidation :
-    (match runTrace [] [.earthAndWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor] with
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor] with
      | some wBefore =>
        let watcherWhileDigging : AgentEnvState :=
          { divineParts := 1, humanParts := 0
@@ -653,7 +825,9 @@ theorem test_dilmun_transfer_and_oxidation :
          , assemblyDecreeExempt := false
          , loc := .earth }
        (relocateToDilmun watcherWhileDigging).isNone &&
-       suffersOxidation wBefore watcherWhileDigging
+       suffersOxidation wBefore watcherWhileDigging &&
+       suffersAerobicWorkDistress wBefore watcherWhileDigging &&
+       !(suitedForAerobicEarthLabor wBefore watcherWhileDigging)
      | none => false) = true ∧
     (match runTrace [] allEvents with
      | some wAfter =>
@@ -682,16 +856,63 @@ theorem test_dilmun_transfer_and_oxidation :
          , assemblyDecreeExempt := holds wAfter .ziusudraInDilmun
          , loc := .earth }
        (match relocateToDilmun watcherRelieved with
-        | some moved => !(suffersOxidation wAfter moved)
+        | some moved =>
+          !(subjectToEarthDeath wAfter moved) &&
+          !(suffersAerobicWorkDistress wAfter moved) &&
+          stillMortalNonOxidative moved
         | none => false) &&
        (relocateToDilmun ordinaryHuman).isNone &&
-       suffersOxidation wAfter ordinaryHuman &&
+       suitedForAerobicEarthLabor wAfter ordinaryHuman &&
+       !(suffersAerobicWorkDistress wAfter ordinaryHuman) &&
+       subjectToEarthDeath wAfter ordinaryHuman &&
        (relocateToDilmun gilgameshHybrid).isNone &&
-       suffersOxidation wAfter gilgameshHybrid &&
+       suitedForAerobicEarthLabor wAfter gilgameshHybrid &&
+       subjectToEarthDeath wAfter gilgameshHybrid &&
        (match relocateToDilmun ziusudraExempt with
-        | some moved => !(suffersOxidation wAfter moved)
-        | none => false)
+        | some moved =>
+          !(subjectToEarthDeath wAfter moved) &&
+          !(suffersAerobicWorkDistress wAfter moved) &&
+          stillMortalNonOxidative moved
+        | none => false) &&
+       isHumanHome .earth &&
+       !(isHumanHome .dilmun)
      | none => false) = true := by
+  decide
+
+theorem test_uniform_stratum_actor_inference :
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib, .watchersBearEarthLabor],
+           runTrace [] (allEvents.takeWhile (· != .phase2Agriculture)),
+           runTrace [] (allEvents.takeWhile (· != .postFloodEquilibrium)),
+           runTrace [] allEvents with
+     | some wPreHuman, some wPhase1, some wAtFlood, some wFinal =>
+       -- 1. Flood is simply an epoch stratum boundary between preFloodHuman and postFloodStratum
+       worldEpochStratum wPreHuman == .postOxidationPreHuman &&
+       worldEpochStratum wPhase1 == .preFloodHuman &&
+       worldEpochStratum wAtFlood == .floodStratum &&
+       worldEpochStratum wFinal == .postFloodStratum &&
+       -- 2. At Stratum 1–2 origin baseline, uniform inference classifies across every epoch stratum:
+       (actorsOfClassInStratum 2 wPreHuman .watcher allCorpusActors).length == 6 &&
+       (actorsOfClassInStratum 2 wPreHuman .human allCorpusActors).isEmpty &&
+       actorsOfClassInStratum 2 wPhase1 .human allCorpusActors == ["Phase 1 Feral Humans"] &&
+       -- 3. At the Flood stratum (`wAtFlood`), Ziusudra infers `.human` via the uniform rule (`0` hacks);
+       --    neither Gilgamesh nor Gen 6 Nephilim exist under Stratum 1–2
+       actorsOfClassInStratum 2 wAtFlood .human allCorpusActors ==
+         ["Phase 1 Feral Humans", "Adapa (Eridu)", "Ziusudra (Shuruppak)"] &&
+       (actorsOfClassInStratum 2 wAtFlood .hybrid allCorpusActors).isEmpty &&
+       -- 4. Post-Flood Stratum (`wFinal`) under Stratum 1–2: all 12 Stratum 0–2 actors classify cleanly
+       (actorsOfClassInStratum 2 wFinal .watcher allCorpusActors).length == 6 &&
+       actorsOfClassInStratum 2 wFinal .human allCorpusActors ==
+         ["Phase 1 Feral Humans", "Adapa (Eridu)", "Ziusudra (Shuruppak)", "Etana (Kish)", "Enkidu (Uruk steppes)"] &&
+       actorsOfClassInStratum 2 wFinal .hybrid allCorpusActors == ["Gilgamesh (2/3 divine)"] &&
+       -- 5. Running the EXACT same actor list through Stratum 4 (`Gen 6`) vs Stratum 8 (`Qur'an`):
+       --    Stratum 4 introduces pre-Flood Nephilim hybrids; Stratum 8 triggers conflict on divine-human hybrids
+       actorsOfClassInStratum 4 wPhase1 .hybrid allCorpusActors == ["Pre-Flood Nephilim (Gen 6)"] &&
+       actorsOfClassInStratum 8 wFinal .stratumConflict allCorpusActors ==
+         ["Gilgamesh (2/3 divine)", "Pre-Flood Nephilim (Gen 6)"] &&
+       -- 6. Paradoxical observations hit `.stratumConflict` instead of silent misclassification
+       inferActorInStratum 2 wFinal ⟨"Paradox Pre-Human Needing Life Grant", 0, .councilActive, true, true, false⟩ == some .stratumConflict &&
+       inferActorInStratum 2 wFinal ⟨"Paradox Free-Living Post-Human Without Mortality", 0, .humansExist, false, false, false⟩ == some .stratumConflict
+     | _, _, _, _ => false) = true := by
   decide
 
 /-! ### Test 7: Taphonomic Zero-Fossil Bound & 33-Gen Outbreeding Dilution Tests -/
@@ -779,6 +1000,9 @@ theorem test_infra_catalog_and_engineering_skill :
 
 /-! ### Test 9: Watcher Lifecycle, Pre-GOE Tolerance, Persistence & Two-Workforce Stress Tests -/
 
+def pantrySupplied (w : World) : Bool :=
+  holds w .watchersWorking || holds w .templeProvisioning || holds w .divineFoodAndBeer
+
 theorem test_watcher_adversarial_and_lifecycle_suite :
     -- 1. Watchers cannot follow humans or skip Earth water / pre-human cosmos
     validTrace (swapToAfter .watchersBearEarthLabor .humanCreationFeral allEvents) = false ∧
@@ -789,34 +1013,48 @@ theorem test_watcher_adversarial_and_lifecycle_suite :
     validTrace (swapToBefore .globalUnattributedInfra .watchersBearEarthLabor allEvents) = false ∧
     -- 3. Cannot create humans without Watchers' appeal (`laborBreakingPoint`)
     validTrace (allEvents.filter (· != .laborBreakingPoint)) = false ∧
-    -- 4. Pre-GOE Earth: Watchers & Watcher infra fire WITHOUT `aerobicAtmosphere`, whereas humans fail
-    validTrace [.earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .kalamboFalls] = true ∧
-    validTrace [.earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral] = false ∧
-    -- 5. Before `greatOxidation`, Watchers on Earth suffer zero O2 oxidation
-    (match runTrace [] [.earthAndWater, .preHumanCosmos, .watchersBearEarthLabor] with
+    -- 4. Pre-GOE Earth: Watchers do NOT require `greatOxidation`, whereas post-GOE oxidative suffering & Dilmun healing (8 new gods) strictly precede the labor breaking point
+    causallyPrecedes allEvents .greatOxidation .watchersBearEarthLabor = false ∧
+    causallyPrecedes allEvents .greatOxidation .laborBreakingPoint = true ∧
+    causallyPrecedes allEvents .dilmunPlantsRib .laborBreakingPoint = true ∧
+    validTrace (swapToBefore .laborBreakingPoint .greatOxidation allEvents) = false ∧
+    validTrace (swapToBefore .laborBreakingPoint .dilmunPlantsRib allEvents) = false ∧
+    validTrace (swapToAfter .greatOxidation .humanCreationFeral allEvents) = false ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor] = true ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .kalamboFalls] = false ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor, .kalamboFalls] = true ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint] = false ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral] = false ∧
+    -- 5. Before `greatOxidation`, Earth has liquid water with NO substantial O2 (`!(holds wPreGOE .aerobicAtmosphere)`) and zero oxidative work distress
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor] with
      | some wPreGOE =>
-       suffersOxidation wPreGOE ⟨1, 0, false, holds wPreGOE .watchersWorking, false, .earth⟩ = false
+       holds wPreGOE .earthWaterReady && !(holds wPreGOE .aerobicAtmosphere) &&
+       suffersOxidation wPreGOE ⟨1, 0, false, holds wPreGOE .watchersWorking, false, .earth⟩ = false &&
+       suffersAerobicWorkDistress wPreGOE ⟨1, 0, false, holds wPreGOE .watchersWorking, false, .earth⟩ = false
      | none => false) = true ∧
     -- 6. Persisting Watchers support unattributed infra across Paleolithic AND Post-Flood eras
     validTrace (swapToAfter .bruniquelCave .humanCreationFeral allEvents) = true ∧
     validTrace (swapToAfter .globalUnattributedInfra .postFloodEquilibrium allEvents) = true ∧
     -- 7. Watchers stay alive (`watchersExist = true`), permanently relieved (`watchersWorking = false`),
     --    and transition from self-sustaining pre-human economy -> Phase 1 relief -> Flood starvation -> Equilibrium
-    (match runTrace [] [.earthAndWater, .preHumanCosmos, .watchersBearEarthLabor],
-           runTrace [] [.earthAndWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral],
+    (match runTrace [] [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor],
+           runTrace [] [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .dilmunPlantsRib, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral],
            runTrace [] (allEvents.takeWhile (· != .postFloodEquilibrium)),
            runTrace [] allEvents with
      | some wPreHuman, some wPhase1, some wDuringFlood, some wEquilibrium =>
        holds wPreHuman .watchersExist && holds wPreHuman .watchersWorking &&
        holds wPreHuman .divineFoodAndBeer && !(holds wPreHuman .humansExist) &&
-       !(holds wPreHuman .templeProvisioning) &&
-       holds wPhase1 .watchersExist && !(holds wPhase1 .watchersWorking) && !(holds wPhase1 .templeProvisioning) &&
-       holds wDuringFlood .watchersExist && !(holds wDuringFlood .watchersWorking) && !(holds wDuringFlood .templeProvisioning) &&
-       holds wEquilibrium .watchersExist && !(holds wEquilibrium .watchersWorking) && holds wEquilibrium .templeProvisioning
+       !(holds wPreHuman .templeProvisioning) && pantrySupplied wPreHuman &&
+       holds wPhase1 .watchersExist && !(holds wPhase1 .watchersWorking) &&
+       !(holds wPhase1 .templeProvisioning) && pantrySupplied wPhase1 &&
+       holds wDuringFlood .watchersExist && !(holds wDuringFlood .watchersWorking) &&
+       !(holds wDuringFlood .templeProvisioning) && !(pantrySupplied wDuringFlood) &&
+       holds wEquilibrium .watchersExist && !(holds wEquilibrium .watchersWorking) &&
+       holds wEquilibrium .templeProvisioning && pantrySupplied wEquilibrium
      | _, _, _, _ => false) = true ∧
     -- 8. Phase 2 (`Sheep & Grain`) requires pre-existing Watcher food/beer knowledge to transfer to humans
-    validTrace [.earthAndWater, .preHumanCosmos, .songOfTheHoeEarthSprout, .phase2Agriculture] = false ∧
-    validTrace [.earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .songOfTheHoeEarthSprout, .phase2Agriculture] = true := by
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .songOfTheHoeEarthSprout, .phase2Agriculture] = false ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .preHumanCosmos, .watchersBearEarthLabor, .songOfTheHoeEarthSprout, .phase2Agriculture] = true := by
   decide
 
 /-! ### Test 10: Sumerian Creation vs. Mutations Ordering (*Enki & Ninmah* + *Sheep & Grain* + *Inanna & Enki*) -/
@@ -824,24 +1062,55 @@ theorem test_watcher_adversarial_and_lifecycle_suite :
 theorem test_creation_vs_mutations_ordering :
     -- 1. Mutations (`drunkenWager`) CANNOT precede viable worker creation (`humanCreationFeral`)
     validTrace (swapToBefore .drunkenWager .humanCreationFeral allEvents) = false ∧
-    -- 2. Mutations CANNOT happen right at Day-1 feral rollout before Phase 2 human grain/sheep/weaving (`sheepAndWeaving`)
+    -- 2. Mutations CANNOT happen right at Day-1 feral rollout before Phase 2 (`sheepAndWeaving` & `templeProvisioning`)
     validTrace (swapToBefore .drunkenWager .phase2Agriculture allEvents) = false ∧
-    -- 3. Mutations CANNOT precede Uruk urban court offices (`inannaMeToUruk`)
-    validTrace (swapToBefore .drunkenWager .inannaMeToUruk allEvents) = false ∧
-    -- 4. Causal DAG strictly resolves the order: humans made -> Phase 2 -> Uruk court -> mutations
+    -- 3. Mutations happen BEFORE the Flood (`divineFoodAndBeer` lost at Flood), not afterward
+    validTrace (swapToAfter .drunkenWager .flood allEvents) = false ∧
+    -- 4. Causal DAG strictly resolves the order: humans made -> Phase 2 -> mutations -> Flood -> post-Flood Uruk & Enmerkar
     causallyPrecedes allEvents .humanCreationFeral .drunkenWager = true ∧
     causallyPrecedes allEvents .phase2Agriculture .drunkenWager = true ∧
-    causallyPrecedes allEvents .inannaMeToUruk .drunkenWager = true ∧
     causallyPrecedes allEvents .drunkenWager .humanCreationFeral = false ∧
+    causallyPrecedes allEvents .flood .inannaMeToUruk = true ∧
+    causallyPrecedes allEvents .inannaMeToUruk .enmerkarDividedTongues = true ∧
     -- 5. Mutations do NOT cause `feralStage` or `overpopulationClamor`
     causallyPrecedes allEvents .drunkenWager .overpopulationClamor = false ∧
-    -- 6. Valid whether `drunkenWager` sits before `overpopulationClamor` or immediately after `inannaMeToUruk`
-    validTrace (swapToAfter .drunkenWager .inannaMeToUruk allEvents) = true := by
+    -- 6. Valid whether `drunkenWager` sits immediately after `phase2Agriculture` or after `enkiWorldOrderAllotment`
+    validTrace (swapToAfter .drunkenWager .phase2Agriculture allEvents) = true := by
   decide
 
 /-! ### Test 11: Strata 1–7 Structural Puzzles (Ark Shape, Ugarit 4->2 Collapse, Gen 3/Numbers/Deut 32:8/1 Enoch) -/
 
 inductive HullShape | roundCoracle | rectangularBarge
+  deriving Repr, DecidableEq
+
+inductive FloodWaterMode | freshwaterRainAndDikes | freshwaterRainAndSprings | marineSeaInundation
+  deriving Repr, DecidableEq
+
+/-- Structural seam in Genesis 11:27–12:1 separating universal ANE primeval origins
+    (`Gen 1–11`) from particular Abrahamic covenant history (`Gen 12+`). -/
+inductive GenesisHorizon | primevalUniversal | abrahamicCovenant
+  deriving Repr, DecidableEq
+
+/-- Historical–linguistic sequence separating non-Semitic Sumerian origins from later
+    East Semitic attestation, Bronze/Iron Age Israelites, and post-Exilic Persian Judaism. -/
+inductive EthnoReligiousHorizon
+  | sumerianIsolate     -- ~3200–1900 BCE (Uruk IV through Ur III/OB; non-Semitic isolate)
+  | eastSemiticEarly    -- ~2600–2334 BCE (Abu Salabikh / Kish names, Ebla ~2400 BCE, Old Akkadian)
+  | israeliteIdentity   -- ~1208 BCE onward (Merneptah Stele; 9th c. BCE Tel Dan House of David)
+  | persianYehudJudaism -- ~539–332 BCE onward (Persian Yehud / Second Temple Torah Judaism)
+  deriving Repr, DecidableEq
+
+def horizonOrder : EthnoReligiousHorizon → Nat
+  | .sumerianIsolate     => 0
+  | .eastSemiticEarly    => 1
+  | .israeliteIdentity   => 2
+  | .persianYehudJudaism => 3
+
+/-- Distinguishes pre-Genesis archaic & monarchic Israelite witnesses (`Stratum 3`)
+    from Exilic/Persian Genesis final synthesis and post-Genesis Torah redaction (`Stratum 4`). -/
+inductive IsraeliteWritingPhase
+  | archaicPreGenesis            -- Stratum 3 (~10th–7th c. BCE): Deut 32:8, Ps 29/82/89, Amos, Hosea
+  | exilicPersianGenesisAndPost  -- Stratum 4 (~6th–5th c. BCE): Genesis 1–50, Ezekiel 28/34/37, Num, Job, Yehud Torah
   deriving Repr, DecidableEq
 
 inductive DeutFormula | sonsOfGod | sonsOfIsrael
@@ -869,6 +1138,13 @@ def agencyConsistent (makerEqFloodSender : Bool) (maker floodSender : Nat) : Boo
 
 theorem test_strata1_to_7_structural_puzzles :
     (HullShape.roundCoracle != HullShape.rectangularBarge) = true ∧
+    (FloodWaterMode.freshwaterRainAndDikes != FloodWaterMode.marineSeaInundation) = true ∧
+    (FloodWaterMode.freshwaterRainAndSprings != FloodWaterMode.marineSeaInundation) = true ∧
+    (GenesisHorizon.primevalUniversal != GenesisHorizon.abrahamicCovenant) = true ∧
+    (IsraeliteWritingPhase.archaicPreGenesis != IsraeliteWritingPhase.exilicPersianGenesisAndPost) = true ∧
+    (horizonOrder .sumerianIsolate < horizonOrder .eastSemiticEarly &&
+     horizonOrder .eastSemiticEarly < horizonOrder .israeliteIdentity &&
+     horizonOrder .israeliteIdentity < horizonOrder .persianYehudJudaism) = true ∧
     (DeutFormula.sonsOfGod != DeutFormula.sonsOfIsrael) = true ∧
     (ugaritHasCollision (fun t => match t with
       | .highCouncil => .supremeGod
@@ -1020,11 +1296,38 @@ def witnessAssertions : List WitnessAssertion :=
   -- Case 28: Built-In Frailty Without Original Sin vs Peccatum Originale (Stratum 0 vs Stratum 7)
   , ⟨28, "inherited_guilt_original_sin", "Original Sin *Peccatum Originale* (Augustine)", .enkiAndNinmah, "builtInNoGuilt", "Physical frailty & mortality built into creation with no inherited guilt"⟩
   , ⟨28, "inherited_guilt_original_sin", "Original Sin *Peccatum Originale* (Augustine)", .augustine,     "inheritedGuilt", "Biologically inherited guilt & frailty from one Fall (*in quo*)"⟩
+  -- Case 29: Settled Creation Mortality / Delegated Kingship vs Exilic Fallenness-Restoration Premise (Stratum 1 vs Stratum 4)
+  , ⟨29, "fall_restoration_premise", "Exilic Fallenness-Expulsion Premise (Babylonian Exile ~597–539 BCE)", .hammurabiCode, "settledCreationKingship", "Delegated post-Flood kingship and baseline mortality proceed without cosmic Fall-expulsion premise (`¬ CosmicFallRestorationPremise`)"⟩
+  , ⟨29, "fall_restoration_premise", "Exilic Fallenness-Expulsion Premise (Babylonian Exile ~597–539 BCE)", .prophetsExilic, "exilicFallExpulsion", "Exilic prophecy (*Ezek* 28) & Genesis 2–3 frame human history around fallenness/expulsion requiring restorative reversal (`CosmicFallRestorationPremise`)"⟩
+  -- Case 30: First-Occurrence Davidic Earthly Restoration vs Hellenistic Apocalyptic Watcher Escalation (Stratum 4 vs Stratum 5)
+  , ⟨30, "restoration_apocalyptic_shift", "Hellenistic Apocalyptic Watcher Escalation of Davidic Restoration (*1 Enoch*)", .prophetsExilic, "earthlyDavidicRestoration", "First restoration framing (*2 Sam 7*, *Isa 9/11*, *Jer 23*, *Ezek 34/37*, *Amos 9:11*, *Zech*): earthly righteous Davidic ruler restores Israel without Watcher-war apocalypse"⟩
+  , ⟨30, "restoration_apocalyptic_shift", "Hellenistic Apocalyptic Watcher Escalation of Davidic Restoration (*1 Enoch*)", .dssEnoch,       "apocalypticWatcherWar",     "Post-Alexander Hellenistic escalation shifts restoration/deliverance into cosmic Watcher imprisonment and demonic conflict"⟩
+  -- Case 31: Subordinate Clay Workers Relieving Watchers vs Angels Ordered to Prostrate to Adam (Stratum 0 vs Stratum 8)
+  , ⟨31, "angels_bow_to_adam", "Command for Angels to Bow to Clay Adam (*Qur'an* 2:34 / 18:50)", .enkiAndNinmah, "workersRelieveWatchers", "Clay humans built specifically to bear Earth labor and relieve Watchers; Watchers do not bow to human workers"⟩
+  , ⟨31, "angels_bow_to_adam", "Command for Angels to Bow to Clay Adam (*Qur'an* 2:34 / 18:50)", .quran,         "angelsProstrateToAdam",  "Commands angels (with jinn Iblīs refusing out of pride over clay) to prostrate to Adam (*Q* 2:34, 18:50)"⟩
+  -- Case 32: Enki's Lawful *Me* Gift vs Angels Hārūt & Mārūt Teaching *Siḥr* Trial in Babylon (Stratum 0 vs Stratum 8)
+  , ⟨32, "forbidden_arts_babylon_trial", "Hārūt & Mārūt Testing Humans in Babylon (*Qur'an* 2:102)", .inannaAndEnki, "lawfulEnkiGift",         "Civilizational arts (*me*) transfer lawfully from Eridu to Uruk (`Inanna & Enki`); no angelic Babylon magic-test"⟩
+  , ⟨32, "forbidden_arts_babylon_trial", "Hārūt & Mārūt Testing Humans in Babylon (*Qur'an* 2:102)", .quran,         "harutMarutBabylonTrial", "Two angels in Babylon (*Hārūt & Mārūt*) impart occult/discord lore explicitly as a warning trial *fitnah* (*Q* 2:102)"⟩
+  -- Case 33: Round *Quffa* Coracle & Preserved Household vs Nailed Planks, *Tannūr*, Mount Jūdī & Drowned Son (Stratum 1 vs Stratum 8)
+  , ⟨33, "flood_vessel_and_household", "Nailed Planks, *Tannūr*, Mount Jūdī & Drowned Son (*Qur'an* 11:40–44 / 54:13)", .arkTablet, "roundCoracleNoDrownedSon", "Massive round reed-and-bitumen *quffa* (`MS 3026`); hero's household boards without an unbelieving fourth son drowning"⟩
+  , ⟨33, "flood_vessel_and_household", "Nailed Planks, *Tannūr*, Mount Jūdī & Drowned Son (*Qur'an* 11:40–44 / 54:13)", .quran,     "nailedPlanksAndDrownedSon", "Boat of planks and nails (*dhāt alwāḥ wa-dusur*, *Q* 54:13), triggered at boiling *tannūr*, lands on Mount Jūdī with drowned son (*Q* 11:40–44)"⟩
+  -- Case 34: Non-Demonized 2/3-Divine Hybrids vs Categorical Denial of Divine Begetting (Stratum 1 vs Stratum 8)
+  , ⟨34, "divine_human_hybrid_possibility", "Categorical Denial of Divine-Human Parentage (*Qur'an* 112:3 / 19:35)", .gilgameshOB, "heroicMortalHybrid", "Records 2/3-divine mortal hybrid Gilgamesh of Uruk (`∃ x, DivineHumanHybrid x`)"⟩
+  , ⟨34, "divine_human_hybrid_possibility", "Categorical Denial of Divine-Human Parentage (*Qur'an* 112:3 / 19:35)", .quran,       "zeroDivineBegetting", "Denies categorically that God begets or shares divine-mortal offspring (`∀ x, ¬ DivineHumanHybrid x`, *Q* 112:3, 19:35, 4:171)"⟩
+  -- Case 35: Earthly Serpent Beast vs Proud Fiery Jinn Iblīs Tempting in Eden (Stratum 4 vs Stratum 8)
+  , ⟨35, "iblis_in_eden_tempter", "Fiery Jinn Iblīs as Eden Adversary (*Qur'an* 7:12–22 / 18:50)", .genesis, "serpentCraftyBeast",    "Eden tempter is an earthy beast of the field/serpent (`Gen` 3:1), not a fiery jinn refusing prostration"⟩
+  , ⟨35, "iblis_in_eden_tempter", "Fiery Jinn Iblīs as Eden Adversary (*Qur'an* 7:12–22 / 18:50)", .quran,   "iblisFieryJinnRefusal", "Reframes Eden tempter as fiery jinn *Iblīs* seeking respite after refusing to bow to clay Adam (*Q* 7:12–22, 18:50)"⟩
+  -- Case 36: Abrahamic Boundary Heritage — Isaac/Canaan Covenant Line vs Meccan Kaʿbah Co-Built with Ishmael (Stratum 4 vs Stratum 8)
+  , ⟨36, "abrahamic_covenant_sanctuary", "Abrahamic Meccan Kaʿbah Sanctuary (*Qur'an* 2:127 vs. *Gen* 17:19)", .genesis, "canaanIsaacCovenant", "Abrahamic departure (`Gen` 11:27–12:1, `Ur -> Canaan`) establishes formal covenant through Isaac in Canaan (`Gen` 17:19)"⟩
+  , ⟨36, "abrahamic_covenant_sanctuary", "Abrahamic Meccan Kaʿbah Sanctuary (*Qur'an* 2:127 vs. *Gen* 17:19)", .quran,   "abrahamIshmaelKaaba", "Transfers Abraham's central sanctuary building to Mecca alongside Ishmael raising the Kaʿbah foundations (*Q* 2:127)"⟩
+  -- Case 37: Pre-Genesis Archaic/Prophetic Israelite Origins vs Exilic/Persian Genesis Unified Preamble (Stratum 3 vs Stratum 4)
+  , ⟨37, "genesis_secondary_preamble", "Exilic/Persian *Genesis* 1–50 Preamble Over Pre-Genesis Israelite Origins", .preGenesisIsraelite, "independentExodusAndCouncil", "Pre-Genesis witnesses (*Amos* 9:7 Exodus-start, *Hos* 12, *Deut* 32:8 *bĕnê ʾĕlōhîm*, *Ps* 29/82 council) preserve archaic council & independent Exodus/Jacob traditions without Exilic *Gen* 2–3 Fall preamble"⟩
+  , ⟨37, "genesis_secondary_preamble", "Exilic/Persian *Genesis* 1–50 Preamble Over Pre-Genesis Israelite Origins", .genesis,             "unifiedGenesisPreamble",      "Exilic/Persian Torah synthesis prefixes *Genesis* 1–50 (combining Gen 1–11 Eden Fall + Abraham -> Exodus) retroactively onto Israelite history"⟩
   ]
 
-theorem test_strata1_to_7_defeat_registry :
-    (discoverContradictions witnessAssertions).length = 29 ∧
-    (resolveContradictions witnessAssertions).length = 28 ∧
+theorem test_strata1_to_8_defeat_registry :
+    (discoverContradictions witnessAssertions).length = 38 ∧
+    (resolveContradictions witnessAssertions).length = 37 ∧
     (unresolvedPositiveTies witnessAssertions).length = 0 ∧
     (discoverPeerConflicts witnessAssertions).length = 1 ∧
     (resolveContradictions witnessAssertions).all (fun r =>
@@ -1032,6 +1335,71 @@ theorem test_strata1_to_7_defeat_registry :
       stratum r.winner.src < stratum r.rejected.src &&
       witnessDefeats r.winner.src r.rejected.src &&
       !(witnessDefeats r.rejected.src r.winner.src)) = true := by
+  decide
+
+/-! ### Test 13: Sumerian & Egyptian Visual Markers (Lapis-Blue & *me-lám* Light vs. *sag-gíg-ga*) -/
+
+structure VisualMarkerProfile where
+  src                 : Source
+  detachableMelammu   : Bool  -- bright luminous radiance (*me-lám* / *melammu*)
+  lapisBlueRegaliaHair : Bool -- lapis-lazuli hair/beard/regalia (*za-gìn* / Egyptian *ḫsbḏ*)
+  blackHeadedMortal   : Bool  -- *sag-gíg-ga* / *ṣalmāt qaqqadim* contrast class
+  deriving Repr, DecidableEq
+
+def visualWitnesses : List VisualMarkerProfile :=
+  [ ⟨.enkiWorldOrder, true,  true,  false⟩  -- Stratum 0 Sumer: deities/royals carry *me-lám* + lapis-blue (*za-gìn*)
+  , ⟨.atrahasis,      true,  true,  false⟩  -- Stratum 1: Nintu's lapis-lazuli fly necklace + radiant regalia
+  , ⟨.heavenlyCow,    true,  true,  false⟩  -- Stratum 2 Egypt: gods have hair of genuine lapis lazuli
+  , ⟨.hammurabiCode,  true,  false, true ⟩  -- Stratum 1: royal mandate & radiance over black-headed mortals (*ṣalmāt qaqqadim*)
+  ]
+
+/-- Contrasting blue/radiant divine markers with "black-headed" mortals confirms the epithet
+    splits visual classes (non-universal across beings) without eliminating shared physicality. -/
+def isContrastiveMarkerClass (xs : List VisualMarkerProfile) : Bool :=
+  xs.any (fun p => p.detachableMelammu && p.lapisBlueRegaliaHair && !p.blackHeadedMortal) &&
+  xs.any (fun p => p.blackHeadedMortal)
+
+theorem test_divine_visual_markers :
+    isContrastiveMarkerClass visualWitnesses = true ∧
+    (stratum .enkiWorldOrder < stratum .heavenlyCow) = true ∧
+    (witnessDefeats .enkiWorldOrder .heavenlyCow && witnessDefeats .atrahasis .heavenlyCow) = true := by
+  decide
+
+/-! ### Test 14: Eight Post-Oxidation Deities (`ETCSL 1.1.1`) vs. Open Ecological Hypothesis -/
+
+inductive DomainZone | dilmunThreshold | surfaceEcology | chthonicKur | timeCycle
+  deriving Repr, DecidableEq
+
+structure PostOxidationDeityRole where
+  deity                     : String
+  bodyPart                  : String
+  attestedFate              : String  -- directly attested in ETCSL c.1.1.1 (+ An = Anum Nazi/Nanshe link)
+  zone                      : DomainZone
+  possibleTakeHypothesis    : String  -- speculative reading ("possible take"), NOT textually asserted
+  o2ToleranceOpen           : Bool    -- texts never state respiratory O2 immunity directly
+  isEcologicalTakeProven    : Bool    -- explicitly false: unverified interpretive hypothesis
+  deriving Repr, DecidableEq
+
+def postOxidationEightDeities : List PostOxidationDeityRole :=
+  [ ⟨"Abu",        "head",         "king of the grasses/plants",              .surfaceEcology,  "tends green oxygen-producing flora",                      true, false⟩
+  , ⟨"Ninsikila",  "hair/locks",   "lord of Magan (Oman/overseas)",           .surfaceEcology,  "guards atmospheric / ozone shield (possible take)",       true, false⟩
+  , ⟨"Ninkiriutu", "nose",         "marries Ninazu (healing & underworld)",   .chthonicKur,     "governs respiration, first and last breath",              true, false⟩
+  , ⟨"Ninkasi",    "mouth",        "satisfies the heart (goddess of beer)",   .surfaceEcology,  "preserves anaerobic fermentation in new air",             true, false⟩
+  , ⟨"Nazi",       "throat (zi)",  "marries Nindara (Nanshe: justice/dreams)", .surfaceEcology, "keeps witness/judgment & passes story via dreams",        true, false⟩
+  , ⟨"Azimua",     "arm (a)",      "marries Ningishzida (Kur & growth)",      .chthonicKur,     "governs bodily strength and aging",                       true, false⟩
+  , ⟨"Ninti",      "ribs (ti)",    "lady of the month (rib / makes live)",    .timeCycle,       "sets lifespan measure: time, lunar cycles, birth",        true, false⟩
+  , ⟨"Ensag",      "sides (zag)",  "lord of Dilmun",                          .dilmunThreshold, "holds door between Dilmun refuge and oxidized Earth",     true, false⟩
+  ]
+
+theorem test_eight_post_oxidation_deities_house_ready :
+    postOxidationEightDeities.length = 8 ∧
+    (postOxidationEightDeities.filter (fun d => d.zone == .dilmunThreshold)).length = 1 ∧
+    (postOxidationEightDeities.filter (fun d => d.zone == .surfaceEcology || d.zone == .chthonicKur)).length = 6 ∧
+    postOxidationEightDeities.all (fun d => d.o2ToleranceOpen && !d.isEcologicalTakeProven) = true ∧
+    -- Regardless of whether the 8 tolerate O2 or fit the ecological "house-ready" take, they precede complaints & humans
+    causallyPrecedes allEvents .dilmunPlantsRib .laborBreakingPoint = true ∧
+    causallyPrecedes allEvents .dilmunPlantsRib .humanCreationFeral = true ∧
+    validTrace [.volcanicOutgassing, .earthAndWater, .cyanobacteriaInWater, .greatOxidation, .preHumanCosmos, .watchersBearEarthLabor, .laborBreakingPoint, .humanCreationFeral] = false := by
   decide
 
 /-! ## Executable Causal Tree Printer -/
@@ -1068,7 +1436,9 @@ def printCausalTree : IO Unit := do
   go roots
 
 def sourceLabel : Source → String
-  | .geologicRecord   => "Geologic & Archaeological Record (Obs -2)"
+  | .geologicPreOxidation => "Pre-Oxidation Anoxic Geologic Record (Obs -4)"
+  | .geologicPreHuman     => "Post-Oxidation, Pre-Human Geologic & Ecological Era (Obs -3)"
+  | .geologicRecord       => "Post-Human Geologic & Archaeological Record (Obs -2)"
   | .pyramidTexts     => "Pyramid Texts (Obs -1)"
   | .enkiAndNinmah    => "Enki & Ninmah (Stratum 0)"
   | .enkiAndNinhursag => "Enki & Ninhursag (Stratum 0)"
@@ -1090,13 +1460,15 @@ def sourceLabel : Source → String
   | .ugarit           => "Ugarit Council Texts (Stratum 2)"
   | .gilgameshSB      => "Standard Babylonian Gilgamesh (Stratum 2)"
   | .heavenlyCow      => "Book of the Heavenly Cow (Stratum 2)"
-  | .apkalluTexts     => "Apkallu / Erra Epic & Bit Meseri (Stratum 3)"
-  | .hesiod           => "Hesiod Theogony & Works and Days (Stratum 3)"
-  | .genesis          => "Genesis (Stratum 4)"
-  | .numbers          => "Numbers (Stratum 4)"
-  | .dssDeut32_8      => "4QDeut^j / LXX Deut 32:8 (Stratum 4)"
-  | .job              => "Job 38 (Stratum 4)"
-  | .psalms           => "Psalms 82 / 89 (Stratum 4)"
+  | .apkalluTexts        => "Apkallu / Erra Epic & Bit Meseri (Stratum 3)"
+  | .hesiod              => "Hesiod Theogony & Works and Days (Stratum 3)"
+  | .dssDeut32_8         => "4QDeut^j / LXX Deut 32:8 (Stratum 3)"
+  | .psalms              => "Archaic/Monarchic Psalms 29 / 82 / 89 (Stratum 3)"
+  | .preGenesisIsraelite => "Pre-Genesis Israelite Texts: Amos / Hosea / ABH (Stratum 3)"
+  | .genesis             => "Genesis (Stratum 4)"
+  | .numbers             => "Numbers (Stratum 4)"
+  | .job                 => "Job 38 (Stratum 4)"
+  | .prophetsExilic      => "Exilic & Post-Exilic Prophets / 2 Sam 7 (Stratum 4)"
   | .dssEnoch         => "Qumran Aramaic 1 Enoch (Stratum 5)"
   | .dssGiants        => "Qumran Book of Giants 4Q530 (Stratum 5)"
   | .dssJubilees      => "Qumran Jubilees 4QJub (Stratum 5)"
@@ -1106,15 +1478,19 @@ def sourceLabel : Source → String
   | .parablesEnoch    => "Parables of Enoch 69:6 (Stratum 6)"
   | .apollodorus      => "Pseudo-Apollodorus Bibliotheca (Stratum 6)"
   | .augustine        => "Augustine (Stratum 7)"
+  | .quran            => "Qur'an (Stratum 8)"
 
 def fluentPhrase : Fluent → String
+  | .volcanicVolatileDegassing => "volcanic outgassing has supplied surface volatiles"
   | .earthWaterReady       => "Earth has liquid surface water"
+  | .oxygenicPhotosynthesis => "cyanobacteria in water are producing oxygen"
   | .aerobicAtmosphere     => "oxidizing atmosphere exists"
   | .councilActive         => "pre-human cosmic council (Assembly of 50) is active"
   | .enlilInKur            => "Enlil is banished in Kur"
   | .enlilExecutiveActive  => "Enlil exercises restored executive authority"
   | .artifactBackedExec    => "executive authority is backed by the Tablet of Destinies"
-  | .dilmunHealed          => "Enki is healed by Ninti in Dilmun"
+  | .dilmunHealed          => "Enki is healed by Ninhursag/Ninti in Dilmun"
+  | .eightHealingGodsBorn  => "Ninhursag births eight new healing deities (incl. Ninkasi and Ensag)"
   | .watchersExist         => "Watchers (dingir tur-tur) are present"
   | .watchersWorking       => "Watchers are actively bearing Earth canal labor"
   | .appealToMaker         => "Watchers peacefully appeal via Nammu to Enki"
@@ -1147,10 +1523,12 @@ def fluentPhrase : Fluent → String
   | .gilgameshInKur        => "Gilgamesh has died and judges in Kur"
 
 def plainTitle : Event → String
-  | .earthAndWater           => "Earth Forms Liquid Surface Water"
-  | .greatOxidation          => "Great Oxidation Event Establishes Aerobic Atmosphere"
+  | .volcanicOutgassing      => "Volcanic Activity Outgasses Earth Under an Anoxic Atmosphere"
+  | .earthAndWater           => "Liquid Surface Water & Primeval Sea / Nammu (No Substantial Free Oxygen)"
+  | .cyanobacteriaInWater    => "Cyanobacteria in Water Produce Oxygen"
+  | .greatOxidation          => "Great Oxidation Event: Stratum Boundary (-4 Anoxic -> -3 Post-Oxidation Pre-Human)"
   | .preHumanCosmos          => "Pre-Human Cosmos, Dilmun, Kur & the Plural Council"
-  | .dilmunPlantsRib         => "Dilmun Eight Plants & Rib/Ninti Healing (Pre-Human, No Serpent)"
+  | .dilmunPlantsRib         => "Dilmun Eight Plants & Enki Healed: Ninhursag Creates Eight New Gods (Pre-Complaint, No Serpent)"
   | .enlilBanished           => "Council Law: Enlil Arrested & Banished to Kur"
   | .enlilRestored           => "Enlil Restored Under Council Law"
   | .anzuTabletOfDestinies   => "Anzu & the Tablet of Destinies (Transferable Executive Office)"
@@ -1158,7 +1536,7 @@ def plainTitle : Event → String
   | .kalamboFalls            => "Watcher-Default Site: Kalambo Falls"
   | .bruniquelCave           => "Watcher-Default Site: Bruniquel Cave"
   | .globalUnattributedInfra => "Watcher-Default Sites: 19 of 21 Global Infrastructure Projects"
-  | .laborBreakingPoint      => "Ditch-Digging Breaking Point & Peaceful Appeal via Nammu"
+  | .laborBreakingPoint      => "Oxidative Labor Breaking Point & Peaceful Appeal via Nammu"
   | .humanCreationFeral      => "Phase 1 Human Rollout: Helpless Feral Workers (7 Wombs) Relieve Watchers"
   | .songOfTheHoeEarthSprout => "Competing Stratum 0 Variant: Song of the Hoe Earth-Sprouting"
   | .earlyAfricanHomo        => "Deep-Time Precursor: Early African Homo -> Homo erectus"
@@ -1183,94 +1561,87 @@ def plainTitle : Event → String
   | .deathOfBilgames         => "Death of Bilgames: Enlil Rules Gilgamesh Mortal -> Judge in Kur"
 
 def plainProse : Event → String
+  | .volcanicOutgassing =>
+    "Volcanic activity releases steam and volatiles under an anoxic primordial atmosphere containing no substantial free oxygen."
   | .earthAndWater =>
-    "Earth establishes liquid surface water (geologic baseline, 4.54–4.374 Ga), forming the non-negotiable physical prerequisite for surface work and biology."
+    "Volcanic water vapor condenses into Earth's liquid surface waters—the primeval Sea, corresponding to Sumerian **Nammu** (geologic baseline, ~4.54–4.374 Ga)—still without substantial oxygen in the atmosphere, forming the physical prerequisite for Earth canals, cyanobacteria, and Sumerian cosmology."
+  | .cyanobacteriaInWater =>
+    "Cyanobacteria evolving inside those liquid surface waters (*Nammu* / the primeval sea) carry out oxygenic photosynthesis, creating free oxygen that gradually saturates oceanic sinks."
   | .greatOxidation =>
-    "The Great Oxidation Event fills the atmosphere with free oxygen, establishing the aerobic floor needed before complex human biology can operate."
+    "Oxygen generated by cyanobacteria in Earth's water accumulates into the atmosphere, marking the physical **stratum boundary** between the pre-oxidation anoxic Stratum -4 world (~4.54–2.45 Ga) and the **post-oxidation, pre-human Stratum -3 world**—a new reactive gas that initially poisons the old anaerobic world (and enables aerobic terrestrial wood/plant ecosystems) before humans exist, and later serves as the aerobic power source required for human biology."
   | .preHumanCosmos =>
-    "Before any humans appear, the cosmos already contains the primordial waters (Nun / Apsu), Dilmun, Kur, and a plural governing council (the Assembly of Fifty). Governance is institutional rather than solitary."
+    "Before any humans appear, the cosmos already contains the primordial waters (*Nun* / *Apsu* and *Nammu*'s primeval sea), Dilmun—a non-oxidizing refuge from Earth's oxidation where beings avoid oxygen-driven aging and Earth death while still remaining finite and vulnerable to acute non-oxidative harm—the underworld (Kur), and a plural governing council (the Assembly of Fifty). Governance is institutional rather than solitary."
   | .dilmunPlantsRib =>
-    "In pre-human Dilmun, Enki eats eight plants grown by Ninhursag and suffers eight ailments—including his rib (ti)—which Ninhursag heals by birthing Ninti (Lady of the Rib / Lady who makes live). No humans and no serpent exist here."
+    "Mirroring the Great Oxidation poisoning the old anaerobic world, Ninhursag plants Enki's own seed into watery Dilmun soil, sprouting eight previously unknown plants that Enki eats without having decreed their destinies. Struck with eight acute sicknesses (head, hair, nose, mouth, throat, arm, rib *ti*, and side)—confirming pre-human gods remain vulnerable to acute harm even outside chronic Earth aging—Enki is cured when the healer **Ninhursag** births **eight new deities** strictly **before** Watchers complain and before humans exist: **Abu** (*king of the grasses*), **Ninsikila** (*lord of Magan*), **Ninkiriutu/Ningiriutud** (*marries Ninazu*), **Ninkasi** (*beer / satisfies the heart*), **Nazi** (*marries Nindara*, widely identified with dream-and-justice goddess **Nanshe**), **Azimua** (*marries Ninĝišzida*), **Ninti** (*\"Lady of the Rib\" / \"lady of the month\"*), and **Ensag** (*lord of Dilmun*). Only Ensag stays assigned strictly to Dilmun, while whether these eight tolerate Earth's oxygen or specifically make the post-oxidation surface livable before humans stays open."
   | .enlilBanished =>
     "Chief executive Enlil is himself bound by council law: in the Assembly of Fifty (Enki & Ninhursag presiding), he is arrested and temporarily banished to Kur."
   | .enlilRestored =>
     "Enlil's exile ends and his executive authority is restored under council law. Only after this restoration can executive-backed culls, the Flood oath, or the Anzu crisis take place."
   | .anzuTabletOfDestinies =>
-    "Anzu steals the Tablet of Destinies, proving that Enlil's executive authority is a transferable institutional artifact rather than omnipotence, and promoting Ninurta. Because its prerequisites are active both pre- and post-Flood, the model leaves its exact placement relative to the Flood open."
+    "Anzu steals the Tablet of Destinies, proving that Enlil's executive authority is a transferable institutional artifact rather than innate omnipotence, and promoting Ninurta. Because those conditions already hold both before and after the Flood, its timing relative to the Flood stays open."
   | .watchersBearEarthLabor =>
-    "Non-human junior gods—the Watchers (dingir tur-tur)—dig canals and sustain the divine economy on the watery Earth, producing food and beer for themselves and the gods before humans exist. Crucially, unlike mortals, Watchers retain the ability to transfer to non-aging Dilmun and escape Earth oxidation, while whether dingir tur-tur were biological offspring of senior gods or subordinate rank stays strictly open at Stratum 0."
+    "Non-human junior gods—the Watchers (*dingir tur-tur*)—dig canals and sustain the divine economy on the watery Earth before humans exist, producing food and beer for themselves and the gods without needing Earth's oxygen event. Prior to atmospheric oxidation, working on watered Earth brings no oxidative stress; whether they were biological offspring of senior gods or subordinate rank stays open."
   | .kalamboFalls =>
-    "Kalambo Falls (476 ka; interlocking structural timber and Acheulean tools) has zero human remains. Under the direct-evidence rule, it sits strictly on the Watcher branch with zero causal connection to human creation or African hominids—preventing raw dates from chaining Watcher timber into the human lineage."
+    "Kalambo Falls (476 ka; interlocking structural timber and Acheulean tools) has zero human remains. Without direct human evidence, it stays on the Watcher branch with no link to human creation or African hominids."
   | .bruniquelCave =>
     "Bruniquel Cave (176.5 ka; ~400 stalagmite ring structures 336 m underground) lacks direct human evidence and sits on persisting Watchers."
   | .globalUnattributedInfra =>
-    "Nineteen of twenty-one catalogued global rock-cut mines, cisterns, wells, mounds, and early canals (including five pre-3000 BCE American sites) lack direct human proof and default to persisting Watchers—who were never killed off or removed."
+    "Spanning ~40 ka through ~3.1 ka BCE (including five pre-3000 BCE American sites), nineteen of twenty-one catalogued rock-cut mines, cisterns, wells, mounds, and early canals lack direct human proof and fall back to free Watchers—because although Watchers retired from compulsory labor to Dilmun, nothing eliminated them or barred intermittent visits back to Earth."
   | .laborBreakingPoint =>
-    "Forty-year-scale canal toil reaches a breaking point. Rather than staging an armed siege (later Stratum 1 Atrahasis imagery defeated by Stratum 0 Enki & Ninmah), the Watchers petition peacefully through Nammu to Enki for substitute laborers."
+    "Even after Ninhursag has healed Enki and created eight new gods, those deities remain Dilmun-type gods rather than O₂-adapted laborers; because the people of Dilmun cannot endure oxygenated Earth air without suffering, forced Earth canal labor after the Great Oxidation reaches a physical breaking point. Rather than staging an armed siege, the Watchers petition peacefully through Nammu to Enki for oxygen-tolerant substitute laborers."
   | .humanCreationFeral =>
-    "Enki, Nammu, and seven birth-goddesses build the initial human cohort via womb-gestation, relieving the Watchers from canal labor so Watchers can withdraw to Dilmun and escape Earth oxidation. Built atop Earth's oxidizing atmosphere, humans lack free Dilmun transfer and remain bound to oxidizing Earth. Humanity rolls out naked, helpless, feral, and fertile from Day 1—surviving and breeding forward because no text records their extermination."
+    "Creating oxygen-powered humans is the direct logical consequence of Dilmun inhabitants suffering under oxygenated Earth air: Enki, Nammu, and seven birth-goddesses build the initial human cohort through womb-gestation suited to Earth's aerobic atmosphere, taking over Earth work so Watchers can withdraw to Dilmun's non-oxidizing refuge (while Watchers' existing Earth sustenance remains intact until humans farm). Because human biology depends on oxidizing Earth and is barred from Dilmun refuge, humans remain bound to Earth aging and mortality, rolling out naked, helpless, feral, and fertile from Day 1 and breeding forward because no text records their extermination."
   | .songOfTheHoeEarthSprout =>
-    "The Song of the Hoe describes humans sprouting from the earth at Uzumua via Enlil's pickaxe. Because it conflicts with Enki & Ninmah and Atrahasis womb-gestation, the engine marks it mutually exclusive with wombGestated rather than silently mixing mechanisms."
+    "An alternative Sumerian tradition (*Song of the Hoe*) instead portrays humans sprouting from the earth at Uzumua via Enlil's pickaxe, rather than being gestated in wombs."
   | .earlyAfricanHomo =>
-    "On the biological branch of fertile feral humanity sit the deep-time African Homo and Homo erectus precursors, modeled downstream of feral creation without letting raw dates invert Watcher infrastructure."
+    "Within the biological branch of fertile feral humanity sit the deep-time African *Homo* and *Homo erectus* precursors, downstream of initial human creation rather than mixed into Watcher infrastructure."
   | .archaicEurasians =>
-    "Archaic Eurasians branch out of Africa as a parallel lineage rather than an ancestor of Moroccan Homo sapiens (Jebel Irhoud)."
+    "Archaic Eurasians branch out of Africa as a parallel lineage rather than an ancestor of Moroccan *Homo sapiens* (Jebel Irhoud)."
   | .homoSapiens =>
-    "Anatomically modern Homo sapiens (Jebel Irhoud through Out-of-Africa dispersal, Sahul, the Americas, symbolic art, and ancient DNA diversity) unfolds downstream of the feral biological branch."
+    "Anatomically modern *Homo sapiens* (Jebel Irhoud through Out-of-Africa dispersal, Sahul, the Americas, symbolic art, and ancient DNA diversity) unfolds along the human biological line."
   | .nazletKhater =>
-    "The NK2 skeleton at Nazlet Khater 4 provides direct fossil proof of a Homo sapiens miner, tying this mine directly to the human branch rather than Watcher default."
+    "The NK2 skeleton at Nazlet Khater 4 gives direct skeletal proof of a *Homo sapiens* miner, attributing that mine to humans rather than Watchers."
   | .phase2Agriculture =>
-    "Watchers already grew food and brewed beer for themselves before humans existed; rather than destroying or replacing feral humanity, the gods transfer pre-existing Sheep (wool and weaving) and Grain (farming, bread, and beer) knowledge down to surviving humans, inaugurating human temple provisioning without any sin-gated Fall."
+    "Watchers already grew food and brewed beer for themselves before humans existed; rather than destroying or replacing feral humanity, the gods transfer pre-existing Sheep (wool and weaving) and Grain (farming, bread, and beer) knowledge down to surviving humans so humans can clothe themselves and provision temples."
   | .adapaMissedImmortality =>
-    "At Eridu—grounded on Phase 2 bread, beer, and urban temple priesthood—Adapa obeys Enki's warning and misses immortality without rebellious disobedience. This sits downstream of Phase 2 without forcing a rigid sequence against Uruk or Anzu."
+    "At Eridu—grounded on Phase 2 bread, beer, and temple priesthood—Adapa obeys Enki's warning and misses immortality without rebellious disobedience."
   | .inannaMeToUruk =>
-    "Civilizational decrees (me: kingship, priesthood, and crafts) transfer openly from Eridu to Uruk via a drunken Enki gifting them to Inanna—establishing legitimate institutional transmission and defeating later Watchers-theft polemics."
+    "After kingship first re-descends to post-Flood Kish, civilizational decrees (*me*: kingship, priesthood, and crafts) transfer openly from Eridu to Uruk when a drunken Enki gifts them to Inanna—matching the post-Flood Kish-to-Uruk transition while refuting illicit Watcher tech theft."
   | .enkiWorldOrderAllotment =>
     "Once Earth water, Phase 2 agriculture, and council order are in place, Enki allots distinct lands, rivers, pastures, and crafts across the human world."
   | .enmerkarDividedTongues =>
-    "Working downstream of urban Uruk and Enki's territorial allotments, Enki alters humanity's single primeval speech into diverse tongues—without any rebel Tower of Babel episode."
+    "Strictly after the Flood bottleneck—under post-Flood Uruk (Enmerkar) and Enki's territorial allotments—Enki alters humanity's single primeval speech into diverse tongues so linguistic diversity actually persists onward, without any rebellious Tower of Babel."
   | .drunkenWager =>
-    "Watchers already brewed beer pre-humanly, but only once human sheep/weaving and Uruk kingship/court offices exist does Enki and Ninmah's drunken wager occur inside running urban society: Ninmah forms six impaired humans whom Enki places in existing civic roles, while Enki forms decrepit Umul whom Ninmah cannot heal—proving Ninmah was non-infallible (drunk or sober) and grounding frailty and disability inside creation without sin."
+    "Watchers already brewed beer pre-humanly, but only once human weaving and antediluvian temple/court society exist (before the Flood) does Enki and Ninmah's drunken wager occur: Ninmah forms six impaired humans whom Enki places in existing civic roles, while Enki forms decrepit Umul whom Ninmah cannot heal—proving Ninmah was non-infallible (drunk or sober) and grounding disability and frailty inside creation without prior sin."
   | .scorpionMacehead =>
-    "The Scorpion Macehead canal depicts royal hydraulic construction and ties directly to Uruk-level human kingship rather than Watcher default."
+    "Dated around ~3100 BCE in Predynastic Egypt, the Scorpion Macehead canal depicts royal hydraulic construction tied directly to post-Flood urban kingship rather than Watcher default."
   | .overpopulationClamor =>
-    "Because Day-1 fertility had no built-in cap—and Umul-style aging could not halt net population growth—uncapped human numbers expand until their clamor (rigmu) overwhelms the council."
+    "Because Day-1 fertility had no built-in cap—and Umul-style aging could not halt net population growth—uncapped human numbers expand until their clamor overwhelms the council."
   | .threeSabotagedCulls =>
-    "With Enlil restored as executive under council order, Enlil attempts three 1,200-year culls (Namtar plague, Adad drought, and sea blockade); Enki sabotages each one until the Assembly swears a collective Flood oath."
+    "With Enlil restored as chief executive under council order, Enlil attempts three 1,200-year culls (plague, drought, and sea blockade); Enki sabotages each one until the Assembly swears a collective Flood oath."
   | .flood =>
-    "Split agency inside the council (Enki ≠ Enlil) lets Enki bypass the Flood oath via a reed wall, instructing Ziusudra/Atrahasis to build a round reed-and-bitumen coracle (OB Ark Tablet MS 3026). The 7-day storm halts temple offerings and plunges the gods into hunger—proving the two-workforce deadlock where humans are structurally needed unless Watchers return to hard labor."
+    "Split agency inside the council (Enki ≠ Enlil) lets Enki bypass the Flood oath via a reed wall, warning Ziusudra to build a round reed-and-bitumen coracle. Across Strata 0–2 (*Eridu Genesis*, *Atrahasis*, *Gilgamesh* XI), the deluge itself is strictly **freshwater**—torrential sky rain (*Adad*) plus breached Euphrates/Tigris irrigation levees (*Ninurta* & *Erragal*), matching the alluvial river-silt deposits at Ur and Shuruppak. Within the Mesopotamian alluvial horizon, the 7-day storm floods Earth crops and halts Sumerian temple offerings while Watchers remain off canal duty—plunging the gods into hunger without erasing earlier global dispersals in Sahul or the Americas."
   | .postFloodEquilibrium =>
-    "Neither Enki nor Enlil is executed; instead the council installs the unique stable equilibrium: Watchers remain retired, temple provisioning resumes, Ziusudra is settled in Dilmun quarantine, and humanity continues under permanent fertility caps and lifespan decay—closing off any repeat of uncapped pre-Flood clamor."
+    "Neither Enki nor Enlil is executed; instead the council sets the only stable equilibrium: Watchers stay retired from compulsory labor (using Dilmun as their non-oxidizing refuge while free to visit Earth), human offerings resume, **An and Enlil** formally grant surviving mortal human Ziusudra \"life like a god\" and settle him inside Dilmun's refuge, and Mesopotamian/post-Flood humanity continues under fertility caps and lifespan decay."
   | .postFloodKingshipEtana =>
-    "Kingship descends anew from heaven to Kish (Sumerian King List and OB Etana), renewing post-Flood political order alongside Etana's quest for the plant of birth."
+    "Kingship descends anew from heaven to Kish (*Sumerian King List* and *Etana*), renewing post-Flood political order alongside Etana's quest for the plant of birth."
   | .hammurabiDelegatedCode =>
-    "Hammurabi's Code (Sb 8) explicitly frames civil authority as a layered royal mandate under Enlil, Anu, and Marduk over the black-headed people (salmat qaqqadim), linking Uruk institutions and post-Flood Kish succession."
+    "Hammurabi's Code frames civil authority as a layered royal mandate under Anu, Enlil, and Marduk over the black-headed people, linking Uruk institutions and post-Flood Kish succession."
   | .gilgamesh =>
-    "In post-Flood Uruk I, 2/3-divine Gilgamesh demonstrates benign post-Flood divine-human hybrids whose divine genetic signal dilutes below one base pair after 33+ generations of outbreeding, directly defeating later Stratum 5 Enochic Nephilim demonization. Crucially, even 2/3 divine ancestry does not grant the Watcher ability to stay in Dilmun or escape Earth oxidation: Gilgamesh visits quarantined Ziusudra temporarily but returns bound to oxidizing Earth."
+    "In post-Flood Uruk, 2/3-divine Gilgamesh shows non-demonized post-Flood divine-human hybrids whose divine genetic share dilutes below one base pair after 33+ generations of outbreeding. Even 2/3 divine ancestry does not grant the Watcher ability to stay in Dilmun and escape Earth oxidation: Gilgamesh visits quarantined Ziusudra temporarily and must return to oxidizing Earth."
   | .serpentStealsPlant =>
-    "Only here—strictly after the Flood and separated by multiple eras from pre-human Dilmun—does the serpent first enter the story (Gilgamesh XI), stealing the retrieved plant of youth while Gilgamesh bathes."
+    "Strictly after the Flood—and completely separate from pre-human Dilmun—the serpent first enters the story, stealing the retrieved plant of youth while Gilgamesh bathes."
   | .deathOfBilgames =>
-    "Enlil rules that even 2/3-divine Gilgamesh must die and take office as judge of shades in Kur (Death of Bilgames, ETCSL 1.8.1.3), sealing the post-Flood boundary between mortals and immortals."
+    "Enlil rules that even 2/3-divine Gilgamesh must die and become judge of shades in Kur, sealing the post-Flood boundary between mortals and immortals."
 
-def renderWalkedEntry (hasse : List (Event × Event)) (idx : Nat) (depth : Nat) (ev : Event) : IO Unit := do
-  let s := specOf ev
-  let parents := hasseParents hasse ev
-  let reqStr :=
-    if parents.isEmpty then
-      "None (Root node in walked Hasse DAG)"
-    else
-      String.intercalate "; " (parents.map plainTitle)
-  let epochStr :=
-    if s.preFalse.isEmpty then ""
-    else s!" | **Must still be false (epoch guard, not causal parent):** {String.intercalate "; " (s.preFalse.map fluentPhrase)}"
-  let resetStr :=
-    if s.delEffects.isEmpty then ""
-    else s!" | **Flips false:** {String.intercalate "; " (s.delEffects.map fluentPhrase)}"
-  IO.println s!"**{idx}. {plainTitle ev}** *[{sourceLabel s.src} | Hasse depth {depth}]*"
+def renderWalkedEntry (hasse : List (Event × Event)) (idx : Nat) (_depth : Nat) (ev : Event) : IO Unit := do
+  let extras := extraParents hasse ev
+  let joinNote :=
+    if extras.isEmpty then ""
+    else s!" *(Also requires: {String.intercalate ", " (extras.map plainTitle)}.)*"
+  IO.println s!"**{idx}. {plainTitle ev}**"
   IO.println ""
-  IO.println s!"{plainProse ev}"
-  IO.println ""
-  IO.println s!"- *Walked prerequisites:* {reqStr}{epochStr}{resetStr}"
+  IO.println s!"{plainProse ev}{joinNote}"
   IO.println ""
 
 partial def printWalkedSubtree (hasse : List (Event × Event)) (counter : Nat) (depth : Nat) (ev : Event) : IO Nat := do
@@ -1284,78 +1655,58 @@ partial def printWalkedSubtree (hasse : List (Event × Event)) (counter : Nat) (
 def printPlainMarkdown : IO Unit := do
   let hasse := hasseCausalEdges allEvents
   let roots := walkedRoots hasse
-  let isOk := validTrace allEvents
-  IO.println "# The Origin (Plain-English Narrative — Traversed from FloodWatchers Rules)"
+  let rejections := resolveContradictions witnessAssertions
+  IO.println "# The Origin (Plain-English Narrative)"
   IO.println ""
-  IO.println s!"Auto-generated by traversing the verified STRIPS state-machine and runtime-provenance Hasse DAG in [FloodWatchers.lean](file:///Users/reinman/work/solaris/FloodWatchers.lean) (`validTrace = {isOk}`, `{allEvents.length}` canonical Stratum 0–2 events, `{hasse.length}` direct Hasse causal edges, `{roots.length}` walked roots)."
-  IO.println ""
-  IO.println "> **Traversal invariants enforced by the rules:**"
-  IO.println "> 1. **Zero raw-date edges:** Dependencies arise only when an earlier event sets a world fluent required by a later event."
-  IO.println "> 2. **Witness defeat applies strictly above Stratum 0:** Stratum `-2`, `-1`, and `0` records are checked for consistency and causal dependency rather than textual defeat."
-  IO.println "> 3. **Epoch guards ≠ causal parents:** Required absences (`preFalse`) prevent invalid orderings (such as Dilmun after humans or serpents, or a second clamor after fertility caps) without drawing false causal arrows."
-  IO.println "> 4. **Infrastructure without direct human proof defaults to Watchers:** Sites with `directHuman = none` attach strictly to Watchers with zero human causal edges."
-  IO.println ""
-  IO.println "---"
-  IO.println ""
-  IO.println "## Walked Dependency Narrative (Pre-Order Hasse Traversal)"
+  IO.println s!"Walked directly in dependency order from [FloodWatchers.lean](FloodWatchers.lean). The structural dependency graph lives in [origins.md](origins.md), and all `{rejections.length}` contradicted later rewrites (resolved by always keeping the earlier witness) are logged in [rejected.md](rejected.md)."
   IO.println ""
   let mut counter := 1
   for r in roots do
-    IO.println s!"### Root Branch: {plainTitle r}"
+    IO.println "---"
+    IO.println ""
+    IO.println s!"## {plainTitle r}"
     IO.println ""
     counter ← printWalkedSubtree hasse counter 0 r
-    IO.println ""
   IO.println "---"
   IO.println ""
-  IO.println "## Exclusive Variants, Open Questions & Verified Stratum 0–2 Checks"
+  IO.println "## Open & Parallel Details"
   IO.println ""
-  IO.println "- **Dilmun Transfer & Earth Oxidation Test Outcomes (`test_dilmun_transfer_and_oxidation`):**"
-  IO.println "  - **Watcher during Earth canal toil:** `relocateToDilmun` blocked while `watchersWorking = true` -> exposed to Earth oxidation."
-  IO.println "  - **Watcher after human labor relief (`watchersWorking = false`):** `relocateToDilmun` succeeds -> transfers to non-aging Dilmun and escapes Earth O₂ senescence (while retaining `watchersExist = true` for unattributed infra)."
-  IO.println "  - **Pure Human (`humanParts = 1`, `assemblyDecreeExempt = false`):** `relocateToDilmun` rejected -> remains bound to oxidizing Earth (with only quarantined Ziusudra moving to Dilmun via formal Assembly decree)."
-  IO.println "  - **2/3-Divine Hybrid (`Gilgamesh`, `divineParts = 2`, `humanParts = 1`, `assemblyDecreeExempt = false`):** `relocateToDilmun` rejected despite `2/3` divine ancestry and visiting Ziusudra -> ages in oxidizing Earth, dilutes `< 1` bp in `33+` generations, and dies to Kur."
-  IO.println s!"- **Taphonomic & Genetic Dilution Tests (`test_taphonomic_and_outbreeding_tests`):** `50`/`70`/`200` Watchers at `10,000:1` yield `{expectedRecoveredFossils 50 10000}` expected body fossils; `{outbredExpectedBp humanGenomeBp 33}` expected autosomal bp survive after `33` outbred generations."
-  IO.println s!"- **21-Site Infra Catalog & Engineering-Skill Tests (`test_infra_catalog_and_engineering_skill`):** `prehistoricInfraCatalog` (`{prehistoricInfraCatalog.length}` sites) resolves to `{(prehistoricInfraCatalog.filter (fun s => inferSiteBuilder s == .attestedHuman)).length}` human-proof sites (`Nazlet Khater 4`, `Scorpion Macehead Canal`) and `{(prehistoricInfraCatalog.filter (fun s => inferSiteBuilder s == .watcherDefault)).length}` Watcher-default sites (all `{(prehistoricInfraCatalog.filter (fun s => s.isAmericas)).length}` American sites included); engineering-skill checks derive Enki as master, Ninmah as non-infallible, and junior Watchers/feral humans as non-master regardless of whether `dingir tur-tur` parentage is biological or rank-based."
-  IO.println s!"- **Sumerian Creation vs. Mutations Order (`test_creation_vs_mutations_ordering`):** Even though *Enki & Ninmah* narrates lines 24–49 (worker creation) straight into lines 50–141 (beer feast, 6 impaired forms + Umul), traversal rejects placing mutations before `humanCreationFeral` (`false`), during `feralStage` before `phase2Agriculture` (`false`), or before `inannaMeToUruk` (`false`), forcing `humanCreationFeral -> phase2Agriculture -> inannaMeToUruk -> drunkenWager` while `drunkenWager -> overpopulationClamor = {causallyPrecedes allEvents .drunkenWager .overpopulationClamor}`."
-  IO.println s!"- **Mutually Exclusive Stratum 0 Mechanism ({plainTitle .songOfTheHoeEarthSprout}):** {plainProse .songOfTheHoeEarthSprout}"
-  IO.println s!"- **Causal Isolation Confirmed by Traversal:**"
-  IO.println s!"  - `dilmunPlantsRib -> humanCreationFeral`: `{causallyPrecedes allEvents .dilmunPlantsRib .humanCreationFeral}` and `dilmunPlantsRib -> serpentStealsPlant`: `{causallyPrecedes allEvents .dilmunPlantsRib .serpentStealsPlant}` (pre-human Dilmun stays isolated from humans and from the post-Flood serpent via `humansExist = false` alone)."
-  IO.println s!"  - `kalamboFalls` vs. human lineage (`kalamboFalls -> humanCreationFeral` = `{causallyPrecedes allEvents .kalamboFalls .humanCreationFeral}`, `humanCreationFeral -> kalamboFalls` = `{causallyPrecedes allEvents .humanCreationFeral .kalamboFalls}`, `earlyAfricanHomo -> kalamboFalls` = `{causallyPrecedes allEvents .earlyAfricanHomo .kalamboFalls}`, `kalamboFalls -> homoSapiens` = `{causallyPrecedes allEvents .kalamboFalls .homoSapiens}`)."
-  IO.println s!"  - `archaicEurasians -> homoSapiens`: `{causallyPrecedes allEvents .archaicEurasians .homoSapiens}` (parallel branch, not ancestor of Jebel Irhoud)."
-  IO.println s!"  - `flood -> anzuTabletOfDestinies`: `{causallyPrecedes allEvents .flood .anzuTabletOfDestinies}` | `serpentStealsPlant -> deathOfBilgames`: `{causallyPrecedes allEvents .serpentStealsPlant .deathOfBilgames}` (Stratum 0 `Bilgames` mortality does not depend on Stratum 2 `Gilgamesh XI` serpent)."
-  IO.println "- **Witness Stratification Checks (`witnessDefeats`, active only for `0 < stratum later`):**"
-  IO.println s!"  - `geologicRecord -> pyramidTexts`: `{witnessDefeats .geologicRecord .pyramidTexts}` | `pyramidTexts -> enkiAndNinmah`: `{witnessDefeats .pyramidTexts .enkiAndNinmah}` (no defeat below Stratum 1)."
-  IO.println s!"  - `enkiAndNinmah -> atrahasis`: `{witnessDefeats .enkiAndNinmah .atrahasis}` (peaceful Nammu appeal defeats armed siege rewrite)."
-  IO.println s!"  - `pyramidTexts -> atrahasis`: `{witnessDefeats .pyramidTexts .atrahasis}` (earliest attested divine-creation stratum prior to *Wê-ila* slaughter motif)."
-  IO.println s!"  - `atrahasis -> gilgameshSB`: `{witnessDefeats .atrahasis .gilgameshSB}` (collective council oath and Nintu complicity defeat Stratum 2 solo-Enlil blame shift)."
-  IO.println s!"  - `enkiWorldOrder -> ugarit`: `{witnessDefeats .enkiWorldOrder .ugarit}` | `enkiAndNinmah -> heavenlyCow`: `{witnessDefeats .enkiAndNinmah .heavenlyCow}`."
-  let rejections := resolveContradictions witnessAssertions
-  let peers := discoverPeerConflicts witnessAssertions
-  IO.println s!"- **Contradiction Resolution Rule:** Whenever two witnesses contradict (`a.topic == b.topic && a.stance != b.stance`), **we always take the earlier stratum** (`0 < stratum later && stratum earlier < stratum later`). Discovered `{rejections.length}` defeated later claims and `{peers.length}` non-defeated Stratum `≤ 0` peer clash (`(unresolvedPositiveTies witnessAssertions).length = 0`)."
-  IO.println ""
-  IO.println "---"
-  IO.println ""
-  IO.println "## Contradictions & Rejected Claims (Traversed from `FloodWatchers` — Always Taking Earlier)"
-  IO.println ""
-  IO.println "| # | Topic / Rejected Later Claim | Accepted Earlier Witness | Rejected Later Witness | Contradiction Summary |"
-  IO.println "|---|---|---|---|---|"
-  for r in rejections do
-    IO.println s!"| {r.rejected.caseId} | {r.rejected.title} | {sourceLabel r.winner.src} (`{stratum r.winner.src}`) | {sourceLabel r.rejected.src} (`{stratum r.rejected.src}`) | **{r.winner.stance}** defeats **{r.rejected.stance}** — {r.rejected.detail} |"
-  IO.println ""
-  for (p1, p2) in peers do
-    IO.println s!"- **Peer / Pre-Witness Mutual Exclusion (`{p1.topic}`):** {sourceLabel p1.src} (`{p1.stance}`) vs. {sourceLabel p2.src} (`{p2.stance}`) — equal/non-positive strata do not trigger witness defeat (`stratum ≤ 0`); resolved structurally via mutually exclusive fluency (`wombGestated`)."
+  IO.println s!"- **Alternative human-creation account (*Song of the Hoe*):** {plainProse .songOfTheHoeEarthSprout}"
+  IO.println s!"- **Watcher–Human–Hybrid boundary & Dilmun vs. Eden:** Dilmun was **not** a human home (unlike Stratum 4's terrestrial Eden along the Tigris and Euphrates in *Genesis* 2:10–15). Instead, Dilmun serves as a non-oxidizing refuge from Earth's oxidation where relieved Watchers (and exceptionally decreed Ziusudra) escape Earth's oxidative aging and Earth death while remaining mortal to acute non-oxidative harm; Watchers leave zero expected body fossils and keep unattributed pre-literate infrastructure (`19` of `21` cataloged sites), while humans and non-exempt `2/3`-divine hybrids remain bound to oxidizing Earth and go to Kur."
+  IO.println "- **Divine & royal visual markers (blue lapis & bright lights):** Across Sumer and New Kingdom Egypt, gods (and later delegated royalty) are visibly marked by detachable bright radiance (*me-lám* / *melammu*) and lapis-lazuli blue hair, beards, or regalia (*za-gìn*, matching Nintu's lapis fly necklace and Egyptian deities' lapis hair)—explicitly contrasting them with ordinary \"black-headed\" mortals (*sag-gíg-ga* / *ṣalmāt qaqqadim*)."
+  IO.println "- **Possible take (unverified hypothesis on the 8 healing deities, `ETCSL 1.1.1`):** Neither their respiratory O₂ tolerance nor a unified ecological mandate is directly proven in the tablets. As an open interpretive take (one possible reading alongside standard Sumerological etiological/trade-map readings), if the old gods belonged to the pre-oxidation world, the eight post-sickness deities could represent operationalized roles making the oxidized surface livable before humans appear: *Abu* (green O₂-producing plants), *Ninsikila* (Magan / atmospheric shield take), *Ninkiriutu* (respiration / first & last breath with *Ninazu*), *Ninkasi* (anaerobic fermentation preserved inside brewing), *Nazi/Nanshe* (preserving truth and transmitting memory/judgment via dreams), *Azimua* (bodily strength & aging with *Ninĝišzida*), *Ninti* (time/lunar cycles/birth), and *Ensag* (holding the Dilmun–Earth door)."
+  IO.println "- **Flood hydrology progression (freshwater maintained as long as possible -> late marine sea shift):** Strata 0–2 (*Eridu Genesis*, *Atrahasis*, *Gilgamesh* XI) and excavated flood silts at Ur and Shuruppak describe a strictly **freshwater** deluge of rainfall (*Adad*) and breached river/canal dikes (*Ninurta* / *Erragal*; Enki's sea-bolt `šigar naḫbalu tiāmtim` governs the pre-Flood famine blockade, not the Flood waters). At Stratum 4 (*Genesis* 7–8, Noah), *Apollodorus* 1.7.2 (Stratum 6, Zeus's rain), and even Stratum 8 (*Qur'an* 54:11, sky rain plus earth springs *ʿuyūn*), Near Eastern flood witnesses still depict **freshwater** rain and subterranean springs (noting *tĕhôm*'s linguistic tie to *tâmtu*/*Tiāmat*, while salinity is never stated and terrestrial growth returns immediately in `Gen 8:11`). The clear textual switch to an explicit **saltwater/marine sea** flood only arrives in classical Roman/Mediterranean retellings such as Ovid's *Metamorphoses* I (Stratum 6), where Neptune/Poseidon directly drives ocean waves over the continents to turn land into a shoreless sea."
+  IO.println "- **Historical sequence — Sumerian isolate -> Semites -> Israelites (pre-Genesis vs. post-Genesis) -> Judaism:** Sumerian (Stratum 0, linguistic isolate) strictly precedes **Semitic** attestation, which first appears in cuneiform as East Semitic personal names at **Abu Salabikh & Kish (~2600–2500 BCE)** and continuous **Eblaite texts (~2400 BCE)** before imperial **Old Akkadian (~2334 BCE)** and Stratum 1–2 Akkadian/Ugaritic. **Israelites** first appear outside the Bible on Egypt's **Merneptah Stele (`Cairo CG 34025`, ~1208 BCE, Stratum 2)** as a Canaanite hill-country people, followed by Iron Age monarchies attested on the Aramaic **Tel Dan Stele (~9th c. BCE, \"House of David\", Stratum 3)**. Within biblical texts themselves, early **pre-Genesis Israelite writings (`Stratum 3`, ~10th–7th c. BCE)**—archaic poetry (*Deut* 32:8 *bĕnê ʾĕlōhîm*, *Ps* 29/82/89 council plurality) and 8th-c. northern prophets (*Amos* 9:7 Exodus-start, *Hos* 12 independent Jacob/Moses strands)—preserve pre-exilic Yahwism prior to the Exilic/Persian **Genesis & post-Genesis Torah synthesis (`Stratum 4`, ~6th–5th c. BCE; Case 37 in [rejected.md](rejected.md))**. **Judaism** (Second Temple, Torah-centered *Yehudim* monotheism eliminating consort/polytheistic cults) emerges during the **Persian *Yehud* period (`539–332 BCE`, Stratum 4, Second Temple ~516 BCE)—before Hellenistic Stratum 5 splits."
+  IO.println "- **Abrahamic boundary (`Genesis 11:27–12:1`, Universal Primeval -> Particular Covenant):** Inside the biblical corpus, Abraham's departure from Mesopotamia (\"Ur of the Chaldeans\" -> Harran -> Canaan) marks the structural seam separating **universal primeval history** (*Gen* 1–11, sharing creation, Flood, and Babel motifs directly with Strata 0–2) from **particular Abrahamic covenant history** (*Gen* 12+, establishing the chosen family line before the Davidic promise and later diverged across Judaism, Christianity, and Islam—including Stratum 8 *Q* 2:127's Kaʿbah foundation, logged against Stratum 4 *Gen* 17:19 in Case 36). Epistemically, zero pre-Stratum-4 Middle Bronze inscription attests Abraham (even the \"Chaldeans\" gloss reflects 1st-millennium editing), so literary attestation remains anchored at Stratum 4."
+  IO.println "- **Babylonian Exile origin of human fallenness (`597–539 BCE`, Stratum 4):** Strata 0–2 contain zero doctrine of a moral \"Fall\" (built-in frailty in *Enki & Ninmah*, creation-assigned mortality in *Gilgamesh* OB Siduri, sinless transition in *Enkidu*, and obedient loss of immortality in *Adapa*). The theological concept of **human fallenness and paradise expulsion** first crystallizes in Stratum 4 around the **Babylonian Exile** (`597–586–539 BCE`): writing in Babylon, **Ezekiel 28** links Eden—the holy mountain/sanctuary—with prideful expulsion past a guardian cherub, and the exilic/Persian shaping of **Genesis 2–3** portrays Eden explicitly as a terrestrial **human home** (*Gen* 2:15, unlike pre-human Dilmun) whose forced loss mirrors Judah's deportation from Solomon's cherub-guarded Temple onto cursed soil—later escalated into Watcher-contamination / post-Fall fertility curses in Stratum 5 (*1 Enoch*, *Jubilees*), hereditary Original Sin in Stratum 7 (Augustine), and forgiven Adamic descent (*Q* 2:37) with fiery *Iblīs* in Stratum 8."
+  IO.println "- **Restoration counterpart — first-occurrence rule vs. later escalation (`Strata 4–6`):** Following the model's earlier-witness discipline, Strata `0–2` (built-in mortal frailty and settled post-Flood delegated kingship) defeat any cosmic Fall-reversal premise (`rejected.md` Case 29). Tracking the restoration idea itself at its **first historical appearance**, **2 Samuel 7** (Nathan's oracle, ~7th–6th c. BCE shaping) and post-`586 BCE` exilic/post-exilic prophecy (**Isaiah** 9 & 11, **Jeremiah** 23:5–6, **Ezekiel** 34 & 37 alongside 40–48, **Amos** 9:11, **Zechariah**) focus strictly on an earthly future Davidic king restoring Israel and justice; subsequent post-Alexander Second Temple expansions across **Strata 5–6** (~3rd c. BCE–1st c. CE) into diverse **messianic** / apocalyptic Watcher-war scenarios that conflict with earlier baselines are flagged as suspect and logged in [rejected.md](rejected.md) (Case 30)."
+  IO.println "- **Hellenistic Second Temple watershed (Alexander the Great, `332–323 BCE`):** Between Stratum 4 (pre-exilic / Persian-era biblical texts) and Stratum 5 (Qumran / Second Temple literature), **Alexander the Great** conquered Judea, Egypt, and Babylon (`332–331 BCE`), launching the Hellenistic Ptolemaic and Seleucid world that deeply reshaped Second Temple thought—catalyzing Greek–Mesopotamian–Judean fusion in *1 Enoch*'s Watchers (*Prometheus*/Titan rebellion motifs merged with *Apkallu* sages), the *Book of Giants* (`4Q530` naming Gilgamesh), *Jubilees*, *Daniel* (explicitly structured around Alexander and the Seleucid/Ptolemaic successor kingdoms), the *LXX* in Alexandria, Berossus writing Babylonian lore in Greek, and Hellenistic-era *Tartarus* imagery in Stratum 6 (*2 Peter* 2:4)."
+  IO.println "- **Islamic reception (`Stratum 8`, *Qur'an* ~610–632 CE):** In Late Antique Arabia/Near East, Stratum 8 converges with Strata 0–2 against Augustine's hereditary guilt (*Q* 2:37 immediate forgiveness & 35:18 non-transferable guilt) and retains freshwater rain/springs in the Flood (*Q* 54:11); however, its diverging structural claims (angels ordered to prostrate to clay Adam, proud fiery jinn *Iblīs*, *Hārūt & Mārūt* in Babylon, nailed-plank ark / boiling *tannūr* / Mount Jūdī / drowned son, and categorical denial of divine-mortal hybrids) arrive after Strata 0–7 and are rejected in [rejected.md](rejected.md) (Cases 31–35)."
+  IO.println s!"- **Contradictions resolved:** `{rejections.length}` later claims contradicting earlier strata were automatically rejected in favor of earlier witnesses (see [rejected.md](rejected.md))."
 
 def printRejectedMarkdown : IO Unit := do
   let rejections := resolveContradictions witnessAssertions
   let peers := discoverPeerConflicts witnessAssertions
   IO.println "# Rejected Claims (Traversed from FloodWatchers Rules)"
   IO.println ""
-  IO.println s!"Auto-generated by running the automated contradiction resolver (`discoverContradictions` / `resolveContradictions`) in [FloodWatchers.lean](file:///Users/reinman/work/solaris/FloodWatchers.lean). Rule: **where we find contradictions, we always take the earlier witness** (`0 < stratum later && stratum earlier < stratum later`). Discovered `{rejections.length}` resolved witness defeats across Strata `1–7` (zero unresolved ties above Stratum `0`) plus `{peers.length}` Stratum `0` peer conflict."
+  IO.println s!"Auto-generated by running the automated contradiction resolver (`discoverContradictions` / `resolveContradictions`) in [FloodWatchers.lean](file:///Users/reinman/work/solaris/FloodWatchers.lean). Rule: **where we find contradictions, we always take the earlier witness** (`0 < stratum later && stratum earlier < stratum later`). Discovered `{rejections.length}` resolved witness defeats across Strata `1–8` (zero unresolved ties above Stratum `0`) plus `{peers.length}` Stratum `0` peer conflict."
   IO.println ""
-  for st in [1, 2, 3, 4, 5, 6, 7] do
+  for st in [1, 2, 3, 4, 5, 6, 7, 8] do
     let group := rejections.filter (fun r => stratum r.rejected.src == st)
     IO.println s!"## Stratum {st}"
     IO.println ""
+    if st == 3 then
+      IO.println "*Early 1st millennium BCE horizon (**Stratum 3**, ~`10th–7th c. BCE`): *Apkallu* sages, Hesiod, and **pre-Genesis archaic/monarchic Israelite writings** (*Deut* 32:8 *bĕnê ʾĕlōhîm*, *Ps* 29/82/89, *Amos*, *Hosea*) preceding the Exilic/Persian *Genesis* preamble.*"
+      IO.println ""
+    if st == 4 then
+      IO.println "*Exilic & Persian **Genesis / Post-Genesis Torah & Yehud Judaism** horizon (`~6th–5th c. BCE`, Babylonian Exile `597–539 BCE` -> Persian *Yehud*): final *Genesis* 1–50 preamble (Case 37 against Stratum 3 pre-Genesis witnesses), the **Abrahamic boundary** (`Gen` 11:27–12:1), first emergence of **human fallenness / Eden expulsion** (*Ezek* 28, *Gen* 2–3), and **Davidic restoration** (*2 Sam* 7, *Isa* 9/11, *Jer* 23:5–6, *Ezek* 34/37, *Amos* 9:11, *Zech*)—all strictly post-dating Strata 0–2.*"
+      IO.println ""
+    if st == 5 then
+      IO.println "*Post-**Alexander the Great** (`332–323 BCE`) Hellenistic Second Temple horizon (Ptolemaic/Seleucid fusion of Greek, Mesopotamian, and Judean scribal traditions, alongside diverse explicitly **messianic** Davidic expectations across Stratum 5–6).*"
+      IO.println ""
+    if st == 8 then
+      IO.println "*Early Islamic horizon (**Qur'an**, ~`610–632 CE`): converges with earlier Strata `0–2` against Augustine's inherited guilt (`Q` 2:37, 35:18) and preserves freshwater Flood rain/springs (`Q` 54:11), while later divergences from Strata `0–7` are automatically defeated below.*"
+      IO.println ""
     if group.isEmpty then
       IO.println s!"*No entries rejected at Stratum {st}.*"
       IO.println ""
