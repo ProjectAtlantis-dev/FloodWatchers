@@ -1,12 +1,12 @@
 # Primary Sources by Stratum (Asserted Witnesses)
 
-This document catalogs the **asserted primary witnesses** organized by stratum as formalized in `FloodWatchers.lean` (`TextualPrecedence.Source` and `TextualPrecedence.stratum`). **Rejections are deliberately omitted:** this file includes only sources contributing positive assertions to the model, while all formally defeated/rejected sources and claims are tracked separately in [rejected.md](rejected.md).
+This document catalogs the **asserted primary witnesses** organized by stratum as formalized in `FloodWatchers.lean` and the archived original `FloodWatchersOrig.lean` (`TextualPrecedence.Source` and `TextualPrecedence.stratum`). **Rejections are deliberately omitted:** this file includes only sources contributing positive assertions to the model, while all formally defeated/rejected sources and claims are tracked separately in [rejected.md](rejected.md).
 
 ## Scope & Methodological Notes
 
 - **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, Pseudo-Apollodorus `Source.apollodorus`, and Augustine `Source.augustine`) and rejected sub-claims from otherwise retained texts are excluded here and logged in [rejected.md](rejected.md).
 - **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
-- **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchers.lean` without their own `Source` constructor (*4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
+- **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchersOrig.lean` without their own `Source` constructor (*4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
 
 ---
 
@@ -236,7 +236,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - **Hesiod (*Theogony* & *Works and Days*)** — `Source.hesiod`
   - **Catalog & Witnesses:** *Theogony* 507–616 (Prometheus, fire, binding) & *Works and Days* 42–105 (Golden Age, Pandora); transmitted via medieval Greek manuscript tradition (supported by Hellenistic/Roman papyri).
   - **Dating:** ~700 BCE (Archaic Greek).
-  - **Role in model:** Structural parallels with Azazel/Prometheus (culture-bringer valence) and Eve/Pandora (paradise lost). *(Note: Aeschylus's *Prometheus Bound* [5th c. BCE] is referenced as a later classical parallel in `FloodWatchers.lean` §§10–11.)*
+  - **Role in model:** Structural parallels with Azazel/Prometheus (culture-bringer valence) and Eve/Pandora (paradise lost). *(Note: Aeschylus's *Prometheus Bound* [5th c. BCE] is referenced as a later classical parallel in `FloodWatchersOrig.lean` §§10–11.)*
 
 ---
 
@@ -305,12 +305,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ### Auxiliary References (Stratum 5)
 
-- ***4QInstruction* (*Mûsār lĕ-Mēvîn*)** — *Auxiliary reference* (`FloodWatchers.lean` §9.4)
+- ***4QInstruction* (*Mûsār lĕ-Mēvîn*)** — *Auxiliary reference* (`FloodWatchersOrig.lean` §9.4)
   - **Catalog & Witnesses:** `4Q417` frg. 1 col. i, lines 16–18 (Qumran Cave 4).
   - **Dating:** ~2nd c. BCE.
   - **Role in model:** Distinction between the *"spiritual people"* (in the likeness of the Holy Ones, discerning good and evil) and the *"spirit of flesh."*
 
-- **Berossus, *Babyloniaca*** — *Auxiliary reference* (`FloodWatchers.lean` §11)
+- **Berossus, *Babyloniaca*** — *Auxiliary reference* (`FloodWatchersOrig.lean` §11)
   - **Catalog & Witnesses:** Lost Greek work preserved in fragments via Alexander Polyhistor, Eusebius, and George Syncellus (*FGrH* 680).
   - **Dating:** ~290–278 BCE (early Seleucid Babylon).
   - **Role in model:** Referenced alongside `WB 62` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition.

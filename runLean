@@ -3,6 +3,65 @@ set -euo pipefail
 
 export PATH="$HOME/.elan/bin:$PATH"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LEAN_FILE="$SCRIPT_DIR/FloodWatchers.lean"
+ORIGINS_FILE="$SCRIPT_DIR/origins.md"
+PLAIN_FILE="$SCRIPT_DIR/origins_plain.md"
+REJECTED_FILE="$SCRIPT_DIR/rejected.md"
 
-lean "$SCRIPT_DIR/FloodWatchers.lean"
-echo "FloodWatchers.lean verified successfully."
+echo "[1/3] Typechecking Lean 4 proofs & STRIPS/contradiction suites in FloodWatchers.lean..."
+lean "$LEAN_FILE"
+echo "      FloodWatchers.lean verified (0 errors)."
+
+echo "[2/3] Walking runtime-provenance Hasse dependency tree via lean --run..."
+TREE_OUT="$(lean --run "$LEAN_FILE")"
+if ! grep -q "^ORIGIN CAUSAL DEPENDENCY TREE" <<< "$TREE_OUT"; then
+  echo "ERROR: lean --run did not produce expected ORIGIN CAUSAL DEPENDENCY TREE header." >&2
+  exit 1
+fi
+NODE_COUNT="$(grep -c '^[├└│ ]*[├└]─ \[' <<< "$TREE_OUT" || true)"
+if [[ "$NODE_COUNT" -lt 20 ]]; then
+  echo "ERROR: walked tree unexpectedly small ($NODE_COUNT nodes)." >&2
+  exit 1
+fi
+echo "      Walked $NODE_COUNT dependency nodes from FloodWatchers.lean."
+
+build_origins() {
+  cat <<'HEADER'
+# The Origin (Lean 4 Causal Dependency Tree)
+
+Generated directly from [FloodWatchers.lean](FloodWatchers.lean) (`FloodWatchers.printCausalTree`, walked from verified STRIPS preconditions/effects and runtime fluent provenance with zero raw-date edges).
+
+Regenerate and verify (including `origins_plain.md` and `rejected.md`) with:
+
+```sh
+./runLean
+# or:
+lean --run FloodWatchers.lean
+```
+
+```text
+HEADER
+  printf '%s\n' "$TREE_OUT"
+  printf '```\n'
+}
+
+if [[ "${1:-}" == "--check" ]]; then
+  echo "[3/3] Checking origins.md, origins_plain.md, and rejected.md match walked output..."
+  TMP_ORIGINS="$(mktemp)"
+  TMP_PLAIN="$(mktemp)"
+  TMP_REJECTED="$(mktemp)"
+  trap 'rm -f "$TMP_ORIGINS" "$TMP_PLAIN" "$TMP_REJECTED"' EXIT
+  build_origins > "$TMP_ORIGINS"
+  lean --run "$LEAN_FILE" --plain > "$TMP_PLAIN"
+  lean --run "$LEAN_FILE" --rejected > "$TMP_REJECTED"
+  diff -u "$ORIGINS_FILE" "$TMP_ORIGINS"
+  diff -u "$PLAIN_FILE" "$TMP_PLAIN"
+  diff -u "$REJECTED_FILE" "$TMP_REJECTED"
+  echo "      origins.md, origins_plain.md, and rejected.md are up to date."
+else
+  echo "[3/3] Rebuilding origins.md, origins_plain.md, and rejected.md from FloodWatchers.lean..."
+  build_origins > "$ORIGINS_FILE"
+  lean --run "$LEAN_FILE" --plain > "$PLAIN_FILE"
+  lean --run "$LEAN_FILE" --rejected > "$REJECTED_FILE"
+  echo "      origins.md, origins_plain.md, and rejected.md rebuilt successfully."
+fi

@@ -7,7 +7,7 @@ A machine-checked reconstruction of the earliest human origins narrative, traced
 1. **Builds a logically consistent human origins story from the earliest actual artifacts.** The earliest uncontradicted primary texts establish the baseline for each topic (creation, civilization, mortality, the Flood, and post-Flood terms).
 2. **Witness ordering applies from Stratum 1 onward; prior to Stratum 0 we check logic & concrete dependency ordering.** Whenever a later redaction stratum (`stratum ≥ 1`) contradicts an earlier witness, the earlier witness strictly defeats it (`defeats_asymmetric`). Prior to Stratum 0 (`Obs -2` physical record, `Obs -1` Old Kingdom Egypt, and the Stratum `0` baseline), witness-defeat ordering does **not** apply (`no_witness_ordering_before_stratum0`); those inputs are checked for logical consistency and ordered strictly by concrete causal dependencies (`dependency_respects_phase`), where dates only matter when they translate into a concrete dependency.
 3. **Later contradictory artifacts are never trusted because of possible censorship and sanitization.** Later scribes and redactors routinely smooth over, censor, or sanitize uncomfortable earlier details—so any later claim that conflicts with an earlier witness is formally rejected and logged in [rejected.md](rejected.md).
-4. **Written strata assume earlier prehistoric oral transmission.** A core assumption of this project is that whatever Stratum `-1` Egypt and Stratum `0` Sumer first wrote down about human origins (~2375–1900 BCE) was likely passed down orally from earlier prehistoric times—centuries or millennia after physical humanity (`315 ka`), canal irrigation (`~5700 BCE`), and Eridu/Uruk temple provisioning (`~3800 BCE`) were already underway. Because only surviving artifacts can be audited, texts are ranked by composition stratum while explicitly keeping prehistoric roots open.
+4. **Written strata assume earlier prehistoric oral transmission.** A core assumption of this project is that whatever Stratum `-1` Egypt and Stratum `0` Sumer first wrote down about human origins (~2375–1900 BCE) was likely passed down orally from earlier prehistoric times—centuries or millennia after physical humanity (`315 ka`), canal irrigation (`~5700 BCE`), and Eridu/Uruk temple provisioning (`~3800 BCE`) were already underway. Because only surviving artifacts can be audited, texts are ranked by composition stratum while explicitly keeping prehistoric roots open. **The Sumerian account is therefore canon by default:** it is assumed to be the faithfully transmitted prehistoric story unless physical evidence actually contradicts it. Physical-record findings are tested for contradiction against the canon, not required to independently prove it—e.g. prehistoric infrastructure with no direct human-worker evidence (Kalambo Falls, unattributed canals) defaults to the Watchers' pre-human labor.
 
 ## Strata
 
@@ -29,10 +29,11 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 ## Repository Files
 
 - [origins.md](origins.md) — The Lean-verified dependency tree printed directly from `FloodWatchers.lean`.
-- [origins_plain.md](origins_plain.md) — Plain-English narrative following the verified dependency tree in `origins.md`.
+- [origins_plain.md](origins_plain.md) — Plain-English narrative and resolved contradictions generated directly from `FloodWatchers.lean --plain`.
 - [sources.md](sources.md) — Primary source catalog by stratum (museum sigla, Qumran manuscripts, and dating).
-- [rejected.md](rejected.md) — Registry of later claims formally defeated by earlier artifacts.
-- [FloodWatchers.lean](FloodWatchers.lean) — Lean 4 formalization of all premises, consistency proofs, and stratum precedence checks.
+- [rejected.md](rejected.md) — Registry of later claims formally defeated by earlier artifacts (`FloodWatchers.lean --rejected`).
+- [FloodWatchers.lean](FloodWatchers.lean) — First-principles Lean 4 STRIPS/Prolog state-machine, automated contradiction resolver, and walked causal dependency tree (`--plain`, `--rejected`).
+- [FloodWatchersOrig.lean](FloodWatchersOrig.lean) — Archived original Lean 4 formalization of relational domain proofs, chronology/population models, and Stratum 0–7 witness checks.
 
 ## Scope
 
@@ -43,10 +44,13 @@ This project formalizes *claims about* peer-reviewed primary editions (ETCSL, La
 Requires Lean 4 via [elan](https://github.com/leanprover/elan) (core library only, no Mathlib):
 
 ```sh
+# typecheck proofs, walk Hasse tree & rebuild origins.md, origins_plain.md, and rejected.md
 ./runLean
-# or
-lean FloodWatchers.lean
 
-# print the verified origin dependency tree
+# verify all generated markdown matches the Lean output without modifying files
+./runLean --check
+
+# or run Lean directly
+lean FloodWatchers.lean
 lean --run FloodWatchers.lean
 ```
