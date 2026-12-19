@@ -451,6 +451,33 @@ def verify_oxidation_rules(conn: sqlite3.Connection) -> None:
     assert "humans" in drowning and "watchers" not in drowning, f"Wrong flood lethality: {drowning}"
 
 
+def verify_hybrid_rules(conn: sqlite3.Connection) -> None:
+    """Divine-human hybrid status is derived declaratively from divine_human_offspring + human lineage."""
+    hybrids = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_hybrid")}
+    assert "gilgamesh" in hybrids, f"Expected gilgamesh in v_is_hybrid, got {hybrids}"
+    for non_hybrid in ("humans", "homo_record", "enki", "ninhursag", "watchers", "eight_deities"):
+        assert non_hybrid not in hybrids, f"{non_hybrid} should not be classified as a hybrid!"
+
+    conn.execute("SAVEPOINT hybrid_test")
+    try:
+        src = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
+        conn.execute(
+            "INSERT INTO nodes (id, name, stratum, layer, kind, summary) "
+            "VALUES ('__test_mortal__', 'test', 1, 'tradition', 'agent', 'test')"
+        )
+        conn.execute("INSERT INTO dependencies VALUES ('__test_mortal__', 'humans', ?, 'test')", (src,))
+        assert not conn.execute("SELECT 1 FROM v_is_hybrid WHERE node_id = '__test_mortal__'").fetchall(), (
+            "Plain human descendant was falsely classified as a hybrid!"
+        )
+        conn.execute("INSERT INTO dependencies VALUES ('__test_mortal__', 'divine_human_hybrids', ?, 'test')", (src,))
+        assert conn.execute("SELECT 1 FROM v_is_hybrid WHERE node_id = '__test_mortal__'").fetchall(), (
+            "Agent descending from divine_human_hybrids was not classified as a hybrid!"
+        )
+    finally:
+        conn.execute("ROLLBACK TO hybrid_test")
+        conn.execute("RELEASE hybrid_test")
+
+
 def verify_all(conn: sqlite3.Connection) -> None:
     verify_late_rewrites_are_defeated(conn)
     verify_claim_rules(conn)
@@ -465,6 +492,7 @@ def verify_all(conn: sqlite3.Connection) -> None:
     verify_pre_human_food_origins(conn)
     verify_tracked_nouns(conn)
     verify_oxidation_rules(conn)
+    verify_hybrid_rules(conn)
 
 
 if __name__ == "__main__":

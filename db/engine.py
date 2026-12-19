@@ -191,6 +191,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         )
 
     conn.execute("SELECT node_id FROM v_is_human").fetchall()
+    conn.execute("SELECT node_id FROM v_is_hybrid").fetchall()
     conn.execute("SELECT node_id FROM v_is_earth_native").fetchall()
     conn.execute("SELECT node_id FROM v_is_flood_lethal").fetchall()
     conn.execute("SELECT node_id FROM v_carries_water_world").fetchall()

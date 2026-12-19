@@ -210,6 +210,20 @@ WHERE n.kind = 'agent'
     )
   );
 
+-- Pure fact-and-dependency-derived divine-human hybrid classification:
+-- An agent in the human lineage (v_is_human) that provides or descends from divine_human_offspring.
+CREATE VIEW v_is_hybrid AS
+SELECT n.id AS node_id
+FROM nodes n
+JOIN v_is_human h ON h.node_id = n.id
+WHERE EXISTS (SELECT 1 FROM node_provides p WHERE p.node_id = n.id AND p.fact_id = 'divine_human_offspring')
+   OR EXISTS (
+     SELECT 1
+     FROM v_depends_on d
+     JOIN node_provides p ON p.node_id = d.depends_on_id
+     WHERE d.node_id = n.id AND p.fact_id = 'divine_human_offspring'
+   );
+
 -- Pure dependency-derived Earth-native classification:
 -- True iff the node is or descends exclusively from Earth's primeval_ocean root (no off-world roots).
 CREATE VIEW v_is_earth_native AS

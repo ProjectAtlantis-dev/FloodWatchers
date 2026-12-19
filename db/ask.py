@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query solaris.db (`depends_on`, `assumed_start_stratum`, `active`, `is_human`, `provides`, `requires`) directly from SQLite."""
+"""Query solaris.db (`depends_on`, `assumed_start_stratum`, `active`, `is_human`, `is_hybrid`, `provides`, `requires`) directly from SQLite."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "assumed_start_stratum(?X, -4)"\n'
             '  ./askDb "active(great_oxidation)"\n'
             '  ./askDb "is_human(enki)"\n'
+            '  ./askDb "is_hybrid(gilgamesh)"\n'
             '  ./askDb "is_earth_native(watchers)"\n'
             '  ./askDb "is_flood_lethal(watchers)"\n'
             '  ./askDb "oxidizes_on_earth(watchers)"\n'
@@ -152,6 +153,30 @@ def main() -> int:
                 print(f"TRUE: is_human({target})  [stratum {node['stratum']}; provides/inherits o2_adapted_humans]")
             else:
                 print(f"FALSE: is_human({target})  [stratum {node['stratum']}; lacks o2_adapted_humans lineage]")
+            return 0
+
+        if pred == "is_hybrid" and len(args) == 1:
+            if is_var(args[0]):
+                rows = conn.execute(
+                    "SELECT v.node_id, n.stratum FROM v_is_hybrid v JOIN nodes n ON n.id = v.node_id ORDER BY n.stratum, v.node_id"
+                ).fetchall()
+                if not rows:
+                    print(f"FALSE: is_hybrid({args[0]})")
+                    return 0
+                print(f"TRUE ({len(rows)} match(es)) for is_hybrid({args[0]}):")
+                for r in rows:
+                    print(f"  • is_hybrid({r['node_id']})  [stratum {r['stratum']}; divine-human hybrid descending from divine_human_offspring and o2_adapted_humans]")
+                return 0
+            target = args[0]
+            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            if not node:
+                print(f"FALSE: is_hybrid({target})  [unknown/absent entity at strata {populated_strata}]")
+                return 0
+            match = conn.execute("SELECT 1 FROM v_is_hybrid WHERE node_id = ?", (target,)).fetchone()
+            if match:
+                print(f"TRUE: is_hybrid({target})  [stratum {node['stratum']}; divine-human hybrid descending from divine_human_offspring and o2_adapted_humans]")
+            else:
+                print(f"FALSE: is_hybrid({target})  [stratum {node['stratum']}; lacks divine_human_offspring lineage]")
             return 0
 
         if pred == "is_earth_native" and len(args) == 1:
