@@ -879,7 +879,9 @@ WITH placed AS MATERIALIZED (
 )
 SELECT placed.node_id, placed.place,
        (SELECT p.label FROM phases p JOIN placed s ON s.node_id = p.first_node_id
-        WHERE s.place <= placed.place ORDER BY s.place DESC LIMIT 1) AS phase
+        WHERE s.place <= placed.place
+          AND p.first_node_id NOT IN (SELECT node_id FROM v_fallen_steps)
+        ORDER BY s.place DESC LIMIT 1) AS phase
 FROM placed;
 
 CREATE TABLE claim_gaps (

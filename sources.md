@@ -196,6 +196,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ---
 
+- ***Royal Inscriptions of Shulgi and Shu-Sin, Kings of Ur*** — `S49` `kingsOfUr`
+  - **Catalog & Witnesses:** RIME 3/2.1.2.54 ([P432214](https://cdli.earth/P432214)) and RIME 3/2.1.4.3 ([P432280](https://cdli.earth/P432280)), known mainly from later copies.
+  - **Role in model:** The black-headed people under the kings of Ur (step [`ur_shepherd_kings`](origins_plain.md#ur_shepherd_kings)).
+  - **First mention of the black-headed people:** We searched CDLI's public download of transliterations (2026-12-20). No royal inscription older than the Ur III period uses the name. The oldest tablet found is an Ur III spell from Nippur ([P273900](https://cdli.earth/P273900)); we found no reliable published translation of it, so nothing in the story rests on it.
+
 ## Stratum 1 — Old Babylonian (~1900–1600 BCE)
 
 *Akkadian (Old Babylonian) compositions preserved on contemporary 19th–17th c. BCE tablets.*
@@ -243,6 +248,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~1755–1750 BCE (reign of Hammurabi of Babylon).
   - **Role in model:** Monumental dated witness to layered delegation of authority—Anu and Enlil grant regional mandate to Marduk and civil law (under Shamash) to Hammurabi to govern the **"black-headed people"** (*ṣalmāt qaqqadim* / Sumerian *sag-gíg-ga*, standard idiom for humankind) (step [`hammurabi_delegation`](origins_plain.md#hammurabi_delegation)).
 
+- ***Akrotiri Wall Paintings (Xeste 3, Thera)*** — `S51` `akrotiriFrescoes`
+  - **Catalog & Witnesses:** Minoan/Cycladic frescoes excavated from Building *Xeste 3* at Akrotiri on Thera (Santorini), including the "Saffron Gatherers" youths and young women.
+  - **Dating:** ~1650–1600 BCE (Late Cycladic I, sealed by the Minoan eruption of Thera).
+  - **Role in model:** Earliest clear visual witness to naturalistic blond and red hair among humans outside Mesopotamia (step [`akrotiri_fair_hair`](origins_plain.md#akrotiri_fair_hair)).
+
 ---
 
 ## Stratum 2 — Late Bronze Age (~1400–1100 BCE)
@@ -273,6 +283,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~1350–1290 BCE (18th–19th Dynasties, New Kingdom Egypt).
   - **Role in model:** Cross-regional attestation of the divine beer-intoxication motif (Re flooding the fields with 7,000 jars of red-dyed barley beer so Sekhmet passes out and humanity is spared from plague-cull), consistent with Stratum 0 (*Enki and Ninmah*, *Inanna and Enki*).
 
+- ***New Kingdom Egyptian Tomb Art of Libyans*** — `S52` `egyptianLibyanArt`
+  - **Catalog & Witnesses:** Painted wall reliefs and scenes from the **Tomb of Seti I** (`KV 17`, Valley of the Kings, ~1290–1279 BCE) and **Medinet Habu** (Ramesses III, ~1180 BCE) depicting the *Tjehenu* and *Libu* peoples.
+  - **Dating:** ~1300–1200 BCE (19th–20th Dynasties, New Kingdom Egypt).
+  - **Role in model:** Deliberate ethnic depictions of fair-skinned, blue-eyed, reddish-blond-haired peoples west of Egypt, outside the Mesopotamian world (step [`egyptian_libyan_fair_hair`](origins_plain.md#egyptian_libyan_fair_hair)).
+
 - **First Extrabiblical Attestation of Israelites (`Merneptah Stele`, ~1208 BCE)** — `S26` `merneptahStele` — *Archaeological/epigraphic benchmark (`Cairo CG 34025`)*
   - **Role in model:** Pharaoh Merneptah's Year 5 victory stele marks the earliest extrabiblical occurrence of **"Israel"** (*ysrỉꜣr*) with the hieroglyphic determinative for a *people/tribal group* in Canaan—establishing **Israelite** emergence strictly downstream of Sumerian (`Stratum 0`) and early East Semitic (`~2600–2400 BCE`) origins, yet still centuries prior to Iron Age monarchy (`Tel Dan`) and post-Exilic Judaism (`Stratum 4`).
 
@@ -288,6 +303,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - ***Bīt Mēseri* ("House of Confinement"):** Neo-Assyrian protective ritual series listing the seven antediluvian *apkallu* sages (Library of Ashurbanipal, 7th c. BCE, plus later Babylonian/Seleucid copies).
   - **Dating:** ~8th–7th c. BCE.
   - **Role in model:** Antediluvian fish-sages sent to bring civilization. Marduk's speech (*Erra* I), has two parts. That he caused the Flood himself is a later rewrite and is rejected. That he sent the craftsmen back down to the Apsû is the first mention of it in any text we know, so it is kept (step [`apkallu_banished`](origins_plain.md#apkallu_banished); read in B. R. Foster, *From Distant Days*, 1995, [online copy](https://www.gatewaystobabylon.com/myths/texts/classic/erraishum.htm)); precedes and informs Stratum 5 Watcher traditions, but excluded from the Stratum 0–2 origin layer.
+
+- **Homer (*Iliad* & *Odyssey*)** — `S50` `homer`
+  - **Catalog & Witnesses:** *Iliad* 1.197 (Achilles' fair hair), 2.642 (Meleager), 3.284 (fair-haired Menelaus); *Odyssey* 4.30 (Menelaus), 4.564 (Rhadamanthus), 13.399 (Odysseus); transmitted via Hellenistic/Roman papyri and the medieval Greek manuscript tradition.
+  - **Dating:** ~8th c. BCE (Archaic Greek epic, predating Exilic/Persian `Genesis` final synthesis).
+  - **Role in model:** Earliest surviving literary witness to fair-haired (*xanthos*) humans outside Mesopotamia, confirming the survival and growth of the wild line beyond the Land after the Flood (step [`homer_fair_hair`](origins_plain.md#homer_fair_hair)).
 
 - **Hesiod (*Theogony* & *Works and Days*)** — *not in the database*
   - **Catalog & Witnesses:** *Theogony* 507–616 (Prometheus, fire, binding) & *Works and Days* 42–105 (Golden Age, Pandora); transmitted via medieval Greek manuscript tradition (supported by Hellenistic/Roman papyri).

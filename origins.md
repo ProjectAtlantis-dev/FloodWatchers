@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`42` nodes, `225` direct FK dependencies, `784` transitive links, `48` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`46` nodes, `246` direct FK dependencies, `904` transitive links, `53` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md
@@ -49,17 +49,22 @@ Walked directly from [solaris.db](solaris.db) (`42` nodes, `225` direct FK depen
    │                                                                 │        ├─ O35 [tradition] Adapa Refuses An's Bread & Water by Obeying Enki (Sumerian Adapa, Old Babylonian copies) (`adapa_obedience_mortality`)
    │                                                                 │        ├─ O36 [tradition] Enki's Allotment of Lands, Rivers & Crafts (`world_order_allotment`)
    │                                                                 │        ├─ O37 [tradition] Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk (`me_transfer`)
-   │                                                                 │        │  └─ O43 [history] Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE) (`hammurabi_delegation`)
-   │                                                                 │        └─ O38 [tradition] Divine-Human Offspring (Meskiaggasher, Son of Utu) (`divine_human_hybrids`)
-   │                                                                 │           └─ O40 [tradition] Gilgamesh (Post-Flood King of Uruk, Son of Ninsumun) (`gilgamesh`)
-   │                                                                 │              └─ O42 [tradition] Death of Gilgamesh & His Judgeship in the Underworld (`gilgamesh_death`)
-   │                                                                 │                    ↳ [also requires: Heaven, Earth & the Nether World Divided]
+   │                                                                 │        ├─ O38 [tradition] Divine-Human Offspring (Meskiaggasher, Son of Utu) (`divine_human_hybrids`)
+   │                                                                 │        │  └─ O40 [tradition] Gilgamesh (Post-Flood King of Uruk, Son of Ninsumun) (`gilgamesh`)
+   │                                                                 │        │     └─ O42 [tradition] Death of Gilgamesh & His Judgeship in the Underworld (`gilgamesh_death`)
+   │                                                                 │        │           ↳ [also requires: Heaven, Earth & the Nether World Divided]
+   │                                                                 │        └─ O66 [history] The Kings of Ur Shepherd the Black-Headed People (`ur_shepherd_kings`)
+   │                                                                 │           └─ O43 [history] Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE) (`hammurabi_delegation`)
+   │                                                                 │                 ↳ [also requires: Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk]
    │                                                                 ├─ O32 [tradition] Permanent Post-Flood Reproductive & Mortality Caps (`post_flood_population_caps`)
-   │                                                                 └─ O59 [tradition] Marduk Sends the Craftsmen Down to the Apsu after the Flood (Erra Epic) (`apkallu_banished`)
-   │                                                                       ↳ [also requires: Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri)]
+   │                                                                 ├─ O59 [tradition] Marduk Sends the Craftsmen Down to the Apsu after the Flood (Erra Epic) (`apkallu_banished`)
+   │                                                                 │     ↳ [also requires: Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri)]
+   │                                                                 ├─ O68 [history] Fair- and Red-Haired Youths in Akrotiri Frescoes (Thera, ~1600 BCE) (`akrotiri_fair_hair`)
+   │                                                                 ├─ O69 [history] Fair-Haired, Blue-Eyed Libyans in New Kingdom Egyptian Art (~1300–1200 BCE) (`egyptian_libyan_fair_hair`)
+   │                                                                 └─ O67 [history] Fair-Haired Humans Attested Outside Mesopotamia (Homer, ~8th c. BCE) (`homer_fair_hair`)
    └─ O5 [tradition] Ninhursag & Senior Birth-Goddesses (`ninhursag`)
 ```
 
 - **Roots:** `nammu`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `black_headed_settle`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `black_headed_settle`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`
