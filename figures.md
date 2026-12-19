@@ -14,6 +14,7 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [mother_goddess](#mother_goddess) | Mother and birth goddess | Ninhursag → Nintud → Ninmah → Nintu → Mami → Belet-ili |
 | [senior_gods](#senior_gods) | The senior / great gods of the divine assembly, distinct from the junior gods | Anuna → Anunna → Anunnaki |
 | [sun_god](#sun_god) | God of the sun | Utu → Shamash |
+| [babylon_patron_god](#babylon_patron_god) | Son of Enki and god of Babylon, given rule over mankind by Anu and Enlil | Marduk |
 | [love_war_goddess](#love_war_goddess) | Goddess of love and war, patron of Uruk | Inanna → Ishtar |
 | [junior_gods](#junior_gods) | The junior gods who do the labor | minor gods (dingir tur-tur) → Igigi → seventy sons of Athirat → sons of God → Watchers → angels who sinned |
 | [fish_sages](#fish_sages) | The seven sages of the Apsu | apkallu |
@@ -102,6 +103,14 @@ God of the sun.
 
 - **Utu**: earliest name. Eridu Genesis / Sumerian Flood Story (0)
 - **Shamash**: same figure, another language. Code of Hammurabi (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
+
+<a id="babylon_patron_god"></a>
+
+## babylon_patron_god
+
+Son of Enki and god of Babylon, given rule over mankind by Anu and Enlil.
+
+- **Marduk**: earliest name. Code of Hammurabi (1)
 
 <a id="love_war_goddess"></a>
 

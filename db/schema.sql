@@ -447,6 +447,16 @@ CREATE TABLE noun_terms (
   noun_id TEXT NOT NULL REFERENCES nouns(id) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
+-- What each source calls a noun when a place or thing changes name across strata (e.g. Abzu -> Engur, Apsu).
+CREATE TABLE noun_names (
+  noun_id   TEXT NOT NULL REFERENCES nouns(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  name      TEXT NOT NULL COLLATE NOCASE,
+  source_id TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  link      TEXT NOT NULL CHECK (link IN ('primary', 'translation', 'other_name', 'same_role', 'inference')),
+  checked   INTEGER NOT NULL DEFAULT 0 CHECK (checked IN (0, 1)),
+  PRIMARY KEY (source_id, name, noun_id)
+);
+
 -- Early-noun detector: flags any active step mentioning a registered noun BEFORE its `introduced_by` step.
 CREATE VIEW v_early_noun_uses AS
 WITH padded AS (
@@ -601,6 +611,13 @@ CREATE TABLE set_aside (
   reason      TEXT NOT NULL,
   decided_by  TEXT NOT NULL CHECK (decided_by IN ('user', 'model')),
   decided_on  TEXT NOT NULL CHECK (decided_on GLOB '????-??-??')
+);
+
+-- Steps left out of the story by decision but kept in the database, text and sources included. They leave it through
+-- v_fallen_steps, with every step that needs them; deleting the row here puts them back.
+CREATE TABLE set_aside_steps (
+  node_id      TEXT PRIMARY KEY REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  set_aside_id TEXT NOT NULL REFERENCES set_aside(id) ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
 -- Facts that mean "a workforce able to labor on Earth's surface exists".
@@ -919,6 +936,8 @@ WITH RECURSIVE lost(node_id, claim_num) AS (
   WHERE EXISTS (SELECT 1 FROM v_rejected_claims r WHERE r.later_source_id = c.source_id AND r.topic_id = c.topic_id)
 ), fallen(node_id) AS (
   SELECT node_id FROM lost
+  UNION
+  SELECT node_id FROM set_aside_steps
   UNION
   SELECT d.node_id FROM dependencies d JOIN fallen f ON d.depends_on_id = f.node_id AND d.kind = 'needs'
 )

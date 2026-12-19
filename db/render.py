@@ -128,33 +128,37 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
 
 
 def name_changes_by_phase(conn: sqlite3.Connection) -> Dict[str, List[Tuple[str, str]]]:
-    """Aliases for figures per stratum, keyed by the heading over the first step that rests on the alias's source.
+    """Aliases for figures and nouns per stratum, keyed by the heading over the first step that rests on the alias's source.
 
     Rows are (prior name, aliases). The prior name is always the earliest stratum's primary name.
     Stratum <= 0 aliases are keyed under ""."""
     starts = {r["source_id"]: r["phase"] for r in conn.execute(
         """SELECT d.source_id, s.phase, MIN(s.place) FROM dependencies d JOIN v_story s ON s.node_id = d.node_id
-           WHERE d.kind = 'needs' GROUP BY d.source_id""")}
+           WHERE d.kind = 'needs' AND d.node_id NOT IN (SELECT node_id FROM v_fallen_steps) GROUP BY d.source_id""")}
     changes: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
-    for fig in conn.execute("SELECT id FROM figures ORDER BY rowid").fetchall():
-        main, seen = None, set()
-        new: Dict[str, List[str]] = defaultdict(list)
-        for r in conn.execute(
-            """SELECT n.name, n.link, n.source_id, s.stratum FROM figure_names n JOIN sources s ON s.id = n.source_id
-               WHERE n.figure_id = ? ORDER BY s.stratum, n.link <> 'primary', n.rowid""",
-            (fig["id"],),
-        ):
-            if r["stratum"] > 0 and r["source_id"] not in starts:
-                continue
-            if r["name"].lower() in seen:
-                continue
-            seen.add(r["name"].lower())
-            if main is None:
-                main = r["name"]
-            else:
-                new["" if r["stratum"] <= 0 else starts[r["source_id"]]].append(r["name"])
-        for phase, names in new.items():
-            changes[phase].append((f"[{main}](figures.md#{fig['id']})", ", ".join(names)))
+    for table, name_table_sql, fk, page in (
+        ("figures", "figure_names", "figure_id", "figures.md"),
+        ("nouns", "noun_names", "noun_id", "nouns.md"),
+    ):
+        for item in conn.execute(f"SELECT id FROM {table} ORDER BY rowid").fetchall():
+            main, seen = None, set()
+            new: Dict[str, List[str]] = defaultdict(list)
+            for r in conn.execute(
+                f"""SELECT n.name, n.link, n.source_id, s.stratum FROM {name_table_sql} n JOIN sources s ON s.id = n.source_id
+                   WHERE n.{fk} = ? ORDER BY s.stratum, n.link <> 'primary', n.rowid""",
+                (item["id"],),
+            ):
+                if r["stratum"] > 0 and r["source_id"] not in starts:
+                    continue
+                if r["name"].lower() in seen:
+                    continue
+                seen.add(r["name"].lower())
+                if main is None:
+                    main = r["name"]
+                else:
+                    new["" if r["stratum"] <= 0 else starts[r["source_id"]]].append(r["name"])
+            for phase, names in new.items():
+                changes[phase].append((f"[{main}]({page}#{item['id']})", ", ".join(names)))
     return changes
 
 
@@ -336,7 +340,7 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     ]
     if changes[""]:
         lines.extend(["", *name_table(changes[""]), "",
-                      "Later aliases are listed where they begin; see [figures.md](figures.md)."])
+                      "Later aliases are listed where they begin; see [figures.md](figures.md) and [nouns.md](nouns.md)."])
     current = None
     for nid in tree["topo_order"]:
         n = nodes_map[nid]
@@ -353,12 +357,22 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     return "\n".join(lines) + "\n"
 
 
+def set_aside_steps(conn: sqlite3.Connection, set_aside_id: str) -> List[Tuple[int, str]]:
+    """(number, text) of the steps kept in the database under one set-aside decision."""
+    return [(r["num"], re.sub(r"[{}]", "", r["summary"])) for r in conn.execute(
+        """SELECT n.num, n.summary FROM set_aside_steps k JOIN nodes n ON n.id = k.node_id
+           JOIN v_story s ON s.node_id = n.id WHERE k.set_aside_id = ? ORDER BY s.place""", (set_aside_id,))]
+
+
 def fallen_steps(conn: sqlite3.Connection) -> List[Tuple[int, str, List[str]]]:
     """(number, name, the rejected claims and fallen steps it needs)"""
     out = []
+    aside = {r[0] for r in conn.execute("SELECT node_id FROM set_aside_steps")}
     for n in conn.execute("SELECT n.* FROM nodes n JOIN v_fallen_steps f ON f.node_id = n.id ORDER BY n.num").fetchall():
-        why = [f"O{r[0]} (fell)" for r in conn.execute(
-            """SELECT p.num FROM dependencies d JOIN v_fallen_steps f ON f.node_id = d.depends_on_id JOIN nodes p ON p.id = f.node_id
+        if n["id"] in aside:
+            continue
+        why = [f"O{r['num']} ({'set aside' if r['id'] in aside else 'fell'})" for r in conn.execute(
+            """SELECT p.num, p.id FROM dependencies d JOIN v_fallen_steps f ON f.node_id = d.depends_on_id JOIN nodes p ON p.id = f.node_id
                WHERE d.node_id = ? AND d.kind = 'needs' ORDER BY p.num""", (n["id"],))]
         why += [f"C{r['num']} (rejected: {r['statement'].rstrip('.')})" for r in conn.execute(
             """SELECT DISTINCT c.num, c.statement FROM dependencies d JOIN source_claims c ON c.num = d.claim_num
@@ -478,7 +492,9 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
     if aside:
         lines.extend(["", "## Set aside", "", "Left out by decision, not defeated by an earlier source.", ""])
         who = {"user": "project owner", "model": "Claude"}
-        lines.extend(f"- **{r['name']}** ({who[r['decided_by']]}, {r['decided_on']}). {r['reason']}" for r in aside)
+        for r in aside:
+            lines.append(f"- **{r['name']}** ({who[r['decided_by']]}, {r['decided_on']}). {r['reason']}")
+            lines.extend(f"  - **O{num}** {text}" for num, text in set_aside_steps(conn, r["id"]))
     cleared = conn.execute("SELECT * FROM cleared_conflicts ORDER BY decided_on, id").fetchall()
     if cleared:
         lines.extend(["", "## Not contradictions", "", "Evidence that seemed to contradict the story, but does not.", ""])
@@ -543,6 +559,7 @@ def render_nouns_md(conn: sqlite3.Connection) -> str:
            FROM nouns nn JOIN nodes n ON n.id = nn.introduced_by JOIN v_story s ON s.node_id = nn.introduced_by
            ORDER BY s.place, nn.rowid"""
     ).fetchall()
+    noun_rows = [nn for nn in noun_rows if nn["introduced_by"] in nodes_map]  # its step may have left the story
     terms_by_noun: Dict[str, List[str]] = defaultdict(list)
     for r in conn.execute("SELECT noun_id, term FROM noun_terms ORDER BY rowid"):
         terms_by_noun[r["noun_id"]].append(r["term"])

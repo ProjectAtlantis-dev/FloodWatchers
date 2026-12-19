@@ -436,6 +436,8 @@ def main() -> int:
                 print("Nothing set aside matches.")
             for r in rows:
                 print(f"{r['name']}  [{r['id']}; decided by {r['decided_by']}, {r['decided_on']}]\n  {r['reason']}")
+                for num, text in render.set_aside_steps(conn, r["id"]):
+                    print(f"  O{num} (kept): {text}")
             return 0
 
         if pred == "rejected" and args and (len(args) == 1 or "(" not in " ".join(sys.argv[1:])):

@@ -675,6 +675,10 @@ def verify_fallen_steps(conn: sqlite3.Connection) -> None:
         assert not fallen(), f"Steps fell on a kept claim: {fallen()}"
         conn.execute("INSERT INTO dependencies (node_id, claim_num, note) VALUES ('__test_f1__', ?, 'test')", (lost,))
         assert fallen() == {"__test_f1__", "__test_f2__"}, f"Wrong steps fell: {fallen()}"
+        conn.execute("DELETE FROM dependencies WHERE node_id = '__test_f1__' AND claim_num = ?", (lost,))
+        conn.execute("INSERT INTO set_aside (id, name, reason, decided_by, decided_on) VALUES ('__test_f__', 'test', 'test', 'model', '2026-01-01')")
+        conn.execute("INSERT INTO set_aside_steps (node_id, set_aside_id) VALUES ('__test_f1__', '__test_f__')")
+        assert fallen() == {"__test_f1__", "__test_f2__"}, f"Setting a step aside left out the wrong steps: {fallen()}"
     finally:
         conn.execute("ROLLBACK TO fallen_test")
         conn.execute("RELEASE fallen_test")

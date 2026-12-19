@@ -195,7 +195,8 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
 
     return {
         "nodes": len(tree["nodes"]),
-        "fallen": [r[0] for r in conn.execute("SELECT 'O' || num FROM v_fallen_steps JOIN nodes ON id = node_id ORDER BY num")],
+        "fallen": [r[0] for r in conn.execute("SELECT 'O' || num FROM v_fallen_steps JOIN nodes ON id = node_id WHERE id NOT IN (SELECT node_id FROM set_aside_steps) ORDER BY num")],
+        "aside": [r[0] for r in conn.execute("SELECT 'O' || num FROM set_aside_steps JOIN nodes ON id = node_id ORDER BY num")],
         "deps": conn.execute("SELECT COUNT(*) FROM dependencies").fetchone()[0],
         "closure": len(tree["closure"]),
         "hasse": len(tree["hasse_edges"]),
@@ -231,6 +232,9 @@ def main() -> int:
 
         if stats["fallen"]:
             print(f"  Out of the story, because a claim they need is rejected: {', '.join(stats['fallen'])} (./askDb fallen)")
+
+        if stats["aside"]:
+            print(f"  Set aside by decision, kept in the database: {', '.join(stats['aside'])} (./askDb dropped)")
 
         missing = texts.missing_copies(conn)
         if missing:

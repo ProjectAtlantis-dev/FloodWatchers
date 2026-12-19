@@ -4,10 +4,11 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O18](origins_plain.md#humans) |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages) |
 | [clay](#clay) | thing | clay | [O3](origins_plain.md#abzu) | [O18](origins_plain.md#humans) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_plain.md#realms_divided) | [O42](origins_plain.md#gilgamesh_death) |
-| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O11](origins_plain.md#plants_cyanobacteria), [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O36](origins_plain.md#world_order_allotment) |
+| [nippur](#nippur) | place | Nippur | [O6](origins_plain.md#realms_divided) | [O14](origins_plain.md#eight_deities) |
+| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O11](origins_plain.md#plants_cyanobacteria), [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O36](origins_plain.md#world_order_allotment), [O40](origins_plain.md#gilgamesh) |
 | [timber](#timber) | thing | timber, wood, tree, log | [O12](origins_plain.md#great_oxidation) | — |
 | [canals](#canals) | thing | canal, silt | [O16](origins_plain.md#terraforming_infra) | [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_plain.md#terraforming_infra) | [O35](origins_plain.md#adapa_obedience_mortality) |
@@ -21,7 +22,6 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [sumer](#sumer) | place | Sumer | [O36](origins_plain.md#world_order_allotment) | — |
 | [uruk](#uruk) | place | Uruk | [O37](origins_plain.md#me_transfer) | [O38](origins_plain.md#divine_human_hybrids), [O40](origins_plain.md#gilgamesh) |
 | [babylon](#babylon) | place | Babylon | [O43](origins_plain.md#hammurabi_delegation) | — |
-| [judea](#judea) | place | Judea | [O50](origins_plain.md#jesus) | [O54](origins_plain.md#jesus_death) |
 
 <a id="abzu"></a>
 
@@ -30,10 +30,10 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 Deep subterranean anoxic freshwater beneath the earth, feeding surface waterworks.
 
 - **Kind:** place
-- **Terms:** Abzu
+- **Terms:** Abzu, Apsu
 - **Introduced at:** [O3](origins_plain.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_plain.md#enki), [O18](origins_plain.md#humans)
+- **Subsequent uses:** [O4](origins_plain.md#enki), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages)
 
 <a id="clay"></a>
 
@@ -59,17 +59,28 @@ The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.
 - **Tracked fact:** `nether_world`
 - **Subsequent uses:** [O42](origins_plain.md#gilgamesh_death)
 
+<a id="nippur"></a>
+
+## Nippur (`nippur`)
+
+Enlil's home city on the earth, Nibru in Sumerian.
+
+- **Kind:** place
+- **Terms:** Nippur
+- **Introduced at:** [O6](origins_plain.md#realms_divided) — Heaven, Earth & the Nether World Divided
+- **Subsequent uses:** [O14](origins_plain.md#eight_deities)
+
 <a id="dilmun"></a>
 
 ## Dilmun (`dilmun`)
 
-Irrigated surface sanctuary watered from the Abzu and sealed off from oxidizing air as an ageless refuge.
+A region of its own, separate from the dry land, with salt pools turned fresh from the Abzu; at first no one there is sick or old, and it is later sealed off from oxidizing air so that no one inside grows old.
 
 - **Kind:** place
 - **Terms:** Dilmun
-- **Introduced at:** [O9](origins_plain.md#dilmun) — Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed)
+- **Introduced at:** [O9](origins_plain.md#dilmun) — Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)
 - **Tracked fact:** `irrigated_soil`
-- **Subsequent uses:** [O11](origins_plain.md#plants_cyanobacteria), [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O36](origins_plain.md#world_order_allotment)
+- **Subsequent uses:** [O11](origins_plain.md#plants_cyanobacteria), [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O36](origins_plain.md#world_order_allotment), [O40](origins_plain.md#gilgamesh)
 
 <a id="timber"></a>
 
@@ -216,14 +227,3 @@ Historical Mesopotamian kingdom of Hammurabi (~1755 BCE).
 - **Kind:** place
 - **Terms:** Babylon
 - **Introduced at:** [O43](origins_plain.md#hammurabi_delegation) — Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE)
-
-<a id="judea"></a>
-
-## Judea (`judea`)
-
-Roman-era province where Jesus of Nazareth is born (~4 BCE) and executed under Pontius Pilate (~30 CE).
-
-- **Kind:** place
-- **Terms:** Judea
-- **Introduced at:** [O50](origins_plain.md#jesus) — Birth of Jesus of Nazareth (~4 BCE)
-- **Subsequent uses:** [O54](origins_plain.md#jesus_death)

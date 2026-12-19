@@ -15,12 +15,18 @@ DB_PATH = ROOT_DIR / "solaris.db"
 # Headings of the story: (step each one starts at, heading). Splitting or renaming one never touches a step.
 PHASES = [
     ("nammu", "The World Without Oxygen"),
-    ("great_oxidation", "After Oxygen, Before Humans"),
+    ("great_oxidation", "After Oxygen: Dilmun Sealed, Before Humans"),
     ("humans", "The First Humans"),
     ("sheep_and_grain", "Grain & Sheep Come Down"),
     ("antediluvian_cities", "The First Kings & Cities"),
     ("flood_warning", "The Flood"),
     ("world_restart", "After the Flood"),
+    ("divine_human_hybrids", "The Nephilim: Children of Gods and Humans"),
+    ("hammurabi_delegation", "Hammurabi's Babylon"),
+    ("ugarit_council", "Late Bronze Age Texts"),
+    ("israelite_monarchy_council", "Early 1st Millennium BCE Texts"),
+    ("exilic_yehud_transition", "Exilic / Persian Era"),
+    ("hellenistic_qumran_horizon", "Hellenistic / Qumran Era"),
     ("late_second_temple", "Late Second Temple Era"),
     ("jesus", "Jesus & Early Christian Reception"),
 ]
@@ -73,6 +79,7 @@ SOURCES = [
     ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -4)", -4),
     ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3)", -3),
     ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -2)", -2),
+    ("merneptahStele", "Merneptah Stele, Cairo CG 34025 (Stratum 2, ~1208 BCE)", 2),
 ]
 
 NODES = [
@@ -88,11 +95,11 @@ NODES = [
     ("ninhursag", "Ninhursag & Senior Birth-Goddesses", "tradition", "agent",
      "{Nammu} also gives birth to the other senior gods and goddesses—including Enlil, Ereshkigal, Ninhursag, and the birth-goddesses skilled in womb-gestation and midwifery."),
     ("realms_divided", "Heaven, Earth & the Nether World Divided", "tradition", "event",
-     "Once heaven and earth are apart, {An} takes the heavens for himself and {Enlil} takes the earth, and the nether world ({Kur}) is given to Ereshkigal."),
+     "Once heaven and earth are apart, {An} takes the heavens for himself and {Enlil} takes the earth, where his home is the city of Nippur, and the nether world ({Kur}) is given to Ereshkigal."),
     ("watchers", "Junior Gods / dingir tur-tur (later Watchers)", "tradition", "agent",
      "The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers)."),
-    ("dilmun", "Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed)", "tradition", "environment",
-     "Dilmun is a dry, barren, unwatered region of Earth. {Enki} gives it to Ninsikila, who complains that it has no water, so he channels fresh water up from underground to sweeten its waters and irrigate its barren ground. ({Enki} and the World Order likewise has him purify Dilmun and put Ninsikila in charge.)"),
+    ("dilmun", "Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)", "tradition", "environment",
+     "Dilmun is a pure, virginal, pristine land—untouched, with no river quay, fields, or furrows, and with pools of salt water. At first no one there is sick or old. {Enki} gives it to Ninsikila, who complains that it has no quay or fields, so he brings fresh water up from underground to turn its salt pools into fresh water and water the ground. ({Enki} and the World Order likewise has him purify Dilmun and put Ninsikila in charge.)"),
     ("the_planting", "The Planting in Watered Dilmun Ground", "tradition", "event",
      "{Ninhursag} takes {Enki}'s seed from Uttu and grows eight plants that {Enki} does not know."),
     ("plants_cyanobacteria", "Oxygenic Photosynthesis Producing O2", "observation", "agent",
@@ -101,8 +108,8 @@ NODES = [
     # --- Great Oxidation Event -> Enki's Sickness -> Eight Deities -> Pause -> Canal Labor -> Breaking Point ---
     ("great_oxidation", "Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun)", "observation", "environment",
      "Photosynthetic oxygen overwhelms marine sinks and oxidizes Earth's atmosphere (~2.45–2.32 Ga), exposing both {Dilmun} and the wider terrestrial surface to free oxygen, enabling aerobic wood-bearing flora, and straining the old anaerobic regime."),
-    ("enki_sickness", "Enki Cursed & Poisoned by Unfamiliar Flora / Oxidation", "tradition", "event",
-     "The eight plants have no decreed destinies, so {Enki} samples some of each to determine what they are; outraged, {Ninhursag} curses him—withholding her eye of life until he dies—and {Enki} falls ill with pain in eight parts of his body."),
+    ("enki_sickness", "Enki Eats the Eight Plants & Is Cursed with Oxidation", "tradition", "event",
+     "The eight plants have no decreed destinies, so {Enki} samples some of each to determine what they are; outraged, {Ninhursag} curses him, vowing never to look upon him with her life-giving eye until his dying day, and {Enki} falls ill with pain in eight parts of his body."),
     ("eight_deities", "Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag", "tradition", "agent",
      "Persuaded to return, {Ninhursag} cures {Enki} by birthing eight specialist deities (Abu through Ensag)—giving them offices: Abu becomes king of the plants, {Ninsikila} lord of Magan and Ensag lord of {Dilmun} (the poem has {Ninsikila} born here although she was given {Dilmun} at the start, and does not explain it)."),
     ("terraforming_pause", "Long Terraforming Pause (Model Inference)", "inference", "event",
@@ -126,9 +133,9 @@ NODES = [
     ("human_noise_culls", "Human Overpopulation, Noise & the Failed Culls", "tradition", "event",
      "Humans multiply with no limit on births, and their noise keeps {Enlil} from sleeping. Every few centuries (600 or 1,200 years, depending on the translation) he tries to cut their numbers, first with plague, then drought, then famine, and each time {Enki} helps them survive (from Atrahasis, Stratum 1, as the Sumerian text is broken here)."),
     ("flood_warning", "Assembly Flood Decree & Enki's Wall-Warning to Ziusudra", "tradition", "event",
-     "When the divine assembly ({An} and {Enlil}) decrees a Flood to sweep over the land, because the culls have failed to quiet humanity (the reason is lost in the Sumerian text and comes from {Atrahasis}), {Enki} warns King {Ziusudra} through a wall, telling him to build a great boat to preserve the seed of humanity and animals ({Enki}'s name and instructions come from {Atrahasis}, as the Sumerian lines are broken; the Old Babylonian Ark Tablet describes it as a round reed-and-bitumen boat)."),
-    ("the_flood", "Seven-Day Flood & Ziusudra Admitted to Immortal Dilmun", "tradition", "event",
-     "A seven-day, seven-night storm sweeps over the land (the Sumerian text describes 'the land' of Mesopotamia without establishing whether it reached human populations already dispersed worldwide). With no one left to bring offerings, the gods go hungry and thirsty ({Atrahasis}). {Ziusudra} survives, bows to {Utu}, offers sacrifices (no recipient named), and is afterward granted eternal 'life like a god' by {An} and {Enlil} and settled in {Dilmun}."),
+     "When the divine assembly ({An} and {Enlil}) decrees a Flood to sweep over the land, because the culls have failed to quiet humanity (the reason is lost in the Sumerian text and comes from {Atrahasis}), {Enki} warns King {Ziusudra} through a wall, telling him to build a great boat to preserve the seed of humanity and animals (a Sumerian poem has {Enki} say that among the gods he alone was for life, and so {Ziusudra} lived; his instructions come from {Atrahasis}, as the Sumerian lines are broken; the Old Babylonian Ark Tablet describes it as a round reed-and-bitumen boat). {Enki} will not use his power against his own people, and calls the Flood {Enlil}'s kind of work ({Atrahasis})."),
+    ("the_flood", "Seven-Day Flood & Ziusudra Settled in Dilmun", "tradition", "event",
+     "A seven-day, seven-night storm sweeps over the land (the Sumerian text describes 'the land' of Mesopotamia without establishing whether it reached human populations already dispersed worldwide). With no one left to bring offerings, the gods go hungry and thirsty ({Atrahasis}). {Ziusudra} survives, bows to {Utu}, offers sacrifices (no recipient named), and is afterward granted eternal 'life like a god' by {An} and {Enlil} and settled in {Dilmun}. {Enlil} is furious that anyone lived, and {Enki} tells the great gods that he did it in defiance of them ({Atrahasis})."),
 
     # --- Post-Flood Horizon (Kingship Restored, Population Caps, Uruk & Early Historical Law) ---
     ("world_restart", "The World Starts Again After the Flood", "tradition", "event",
@@ -146,19 +153,21 @@ NODES = [
     ("divine_human_hybrids", "Divine-Human Offspring (Meskiaggasher, Son of Utu)", "tradition", "event",
      "Gods and humans produce mortal divine-human offspring: in the post-Flood First Dynasty of {Uruk}, Meskiaggasher is named as the son of the sun god {Utu}, becoming lord and king of E-ana before entering the sea and disappearing (Sumerian King List)."),
     ("gilgamesh", "Gilgamesh (Post-Flood King of Uruk, Son of Ninsumun)", "tradition", "agent",
-     "Post-Flood king of the First Dynasty of {Uruk} (Sumerian King List), born to the goddess Ninsumun (later Ninsun), praised as a king without equal yet still mortal (The Death of Gilgamesh)."),
+     "Gilgamesh is a post-Flood king of the First Dynasty of {Uruk} (Sumerian King List), born to the goddess Ninsumun (later Ninsun) and praised as a king without equal, yet still mortal. He reaches {Ziusudra} in his dwelling place (The Death of Gilgamesh)."),
     ("gilgamesh_death", "Death of Gilgamesh & His Judgeship in the Underworld", "tradition", "event",
-     "After reaching {Ziusudra} in his dwelling place, {Gilgamesh} dies. {Enki} asks the gods whether his divine mother can spare him, but after {Ziusudra} they had sworn that no human would live forever again. {Enlil} gave him {kingship}, not eternal life, so he goes down to the underworld ({Kur}) as its governor and judge of the dead (The Death of {Gilgamesh}, a Stratum 0 poem)."),
+     "{Gilgamesh} dies. {Enki} asks the gods whether his divine mother can spare him, but after {Ziusudra} they had sworn that no human would live forever again. {Enlil} gave him {kingship}, not eternal life, so he goes down to the underworld ({Kur}) as its governor and judge of the dead (The Death of {Gilgamesh}, a Stratum 0 poem)."),
     ("hammurabi_delegation", "Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE)", "history", "event",
-     "Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): {Anu} and {Enlil} grant regional mandate to Marduk and civil law under {Shamash} to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human {kingship} and law in historical Babylon."),
+     "Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): {Anu} and {Enlil} grant regional mandate to {Marduk}, son of {Enki} and god of Babylon, and civil law under {Shamash} to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human {kingship} and law in historical Babylon. Hammurabi calls himself the royal scion whom the moon god Sin made."),
 
     # --- Late Bronze Age (~1400–1100 BCE) ---
     ("adapa_obedience_mortality", "Adapa Refuses An's Bread & Water by Obeying Enki (Sumerian Adapa, Old Babylonian copies)", "tradition", "event",
      "After the Flood, {Kish} is the pillar of the land and a man is chosen as shepherd, but mankind is confused and has no directive. Adapa, the sage of {Eridu}, is out catching carp for {Enki}'s meals when the South Wind blows in fury. He breaks its wing, and for seven days and nights it does not blow. {An} calls him up to heaven. {Enki} has warned him that the {bread} and water there are presents of death, so he refuses them, and An laughs that {Enki} has prevented him from giving his breath to the people. The great gods answer that the wing will be put in order, and the commands, ordinances and powers of An emerge in the land."),
 
     # --- Early 1st Millennium BCE (~10th–7th c. BCE, Iron Age & Pre-Genesis Israelite) ---
-    ("apkallu_sages", "Seven Antediluvian Apkallu Sages Banished to the Apsu (Erra & Bit Meseri)", "tradition", "event",
-     "Seven fish-sages (apkallu) of the Apsu, wise like {Enki} their lord, teach people and advise the kings before the Flood. After the Flood they are sent back down to the Apsu and told not to come up again (from the Erra Epic and later sage lists, Stratum 3 and after, as no Sumerian text we hold tells of them)."),
+    ("apkallu_sages", "Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri)", "tradition", "event",
+     "Seven fish-sages (apkallu) of the {Apsu}, wise like {Ea} their lord, teach people and advise the kings before the Flood (from the Erra Epic and later sage lists, Stratum 3 and after, as no Sumerian text we hold tells of them)."),
+    ("apkallu_banished", "Marduk Sends the Craftsmen Down to the Apsu after the Flood (Erra Epic)", "tradition", "event",
+     "After the Flood, {Marduk} sends the craftsmen down to the {Apsu} and orders them not to come up again (Erra Epic)."),
 
     # --- Late Second Temple Jewish (~1st c. BCE – 1st c. CE, Pre-Jesus) ---
     ("late_second_temple", "Late Second Temple Jewish Apocalyptic (Parables of Enoch, ~1st c. BCE–1st c. CE)", "history", "event",
@@ -166,13 +175,50 @@ NODES = [
 
     # --- Jesus & Early Christian Reception (~4 BCE – 120 CE) ---
     ("jesus", "Birth of Jesus of Nazareth (~4 BCE)", "history", "agent",
-     "Born in Judea to a human mother (Mary) via divine conception from the Holy Spirit (Matthew 1:18; Luke 1:35)—the Stratum 7 divine-human offspring pattern."),
+     "Jesus is born in Judea to a human mother, Mary, conceived by the Holy Spirit (Matthew 1:18; Luke 1:35)."),
     ("jesus_death", "Death of Jesus of Nazareth (~30 CE; Tacitus Annals 15.44, 1 Cor 15:3)", "history", "event",
      "{Jesus} of Nazareth is executed in {Judea} under the Roman procurator Pontius Pilate during the reign of Tiberius (~30 CE; Tacitus, Annals 15.44; 1 Cor 15:3)."),
     ("jesus_appearances", "Witnesses Report Seeing Jesus after His Death (1 Cor 15:5–8)", "history", "event",
      "Paul reports that after his death {Jesus} appeared to Cephas, then to the twelve, then to more than five hundred people at one time, most of them still alive when Paul writes (~50s CE), then to James and all the apostles, and last of all to Paul himself (1 Cor 15:5–8)."),
     ("roman_watcher_reception", "Early Christian Reception (Paul, Jude, 2 Peter, Revelation, ~50–120 CE)", "history", "event",
      "Early Christian writings (~50–120 CE) build directly on Stratum 4–6 Jewish traditions: Paul (Rom 5; 1 Cor 15) extends Genesis 3's Adam-mortality framing, Jude 6, 14 and 2 Peter 2:4–5 cite 1 Enoch's Watcher-binding and seventh-from-Adam lineage, and Revelation 12/20 merges the Eden serpent with abyss-bound rebels."),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("assembly_rule_of_law", "Divine Assembly Arrest & Expulsion of Enlil (Nippur)", "tradition", "event",
+     "In {Nippur}, {Enlil} has sex with Ninlil after she refuses him, and she conceives the moon god Suen, also called Nanna. In the Ki-ur, the fifty great gods and the seven gods who decide destinies arrest {Enlil} as ritually impure and expel him from the city, so even the chief god answers to the assembly. Ninlil follows him. At the river of the underworld ({Kur}) she conceives Ninazu, and at the ferry Enbilulu. The poem ends by praising {Enlil} as king, without describing his return ({Enlil} and Ninlil)."),
+    ("impaired_prototypes", "Banquet Impaired Prototypes & Umul (Enki & Ninmah)", "tradition", "event",
+     "At the feast, {Enki} and {Ninmah} drink {beer}, {Ninmah} (another name for {Ninhursag}) shapes six impaired people and {Enki} gives each a fate. {Enki} then makes Umul, who is too weak to take {bread} or feed himself."),
+    ("speech_diversification", "Enki and the Languages of Mankind (Incantation of Nudimmud)", "tradition", "event",
+     "Enmerkar of {Uruk} (post-Flood First Dynasty of {Uruk} in WB 444) has his messenger chant the incantation of {Nudimmud}, another name for {Enki}, to the lord of Aratta. Shubur and Hamazi are many-tongued, and it was {Enki} who placed the languages in people's mouths. The incantation looks to a day with no snake, scorpion, hyena or lion, when no one is afraid and Shubur, Hamazi, {Sumer}, Akkad and the Martu land address {Enlil} together in a single language. {Enki} will change the speech in their mouths, and the speech of mankind will be one (Enmerkar and the Lord of Aratta)."),
+    ("gilgamesh_sb_rejuvenation", "Standard Babylonian Gilgamesh & Lost Rejuvenation Plant (K 3375)", "tradition", "event",
+     "In the Standard Babylonian recension (Tablet I 48; Tablet XI), {Uruk}'s 2/3-divine king {Gilgamesh} briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a {serpent}—confirming mortality persists post-Flood."),
+    ("abraham", "Abraham Called from Ur to Canaan & Covenant with the God of Abraham (Gen 11:31–17:19)", "tradition", "agent",
+     "In Genesis 11:31–17:19 (Stratum 4, ~6th–5th c. BCE), Abram—renamed Abraham—leaves Ur of the Chaldees for Canaan under a covenant with the LORD (the God of Abraham, appearing as Almighty God) promising land and descendants through Isaac. Zero contemporary Bronze Age inscriptions attest Abraham, and Ur of the Chaldees reflects 1st-millennium editorial updating."),
+    ("ugarit_council", "Levantine Four-Tier Divine Council (Ugarit, KTU 1.4 VI 46)", "tradition", "event",
+     "The Ugaritic Baal Cycle (~1400–1200 BCE) attests a four-tier divine household ({El} and Athirat, {seventy sons of Athirat}, craftsman Kothar-wa-Khasis, and messengers), corroborating the plural senior-council and junior-deity structure in the Levant."),
+    ("merneptah_israel", "Earliest Extrabiblical Attestation of Israel (Merneptah Stele, ~1208 BCE)", "history", "event",
+     "Pharaoh Merneptah's Year 5 victory stele (Cairo CG 34025, ~1208 BCE) records 'Israel' (ysrỉꜣr) as a tribal people in {Canaan}—strictly downstream of Sumerian (Stratum 0) and Old Babylonian (Stratum 1) civilization."),
+    ("israelite_monarchy_council", "Iron Age Israelite Monarchy & Pre-Exilic Divine Council (Tel Dan, 4QDeut^j, Ps 82)", "history", "event",
+     "The Aramaic Tel Dan Stele (~9th c. BCE) attests the kingdoms of {Israel} and the House of David, while pre-exilic Israelite poetry (Deut 32:8 '{sons of God}' territorial allotment, preserved in the later manuscript 4QDeut^j; Ps 29, 82, 89) preserves West-Semitic divine-council plurality."),
+    ("solomon_first_temple", "First Temple of Solomon in Jerusalem (1 Kings 6–8; 2 Kings 25:9)", "tradition", "event",
+     "In 1 Kings 6–8 (final Deuteronomistic form ~6th c. BCE), King Solomon builds the First Temple (the house of the LORD) in Jerusalem over seven years as a dwelling place for the LORD; 2 Kings 25:9 records its burning by {Babylon} in 586 BCE. No contemporary 10th-century BCE extrabiblical inscription attests Solomon or the building directly."),
+    ("nebuchadnezzar_judah_rebellions", "Neo-Babylonian Empire: Nebuchadnezzar II & Judah's Rebellions (597–586 BCE)", "history", "event",
+     "Under Nebuchadnezzar II's Neo-Babylonian Empire, Judah becomes a vassal and rebels twice (Jehoiakim, then Zedekiah; 2 Kings 24:1, 20). The contemporary Babylonian Chronicle (BM 21946) records Nebuchadnezzar capturing {Jerusalem} in 597 BCE, seizing its king, appointing a king of his own choice, and taking tribute to {Babylon}; after Zedekiah's rebellion, {Babylon} burns the First {Temple} and {Jerusalem} in 586 BCE (2 Kings 25:9)."),
+    ("exilic_yehud_transition", "Babylonian Exile & Persian Yehud Synthesis (Genesis 1–50, ~6th–5th c. BCE)", "history", "event",
+     "Following the 586 BCE fall of {Jerusalem} and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second {Temple} ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second {Temple} Judaism and the final shaping of Genesis 1–50."),
+    ("hellenistic_qumran_horizon", "Hellenistic / Qumran Apocalyptic Horizon (Post-Alexander, ~3rd–1st c. BCE)", "history", "event",
+     "Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/{Apkallu} traditions with Second {Temple} apocalypticism—preserving faithful {Watchers} (Dan 4) and territorial princes (Dan 10)."),
+    ("kalambo_falls", "Joined Timber at Kalambo Falls (~476 ka, Builder Unknown)", "observation", "event",
+     "At Kalambo Falls in Zambia, two logs are notched and fitted together (~476,000 years ago), after the first humans appear. Watchers and humans both existed by then, so either or both could have built it. The wood survives because it lay in waterlogged ground with almost no oxygen: the same oxygen that lets trees grow also rots them."),
+    ("early_symbolic_art", "First Known Drawings & Figure Paintings (Blombos, Sulawesi)", "observation", "event",
+     "People begin to make pictures: a cross-hatched ochre drawing at Blombos Cave in South Africa (~73,000 years ago), then painted figures on cave walls in Sulawesi, Indonesia (at least ~51,200 years ago)."),
+    ("human_dispersal", "Homo sapiens Spread Out of Africa to Australia & the Americas", "observation", "event",
+     "Homo sapiens spread out of Africa and across the world. The ancestors of all non-Africans mix with Neanderthals (~50,000–43,000 years ago), people are living in Australia by about 50,000 years ago, and footprints at White Sands, New Mexico put them in the Americas by ~23,000–21,000 years ago (that date is still debated)."),
+    ("fox_art", "First Known Fox Depictions (Shulgan-Tash Cave & Göbekli Tepe, ~14–11.5 ka)", "observation", "event",
+     "Early human depictions of a fox appear in Upper Paleolithic charcoal cave art at Shulgan-Tash (Kapova Cave) in the southern Urals (~14,000–16,000 years ago), followed by widespread carved fox reliefs on T-shaped pillars at Göbekli Tepe and miniature sculptures at Karahan Tepe (~9500 BCE; ~11,500 years ago)."),
+    ("serpent_art", "First Uncontested Serpent Depictions (Göbekli Tepe, ~11.5 ka)", "observation", "event",
+     "The earliest uncontested human depictions of serpents appear on carved T-shaped stone pillars at Göbekli Tepe in southeastern Anatolia (~9500–9000 BCE; ~11,500 years ago), showing snakes in low relief across multiple enclosures (an earlier ~70,000-year-old python-shaped rock at Tsodilo Hills, Botswana remains contested)."),
+    ("grain_to_sumer", "Grain Locked in the Mountain, then Sought for Sumer", "tradition", "event",
+     "People eat grass like sheep and do not know grain, barley or flax. An brings these down from heaven, but Enlil piles the barley up in the mountain and locks it away, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. Enlil has not allowed it, so they turn to the sun god Utu for help (How Grain Came to Sumer; the tablet breaks off here)."),
 ]
 
 # An inference that answers one of the TOPICS must agree with the accepted text: (node, kind): (topic, answer).
@@ -187,15 +233,15 @@ NODE_INFERENCES = [
      "Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world under air with no oxygen.", None),
     ("ki", "mechanism", "Dry land emerges above the primeval ocean under a sky with no oxygen.", None),
     ("abzu", "mechanism", "The water of the Abzu has no oxygen in it, and it can feed waterworks on the surface.", None),
-    ("dilmun", "mechanism", "The air of the wider planet still has no oxygen, so there is no aging split yet.", None),
+    ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the dry land of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so there is no aging split yet.", None),
     ("the_planting", "mechanism",
      "She plants the seed in the watered ground.", None),
-    ("enki_sickness", "mechanism", "This is when oxygen in the air reaches {Dilmun} and poisons the old world that lived without it.", None),
+    ("enki_sickness", "mechanism", "The curse is oxidation: oxygen in the air now reaches {Dilmun}, and without {Ninhursag}'s life-giving eye nothing shields {Enki} from it.", None),
     ("terraforming_infra", "mechanism", "This is the first time the {Watchers} do heavy work in Earth's oxidizing air.", None),
     ("labor_breaking_point", "mechanism",
      "The oxidizing air is what wore the {Watchers} down, because they come from the world before oxygen.", None),
     ("eight_deities", "mechanism",
-     "{Dilmun} is now sealed off from the oxidizing air as an ageless sanctuary. Anyone left outside ages, which begins the aging split.", "dilmun_sealed"),
+     "{Dilmun} is sealed off from the oxidizing air, so that no one inside grows old, with the toxic plants moved outside onto the wider Earth. Anyone left outside ages, which begins the aging split. The gods avoid aging because they can go to places without oxygen, such as sealed {Dilmun} and the {Abzu}. {Enlil}, whose home is {Nippur} in the open air, goes to {Dilmun}. The gods can still fall sick, as {Enki} did after eating the plants.", "dilmun_sealed"),
     ("humans", "joining",
      "Both accounts of how humans were made are true: a human is planted in the womb as a seed is planted in the ground (the same word "
      "'a' means water and seed), and people have reproduced that way ever since. Enki's part and Enlil's part fit one story.", None),
@@ -204,14 +250,27 @@ NODE_INFERENCES = [
      "o2_adapted_humans"),
     ("sheep_and_grain", "mechanism",
      "People now have wool and farmed food.", None),
+    ("apkallu_sages", "mechanism",
+     "Like {Ea} himself, the fish-sages belong to the underwater, oxygen-free {Apsu}, working with him there and emerging to instruct humans.", None),
+    ("apkallu_banished", "mechanism", "These craftsmen are the seven fish-sages.", None),
     ("realms_divided", "placement",
      "The poem puts this in the most distant days, together with the parting of heaven and earth. It also looks back on the first bread "
      "and the fame of mankind in the same breath, and does not say which came first.", None),
+    ("human_noise_culls", "mechanism",
+     "This is where {Enki} and {Enlil} part ways: {Enlil} wants fewer humans, and {Enki}, who made them, protects them.", None),
     ("human_noise_culls", "placement", "This comes after the first cities.", None),
     ("the_flood", "mechanism",
      "Eternal life lets {Ziusudra}, an oxygen-adapted human, live in sealed {Dilmun}. The Flood kills people who breathe oxygen on land, but not the gods or {Watchers}, who come from the world before oxygen.", None),
     ("me_transfer", "placement", "This comes after Enki shares out the offices, because Inanna complains there that she has none, and before the kings of Uruk, because kingship is among the me she brings to Uruk. The poem gives no date.", None),
     ("world_order_allotment", "placement", "This comes after the Flood, when these lands are known; the poem gives no date.", None),
+    ("divine_human_hybrids", "mechanism",
+     "These children are the Nephilim, and royal blood begins with them: Meskiaggasher is the first king called a god's son, and later royal blood comes from this line.", None),
+    ("gilgamesh", "mechanism",
+     "That dwelling place is {Dilmun}. Gilgamesh cannot stay there, because he has no eternal life and needs oxygen.", None),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("assembly_rule_of_law", "placement",
+     "This comes before Dilmun gets its water, because that water comes from the temple of Nanna, who is conceived here.", None),
+    ("grain_to_sumer", "placement", "This comes before Sheep and Grain, because Sumer still has no barley here, and by the end of that poem the storerooms of the Land are full. Neither poem gives a date or mentions the other.", None),
 ]
 
 # What each step needs: (step, what it needs, source, note[, "inference" if the link is our own]).
@@ -228,7 +287,6 @@ DEPENDENCIES = [
     ("watchers", "nammu", "enkiAndNinmah", "Junior gods descend from the early divine generation born of Nammu.", "nm_substitute"),
     ("watchers", "enki", "enkiAndNinmah", "Junior gods serve under senior oversight including Enki.", "nm_toil"),
     ("watchers", "ninhursag", "enkiAndNinmah", "Enki & Ninmah lines 5–8: senior gods and goddesses marry, become pregnant, and give birth to the junior gods.", "nm_toil"),
-    ("dilmun", "ki", "enkiAndNinhursag", "Enki & Ninhursag: Dilmun begins as dry, unwatered surface land (Ki) before freshwater is piped up from the Abzu.", "nh_no_quay"),
     ("dilmun", "enki", "enkiAndNinhursag", "Enki channels freshwater up from underwater in Abzu to sweeten and irrigate Dilmun as a surface testbed.", "nh_city"),
     ("dilmun", "abzu", "enkiAndNinhursag", "Dilmun irrigation draws on freshwater from the subterranean Abzu.", "nh_water"),
     ("the_planting", "enki", "enkiAndNinhursag", "Enki's seed provides the biological stock for the planting.", "nh_semen"),
@@ -240,8 +298,8 @@ DEPENDENCIES = [
     # Great Oxidation Event, Botanical Stabilization, Pause & Oxidative Canal Labor
     ("great_oxidation", "plants_cyanobacteria", "geologicPreHuman", "Photosynthetic oxygen overwhelms marine sinks and oxidizes Earth's atmosphere (~2.45–2.32 Ga)."),
     ("enki_sickness", "enki", "enkiAndNinhursag", "Enki samples some of each of the eight uncatalogued plants to determine their destinies.", "nh_ate"),
-    ("enki_sickness", "plants_cyanobacteria", "enkiAndNinhursag", "The eight ailments come directly from sampling some of each of the eight newly planted species.", "nh_destiny"),
-    ("enki_sickness", "great_oxidation", "geologicPreHuman", "New oxidizing atmospheric gas poisons the old pre-oxidation anaerobic regime.", "inference"),
+    ("enki_sickness", "plants_cyanobacteria", "enkiAndNinhursag", "Enki eats the eight plants, is cursed for it, and then hurts in eight places.", "nh_destiny"),
+    ("enki_sickness", "great_oxidation", "geologicPreHuman", "We read Ninhursag's curse as oxidation: the oxygen now in the air is what makes Enki ill.", "inference"),
     ("eight_deities", "enki_sickness", "enkiAndNinhursag", "Ninhursag births eight deities specifically to cure Enki's eight organ ailments.", "nh_ribs"),
     ("eight_deities", "ninhursag", "enkiAndNinhursag", "Ninhursag births and assigns all eight specialist deities.", "nh_births"),
     ("eight_deities", "dilmun", "enkiAndNinhursag", "Ensag becomes lord of Dilmun. That Dilmun is then sealed off from oxygen is our reading.", "nh_offices"),
@@ -279,7 +337,7 @@ DEPENDENCIES = [
     ("human_noise_culls", "enki", "atrahasis", "Enki helps Atrahasis and his people outlast each cull.", "at_enki_advises"),
     ("flood_warning", "human_noise_culls", "atrahasis", "The Flood is decreed after plague, drought and famine fail to reduce human noise.", "at_flood_plan"),
     ("flood_warning", "antediluvian_cities", "eriduGenesis", "Eridu Genesis: the Flood decree targets the people of the first cities; Ziusudra is a king.", "eg_cities"),
-    ("flood_warning", "enki", "eriduGenesis", "A voice warns Ziusudra through a wall. The speaker's name is lost; we take him to be Enki, as in Atrahasis.", "eg_wall"),
+    ("flood_warning", "enki", "deathOfGilgamesh", "A voice warns Ziusudra through a wall, and the speaker's name is lost in the Flood Story. In The Death of Gilgamesh Enki says he alone was for life, and so Ziusudra lived; Atrahasis names Enki as the speaker.", "dg_for_life"),
     ("the_flood", "flood_warning", "eriduGenesis", "Ziusudra survives the seven-day, seven-night storm by building the boat Enki warned him about.", "eg_storm"),
     ("the_flood", "eight_deities", "eriduGenesis", "Ziusudra is granted eternal life and settled in Dilmun. That Dilmun is sealed off from oxygen is our reading.", "eg_dilmun"),
 
@@ -318,7 +376,10 @@ DEPENDENCIES = [
 
     # Early 1st Millennium BCE (~10th–7th c. BCE)
     ("apkallu_sages", "antediluvian_cities", "apkalluTexts", "The sage lists pair the seven sages with the kings before the Flood."),
-    ("apkallu_sages", "abzu", "apkalluTexts", "The seven apkallu sages belong to and are banished back to the subterranean Apsu."),
+    ("apkallu_sages", "abzu", "apkalluTexts", "The seven apkallu sages belong to the subterranean Apsu."),
+    ("apkallu_banished", "apkallu_sages", "apkalluTexts", "The seven antediluvian apkallu sages who served before the Flood are the ones sent back down."),
+    ("apkallu_banished", "the_flood", "apkalluTexts", "The Erra Epic places the banishment of the seven apkallu to the Apsu after the Flood."),
+    ("apkallu_banished", "abzu", "apkalluTexts", "The fish-sages are sent back down to the subterranean Apsu."),
 
     # Late Second Temple & Early Christian Reception
     ("late_second_temple", "apkallu_sages", "parablesEnoch", "Late Second Temple Parables of Enoch builds on earlier Watcher/Apkallu traditions.", "inference"),
@@ -327,6 +388,40 @@ DEPENDENCIES = [
     ("jesus_appearances", "jesus_death", "paulNT", "Paul tells of Jesus's death and burial, then of those he appeared to.", "paul_1cor15_5"),
     ("roman_watcher_reception", "jesus_death", "paulNT", "Early Christian epistles and Revelation emerge after Jesus's execution (~30 CE).", "paul_1cor15_3"),
     ("roman_watcher_reception", "late_second_temple", "newTestament", "Early Christian writings emerge downstream of Second Temple Jewish apocalyptic traditions.", "inference"),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("impaired_prototypes", "humans", "enkiAndNinmah", "Enki & Ninmah: following human creation, Ninmah and Enki hold a banquet and mold six impaired people plus Umul.", "inference"),
+    ("impaired_prototypes", "enki", "enkiAndNinmah", "Enki decrees fates for Ninmah's six impaired people and molds Umul.", "nm_beer"),
+    ("impaired_prototypes", "ninhursag", "enkiAndNinmah", "Ninmah shapes six impaired human prototypes at the banquet.", "nm_first_impaired"),
+    ("assembly_rule_of_law", "enki", "enlilAndNinlil", "Enlil and Ninlil lines 53–62: the fifty great gods and seven destiny-deciders enforce assembly law in Nippur.", "inference"),
+    ("assembly_rule_of_law", "ninhursag", "enlilAndNinlil", "The senior divine council exercises judicial authority over Enlil.", "inference"),
+    ("assembly_rule_of_law", "realms_divided", "enlilAndNinlil", "Enlil's road passes the river of the underworld.", "en_river"),
+    ("assembly_rule_of_law", "ki", "enlilAndNinlil", "The arrest and banishment take place in Nippur's Ki-ur precinct on Earth (Ki).", "en_arrest"),
+    ("speech_diversification", "post_flood_kingship", "sumerianKingList", "Enmerkar is 2nd king of the post-Flood First Dynasty of Uruk in WB 444.", "kl_uruk_order"),
+    ("speech_diversification", "enki", "enmerkar", "Enmerkar and the Lord of Aratta lines 134–155: Enki (Nudimmud) placed the languages in people's mouths and will make them one.", "em_speech"),
+    ("ugarit_council", "assembly_rule_of_law", "ugarit", "KTU 1.4 VI 46 (~1400–1200 BCE): Levantine corroboration of the plural senior-council and junior-deity hierarchy."),
+    ("ugarit_council", "watchers", "ugarit", "KTU 1.4 VI 46 (~1400–1200 BCE): the seventy sons of Athirat correspond to the junior gods (Watchers) of earlier strata."),
+    ("gilgamesh_sb_rejuvenation", "the_flood", "gilgameshSB", "Standard Babylonian Gilgamesh XI (K 3375): Utnapishtim's Flood account and Enki's rebuke of Enlil descend from the Sumerian Flood tradition.", "inference"),
+    ("gilgamesh_sb_rejuvenation", "me_transfer", "gilgameshSB", "Gilgamesh rules post-Flood Uruk (First Dynasty of Uruk in WB 444).", "inference"),
+    ("gilgamesh_sb_rejuvenation", "gilgamesh", "gilgameshSB", "Standard Babylonian Gilgamesh I 48 builds on Gilgamesh's divine-human parentage (2/3 divine, 1/3 human).", "gs_thirds"),
+    ("abraham", "hammurabi_delegation", "genesis", "Genesis 11:31–12:1 situates Abram departing Ur in southern Mesopotamia downstream of post-Flood urban civilization.", "inference"),
+    ("merneptah_israel", "hammurabi_delegation", "merneptahStele", "Merneptah Stele (~1208 BCE) sits centuries downstream of Old Babylonian historical law (~1755 BCE) and Sumerian origins."),
+    ("israelite_monarchy_council", "merneptah_israel", "dssDeut32_8", "Iron Age Israelite monarchy (Tel Dan ~9th c. BCE) develops downstream of the ~1208 BCE tribal Israel attestation.", "inference"),
+    ("israelite_monarchy_council", "ugarit_council", "dssDeut32_8", "4QDeut^j Deut 32:8 and Ps 29/82/89 preserve West-Semitic divine-council plurality continuous with Late Bronze Ugarit.", "inference"),
+    ("solomon_first_temple", "israelite_monarchy_council", "kingsDtr", "1 Kings 6–8 situates Solomon's Temple within the Israelite/Judahite monarchy attested epigraphically in the Iron Age.", "inference"),
+    ("nebuchadnezzar_judah_rebellions", "solomon_first_temple", "kingsDtr", "Nebuchadnezzar II's 597–586 BCE campaigns end the First Temple era in Judah.", "inference"),
+    ("nebuchadnezzar_judah_rebellions", "israelite_monarchy_council", "babylonianChronicle", "BM 21946 (597 BCE) attests the late Judahite monarchy confronting Nebuchadnezzar II.", "bc_597_judah"),
+    ("exilic_yehud_transition", "nebuchadnezzar_judah_rebellions", "babylonianChronicle", "The 597 BCE deportation and 586 BCE burning of Jerusalem directly open the Babylonian Exile.", "bc_597_judah"),
+    ("exilic_yehud_transition", "solomon_first_temple", "kingsDtr", "2 Kings 25:9 records the 586 BCE burning of Solomon's Temple by Babylon, opening the Exile.", "inference"),
+    ("exilic_yehud_transition", "israelite_monarchy_council", "genesis", "Babylonian Exile (597–539 BCE) and Persian Yehud follow the Iron Age Israelite/Judean monarchy.", "inference"),
+    ("hellenistic_qumran_horizon", "exilic_yehud_transition", "dssEnoch", "Post-Alexander Hellenistic Judaism and Qumran literature emerge downstream of Persian-era Yehud.", "inference"),
+    ("hellenistic_qumran_horizon", "apkallu_sages", "dssEnoch", "1 Enoch and Book of Giants draw on earlier Iron Age Mesopotamian Apkallu/Watcher sage motifs.", "inference"),
+    ("kalambo_falls", "great_oxidation", "geologicHumanEra", "Barham et al. 2023 (Nature 622): shaped, interlocking logs. Trees need an oxygenated atmosphere. No link to any builder is claimed."),
+    ("early_symbolic_art", "homo_record", "geologicHumanEra", "Blombos drawing (Henshilwood et al. 2018) and Leang Karampuang paintings (Oktaviana et al. 2024) are later than the earliest Homo sapiens fossils."),
+    ("human_dispersal", "homo_record", "geologicHumanEra", "Neanderthal gene flow dates (Max Planck / Berkeley 2024), Madjedbebe, and White Sands (Bennett et al. 2021) all follow the African Homo sapiens record."),
+    ("fox_art", "early_symbolic_art", "geologicHumanEra", "Upper Paleolithic fox cave art at Shulgan-Tash (~14–16 ka) and Göbekli Tepe reliefs (~9500 BCE) follow the emergence of human symbolic art (~73–51 ka)."),
+    ("serpent_art", "early_symbolic_art", "geologicHumanEra", "Carved serpent reliefs at Göbekli Tepe (~9500 BCE) follow the emergence of human symbolic art (~73–51 ka)."),
+    ("grain_to_sumer", "homo_record", "grainToSumer", "How Grain Came to Sumer lines 1-12: people already exist, eating grass like sheep.", "gs_grass"),
+    ("grain_to_sumer", "realms_divided", "grainToSumer", "How Grain Came to Sumer lines 1-12: An, who holds the heavens, brings grain down from the interior of heaven.", "gs_grass"),
 ]
 
 # Start dates in years before present (BCE + 1950, or 1950 - CE). v_date_violations checks them against strata and dependencies.
@@ -339,6 +434,17 @@ NODE_DATES = [
     ("jesus_death", 1950 - 30),
     ("jesus_appearances", 1950 - 30),
     ("roman_watcher_reception", 1950 - 60),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("merneptah_israel", 1208 + 1950),
+    ("israelite_monarchy_council", 900 + 1950),
+    ("nebuchadnezzar_judah_rebellions", 597 + 1950),
+    ("exilic_yehud_transition", 586 + 1950),
+    ("hellenistic_qumran_horizon", 332 + 1950),
+    ("kalambo_falls", 476_000),
+    ("early_symbolic_art", 73_000),
+    ("human_dispersal", 60_000),
+    ("fox_art", 14_000),
+    ("serpent_art", 11_500),
 ]
 
 # Built by someone, with no direct evidence of who. v_possible_builders works out who could have. Not story steps, except where a
@@ -383,9 +489,9 @@ FACTS = [
     ("oxygenic_photosynthesis", "Oxygenic photosynthesis generating O2 inside water sinks"),
     ("atmospheric_o2", "Free atmospheric oxygen and aerobic terrestrial biosphere (post-GOE)"),
     ("timber", "Aerobic wood-bearing trees and timber enabled by atmospheric oxygen"),
-    ("enki_oxidative_ailments", "Enki's eight acute ailments from sampling unfamiliar flora during oxidation"),
+    ("enki_oxidative_ailments", "Enki's eight ailments from the curse (oxidation), after he eats the eight plants"),
     ("specialist_deities", "Eight healing/specialist deities (Abu through Ensag) ordering outward terrestrial ecology"),
-    ("dilmun_sealed", "Dilmun sealed as a sheltered non-oxidizing sanctuary under Ensag"),
+    ("dilmun_sealed", "Dilmun sealed as a sheltered non-oxidizing sanctuary under Ensag, with the toxic plants moved outside"),
     ("biosphere_matured", "Post-GOE terrestrial biosphere matured during the terraforming pause"),
     ("watcher_food", "Pre-human food and sustenance produced by the gods/Watchers before humans exist"),
     ("bread", "Bread (ninda) made by the gods/Watchers before humans learn to farm"),
@@ -416,11 +522,25 @@ FACTS = [
     ("obedience_mortality_confirmed", "Human mortality retained through obedience rather than disobedience (Adapa, EA 356)"),
     ("no_human_lives_forever", "The gods' oath after Ziusudra that no human will live forever again (Death of Gilgamesh)"),
     ("apkallu_sage_tradition", "Seven antediluvian apkallu sages of the Apsu (Erra Epic & Bit Meseri)"),
+    ("apkallu_returned_to_apsu", "Seven apkallu fish-sages sent back down to the Apsu after the Flood (Erra Epic)"),
     ("late_second_temple_corpus", "Late Second Temple pre-Christian Jewish apocalyptic corpus (Parables of Enoch)"),
     ("jesus_movement", "First-century Jesus movement in Roman Judea (~4 BCE–30 CE)"),
     ("jesus_executed", "Execution of Jesus of Nazareth under Pontius Pilate (~30 CE; Tacitus Annals 15.44, 1 Cor 15:3)"),
     ("jesus_appearance_witnesses", "Witnesses reported to have seen Jesus after his death: Cephas, the twelve, more than 500, James, all the apostles, Paul (1 Cor 15:5–8)"),
     ("roman_enochic_reception", "Early Christian reception of Enochic & biblical traditions (Paul, Jude, 2 Peter, Revelation)"),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("creation_frailty_prototypes", "Banquet impaired prototypes and Umul establishing built-in human frailty at creation"),
+    ("divine_rule_of_law", "Assembly of fifty great gods enforcing law even over chief executive Enlil"),
+    ("altered_human_speech", "Enki's power over human speech: he placed the languages and will make them one (Incantation of Nudimmud)"),
+    ("levantine_council_corroborated", "Four-tier plural divine council attested in Late Bronze Levant (Ugarit)"),
+    ("post_flood_mortality_sealed", "Loss of the rejuvenation plant confirming post-Flood mortality (SB Gilgamesh XI)"),
+    ("abrahamic_covenant_tradition", "Genesis 11:31–17:19 tradition of Abraham called from Ur to Canaan under covenant with the God of Abraham"),
+    ("israel_tribal_attestation", "Earliest extrabiblical attestation of Israel in Canaan (Merneptah Stele, ~1208 BCE)"),
+    ("pre_exilic_israelite_council", "Iron Age Israelite monarchy & pre-exilic divine-council Yahwism (Tel Dan, 4QDeut^j, Ps 82)"),
+    ("first_temple_jerusalem", "First Temple of Solomon in Jerusalem (1 Kings 6–8; destroyed 586 BCE in 2 Kings 25:9)"),
+    ("nebuchadnezzar_conquest_judah", "Neo-Babylonian conquest of rebellious Judah under Nebuchadnezzar II (597–586 BCE; BM 21946 & 2 Kings 24–25)"),
+    ("exilic_yehud_judaism", "Exilic / Persian Yehud transition & final Genesis 1–50 redaction (~6th–5th c. BCE)"),
+    ("hellenistic_apocalyptic_corpus", "Post-Alexander Hellenistic & Qumran apocalyptic literature (~3rd–1st c. BCE)"),
 ]
 
 NODE_PROVIDES = [
@@ -465,11 +585,30 @@ NODE_PROVIDES = [
     ("adapa_obedience_mortality", "obedience_mortality_confirmed"),
     ("gilgamesh_death", "no_human_lives_forever"),
     ("apkallu_sages", "apkallu_sage_tradition"),
+    ("apkallu_banished", "apkallu_returned_to_apsu"),
     ("late_second_temple", "late_second_temple_corpus"),
     ("jesus", "jesus_movement"),
     ("jesus_death", "jesus_executed"),
     ("jesus_appearances", "jesus_appearance_witnesses"),
     ("roman_watcher_reception", "roman_enochic_reception"),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("impaired_prototypes", "creation_frailty_prototypes"),
+    ("assembly_rule_of_law", "divine_rule_of_law"),
+    ("speech_diversification", "altered_human_speech"),
+    ("abraham", "abrahamic_covenant_tradition"),
+    ("ugarit_council", "levantine_council_corroborated"),
+    ("gilgamesh_sb_rejuvenation", "post_flood_mortality_sealed"),
+    ("merneptah_israel", "israel_tribal_attestation"),
+    ("israelite_monarchy_council", "pre_exilic_israelite_council"),
+    ("solomon_first_temple", "first_temple_jerusalem"),
+    ("nebuchadnezzar_judah_rebellions", "nebuchadnezzar_conquest_judah"),
+    ("exilic_yehud_transition", "exilic_yehud_judaism"),
+    ("hellenistic_qumran_horizon", "hellenistic_apocalyptic_corpus"),
+    ("early_symbolic_art", "symbolic_pictures"),
+    ("human_dispersal", "worldwide_humans"),
+    ("fox_art", "fox_iconography"),
+    ("serpent_art", "serpent_iconography"),
+    ("grain_to_sumer", "grain_sought_for_sumer"),
 ]
 
 NODE_REQUIRES = [
@@ -483,7 +622,6 @@ NODE_REQUIRES = [
     ("ninhursag", "primeval_ocean"),
     ("watchers", "enki_bio_engineering"),
     ("watchers", "womb_craft"),
-    ("dilmun", "dry_land"),
     ("dilmun", "subterranean_freshwater"),
     ("dilmun", "enki_bio_engineering"),
     ("dilmun", "anoxic_atmosphere"),
@@ -573,6 +711,9 @@ NODE_REQUIRES = [
     ("gilgamesh_death", "divine_human_offspring"),
     ("apkallu_sages", "antediluvian_civilization"),
     ("apkallu_sages", "subterranean_freshwater"),
+    ("apkallu_banished", "apkallu_sage_tradition"),
+    ("apkallu_banished", "post_flood_survival"),
+    ("apkallu_banished", "subterranean_freshwater"),
     ("late_second_temple", "apkallu_sage_tradition"),
     ("jesus", "divine_human_offspring"),
     ("jesus", "o2_adapted_humans"),
@@ -581,6 +722,45 @@ NODE_REQUIRES = [
     ("jesus_appearances", "jesus_executed"),
     ("roman_watcher_reception", "jesus_executed"),
     ("roman_watcher_reception", "late_second_temple_corpus"),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("impaired_prototypes", "o2_adapted_humans"),
+    ("impaired_prototypes", "enki_bio_engineering"),
+    ("impaired_prototypes", "womb_craft"),
+    ("impaired_prototypes", "bread"),
+    ("impaired_prototypes", "beer"),
+    ("assembly_rule_of_law", "enki_bio_engineering"),
+    ("assembly_rule_of_law", "womb_craft"),
+    ("assembly_rule_of_law", "dry_land"),
+    ("assembly_rule_of_law", "nether_world"),
+    ("speech_diversification", "post_flood_history"),
+    ("speech_diversification", "enki_bio_engineering"),
+    ("ugarit_council", "divine_rule_of_law"),
+    ("gilgamesh_sb_rejuvenation", "post_flood_survival"),
+    ("gilgamesh_sb_rejuvenation", "civic_decrees_me"),
+    ("gilgamesh_sb_rejuvenation", "divine_human_offspring"),
+    ("abraham", "historical_babylonian_law"),
+    ("abraham", "o2_adapted_humans"),
+    ("abraham", "atmospheric_o2"),
+    ("merneptah_israel", "historical_babylonian_law"),
+    ("israelite_monarchy_council", "israel_tribal_attestation"),
+    ("israelite_monarchy_council", "levantine_council_corroborated"),
+    ("solomon_first_temple", "pre_exilic_israelite_council"),
+    ("nebuchadnezzar_judah_rebellions", "first_temple_jerusalem"),
+    ("exilic_yehud_transition", "nebuchadnezzar_conquest_judah"),
+    ("exilic_yehud_transition", "first_temple_jerusalem"),
+    ("exilic_yehud_transition", "pre_exilic_israelite_council"),
+    ("hellenistic_qumran_horizon", "exilic_yehud_judaism"),
+    ("hellenistic_qumran_horizon", "apkallu_sage_tradition"),
+    ("kalambo_falls", "atmospheric_o2"),
+    ("kalambo_falls", "timber"),
+    ("early_symbolic_art", "o2_adapted_humans"),
+    ("human_dispersal", "o2_adapted_humans"),
+    ("fox_art", "symbolic_pictures"),
+    ("fox_art", "o2_adapted_humans"),
+    ("serpent_art", "symbolic_pictures"),
+    ("serpent_art", "o2_adapted_humans"),
+    ("grain_to_sumer", "dry_land"),
+    ("grain_to_sumer", "o2_adapted_humans"),
 ]
 
 # (stable key, role, node) -- keys describe the role and must never change; names live in FIGURE_NAMES.
@@ -593,6 +773,7 @@ FIGURES = [
     ("mother_goddess", "Mother and birth goddess", "ninhursag"),
     ("senior_gods", "The senior / great gods of the divine assembly, distinct from the junior gods", "ninhursag"),
     ("sun_god", "God of the sun", None),
+    ("babylon_patron_god", "Son of Enki and god of Babylon, given rule over mankind by Anu and Enlil", None),
     ("love_war_goddess", "Goddess of love and war, patron of Uruk", None),
     ("junior_gods", "The junior gods who do the labor", "watchers"),
     ("fish_sages", "The seven sages of the Apsu", None),
@@ -601,7 +782,7 @@ FIGURES = [
     ("dilmun_first_ruler", "Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan", None),
     ("dilmun_later_lord", "Lord of Dilmun, born to heal Enki", None),
     ("god_of_abraham", "God of Abraham and patron deity of Israel, allotted Jacob/Israel in the divine council", None),
-    ("abraham", "Patriarch called from Ur to Canaan under covenant with the God of Abraham", None),
+    ("abraham", "Patriarch called from Ur to Canaan under covenant with the God of Abraham", "abraham"),
     ("nazarene_messiah", "First-century Judean teacher and messianic figure of the New Testament", "jesus"),
 ]
 
@@ -653,6 +834,7 @@ FIGURE_NAMES = [
     ("sun_god", "Utu", "eriduGenesis", "primary", 1),
     ("sun_god", "Shamash", "hammurabiCode", "translation", 0),
     ("sun_god", "Shamash", "gilgameshSB", "translation", 0),
+    ("babylon_patron_god", "Marduk", "hammurabiCode", "primary", 1),
     ("love_war_goddess", "Inanna", "inannaAndEnki", "primary", 1),
     ("love_war_goddess", "Inanna", "enmerkar", "primary", 1),
     ("love_war_goddess", "Ishtar", "gilgameshSB", "translation", 0),
@@ -817,11 +999,11 @@ SOURCE_CLAIMS = [
      "Enki has the work of carrying baskets imposed on humans as part of making them (lines 24-37)."),
 
     # Who judges the gods
-    ("enlilAndNinlil", "judge_of_gods", "assembly", None, "text",
+    ("enlilAndNinlil", "judge_of_gods", "assembly", "assembly_rule_of_law", "text",
      "The fifty great gods and the seven who decide destinies arrest Enlil and expel him from the city (lines 53-62)."),
-    ("dssDeut32_8", "judge_of_gods", "one_god", None, "text",
+    ("dssDeut32_8", "judge_of_gods", "one_god", "assembly_rule_of_law", "text",
      "In Psalm 82 God alone judges the other gods in the council, and sentences them to die like men."),
-    ("dssEnoch", "judge_of_gods", "one_god", None, "text",
+    ("dssEnoch", "judge_of_gods", "one_god", "assembly_rule_of_law", "text",
      "In 1 Enoch 10 the Lord alone sentences the Watchers, and sends Raphael and Michael to bind them."),
 
     # First ruler of Dilmun (two Stratum 0 texts agree)
@@ -841,9 +1023,9 @@ SOURCE_CLAIMS = [
      "Jude 6 and 2 Peter 2:4 adopt the rebellious-angels-bound-in-Tartarus framing from Stratum 5 1 Enoch."),
 
     # Creation perfection (Stratum 0 vs Stratum 4)
-    ("enkiAndNinmah", "creation_perfection", "built_in_frailty_and_impaired", None, "text",
+    ("enkiAndNinmah", "creation_perfection", "built_in_frailty_and_impaired", "impaired_prototypes", "text",
      "Creation includes Ninmah's six impaired people, and Enki's Umul."),
-    ("genesis", "creation_perfection", "all_very_good", None, "text",
+    ("genesis", "creation_perfection", "all_very_good", "impaired_prototypes", "text",
      "Genesis 1:31 pronounces all human creation 'very good'."),
 
     # Human mortality origin: the atmosphere is this model's inference, so a text has to defeat Genesis.
@@ -888,6 +1070,8 @@ SOURCE_CLAIMS = [
      "Genesis 9:1–11 tells Noah's family to 'be fruitful, and multiply' and promises there will never be another such Flood."),
 
     # Flood decree authority (Strata 0 and 2 agree)
+    ("apkalluTexts", "flood_decree_authority", "marduk_alone", "flood_warning", "text",
+     "In the Erra Epic, Marduk says that he once grew angry, left his dwelling and caused the Flood himself, and afterwards sent the craftsmen down to the Apsu and ordered them not to come up."),
     ("eriduGenesis", "flood_decree_authority", "divine_assembly", "flood_warning", "text",
      "The Flood is decreed by the divine assembly (An and Enlil)."),
     ("gilgameshSB", "flood_decree_authority", "divine_assembly", "flood_warning", "text",
@@ -906,9 +1090,9 @@ SOURCE_CLAIMS = [
      "Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits)."),
 
     # Language diversification (Stratum 0 vs Stratum 4)
-    ("enmerkar", "language_diversification_cause", "enki_placed_languages", None, "text",
+    ("enmerkar", "language_diversification_cause", "enki_placed_languages", "speech_diversification", "text",
      "Enki placed the many languages in people's mouths, and he will change them so that mankind's speech is one (Enmerkar 134–155)."),
-    ("genesis", "language_diversification_cause", "rebellious_tower_babel", None, "text",
+    ("genesis", "language_diversification_cause", "rebellious_tower_babel", "speech_diversification", "text",
      "Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel."),
 
     # Civic crafts & me origin (Stratum 0 vs Stratum 5)
@@ -930,25 +1114,25 @@ SOURCE_CLAIMS = [
      "1 Enoch 6–8 erases any prior divine commission, presenting the Watchers as rogue rebels from the start."),
 
     # Deut 32:8 territorial council (Stratum 3 vs Stratum 5)
-    ("dssDeut32_8", "deut32_8_territorial_council", "sons_of_god", None, "text",
+    ("dssDeut32_8", "deut32_8_territorial_council", "sons_of_god", "israelite_monarchy_council", "text",
      "Pre-Masoretic Deut 32:8 (preserved in 4QDeut^j and LXX): 'according to the number of the sons of God' (bene elohim)."),
-    ("mtDeut32_8", "deut32_8_territorial_council", "sons_of_israel", None, "text",
+    ("mtDeut32_8", "deut32_8_territorial_council", "sons_of_israel", "israelite_monarchy_council", "text",
      "Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the children of Israel'."),
 
     # God of Abraham's status in the council (Stratum 3 Deut 32:8–9 vs Stratum 4 Genesis 14:22 / 17:1)
-    ("dssDeut32_8", "god_of_abraham_council_status", "allotted_israel_in_council", None, "text",
+    ("dssDeut32_8", "god_of_abraham_council_status", "allotted_israel_in_council", "israelite_monarchy_council", "text",
      "Pre-Masoretic Deut 32:8–9 distinguishes the Most High (Elyon), who divides the nations among the sons of God, from YHWH (the LORD), whose allotted portion is Jacob/Israel."),
-    ("genesis", "god_of_abraham_council_status", "sole_creator_most_high", None, "text",
+    ("genesis", "god_of_abraham_council_status", "sole_creator_most_high", "abraham", "text",
      "Genesis 14:22 and 17:1 identify the LORD (the God of Abraham) with 'the most high God, the possessor of heaven and earth' and 'the Almighty God'."),
 
     # Abraham's call and covenant (Stratum 4 Genesis; no earlier witness contradicts it)
-    ("genesis", "abraham_covenant_call", "god_of_abraham_covenant", None, "text",
+    ("genesis", "abraham_covenant_call", "god_of_abraham_covenant", "abraham", "text",
      "Genesis 11:31–12:1, 17:1–8, 19 and 26:24 record the LORD (the God of Abraham) calling Abram from Ur of the Chaldees to Canaan, renaming him Abraham, and covenanting Canaan and descendants through Isaac."),
 
     # Divine beer intoxication (Stratum 0 vs Stratum 4)
-    ("enkiAndNinmah", "divine_beer_intoxication", "gods_drunk_on_beer", None, "text",
+    ("enkiAndNinmah", "divine_beer_intoxication", "gods_drunk_on_beer", "impaired_prototypes", "text",
      "Enki and Ninmah drink beer until their hearts are elated and then shape impaired humans at the feast (lines 52–61)."),
-    ("genesis", "divine_beer_intoxication", "sober_deity_drunken_noah", None, "text",
+    ("genesis", "divine_beer_intoxication", "sober_deity_drunken_noah", "impaired_prototypes", "text",
      "Genesis removes divine intoxication entirely and shifts post-Flood drunkenness onto the human survivor Noah (Gen 9:20–21)."),
 
     # Sinless clothing/culture vs sin-gated clothing (Stratum 1 vs Stratum 4)
@@ -958,21 +1142,21 @@ SOURCE_CLAIMS = [
      "Genesis 3:7, 21 ties awareness of nakedness and clothing directly to eating the forbidden fruit in Eden."),
 
     # Origin of sin: Eden before Jared vs all sin from Azazel in Jared's days (Stratum 4 vs Stratum 5)
-    ("genesis", "origin_of_sin_jared_gap", "eden_before_jared", None, "text",
+    ("genesis", "origin_of_sin_jared_gap", "eden_before_jared", "exilic_yehud_transition", "text",
      "Genesis 3–4 places human sin and violence in Eden and with Cain, generations before Jared."),
-    ("dssEnoch", "origin_of_sin_jared_gap", "all_sin_from_azazel_jared", None, "text",
+    ("dssEnoch", "origin_of_sin_jared_gap", "all_sin_from_azazel_jared", "exilic_yehud_transition", "text",
      "1 Enoch 6:6, 10:8 ascribes all sin to Azazel and the Watchers descending on Mount Hermon in the days of Jared."),
 
     # Post-Flood Nephilim vs strictly pre-Flood Nephilim (Stratum 4 vs Stratum 5)
-    ("numbers", "nephilim_post_flood", "post_flood_nephilim", None, "text",
+    ("numbers", "nephilim_post_flood", "post_flood_nephilim", "exilic_yehud_transition", "text",
      "Numbers 13:33 reports Nephilim (the Anakim) still living in Canaan after the Flood."),
-    ("dssEnoch", "nephilim_post_flood", "strictly_pre_flood", None, "text",
+    ("dssEnoch", "nephilim_post_flood", "strictly_pre_flood", "exilic_yehud_transition", "text",
      "1 Enoch 10 restricts the Nephilim/giants strictly to the pre-Flood era, wiped out before the Flood ends."),
 
     # Earthly Davidic restoration vs Hellenistic apocalyptic Watcher war (Stratum 4 vs Stratum 5)
-    ("prophetsExilic", "restoration_framing", "earthly_davidic_restoration", None, "text",
+    ("prophetsExilic", "restoration_framing", "earthly_davidic_restoration", "exilic_yehud_transition", "text",
      "Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler without a cosmic Watcher war."),
-    ("dssEnoch", "restoration_framing", "apocalyptic_watcher_war", None, "text",
+    ("dssEnoch", "restoration_framing", "apocalyptic_watcher_war", "exilic_yehud_transition", "text",
      "Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict."),
 
     # Fertility and childbirth customs at creation (Stratum 1; Jubilees 3 does not contradict it, see SET_ASIDE)
@@ -992,27 +1176,27 @@ SOURCE_CLAIMS = [
      "The Qumran Book of Giants (4Q530) counts Gilgamesh himself among those giants."),
 
     # Watchers in Jared's days vs Gadreel in Eden (Stratum 5 vs Stratum 6)
-    ("dssEnoch", "watcher_in_eden", "jared_descent_only", None, "text",
+    ("dssEnoch", "watcher_in_eden", "jared_descent_only", "hellenistic_qumran_horizon", "text",
      "Aramaic 1 Enoch (4Q201; 1 Enoch 6:6) places the Watchers' descent strictly on Mount Hermon in the days of Jared, not in Eden."),
     ("parablesEnoch", "watcher_in_eden", "gadreel_in_eden", "late_second_temple", "text",
      "Parables of Enoch (1 Enoch 69:6) claims the Watcher Gadreel misled Eve in Eden."),
 
     # Eden serpent: earthly beast vs Satan cast from heaven (Stratum 4 vs Stratum 7)
-    ("genesis", "eden_serpent_identity", "crafty_earthly_beast", None, "text",
+    ("genesis", "eden_serpent_identity", "crafty_earthly_beast", "exilic_yehud_transition", "text",
      "Genesis 3:1 introduces the serpent strictly as 'more subtil than any beast of the field which the LORD God had made'."),
     ("revelationNT", "eden_serpent_identity", "satan_dragon_cast_from_heaven", "roman_watcher_reception", "text",
      "Revelation 12:9 and 20:2 equate 'the old serpent' with the devil and Satan, cast down from heaven and bound in the abyss."),
 
     # Satan's role in the divine council (Stratum 4 Job vs Stratum 7 Revelation)
-    ("job", "satan_role_in_council", "council_prosecutor", None, "text",
+    ("job", "satan_role_in_council", "council_prosecutor", "exilic_yehud_transition", "text",
      "In Job 1:6 and 2:1, Satan appears among the sons of God in the divine council and acts under the LORD's authority."),
     ("revelationNT", "satan_role_in_council", "cast_out_rebel_dragon", "roman_watcher_reception", "text",
      "Revelation 12:9 portrays Satan as a rebel dragon thrown down from heaven with his angels."),
 
     # First Temple of Solomon (Stratum 4 Deuteronomistic History)
-    ("kingsDtr", "first_temple_builder", "solomon", None, "text",
+    ("kingsDtr", "first_temple_builder", "solomon", "solomon_first_temple", "text",
      "1 Kings 6:1, 38 and 8:13 credit Solomon with building the house of the LORD in Jerusalem over seven years."),
-    ("babylonianChronicle", "jerusalem_597_capture", "nebuchadnezzar_ii", None, "text",
+    ("babylonianChronicle", "jerusalem_597_capture", "nebuchadnezzar_ii", "nebuchadnezzar_judah_rebellions", "text",
      "Babylonian Chronicle BM 21946 (Year 7, 597 BCE) records Nebuchadnezzar II capturing the city of Judah, seizing its king, and appointing a king of his own choice."),
 
     # Post-Flood human immortality (Stratum 0 Death of Gilgamesh vs Stratum 7 Paul)
@@ -1032,11 +1216,11 @@ SOURCE_CLAIMS = [
      "Paul (1 Cor 15:5–8) reports that Jesus appeared to Cephas, the twelve, more than five hundred at one time, James, all the apostles, and Paul himself."),
 
     # Bread, beer, farming and weaving precede humans (Stratum 0: Watchers/gods had them first and taught humans)
-    ("enkiAndNinmah", "bread_origin", "watchers", None, "text",
+    ("enkiAndNinmah", "bread_origin", "watchers", "impaired_prototypes", "text",
      "The gods already have bread at their feast right after humans are made, and Ninmah offers bread to Umul."),
     ("sheepAndGrain", "bread_origin", "watchers", "sheep_and_grain", "text",
      "The gods create Grain on the Holy Mound and give it as sustenance to mankind, who did not know about eating bread before."),
-    ("enkiAndNinmah", "beer_origin", "watchers", None, "text",
+    ("enkiAndNinmah", "beer_origin", "watchers", "impaired_prototypes", "text",
      "Enki and Ninmah drink beer at the gods' feast right after humans are made."),
     ("grainToSumer", "farming_and_weaving_origin", "watchers", "sheep_and_grain", "text",
      "An brings grain, barley and flax down from the interior of heaven to people who used to eat grass."),
@@ -1073,15 +1257,18 @@ TRACKED_NOUNS = [
 NOUNS = [
     ("abzu", "Abzu", "place", "abzu", "subterranean_freshwater",
      "Deep subterranean anoxic freshwater beneath the earth, feeding surface waterworks.",
-     ["Abzu"]),
+     ["Abzu", "Apsu"]),
     ("clay", "Abzu clay", "thing", "abzu", "abzu_clay",
      "Wet clay from the top of the Abzu (im ugu abzu-ka), used to form the first humans.",
      ["clay"]),
     ("kur", "Nether world (Kur)", "place", "realms_divided", "nether_world",
      "The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.",
      ["Kur", "nether world"]),
+    ("nippur", "Nippur", "place", "realms_divided", None,
+     "Enlil's home city on the earth, Nibru in Sumerian.",
+     ["Nippur"]),
     ("dilmun", "Dilmun", "place", "dilmun", "irrigated_soil",
-     "Irrigated surface sanctuary watered from the Abzu and sealed off from oxidizing air as an ageless refuge.",
+     "A region of its own, separate from the dry land, with salt pools turned fresh from the Abzu; at first no one there is sick or old, and it is later sealed off from oxidizing air so that no one inside grows old.",
      ["Dilmun"]),
     ("timber", "Timber & wood", "thing", "great_oxidation", "timber",
      "Aerobic woody flora and timber enabled after atmospheric oxidation.",
@@ -1125,6 +1312,29 @@ NOUNS = [
     ("judea", "Judea", "place", "jesus", None,
      "Roman-era province where Jesus of Nazareth is born (~4 BCE) and executed under Pontius Pilate (~30 CE).",
      ["Judea"]),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("serpent", "Serpent / snake", "creature", "speech_diversification", None,
+     "Serpent / snake imagery in Sumerian and Babylonian post-Flood texts (Enmerkar; SB Gilgamesh XI).",
+     ["serpent", "snake"]),
+    ("canaan", "Canaan", "place", "abraham", None,
+     "Levantine land to which Abraham migrates from Ur and where Merneptah (~1208 BCE) attests Israel.",
+     ["Canaan"]),
+    ("israel", "Israel", "place", "merneptah_israel", "israel_tribal_attestation",
+     "Tribal people attested in Canaan on the Merneptah Stele (~1208 BCE) and Iron Age kingdom on the Tel Dan Stele.",
+     ["Israel"]),
+    ("jerusalem", "Jerusalem", "place", "solomon_first_temple", "first_temple_jerusalem",
+     "Site of Solomon's First Temple, captured by Nebuchadnezzar II in 597 BCE and burned in 586 BCE.",
+     ["Jerusalem"]),
+    ("temple", "First Temple", "place", "solomon_first_temple", "first_temple_jerusalem",
+     "House of the LORD in Jerusalem attributed to Solomon (1 Kings 6–8), burned by Babylon in 586 BCE (2 Kings 25:9).",
+     ["Temple"]),
+]
+
+# (noun, name, source, link, checked) -- tracks place/thing name shifts across strata (like FIGURE_NAMES).
+NOUN_NAMES = [
+    ("abzu", "Abzu", "enkiAndNinmah", "primary", 1),
+    ("abzu", "Engur", "enkiAndNinmah", "other_name", 1),
+    ("abzu", "Apsu", "apkalluTexts", "translation", 0),
 ]
 
 # Left out on purpose: (id, name, search term, reason, decided by, date). The build fails if the term reappears in the model;
@@ -1170,6 +1380,34 @@ SET_ASIDE = [
      "Introduces a separate deity and covenant with no link to the Sumerian pantheon, Watchers, Dilmun, oxygen or the Flood. Its claims stay for comparison.", "user", "2026-12-19"),
     ("post_hammurabi_attestation_steps", "O44 (Ugaritic Baal Cycle), O45 (Merneptah Stele), O46 (Israelite monarchy & divine council) and O48 (Hellenistic / Qumran horizon) as story steps", None, None,
      "Textual and archaeological corroborations of later eras rather than events in the story: the plural divine council is already established in O5–O7, Merneptah is a pure historical attestation of Israel, and O48 is literary history rather than a plot step. The claims that hung on them stay for comparison.", "user", "2026-12-19"),
+    ("jesus_steps", "O50 (birth of Jesus), O54 (his death) and O55 (those who reported seeing him) as story steps", None, None,
+     "The story is about origins and ends with Hammurabi (O43). These steps stay in the database with their sources and claims.", "user", "2026-12-19"),
+]
+
+# Steps set aside by decision but kept whole in the database: (step, the SET_ASIDE row with the reason).
+# Deleting a line here puts the step back in the story.
+SET_ASIDE_STEPS = [
+    ("jesus", "jesus_steps"),
+    ("jesus_death", "jesus_steps"),
+    ("jesus_appearances", "jesus_steps"),
+    ("assembly_rule_of_law", "enlil_ninlil_step"),
+    ("impaired_prototypes", "impaired_people_step"),
+    ("speech_diversification", "enmerkar_languages_step"),
+    ("gilgamesh_sb_rejuvenation", "gilgamesh_sb_step"),
+    ("abraham", "abraham_step"),
+    ("ugarit_council", "post_hammurabi_attestation_steps"),
+    ("merneptah_israel", "post_hammurabi_attestation_steps"),
+    ("israelite_monarchy_council", "post_hammurabi_attestation_steps"),
+    ("hellenistic_qumran_horizon", "post_hammurabi_attestation_steps"),
+    ("solomon_first_temple", "temple_and_exile_steps"),
+    ("nebuchadnezzar_judah_rebellions", "temple_and_exile_steps"),
+    ("exilic_yehud_transition", "temple_and_exile_steps"),
+    ("kalambo_falls", "paleolithic_art_dispersal_steps"),
+    ("early_symbolic_art", "paleolithic_art_dispersal_steps"),
+    ("human_dispersal", "paleolithic_art_dispersal_steps"),
+    ("fox_art", "paleolithic_art_dispersal_steps"),
+    ("serpent_art", "paleolithic_art_dispersal_steps"),
+    ("grain_to_sumer", "grain_to_sumer_step"),
 ]
 
 # Looked like a contradiction, but is not: (id, node, evidence, reason, decided by, date)
@@ -1368,6 +1606,9 @@ PASSAGES = [
     ("nm_umul_bread", "enkiAndNinmah", "", "92-101", "She offered him bread to eat but he could not reach out for it."),
     ("nm_sister", "enkiAndNinmah", "", "102-111", "I gave it bread. My sister"),
 
+    ("nh_pure", "enkiAndNinhursag", "", "1-4", "Pure is Dilmun land. Virginal is Dilmun land. Virginal is Dilmun land. Pristine is Dilmun land."),
+    ("nh_no_age", "enkiAndNinhursag", "", "20-26",
+     "No eye-diseases said there: \"I am the eye disease.\" No headache said there: \"I am the headache.\" No old woman belonging to it said there: \"I am an old woman.\" No old man belonging to it said there: \"I am an old man.\""),
     ("nh_city", "enkiAndNinhursag", "", "29-32", "You have given a city, Dilmun. You have given a city. What does your giving avail me?"),
     ("nh_no_quay", "enkiAndNinhursag", "", "33-39", "a city that has no river quay. [...] A city that has no fields, glebe or furrow"),
     ("nh_water", "enkiAndNinhursag", "", "50-54", "from the mouth of the waters running underground, fresh waters ran out of the ground for her."),
@@ -1455,6 +1696,7 @@ PASSAGES = [
      "Holy Inana received the craft of the carpenter, the craft of the coppersmith, the craft of the scribe [...] I will give them to holy Inana, my daughter"),
 
     ("en_suen", "enlilAndNinlil", "", "35-53", "At this one intercourse, at this one kissing he poured the seed of Suen-Acimbabbar into her womb."),
+    ("en_nippur", "enlilAndNinlil", "", "1-12", "Nibru was the city, the one we live in. [...] Enlil was one of its young men"),
     ("en_refuses", "enlilAndNinlil", "", "22-34", 'The king said to her, "I want to have sex with you!", but he could not make her let him.'),
     ("en_ninazu", "enlilAndNinlil", "", "91-116", "he poured into her womb the seed of Ninazu, the king who stretches measuring lines over the fields."),
     ("en_enbilulu", "enlilAndNinlil", "", "117-142", "he poured into her womb the seed of Enbilulu, the inspector of canals."),
@@ -1463,6 +1705,8 @@ PASSAGES = [
     ("wo_inana", "enkiWorldOrder", "", "387-390", "Inana, lacking any functions -- Inana came in to see her father Enki in his house, weeping to him"),
     ("ie_kingship", "inannaAndEnki", "Segment J", "6-10", "you have brought with you shepherdship, you have brought with you kingship."),
     ("kl_uruk_order", "sumerianKingList", "", "95-133", "Mec-ki-aj-gacer, the son of Utu, became lord and king [...] Enmerkar, the son of Mec-ki-aj-gacer, the king of Unug, who built Unug [...] Gilgamec, whose father was a phantom (?)"),
+    ("dg_for_life", "deathOfGilgamesh", "A version from Me-Turan, Segment F", "23-37",
+     "after the assembly had made the Flood sweep over to destroy the seed of mankind, among us I was the only one who was for life (?), and so he remained alive (?) -- Zi-ud-sura"),
     ("dg_reached", "deathOfGilgamesh", "A version from Me-Turan, Segment F", "1-22", "you reached Zi-ud-sura in his dwelling place"),
     ("en_arrest", "enlilAndNinlil", "", "54-64",
      "the fifty great gods and the seven gods who decide destinies had Enlil arrested in the Ki-ur. Enlil, the ritually impure, left the city."),
@@ -1510,6 +1754,12 @@ PASSAGES = [
     ("at_enki_advises", "atrahasis", "Tablet I, column vii", "p. 19",
      "Enki made his voice heard And spoke to his servant: [...] Start [an uprising] in your own house"),
     ("at_flood_plan", "atrahasis", "Tablet II, column vii", "p. 28", "You bestowed noise on mankind, [...] You must ... and [create a flood]"),
+    ("at_enki_refuses", "atrahasis", "Tablet II, column vii", "p. 29",
+     "Why should I use my power against my people? [...] That is Ellil' s kind of work!"),
+    ("at_angry", "atrahasis", "Tablet III, column i", "p. 30",
+     "Enki and [Ellil (?)] have become angry with each other."),
+    ("at_defiance", "atrahasis", "Tablet III, column vi", "p. 34",
+     "The warrior Ellil spotted the boat [...] And was furious with the Igigi. [...] Who but Enki would do this? [...] I did it, in defiance of you!"),
     ("at_nintu", "atrahasis", "Tablet III, column vi", "p. 34",
      "I made sure life was preserved [...] Enki made his voice heard And spoke to the womb-goddess Nintu, 'You are the womb-goddess who decrees destinies."),
     ("at_wall", "atrahasis", "Tablet III, column i", "pp. 29-30",
@@ -1633,6 +1883,9 @@ PASSAGES = [
      "Now, indeed, Uta-Napishtim and (also) his wife shall be equal Like to us gods; in the distance afar at the mouth of the rivers Uta-Napishtim shall dwell"),
     ("gs_serpent", "gilgameshSB", "Tablet XI", "285-290",
      "a serpent who snuff'd the plant's fragrance, [...] snatch’d the plant"),
+    ("hc_scion", "hammurabiCode", "Prologue", "opening", "the royal scion whom Sin made"),
+    ("hc_marduk", "hammurabiCode", "Prologue", "opening",
+     "assigned to Marduk, the over-ruling son of Ea, God of righteousness, dominion over earthly man, and made him great among the Igigi, they called Babylon by his illustrious name"),
     ("hc_called", "hammurabiCode", "Prologue", "opening",
      "When Anu the Sublime, King of the Anunaki, and Bel, the lord of Heaven and earth, [...] assigned to Marduk, [...] dominion over earthly man [...] then Anu and Bel called by name me, Hammurabi, [...] so that I should rule over the black-headed people like Shamash"),
 
@@ -1820,33 +2073,42 @@ NODE_PASSAGES = [
     ("enki", ["nm_substitute", "nm_engur"]),
     ("ninhursag", ["nm_substitute", "nm_clay", "nm_sister"]),
     ("watchers", ["nm_toil"]),
-    ("dilmun", ["nh_city", "nh_no_quay", "nh_water", "nh_pools", "wo_dilmun"]),
+    ("dilmun", ["nh_pure", "nh_no_age", "nh_city", "nh_no_quay", "nh_water", "nh_pools", "wo_dilmun"]),
     ("the_planting", ["nh_semen", "nh_plants"]),
     ("enki_sickness", ["nh_destiny", "nh_ate", "nh_curse", "nh_ribs"]),
     ("eight_deities", ["nh_births", "nh_ribs", "nh_offices"]),
     ("terraforming_infra", ["nm_toil", "ne_corvee"]),
     ("labor_breaking_point", ["nm_substitute"]),
     ("humans", ["nm_clay", "nm_baskets"]),
-    ("human_noise_culls", ["at_noise", "at_drought", "at_famine"]),
+    ("human_noise_culls", ["at_noise", "at_drought", "at_famine", "at_enki_advises"]),
     ("world_restart", ["as_flood", "as_anuna", "as_seed", "as_animals", "as_canals"]),
     ("post_flood_population_caps", ["at_limits"]),
     ("sheep_and_grain", ["sg_no_grain", "sg_before", "sg_given", "sg_sent", "sg_plough", "sg_stores"]),
-    ("realms_divided", ["gn_realms"]),
+    ("realms_divided", ["gn_realms", "en_nippur"]),
     ("post_flood_famine", ["rl_flood", "rl_youth", "rl_famine", "rl_tools", "as_canals"]),
     ("antediluvian_cities", ["eg_cities", "kl_first"]),
-    ("flood_warning", ["eg_wall", "at_noise", "at_wall"]),
-    ("the_flood", ["eg_storm", "eg_dilmun", "at_hungry"]),
+    ("flood_warning", ["eg_wall", "dg_for_life", "at_noise", "at_wall", "at_enki_refuses", "at_angry"]),
+    ("the_flood", ["eg_storm", "eg_dilmun", "at_hungry", "at_defiance"]),
     ("post_flood_kingship", ["kl_second"]),
     ("adapa_obedience_mortality", ["as_flood", "as_kish", "as_guide", "as_fishing", "as_wind", "as_warning", "as_refuses", "as_kept", "as_mended"]),
     ("me_transfer", ["ie_drinking", "ie_crafts"]),
     ("world_order_allotment", ["wo_sumer", "wo_meluha", "wo_dilmun", "wo_tigris", "wo_enbilulu"]),
-    ("gilgamesh_death", ["dg_reached", "dg_kingship", "dg_oath", "dg_governor"]),
+    ("gilgamesh_death", ["dg_kingship", "dg_oath", "dg_governor"]),
     ("divine_human_hybrids", ["kl_meskiaggasher"]),
-    ("gilgamesh", ["kl_gilgamesh", "dg_hero", "dg_oath"]),
-    ("hammurabi_delegation", ["hc_called"]),
+    ("gilgamesh", ["kl_gilgamesh", "dg_hero", "dg_oath", "dg_reached"]),
+    ("hammurabi_delegation", ["hc_called", "hc_marduk", "hc_scion"]),
     ("jesus", ["matt_luke_birth"]),
     ("jesus_death", ["tac_15_44", "paul_1cor15_3"]),
     ("jesus_appearances", ["paul_1cor15_3", "paul_1cor15_5"]),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("impaired_prototypes", ["nm_beer", "nm_first_impaired", "nm_umul", "nm_umul_bread"]),
+    ("assembly_rule_of_law", ["en_refuses", "en_suen", "en_arrest", "en_river", "en_ninazu", "en_enbilulu", "en_king"]),
+    ("speech_diversification", ["em_speech"]),
+    ("gilgamesh_sb_rejuvenation", ["gs_thirds", "gs_rivers", "gs_serpent"]),
+    ("abraham", ["gen_12_1", "gen_17_1", "gen_26_24"]),
+    ("solomon_first_temple", ["kng_temple_build", "kng_temple_burn"]),
+    ("nebuchadnezzar_judah_rebellions", ["bc_597_judah", "kng_rebellions", "kng_temple_burn"]),
+    ("grain_to_sumer", ["gs_grass", "gs_fetch", "gs_command", "gs_utu"]),
 ]
 
 # Claims each step is told on, as source/question. If one of them is rejected, the step falls out of the story,
@@ -1859,6 +2121,7 @@ CLAIMS_NEEDED = [
     ("humans", ["enkiAndNinmah/human_creation_mechanism", "enkiAndNinmah/human_makers", "enkiAndNinmah/human_purpose", "enkiAndNinmah/human_labor_start"]),
     ("sheep_and_grain", ["sheepAndGrain/bread_origin", "sheepAndGrain/farming_and_weaving_origin"]),
     ("apkallu_sages", ["apkalluTexts/sage_initial_commission"]),
+    ("apkallu_banished", ["apkalluTexts/flood_decree_authority"]),
     ("human_noise_culls", ["atrahasis/flood_cause"]),
     ("flood_warning", ["eriduGenesis/flood_sender_and_rescuer", "eriduGenesis/flood_decree_authority", "arkTablet/flood_vessel_construction"]),
     ("the_flood", ["eriduGenesis/flood_survivor_residence"]),
@@ -1871,6 +2134,17 @@ CLAIMS_NEEDED = [
     ("jesus_death", ["tacitusAnnals/jesus_execution"]),
     ("jesus_appearances", ["paulNT/jesus_seen_after_death"]),
     ("roman_watcher_reception", ["newTestament/watcher_labor_crisis_nature", "paulNT/human_mortality_origin", "revelationNT/eden_serpent_identity"]),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("assembly_rule_of_law", ["enlilAndNinlil/judge_of_gods"]),
+    ("impaired_prototypes", ["enkiAndNinmah/creation_perfection", "enkiAndNinmah/divine_beer_intoxication", "enkiAndNinmah/bread_origin", "enkiAndNinmah/beer_origin"]),
+    ("speech_diversification", ["enmerkar/language_diversification_cause"]),
+    ("gilgamesh_sb_rejuvenation", ["sumerianKingList/gilgamesh_historical_era"]),
+    ("abraham", ["genesis/abraham_covenant_call"]),
+    ("israelite_monarchy_council", ["dssDeut32_8/deut32_8_territorial_council", "dssDeut32_8/god_of_abraham_council_status"]),
+    ("solomon_first_temple", ["kingsDtr/first_temple_builder"]),
+    ("nebuchadnezzar_judah_rebellions", ["babylonianChronicle/jerusalem_597_capture"]),
+    ("hellenistic_qumran_horizon", ["dssEnoch/watcher_in_eden"]),
+    ("grain_to_sumer", ["grainToSumer/farming_and_weaving_origin"]),
 ]
 
 # Dependencies that only put a step later than another: (step, the step it comes after, how we know, passage, note).
@@ -1885,16 +2159,42 @@ AFTER = [
     ("ninhursag", "enki", "inference", None, "Both are Nammu's children. No text says who is older."),
     ("realms_divided", "ninhursag", "inference", None, "The senior gods are born before they share out the world."),
     ("watchers", "realms_divided", "inference", None, "The senior gods hold their realms before the younger gods work under them."),
+    ("dilmun", "ki", "inference", None, "Dilmun is a separate region, not part of the dry land. It comes after heaven and earth are parted."),
     ("dilmun", "watchers", "inference", None, "The younger gods are born first, then Enki waters Dilmun. No text orders the two."),
     ("the_flood", "antediluvian_cities", "source", "kl_first", "The five cities rule, then the Flood sweeps over."),
     ("post_flood_population_caps", "world_restart", "inference", None, "People are brought back first, then their births are limited. No text we hold has both."),
+    ("apkallu_banished", "post_flood_population_caps", "inference", None, "Both belong to the immediate post-Flood settlement; no text orders them against one another."),
     ("post_flood_famine", "post_flood_population_caps", "inference", None, "The limits end the Flood story itself; the famine is in the years that follow."),
+    ("post_flood_famine", "apkallu_banished", "inference", None, "The post-Flood terms close first; the famine comes in the years that follow."),
     ("me_transfer", "world_order_allotment", "inference", "wo_inana", "Inanna has no functions yet. That the me then supply them is our reading."),
     ("divine_human_hybrids", "me_transfer", "inference", "ie_kingship", "Kingship is among the me brought to Uruk, so this comes before Uruk's first king."),
     ("hammurabi_delegation", "gilgamesh_death", "inference", None, "Gilgamesh belongs to Uruk's first dynasty, long before Hammurabi (~1755 BCE)."),
     ("late_second_temple", "hammurabi_delegation", "date", None, "About 1755 BCE, then about 50 BCE."),
     ("jesus", "hammurabi_delegation", "date", None, "About 1755 BCE, then about 4 BCE."),
     ("jesus", "late_second_temple", "date", None, "About 50 BCE, then about 4 BCE."),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("ugarit_council", "abraham", "inference", None, "Genesis places Abraham in the ancestral era before Israel appears in Canaan; Ugarit's tablets date to ~1400–1200 BCE."),
+    ("ugarit_council", "hammurabi_delegation", "inference", None, "Placed by the age of the tablets: ~1755 BCE, then ~1400-1200 BCE."),
+    ("assembly_rule_of_law", "watchers", "inference", None, "The fifty great gods have been born by the time they arrest Enlil."),
+    ("homo_record", "impaired_prototypes", "inference", None, "The feast is for the first humans made; the human lines spread afterwards."),
+    ("merneptah_israel", "ugarit_council", "inference", None, "Placed by the age of the tablets: ~1400-1200 BCE, then the stele of ~1208 BCE."),
+    ("dilmun", "assembly_rule_of_law", "source", "nh_nanna", "Nanna, conceived here, already has a temple when Dilmun gets its water."),
+    ("eight_deities", "assembly_rule_of_law", "source", "nh_ninazu", "Ninazu, conceived here, is promised a wife when the eight deities are born."),
+    ("world_order_allotment", "assembly_rule_of_law", "source", "wo_enbilulu", "Enbilulu, conceived here, is put over the Tigris and Euphrates."),
+    ("speech_diversification", "divine_human_hybrids", "source", "kl_uruk_order", "Enmerkar is the son of Meskiaggasher."),
+    ("gilgamesh", "speech_diversification", "source", "kl_uruk_order", "Enmerkar rules Uruk before Gilgamesh."),
+    ("gilgamesh_death", "gilgamesh_sb_rejuvenation", "inference", None, "Told as one of his journeys, so before his death."),
+    ("late_second_temple", "hellenistic_qumran_horizon", "date", None, "From about 332 BCE, then about 50 BCE."),
+    ("kalambo_falls", "homo_record", "date", None, "About 2.8 million years ago, then about 476,000."),
+    ("early_symbolic_art", "kalambo_falls", "date", None, "About 476,000 years ago, then about 73,000."),
+    ("human_dispersal", "early_symbolic_art", "date", None, "About 73,000 years ago, then about 60,000."),
+    ("fox_art", "human_dispersal", "date", None, "About 60,000 years ago, then about 14,000."),
+    ("serpent_art", "fox_art", "date", None, "About 14,000 years ago, then about 11,500."),
+    ("grain_to_sumer", "assembly_rule_of_law", "source", "gs_fetch", "Ninazu, conceived here, wants to fetch the barley."),
+    ("grain_to_sumer", "humans", "source", "gs_grass", "People already exist and eat grass."),
+    ("kalambo_falls", "sheep_and_grain", "inference", None, "Set after Sheep and Grain by decision, so that it does not interrupt the story from the first humans to farming."),
+    ("antediluvian_cities", "serpent_art", "inference", None, "The set-aside archaeology steps stand before the first cities."),
+    ("sheep_and_grain", "grain_to_sumer", "inference", None, "Sumer has no barley in the one poem; its storerooms are full by the end of the other. Neither mentions the other."),
 ]
 
 # What our statement says that the passage does not. Fixing the statement means deleting its line here.
@@ -1909,6 +2209,11 @@ MOTIF_GAPS = [
 ]
 NODE_GAPS = [
     ("apkallu_sages", "We hold only quotations of the Erra Epic and the sage lists in reference works, not a full edition."),
+    ("apkallu_banished", "We hold only quotations of the Erra Epic and the sage lists in reference works, not a full edition."),
+    # Set aside but kept (see SET_ASIDE_STEPS).
+    ("ugarit_council", "We do not hold the text of the Baal Cycle; this rests on published editions."),
+    ("merneptah_israel", "We do not hold the text of the stele; this rests on published editions."),
+    ("exilic_yehud_transition", "The dates and the shaping of Genesis rest on modern history books; no quote is attached."),
 ]
 
 
@@ -1968,8 +2273,13 @@ def seed_db(db_path: Path = DB_PATH) -> None:
                 [(term, nid) for nid, _, _, _, _, _, terms in NOUNS for term in terms],
             )
             conn.executemany(
+                "INSERT INTO noun_names (noun_id, name, source_id, link, checked) VALUES (?, ?, ?, ?, ?)",
+                NOUN_NAMES,
+            )
+            conn.executemany(
                 "INSERT INTO set_aside (id, name, search_term, together_with, reason, decided_by, decided_on) VALUES (?, ?, ?, ?, ?, ?, ?)", SET_ASIDE
             )
+            conn.executemany("INSERT INTO set_aside_steps (node_id, set_aside_id) VALUES (?, ?)", SET_ASIDE_STEPS)
             conn.executemany(
                 "INSERT INTO cleared_conflicts (id, node_id, evidence, reason, decided_by, decided_on) VALUES (?, ?, ?, ?, ?, ?)",
                 CLEARED_CONFLICTS,
