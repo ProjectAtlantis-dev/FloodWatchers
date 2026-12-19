@@ -19,11 +19,11 @@
 12. Persuaded to return, Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—assigning the plants (under Abu, king of the plants) and outward terrestrial offices to Earth's oxidizing surface while placing Dilmun under Ensag (model inference: sealing Dilmun as a sheltered non-oxidizing, ageless sanctuary; whether these newly born deities tolerate the oxidizing surface better than the earlier Watchers is left open by the text).
 13. Model inference: Earth is left alone while the newly oxidized, plant-seeded biosphere develops and terraforming takes effect, with the Watchers sheltering inside sealed non-oxidizing Dilmun during the interval.
 14. For the first time, the junior Watchers are put to heavy canal labor in Earth's oxidizing air—digging canals and piling up silt in Harali under senior oversight.
-15. This toil pushes the non-aerobic junior Watchers past their oxidative breaking point, and they appeal peacefully through Nammu to Enki for substitute workers.
+15. This toil pushes the non-aerobic junior Watchers past their oxidative breaking point, and they appeal in tears through Nammu to Enki for substitute workers.
 
 ## Phase -2: Human Creation & Pre-Literate Era
 
-16. Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work while Watchers retire from forced toil to non-oxidizing Dilmun; excluded from Dilmun refuge, humans roll out naked, unprovisioned, wild, fertile from Day 1, and subject to Earth aging and mortality.
+16. Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work, freeing the Watchers from forced toil (model inference: Watchers retire to sealed non-oxidizing Dilmun, while humans—excluded from Dilmun refuge—roll out naked, unprovisioned, wild, fertile from Day 1, and subject to Earth aging and mortality).
 17. At the feast, Ninmah shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to feed himself.
 18. From this fertile, wild, mortal human population, biological Homo lineages diversify across the terrestrial biosphere—including early Homo, parallel archaic lines, and anatomically early Homo sapiens (~300 ka Jebel Irhoud)—well before written history begins.
 
@@ -59,3 +59,11 @@
 ## Phase 4: Exilic / Persian Era
 
 36. Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50 (whose contradictions of earlier Strata 0–2 witnesses are logged in rejected_claims).
+
+## Phase 5: Hellenistic / Qumran Era
+
+37. Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10), while their contradictions of earlier Strata 0–3 witnesses are logged in rejected_claims.
+
+## Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE)
+
+38. Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with later Stratum 6–8 overrides of Strata 0–5 logged in rejected_claims).

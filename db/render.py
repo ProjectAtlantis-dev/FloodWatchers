@@ -19,21 +19,14 @@ def compute_walked_tree(conn: sqlite3.Connection) -> dict:
     cycles = [u for (u, v) in closure if u == v]
     assert not cycles, f"Cycle detected: {cycles}"
 
-    direct = [
-        (r["depends_on_id"], r["node_id"])
-        for r in conn.execute("SELECT node_id, depends_on_id FROM dependencies ORDER BY rowid")
+    # Pure SQL Hasse transitive reduction read directly from v_hasse_edges
+    hasse_edges: List[Tuple[str, str]] = [
+        (r["parent_id"], r["child_id"])
+        for r in conn.execute("SELECT parent_id, child_id FROM v_hasse_edges")
     ]
-    reach: Dict[str, Set[str]] = defaultdict(set)
-    for child, anc in closure:
-        reach[anc].add(child)
-
-    # Hasse transitive reduction: keep (parent, child) iff no intermediate m lies between them
-    hasse_edges: List[Tuple[str, str]] = []
     parents: Dict[str, List[str]] = {n: [] for n in node_ids}
-    for p, c in direct:
-        if not any(m != p and m != c and m in reach[p] and c in reach[m] for m in node_ids):
-            hasse_edges.append((p, c))
-            parents[c].append(p)
+    for p, c in hasse_edges:
+        parents[c].append(p)
 
     order_idx = {nid: i for i, nid in enumerate(nodes_map.keys())}
 
@@ -148,30 +141,17 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
     return "\n".join(lines) + "\n"
 
 
-EPOCH_LABELS = {
-    -4: "Phase -4: Pre-Oxidation Anoxic World",
-    -3: "Phase -3: Post-Oxidation, Pre-Human Era",
-    -2: "Phase -2: Human Creation & Pre-Literate Era",
-    -1: "Phase -1: Old Kingdom Egypt Horizon",
-    0: "Phase 0: Antediluvian Civilization & The Flood",
-    1: "Phase 1: Post-Flood & Old Babylonian Era",
-    2: "Phase 2: Late Bronze Age",
-    3: "Phase 3: Early 1st Millennium BCE",
-    4: "Phase 4: Exilic / Persian Era",
-    5: "Phase 5: Hellenistic / Qumran Era",
-}
-
-
 def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
+    phase_labels = {r["stratum"]: r["label"] for r in conn.execute("SELECT stratum, label FROM phases")}
     lines = ["# The Origin"]
     current_stratum = None
     for idx, nid in enumerate(tree["topo_order"], start=1):
         n = nodes_map[nid]
         if n["stratum"] != current_stratum:
             current_stratum = n["stratum"]
-            heading = EPOCH_LABELS.get(current_stratum, f"Phase {current_stratum}")
+            heading = phase_labels.get(current_stratum, f"Phase {current_stratum}")
             lines.extend(["", f"## {heading}", ""])
         lines.append(f"{idx}. {n['summary']}")
     return "\n".join(lines) + "\n"
@@ -179,19 +159,23 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
 
 def render_rejected_md(conn: sqlite3.Connection) -> str:
     rows = conn.execute(
-        """SELECT r.id, r.resolution_type, r.claim, r.reason, r.defeated_by_node,
-                  ls.label AS later_label, ls.stratum AS later_stratum,
-                  es.label AS earlier_label, es.stratum AS earlier_stratum
-           FROM rejected_claims r
-           JOIN sources ls ON ls.id = r.later_source_id
-           JOIN sources es ON es.id = r.earlier_source_id
-           ORDER BY ls.stratum, r.resolution_type, r.rowid"""
+        """SELECT topic_id, resolution_type, later_source_id, later_label, later_stratum,
+                  later_value, later_statement, earlier_source_id, earlier_label,
+                  earlier_stratum, earlier_value, defeated_by_node, earlier_statement
+           FROM v_rejected_claims
+           ORDER BY later_stratum, topic_id, later_source_id"""
+    ).fetchall()
+    peers = conn.execute(
+        """SELECT topic_id, source_a, label_a, value_a, statement_a,
+                  source_b, label_b, value_b, statement_b
+           FROM v_peer_conflicts
+           ORDER BY topic_id, source_a"""
     ).fetchall()
     lines = [
-        "# Rejected Claims (SQLite Witness-Defeat & Physical-Floor Registry)",
+        "# Rejected Claims (SQL-Discovered Contradictions)",
         "",
-        f"Rendered directly from [solaris.db](solaris.db) (`{len(rows)}` rejected claims; verified by `v_invalid_rejections`).",
-        "Rule: **earliest uncontradicted witness wins** (`witness_defeat`: `earlier_stratum < later_stratum`, `later_stratum >= 1`), physical/geologic records defeat impossible textual details (`physical_defeat`: `earlier_stratum < 0`), and Stratum `0` peer conflicts record the retained baseline (`stratum0_peer_conflict`).",
+        f"Discovered declaratively from `source_claims` in [solaris.db](solaris.db) (`{len(rows)}` defeats in `v_rejected_claims`, `{len(peers)}` Stratum 0 peer conflicts in `v_peer_conflicts`).",
+        "Zero hand-authored rejections: SQLite flags a defeat iff an earlier-stratum claim and a later-stratum claim assert **different values on the same typed topic**.",
     ]
     current_stratum = None
     for idx, r in enumerate(rows, start=1):
@@ -200,8 +184,17 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
             lines.extend(["", f"## Stratum {current_stratum}"])
         lines.extend([
             "",
-            f"### {idx}. `{r['id']}` (`{r['resolution_type']}`)",
-            f"- **Rejected ({r['later_label']}):** {r['claim']}",
-            f"- **Defeated by ({r['earlier_label']} / `{r['defeated_by_node']}`):** {r['reason']}",
+            f"### {idx}. `{r['topic_id']}` — `{r['later_source_id']}` (`{r['resolution_type']}`)",
+            f"- **Rejected ({r['later_label']} → `{r['later_value']}`):** {r['later_statement']}",
+            f"- **Defeated by ({r['earlier_label']} → `{r['earlier_value']}` / `{r['defeated_by_node']}`):** {r['earlier_statement']}",
         ])
+    if peers:
+        lines.extend(["", "## Stratum 0 Peer Conflicts (`v_peer_conflicts`)"])
+        for idx, p in enumerate(peers, start=1):
+            lines.extend([
+                "",
+                f"### P{idx}. `{p['topic_id']}`",
+                f"- **{p['label_a']} (`{p['value_a']}`):** {p['statement_a']}",
+                f"- **{p['label_b']} (`{p['value_b']}`):** {p['statement_b']}",
+            ])
     return "\n".join(lines) + "\n"

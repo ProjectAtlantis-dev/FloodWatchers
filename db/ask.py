@@ -26,7 +26,8 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "is_earth_native(watchers)"\n'
             '  ./askDb "is_flood_lethal(watchers)"\n'
             '  ./askDb "carries_water_world(humans)"\n'
-            '  ./askDb "rejected(?Id, ?LaterSource)"\n'
+            '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
+            '  ./askDb "claims(?Topic, ?Source)"\n'
             '  ./askDb "provides(?Node, atmospheric_o2)"\n'
             '  ./askDb "requires(humans, ?Fact)"'
         )
@@ -216,17 +217,18 @@ def main() -> int:
         if pred == "rejected" and len(args) == 2:
             clauses, params = [], []
             if not is_var(args[0]):
-                clauses.append("r.id = ?")
+                clauses.append("r.topic_id = ?")
                 params.append(args[0])
             if not is_var(args[1]):
                 clauses.append("r.later_source_id = ?")
                 params.append(args[1])
             where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
             rows = conn.execute(
-                f"""SELECT r.id, r.resolution_type, r.later_source_id, r.earlier_source_id, r.defeated_by_node, r.claim
-                    FROM rejected_claims r
+                f"""SELECT r.topic_id, r.resolution_type, r.later_source_id, r.later_value,
+                           r.earlier_source_id, r.earlier_value, r.defeated_by_node
+                    FROM v_rejected_claims r
                     {where}
-                    ORDER BY r.resolution_type, r.id""",
+                    ORDER BY r.later_stratum, r.topic_id, r.later_source_id""",
                 params,
             ).fetchall()
             if not rows:
@@ -235,8 +237,36 @@ def main() -> int:
             print(f"TRUE ({len(rows)} match(es)) for rejected({', '.join(args)}):")
             for r in rows:
                 print(
-                    f"  • rejected({r['id']}, {r['later_source_id']})  "
-                    f"[{r['resolution_type']} by {r['earlier_source_id']} / {r['defeated_by_node']}]"
+                    f"  • rejected({r['topic_id']}, {r['later_source_id']})  "
+                    f"[{r['resolution_type']}: '{r['later_value']}' defeated by {r['earlier_source_id']} '{r['earlier_value']}']"
+                )
+            return 0
+
+        if pred == "claims" and len(args) == 2:
+            clauses, params = [], []
+            if not is_var(args[0]):
+                clauses.append("c.topic_id = ?")
+                params.append(args[0])
+            if not is_var(args[1]):
+                clauses.append("c.source_id = ?")
+                params.append(args[1])
+            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+            rows = conn.execute(
+                f"""SELECT c.topic_id, c.source_id, s.stratum, c.value, c.epistemic_status
+                    FROM source_claims c
+                    JOIN sources s ON s.id = c.source_id
+                    {where}
+                    ORDER BY c.topic_id, s.stratum, c.source_id""",
+                params,
+            ).fetchall()
+            if not rows:
+                print(f"FALSE: claims({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for claims({', '.join(args)}):")
+            for r in rows:
+                print(
+                    f"  • claims({r['topic_id']}, {r['source_id']})  "
+                    f"[stratum {r['stratum']}; {r['epistemic_status']}; value='{r['value']}']"
                 )
             return 0
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Incremental SQLite seeder: Pre-Oxidation (Phase -4) -> GOE & Watcher Canal Labor (Phase -3) -> Humans & Homo Record (Phase -2) -> Antediluvian Civilization & Flood (Phase 0) -> Post-Flood & Old Babylonian (Phase 1) -> Late Bronze Age (Phase 2) -> Iron Age / Pre-Genesis Israelite (Phase 3) -> Exilic / Persian Yehud (Phase 4)."""
+"""Incremental SQLite seeder: Pre-Oxidation (Phase -4) through Early Roman Reception (Phase 6) + Late Antiquity & Early Islamic Rejection Audits (Strata 7–8)."""
 
 from __future__ import annotations
 
@@ -9,6 +9,22 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 DB_PATH = ROOT_DIR / "solaris.db"
+
+PHASES = [
+    (-4, "Phase -4: Pre-Oxidation Anoxic World"),
+    (-3, "Phase -3: Post-Oxidation, Pre-Human Era"),
+    (-2, "Phase -2: Human Creation & Pre-Literate Era"),
+    (-1, "Phase -1: Old Kingdom Egypt Horizon"),
+    (0, "Phase 0: Antediluvian Civilization & The Flood"),
+    (1, "Phase 1: Post-Flood & Old Babylonian Era"),
+    (2, "Phase 2: Late Bronze Age"),
+    (3, "Phase 3: Early 1st Millennium BCE"),
+    (4, "Phase 4: Exilic / Persian Era"),
+    (5, "Phase 5: Hellenistic / Qumran Era"),
+    (6, "Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE)"),
+    (7, "Phase 7: Late Antiquity (~4th–5th c. CE)"),
+    (8, "Phase 8: Early Islamic Reception (~7th c. CE)"),
+]
 
 SOURCES = [
     ("enkiAndNinmah", "Enki & Ninmah (Stratum 0)", 0),
@@ -32,6 +48,14 @@ SOURCES = [
     ("apkalluTexts", "Apkallu Texts: Erra Epic & Bit Meseri (Stratum 3, ~8th–7th c. BCE)", 3),
     ("dssDeut32_8", "Pre-Masoretic Deut 32:8 (4QDeut^j) & Monarchic Psalms / Tel Dan (Stratum 3, ~10th–7th c. BCE)", 3),
     ("genesis", "Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE)", 4),
+    ("dssEnoch", "Aramaic 1 Enoch / Book of Watchers, 4Q201-202 & 4Q204-206 (Stratum 5, ~3rd–2nd c. BCE)", 5),
+    ("dssGiants", "Qumran Book of Giants, 4Q203 & 4Q530-533 (Stratum 5, ~2nd–1st c. BCE)", 5),
+    ("dssJubilees", "Jubilees, 4Q216-224 (Stratum 5, ~160–150 BCE)", 5),
+    ("daniel", "Daniel, MT/4QDan/LXX (Stratum 5, ~165 BCE)", 5),
+    ("mtDeut32_8", "Masoretic Text Deut 32:8 Scribal Alteration (Stratum 5)", 5),
+    ("newTestament", "New Testament: Jude & 2 Peter (Stratum 6, ~60–120 CE)", 6),
+    ("augustine", "Augustine of Hippo & Council of Carthage (Stratum 7, ~396–430 CE)", 7),
+    ("quran", "Qur'an (Stratum 8, ~610–632 CE)", 8),
     ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -4)", -4),
     ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3)", -3),
     ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -2)", -2),
@@ -70,11 +94,11 @@ NODES = [
     ("terraforming_infra", "Watcher Canal Labor & Silt Hauling (Harali)", -3, "tradition", "event",
      "For the first time, the junior Watchers are put to heavy canal labor in Earth's oxidizing air—digging canals and piling up silt in Harali under senior oversight."),
     ("labor_breaking_point", "Oxidative Canal Labor Breaking Point & Appeal via Nammu", -3, "tradition", "event",
-     "This toil pushes the non-aerobic junior Watchers past their oxidative breaking point, and they appeal peacefully through Nammu to Enki for substitute workers."),
+     "This toil pushes the non-aerobic junior Watchers past their oxidative breaking point, and they appeal in tears through Nammu to Enki for substitute workers."),
 
     # --- Stratum -2: O2-Adapted Terrestrial Workforce, Homo Lineages & Persisting Watchers ---
     ("humans", "Phase 1 Humans (Oxygen-Adapted Clay-Formed Womb-Gestated Workers)", -2, "tradition", "agent",
-     "Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work while Watchers retire from forced toil to non-oxidizing Dilmun; excluded from Dilmun refuge, humans roll out naked, unprovisioned, wild, fertile from Day 1, and subject to Earth aging and mortality."),
+     "Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work, freeing the Watchers from forced toil (model inference: Watchers retire to sealed non-oxidizing Dilmun, while humans—excluded from Dilmun refuge—roll out naked, unprovisioned, wild, fertile from Day 1, and subject to Earth aging and mortality)."),
     ("impaired_prototypes", "Banquet Impaired Prototypes & Umul (Enki & Ninmah)", -2, "tradition", "event",
      "At the feast, Ninmah shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to feed himself."),
     ("homo_record", "Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud)", -2, "observation", "agent",
@@ -125,6 +149,14 @@ NODES = [
     # --- Phase 4: Exilic & Persian Yehud (~6th–5th c. BCE, Genesis Synthesis) ---
     ("exilic_yehud_transition", "Babylonian Exile & Persian Yehud Synthesis (Genesis 1–50, ~6th–5th c. BCE)", 4, "history", "event",
      "Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50 (whose contradictions of earlier Strata 0–2 witnesses are logged in rejected_claims)."),
+
+    # --- Phase 5: Hellenistic & Qumran Apocalyptic Horizon (~3rd–1st c. BCE) ---
+    ("hellenistic_qumran_horizon", "Hellenistic / Qumran Apocalyptic Horizon (Post-Alexander, ~3rd–1st c. BCE)", 5, "history", "event",
+     "Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10), while their contradictions of earlier Strata 0–3 witnesses are logged in rejected_claims."),
+
+    # --- Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE) ---
+    ("roman_watcher_reception", "Early Roman Reception of Watcher & Enochic Traditions (Jude & 2 Peter, ~60–120 CE)", 6, "history", "event",
+     "Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with later Stratum 6–8 overrides of Strata 0–5 logged in rejected_claims)."),
 ]
 
 DEPENDENCIES = [
@@ -166,7 +198,7 @@ DEPENDENCIES = [
     ("labor_breaking_point", "watchers", "enkiAndNinmah", "The junior Watchers themselves endure canal toil in oxidizing air and appeal via Nammu."),
 
     # Stratum -3 -> -2: O2-Adapted Humans Engineered for Earth Work + Paleolithic Continuation
-    ("humans", "labor_breaking_point", "enkiAndNinmah", "Watchers' oxidative breaking point and peaceful Nammu plea directly prompt human creation."),
+    ("humans", "labor_breaking_point", "enkiAndNinmah", "Watchers' oxidative breaking point and tearful Nammu plea directly prompt human creation."),
     ("humans", "great_oxidation", "geologicPreHuman", "Humans are specifically built to run on Earth's oxidizing atmosphere and bear surface work."),
     ("humans", "enki", "enkiAndNinmah", "Enki applies his generative engineering wisdom to design the human substitute."),
     ("humans", "abzu", "enkiAndNinmah", "Enki & Ninmah lines 30–34: Nammu pinches off wet clay from above the subterranean Abzu (im ugu abzu-ka) while birth-goddesses shape it."),
@@ -222,6 +254,13 @@ DEPENDENCIES = [
 
     # Phase 4: Exilic & Persian Yehud (~6th–5th c. BCE)
     ("exilic_yehud_transition", "israelite_monarchy_council", "genesis", "Babylonian Exile (597–539 BCE) and Persian Yehud follow the Iron Age Israelite/Judean monarchy."),
+
+    # Phase 5: Hellenistic & Qumran (~3rd–1st c. BCE)
+    ("hellenistic_qumran_horizon", "exilic_yehud_transition", "dssEnoch", "Post-Alexander Hellenistic Judaism and Qumran literature emerge downstream of Persian-era Yehud."),
+    ("hellenistic_qumran_horizon", "apkallu_sages", "dssEnoch", "1 Enoch and Book of Giants draw on earlier Iron Age Mesopotamian Apkallu/Watcher sage motifs."),
+
+    # Phase 6: Early Roman Reception (~60–120 CE)
+    ("roman_watcher_reception", "hellenistic_qumran_horizon", "newTestament", "Jude 6, 14 and 2 Peter 2:4 directly cite and receive Stratum 5 1 Enoch Watcher traditions."),
 ]
 
 
@@ -243,7 +282,7 @@ FACTS = [
     ("dilmun_sealed", "Dilmun sealed as a sheltered non-oxidizing sanctuary under Ensag", -3, 8),
     ("biosphere_matured", "Post-GOE terrestrial biosphere matured during the terraforming pause", -3, 8),
     ("surface_earthworks", "Active Watcher canal digging and silt-hauling in Harali under oxidizing air", -3, 8),
-    ("oxidative_labor_crisis", "Watchers' oxidative desert canal breaking point and peaceful plea via Nammu", -3, 8),
+    ("oxidative_labor_crisis", "Watchers' oxidative canal labor breaking point and tearful appeal via Nammu", -3, 8),
     ("o2_adapted_humans", "Oxygen-adapted, Day-1 fertile, mortal womb-gestated humans on Earth", -2, 8),
     ("creation_frailty_prototypes", "Banquet impaired prototypes and Umul establishing built-in human frailty at creation", -2, 8),
     ("domesticated_agriculture_clothing", "Sheep and Grain given to mankind in the Land for weaving, farming, and filling divine storehouses", 0, 8),
@@ -264,6 +303,8 @@ FACTS = [
     ("apkallu_sage_tradition", "Seven antediluvian apkallu sages of the Apsu (Erra Epic & Bit Meseri)", 3, 8),
     ("pre_exilic_israelite_council", "Iron Age Israelite monarchy & pre-exilic divine-council Yahwism (Tel Dan, 4QDeut^j, Ps 82)", 3, 8),
     ("exilic_yehud_judaism", "Exilic / Persian Yehud transition & final Genesis 1–50 redaction (~6th–5th c. BCE)", 4, 8),
+    ("hellenistic_apocalyptic_corpus", "Post-Alexander Hellenistic & Qumran apocalyptic literature (~3rd–1st c. BCE)", 5, 8),
+    ("roman_enochic_reception", "Early Roman reception of Hellenistic Watcher & Enochic traditions (~60–120 CE)", 6, 8),
 ]
 
 NODE_PROVIDES = [
@@ -305,6 +346,8 @@ NODE_PROVIDES = [
     ("apkallu_sages", "apkallu_sage_tradition"),
     ("israelite_monarchy_council", "pre_exilic_israelite_council"),
     ("exilic_yehud_transition", "exilic_yehud_judaism"),
+    ("hellenistic_qumran_horizon", "hellenistic_apocalyptic_corpus"),
+    ("roman_watcher_reception", "roman_enochic_reception"),
 ]
 
 NODE_REQUIRES = [
@@ -391,126 +434,125 @@ NODE_REQUIRES = [
     ("israelite_monarchy_council", "israel_tribal_attestation"),
     ("israelite_monarchy_council", "levantine_council_corroborated"),
     ("exilic_yehud_transition", "pre_exilic_israelite_council"),
+    ("hellenistic_qumran_horizon", "exilic_yehud_judaism"),
+    ("hellenistic_qumran_horizon", "apkallu_sage_tradition"),
+    ("roman_watcher_reception", "hellenistic_apocalyptic_corpus"),
 ]
 
-REJECTED_CLAIMS = [
-    (
-        "enki_ninhursag_pre_goe_garden_fruit",
-        "physical_defeat",
-        "enkiAndNinhursag",
-        "geologicPreOxidation",
-        "great_oxidation",
-        "Garden produce (cucumbers, apples, grapes) and literal woody 'tree-plant' labels in Enki and Ninhursag prior to atmospheric oxidation.",
-        "Defeated by Obs -4 Pre-Oxidation Geologic Record: aerobic flowering/fruiting plants and woody trees require atmospheric O2 and cannot exist prior to the Great Oxidation Event (Stratum -3).",
-    ),
-    (
-        "enki_ninhursag_talking_fox",
-        "physical_defeat",
-        "enkiAndNinhursag",
-        "geologicPreHuman",
-        "great_oxidation",
-        "A talking fox retrieves Ninhursag to heal Enki in Enki and Ninhursag during the early oxidation crisis.",
-        "Defeated by Obs -3 Geologic Record: complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary; likely a later literary/oral embellishment.",
-    ),
-    (
-        "atrahasis_blood_creation",
-        "witness_defeat",
-        "atrahasis",
-        "enkiAndNinmah",
-        "humans",
-        "Humans formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230).",
-        "Defeated by Stratum 0 Enki and Ninmah: humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses.",
-    ),
-    (
-        "atrahasis_violent_revolt",
-        "witness_defeat",
-        "atrahasis",
-        "enkiAndNinmah",
-        "labor_breaking_point",
-        "Junior gods burn their tools and violently besiege Enlil's house at night (Atrahasis I 41–77).",
-        "Defeated by Stratum 0 Enki and Ninmah: the minor gods complain and weep, and Nammu mediates peacefully by carrying their tears to Enki.",
-    ),
-    (
-        "gilgamesh_solo_enlil_blame",
-        "witness_defeat",
-        "gilgameshSB",
-        "eriduGenesis",
-        "flood_warning",
-        "Standard Babylonian Gilgamesh XI pins the Flood solely on Enlil acting without deliberation.",
-        "Defeated by Stratum 0 Eridu Genesis (and Stratum 1 Atrahasis): the Flood was decreed by the divine assembly (An and Enlil).",
-    ),
-    (
-        "gilgamesh_utnapishtim_mouth_of_rivers",
-        "witness_defeat",
-        "gilgameshSB",
-        "eriduGenesis",
-        "the_flood",
-        "Standard Babylonian Gilgamesh XI relocates the immortal Flood survivor 'far away, at the mouth of the rivers'.",
-        "Defeated by Stratum 0 Eridu Genesis: Ziusudra is settled permanently in sealed Dilmun.",
-    ),
-    (
-        "world_order_open_dilmun_ninsikila",
-        "stratum0_peer_conflict",
-        "enkiWorldOrder",
-        "enkiAndNinhursag",
-        "eight_deities",
-        "Enki and the World Order assigns Dilmun to Ninsikila rather than Ensag.",
-        "Peer conflict at Stratum 0: this model retains Enki and Ninhursag's assignment of Dilmun to Ensag.",
-    ),
-    (
-        "song_of_the_hoe_earth_sprouting",
-        "stratum0_peer_conflict",
-        "songOfTheHoe",
-        "enkiAndNinmah",
-        "humans",
-        "The Song of the Hoe has humans sprouting directly from the earth via Enlil's pickaxe at Uzumua.",
-        "Peer conflict at Stratum 0: this model retains Enki and Ninmah's Abzu-clay womb-gestation mechanism.",
-    ),
-    (
-        "genesis_garden_stewards_no_labor_crisis",
-        "witness_defeat",
-        "genesis",
-        "enkiAndNinmah",
-        "labor_breaking_point",
-        "Genesis 1–2 places humans as garden stewards with zero Watcher canal-labor crisis.",
-        "Defeated by Stratum 0 Enki and Ninmah: humanity is engineered specifically to relieve the junior gods' canal toil.",
-    ),
-    (
-        "genesis_very_good_creation",
-        "witness_defeat",
-        "genesis",
-        "enkiAndNinmah",
-        "impaired_prototypes",
-        "Genesis 1:31 pronounces all human creation 'very good'.",
-        "Defeated by Stratum 0 Enki and Ninmah: creation includes built-in mortal frailty, Ninmah's six impaired people, and Enki's Umul.",
-    ),
-    (
-        "genesis_fall_only_mortality",
-        "witness_defeat",
-        "genesis",
-        "adapa",
-        "adapa_obedience_mortality",
-        "Genesis 2–3 attributes human mortality and toil solely to Eden disobedience.",
-        "Defeated by Stratum 0 Enki and Ninmah & Stratum 2 Adapa (EA 356): mortality is assigned at creation and persists even through obedience.",
-    ),
-    (
-        "genesis_rectangular_ark",
-        "witness_defeat",
-        "genesis",
-        "arkTablet",
-        "flood_warning",
-        "Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits).",
-        "Defeated by Stratum 1 Old Babylonian Ark Tablet (MS 3026): the earliest Flood-vessel blueprint is a massive round reed-and-bitumen coracle (quffa).",
-    ),
-    (
-        "genesis_tower_of_babel",
-        "witness_defeat",
-        "genesis",
-        "enmerkar",
-        "speech_diversification",
-        "Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel.",
-        "Defeated by Stratum 0 Enmerkar and the Lord of Aratta: Enki alters human speech directly without any rebellious tower.",
-    ),
+TOPICS = [
+    ("pre_goe_aerobic_flora", "Existence of aerobic flowering fruit or woody trees prior to atmospheric oxidation"),
+    ("early_goe_talking_mammals", "Existence of aerobic terrestrial mammals / talking foxes at the early GOE boundary"),
+    ("human_creation_mechanism", "Mechanism by which Phase 1 humans were formed"),
+    ("dilmun_patron_ruler", "Patron deity assigned to rule Dilmun"),
+    ("watcher_labor_crisis_nature", "Nature and resolution of the junior gods' / Watchers' labor crisis"),
+    ("creation_perfection", "Whether human creation was pronounced flawless or included built-in frailty and impaired prototypes"),
+    ("human_mortality_origin", "Origin of baseline human mortality"),
+    ("flood_decree_authority", "Divine authority that decreed the Flood"),
+    ("flood_survivor_residence", "Permanent post-Flood residence of the immortal Flood survivor"),
+    ("flood_vessel_construction", "Shape and construction of the Flood vessel"),
+    ("language_diversification_cause", "Cause of human language diversification"),
+    ("civic_crafts_origin", "How human crafts and civic decrees (me) entered civilization"),
+    ("gilgamesh_historical_era", "Chronological era and status of Gilgamesh"),
+    ("deut32_8_territorial_council", "Reading of Deuteronomy 32:8 territorial allotment"),
+]
+
+SOURCE_CLAIMS = [
+    # Physical / geologic floor vs. textual anachronisms
+    ("geologicPreOxidation", "pre_goe_aerobic_flora", "absent", "great_oxidation", "observation",
+     "No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event (Stratum -3)."),
+    ("enkiAndNinhursag", "pre_goe_aerobic_flora", "present", "the_planting", "text",
+     "Garden produce (cucumbers, apples, grapes) and literal woody 'tree-plant' labels appear prior to atmospheric oxidation."),
+
+    ("geologicPreHuman", "early_goe_talking_mammals", "absent", "great_oxidation", "observation",
+     "Complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary."),
+    ("enkiAndNinhursag", "early_goe_talking_mammals", "present", "enki_sickness", "text",
+     "A talking fox retrieves Ninhursag to heal Enki during the early oxidation crisis."),
+
+    # Human creation mechanism (Stratum 0 peer conflict + Stratum 1 witness defeat)
+    ("enkiAndNinmah", "human_creation_mechanism", "abzu_clay_womb_gestation", "humans", "text",
+     "Humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses."),
+    ("songOfTheHoe", "human_creation_mechanism", "earth_sprouting_pickaxe", "humans", "text",
+     "Humans sprout directly from the earth via Enlil's pickaxe at Uzumua."),
+    ("atrahasis", "human_creation_mechanism", "slain_god_blood_clay", "humans", "text",
+     "Humans are formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230)."),
+
+    # Dilmun patron ruler (Stratum 0 peer conflict)
+    ("enkiAndNinhursag", "dilmun_patron_ruler", "ensag", "eight_deities", "text",
+     "Dilmun is placed under Ensag at the resolution of Enki and Ninhursag."),
+    ("enkiWorldOrder", "dilmun_patron_ruler", "ninsikila", "world_order_allotment", "text",
+     "Enki and the World Order assigns Dilmun to Ninsikila."),
+
+    # Watcher labor crisis nature (Stratum 0 baseline vs Strata 1, 4, 5, 6)
+    ("enkiAndNinmah", "watcher_labor_crisis_nature", "tearful_appeal_via_nammu", "labor_breaking_point", "text",
+     "Earth-native junior gods (dingir tur-tur) appeal in tears through Nammu and are relieved of their canal toil."),
+    ("atrahasis", "watcher_labor_crisis_nature", "armed_night_siege_enlil", "labor_breaking_point", "text",
+     "Junior gods burn their tools and violently besiege Enlil's house at night (Atrahasis I 41–77)."),
+    ("genesis", "watcher_labor_crisis_nature", "none_garden_stewards", "labor_breaking_point", "text",
+     "Genesis 1–2 places humans as garden stewards with zero Watcher canal-labor crisis."),
+    ("dssEnoch", "watcher_labor_crisis_nature", "rebellious_angels_bound", "labor_breaking_point", "text",
+     "1 Enoch 6–10 reframes the Watchers as rebellious heavenly angels who swear an oath on Mount Hermon and are bound underground."),
+    ("newTestament", "watcher_labor_crisis_nature", "rebellious_angels_tartarus", "labor_breaking_point", "text",
+     "Jude 6 and 2 Peter 2:4 adopt the rebellious-angels-bound-in-Tartarus framing from Stratum 5 1 Enoch."),
+
+    # Creation perfection (Stratum 0 vs Stratum 4)
+    ("enkiAndNinmah", "creation_perfection", "built_in_frailty_and_impaired", "impaired_prototypes", "text",
+     "Creation includes built-in mortal frailty, Ninmah's six impaired people, and Enki's Umul."),
+    ("genesis", "creation_perfection", "all_very_good", "impaired_prototypes", "text",
+     "Genesis 1:31 pronounces all human creation 'very good'."),
+
+    # Human mortality origin (Stratum 0 & Stratum 2 agree; Strata 4 & 7 disagree)
+    ("enkiAndNinmah", "human_mortality_origin", "built_in_at_creation", "humans", "text",
+     "Humans are created mortal from Day 1 outside Dilmun refuge."),
+    ("adapa", "human_mortality_origin", "built_in_at_creation", "adapa_obedience_mortality", "text",
+     "Adapa (EA 356) retains human mortality even while obeying his creator Enki."),
+    ("genesis", "human_mortality_origin", "fall_disobedience_only", "adapa_obedience_mortality", "text",
+     "Genesis 2–3 attributes human mortality and toil solely to Eden disobedience."),
+    ("augustine", "human_mortality_origin", "inherited_peccatum_originale", "adapa_obedience_mortality", "text",
+     "Augustine's peccatum originale transmits guilt and mortality biologically from Adam's sin (~396–430 CE)."),
+
+    # Flood decree authority (Stratum 0 vs Stratum 2)
+    ("eriduGenesis", "flood_decree_authority", "divine_assembly", "flood_warning", "text",
+     "The Flood is decreed by the divine assembly (An and Enlil)."),
+    ("gilgameshSB", "flood_decree_authority", "solo_enlil_unilateral", "flood_warning", "text",
+     "Standard Babylonian Gilgamesh XI pins the Flood solely on Enlil acting without deliberation."),
+
+    # Flood survivor residence (Stratum 0 vs Stratum 2)
+    ("eriduGenesis", "flood_survivor_residence", "dilmun", "the_flood", "text",
+     "Ziusudra is granted eternal 'life like a god' and settled permanently in Dilmun."),
+    ("gilgameshSB", "flood_survivor_residence", "mouth_of_the_rivers", "the_flood", "text",
+     "Standard Babylonian Gilgamesh XI relocates the immortal Flood survivor 'far away, at the mouth of the rivers'."),
+
+    # Flood vessel construction (Stratum 1 vs Strata 4 & 8)
+    ("arkTablet", "flood_vessel_construction", "round_reed_bitumen_coracle", "flood_warning", "text",
+     "Old Babylonian Ark Tablet (MS 3026): a round reed-and-bitumen coracle (quffa)."),
+    ("genesis", "flood_vessel_construction", "rectangular_wooden_barge", "flood_warning", "text",
+     "Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits)."),
+    ("quran", "flood_vessel_construction", "nailed_plank_vessel", "flood_warning", "text",
+     "Qur'an (54:13) describes a nailed-plank Flood vessel."),
+
+    # Language diversification (Stratum 0 vs Stratum 4)
+    ("enmerkar", "language_diversification_cause", "enki_direct_no_tower", "speech_diversification", "text",
+     "Enki alters human speech directly without any rebellious tower (Enmerkar 136–155)."),
+    ("genesis", "language_diversification_cause", "rebellious_tower_babel", "speech_diversification", "text",
+     "Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel."),
+
+    # Civic crafts & me origin (Stratum 0 vs Stratum 5)
+    ("inannaAndEnki", "civic_crafts_origin", "given_by_enki", "me_transfer", "text",
+     "Civic decrees (me) and crafts were given by Enki, not taught by rebel Watchers."),
+    ("dssEnoch", "civic_crafts_origin", "stolen_by_rebel_watchers", "me_transfer", "text",
+     "1 Enoch 7–8 claims human crafts, metallurgy, and civic arts entered the world through illicit Watcher theft and corruption."),
+
+    # Gilgamesh historical era (Stratum 0 vs Stratum 5)
+    ("sumerianKingList", "gilgamesh_historical_era", "post_flood_uruk_king", "gilgamesh_sb_rejuvenation", "text",
+     "Sumerian King List (WB 444): Gilgamesh is a post-Flood king of the First Dynasty of Uruk."),
+    ("dssGiants", "gilgamesh_historical_era", "antediluvian_giant", "gilgamesh_sb_rejuvenation", "text",
+     "Qumran Book of Giants (4Q530) reframes Gilgamesh as an antediluvian Watchers' giant destroyed in the Flood era."),
+
+    # Deut 32:8 territorial council (Stratum 3 vs Stratum 5)
+    ("dssDeut32_8", "deut32_8_territorial_council", "sons_of_god", "israelite_monarchy_council", "text",
+     "Pre-Masoretic Deut 32:8 (preserved in 4QDeut^j and LXX): 'according to the number of the sons of God' (bene elohim)."),
+    ("mtDeut32_8", "deut32_8_territorial_council", "sons_of_israel", "israelite_monarchy_council", "text",
+     "Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the sons of Israel'."),
 ]
 
 
@@ -524,15 +566,17 @@ def seed_db(db_path: Path = DB_PATH) -> None:
         conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
         conn.execute("PRAGMA foreign_keys = ON;")
         with conn:
+            conn.executemany("INSERT INTO phases (stratum, label) VALUES (?, ?)", PHASES)
             conn.executemany("INSERT INTO sources (id, label, stratum) VALUES (?, ?, ?)", SOURCES)
             conn.executemany("INSERT INTO nodes (id, name, stratum, layer, kind, summary) VALUES (?, ?, ?, ?, ?, ?)", NODES)
             conn.executemany("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES (?, ?, ?, ?)", DEPENDENCIES)
             conn.executemany("INSERT INTO facts (id, description, min_stratum, max_stratum) VALUES (?, ?, ?, ?)", FACTS)
             conn.executemany("INSERT INTO node_provides (node_id, fact_id) VALUES (?, ?)", NODE_PROVIDES)
             conn.executemany("INSERT INTO node_requires (node_id, fact_id) VALUES (?, ?)", NODE_REQUIRES)
+            conn.executemany("INSERT INTO topics (id, description) VALUES (?, ?)", TOPICS)
             conn.executemany(
-                "INSERT INTO rejected_claims (id, resolution_type, later_source_id, earlier_source_id, defeated_by_node, claim, reason) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                REJECTED_CLAIMS,
+                "INSERT INTO source_claims (source_id, topic_id, value, node_id, epistemic_status, statement) VALUES (?, ?, ?, ?, ?, ?)",
+                SOURCE_CLAIMS,
             )
     finally:
         conn.close()
