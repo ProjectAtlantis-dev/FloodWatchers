@@ -20,6 +20,7 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [uruk_hero_king](#uruk_hero_king) | King of Uruk and hero of the epic | Gilgamesh |
 | [dilmun_first_ruler](#dilmun_first_ruler) | Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan | Ninsikila |
 | [dilmun_later_lord](#dilmun_later_lord) | Lord of Dilmun, born to heal Enki | Ensag |
+| [nazarene_messiah](#nazarene_messiah) | First-century Judean teacher and messianic figure of the New Testament | Jesus |
 
 <a id="first_alone_god"></a>
 
@@ -153,3 +154,11 @@ Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan.
 Lord of Dilmun, born to heal Enki.
 
 - **Ensag**: earliest name. Enki & Ninhursag (0)
+
+<a id="nazarene_messiah"></a>
+
+## nazarene_messiah
+
+First-century Judean teacher and messianic figure of the New Testament.
+
+- **Jesus**: earliest name. Pauline Epistles: Romans 5 & 1 Corinthians 15 (7), Gospels of Matthew & Luke: Birth Narratives (7)

@@ -41,6 +41,8 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb dropped                   # what was set aside on purpose, and why\n'
             '  ./askDb text sheep_and_grain      # a step, or a source such as sheepAndGrain, beside the lines it rests on\n'
             '  ./askDb unsupported               # what our statements say that their texts do not\n'
+            '  ./askDb needs O35                 # everything a step rests on, with the quote that shows it\n'
+            '  ./askDb fallen                    # steps left out because a claim they need was rejected\n'
             '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
             '  ./askDb "claims(?Topic, ?Source)"\n'
             '  ./askDb "provides(?Node, atmospheric_o2)"\n'
@@ -59,6 +61,13 @@ def is_var(term: str) -> bool:
     return term.startswith("?") or term == "_"
 
 
+def number_to_id(conn: sqlite3.Connection, term: str) -> str:
+    """O31 -> that step's id, S12 -> that source's id; anything else unchanged."""
+    m = re.fullmatch(r"([OS])(\d+)", term)
+    row = m and conn.execute(f"SELECT id FROM {'nodes' if m[1] == 'O' else 'sources'} WHERE num = ?", (m[2],)).fetchone()
+    return row["id"] if row else term
+
+
 def main() -> int:
     seed.ensure_fresh_db(DB_PATH)
     pred, args = parse_query(sys.argv[1:])
@@ -66,6 +75,7 @@ def main() -> int:
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
+    args = tuple(number_to_id(conn, a) for a in args)
     try:
         if pred == "depends_on" and len(args) == 2:
             clauses, params = [], []
@@ -91,6 +101,27 @@ def main() -> int:
             print(f"TRUE ({len(rows)} match(es)) for depends_on({', '.join(args)}):")
             for r in rows:
                 print(f"  • depends_on({r['node_id']}, {r['depends_on_id']})  [{r['via']}]")
+            return 0
+
+        if pred == "needs" and len(args) == 1:
+            rows = conn.execute(
+                """SELECT COALESCE('O' || n.num, 'C' || c.num) AS no, COALESCE(n.name, c.statement) AS what, d.basis, d.note, p.quote, s.label,
+                          d.claim_num, d.source_id IN (SELECT source_id FROM source_texts) AS held
+                   FROM dependencies d LEFT JOIN nodes n ON n.id = d.depends_on_id LEFT JOIN source_claims c ON c.num = d.claim_num
+                   LEFT JOIN passages p ON p.id = d.passage_id LEFT JOIN sources s ON s.id = COALESCE(d.source_id, c.source_id)
+                   WHERE d.node_id = ? AND d.kind = 'needs' ORDER BY c.num IS NOT NULL, n.num, c.num""", (args[0],)).fetchall()
+            for r in rows:
+                print(f"{r['no']} {r['what']}  [{r['label']}]")
+                if not r["claim_num"]:
+                    print(f"  WHY: {r['note']}")
+                    print(f"  QUOTE: {r['quote']}" if r["quote"] else "  OUR INFERENCE" if r["basis"] == "inference" else "  NOT CHECKED: we do not hold this text")
+            print(f"{len(rows)} thing(s) needed by {args[0]}.")
+            return 0
+
+        if pred == "fallen":
+            import render
+            for num, name, why in render.fallen_steps(conn):
+                print(f"O{num} {name}\n  needs " + "\n  needs ".join(why))
             return 0
 
         if pred == "root" and len(args) == 1:

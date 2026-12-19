@@ -11,11 +11,12 @@ from typing import Dict, List, Set, Tuple
 
 def compute_walked_tree(conn: sqlite3.Connection) -> dict:
     nodes_map = {r["id"]: r for r in conn.execute(
-        "SELECT n.*, s.phase FROM nodes n JOIN v_story s ON s.node_id = n.id ORDER BY s.place")}
+        "SELECT n.*, s.phase FROM nodes n JOIN v_story s ON s.node_id = n.id "
+        "WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps) ORDER BY s.place")}
     node_ids: Set[str] = set(nodes_map.keys())
 
     closure: Set[Tuple[str, str]] = {
-        (r["node_id"], r["depends_on_id"]) for r in conn.execute("SELECT node_id, depends_on_id FROM v_depends_on")
+        (r["node_id"], r["depends_on_id"]) for r in conn.execute("SELECT node_id, depends_on_id FROM v_depends_on") if r["node_id"] in node_ids
     }
     cycles = [u for (u, v) in closure if u == v]
     assert not cycles, f"Cycle detected: {cycles}"
@@ -23,7 +24,7 @@ def compute_walked_tree(conn: sqlite3.Connection) -> dict:
     # Pure SQL Hasse transitive reduction read directly from v_hasse_edges
     hasse_edges: List[Tuple[str, str]] = [
         (r["parent_id"], r["child_id"])
-        for r in conn.execute("SELECT parent_id, child_id FROM v_hasse_edges")
+        for r in conn.execute("SELECT parent_id, child_id FROM v_hasse_edges") if r["child_id"] in node_ids
     ]
     parents: Dict[str, List[str]] = {n: [] for n in node_ids}
     for p, c in hasse_edges:
@@ -77,7 +78,7 @@ def format_walked_tree_lines(tree: dict) -> List[str]:
     def walk(nid: str, pref: str, is_last: bool) -> None:
         branch = "└─ " if is_last else "├─ "
         n = nodes_map[nid]
-        lines.append(f"{pref}{branch}[{n['layer']}] {n['name']} (`{nid}`)")
+        lines.append(f"{pref}{branch}O{n['num']} [{n['layer']}] {n['name']} (`{nid}`)")
         cont = "   " if is_last else "│  "
         extras = tree["extra_parents"][nid]
         if extras:
@@ -95,6 +96,7 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
     tree = compute_walked_tree(conn)
     n_deps = conn.execute("SELECT COUNT(*) FROM dependencies").fetchone()[0]
     human_set = {r[0] for r in conn.execute("SELECT node_id FROM v_is_human")}
+    human_set &= set(tree["nodes"])
     human_ids = [nid for nid in tree["topo_order"] if nid in human_set]
     non_human_ids = [nid for nid in tree["topo_order"] if nid not in human_set]
     human_line = (
@@ -201,7 +203,20 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     """The story only. Rejected claims belong in rejected.md; which parts are our own is listed by `./askDb inferences`."""
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
-    starts = {r["label"]: r["first_node_id"] for r in conn.execute("SELECT * FROM phases")}
+    starts: Dict[str, str] = {}
+    for nid, n in nodes_map.items():
+        starts.setdefault(n["phase"], nid)
+    contested = {r[0] for r in conn.execute("SELECT topic_id FROM v_rejected_claims UNION SELECT topic_id FROM v_peer_conflicts")}
+    needs: Dict[str, List[str]] = defaultdict(list)
+    for r in conn.execute(
+        """SELECT d.node_id, n.num AS step, n.id AS step_id, c.num AS claim, c.topic_id
+           FROM dependencies d LEFT JOIN nodes n ON n.id = d.depends_on_id LEFT JOIN source_claims c ON c.num = d.claim_num
+           WHERE d.kind = 'needs' ORDER BY c.num IS NOT NULL, n.num, c.num"""
+    ):
+        if r["step"]:
+            needs[r["node_id"]].append(f"[O{r['step']}](#{r['step_id']})")
+        else:
+            needs[r["node_id"]].append(f"[C{r['claim']}](rejected.md#{r['topic_id']})" if r["topic_id"] in contested else f"C{r['claim']}")
     changes = name_changes_by_phase(conn)
     undecided = undecided_by_phase(conn)
 
@@ -216,13 +231,16 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         "",
         "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
+        "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom. *Needs* lists the steps (O) and "
+        "claims (C) it rests on; `./askDb needs O35` shows the quotes.",
+        "",
         f"Jump to: {toc}",
     ]
     if changes[""]:
         lines.extend(["", *name_table(changes[""], "Also called"), "",
                       "Later name changes are listed where they begin; see [figures.md](figures.md)."])
     current = None
-    for idx, nid in enumerate(tree["topo_order"], start=1):
+    for nid in tree["topo_order"]:
         n = nodes_map[nid]
         if n["phase"] != current:
             current = n["phase"]
@@ -231,8 +249,24 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
                 lines.extend([*name_table(changes[current], "New name here"), ""])
             if undecided[current]:
                 lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current], ""])
-        lines.append(f'{idx}. <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}')
+        lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}'
+                     + (f"<br>*Needs {', '.join(needs[nid])}*" if needs[nid] else ""))
     return "\n".join(lines) + "\n"
+
+
+def fallen_steps(conn: sqlite3.Connection) -> List[Tuple[int, str, List[str]]]:
+    """(number, name, the rejected claims and fallen steps it needs)"""
+    out = []
+    for n in conn.execute("SELECT n.* FROM nodes n JOIN v_fallen_steps f ON f.node_id = n.id ORDER BY n.num").fetchall():
+        why = [f"O{r[0]} (fell)" for r in conn.execute(
+            """SELECT p.num FROM dependencies d JOIN v_fallen_steps f ON f.node_id = d.depends_on_id JOIN nodes p ON p.id = f.node_id
+               WHERE d.node_id = ? AND d.kind = 'needs' ORDER BY p.num""", (n["id"],))]
+        why += [f"C{r['num']} (rejected: {r['statement'].rstrip('.')})" for r in conn.execute(
+            """SELECT DISTINCT c.num, c.statement FROM dependencies d JOIN source_claims c ON c.num = d.claim_num
+               JOIN v_rejected_claims r ON r.later_source_id = c.source_id AND r.topic_id = c.topic_id
+               WHERE d.node_id = ? ORDER BY c.num""", (n["id"],))]
+        out.append((n["num"], n["name"], why))
+    return out
 
 
 def short_source(label: str) -> str:
@@ -249,11 +283,14 @@ def source_date(label: str, stratum: int) -> str:
 def render_rejected_md(conn: sqlite3.Connection) -> str:
     """One section per question, in narrative order: what is kept, then every claim it defeats."""
     pos = {nid: i for i, nid in enumerate(compute_walked_tree(conn)["topo_order"], start=1)}
+    step_num = {r["id"]: r["num"] for r in conn.execute("SELECT id, num FROM nodes")}
+    source_num = {r["id"]: r["num"] for r in conn.execute("SELECT id, num FROM sources")}
+    claim_num = {(r["source_id"], r["topic_id"]): r["num"] for r in conn.execute("SELECT source_id, topic_id, num FROM source_claims")}
     topics = {r["id"]: r["description"] for r in conn.execute("SELECT id, description FROM topics")}
     readings = {r["id"]: r["reading"] for r in conn.execute("SELECT id, reading FROM topics WHERE reading IS NOT NULL")}
     kept: Dict[str, list] = defaultdict(list)
     for r in conn.execute(
-        """SELECT a.topic_id, a.stratum, a.value, a.node_id, a.statement, s.label
+        """SELECT a.topic_id, a.source_id, a.stratum, a.value, a.node_id, a.statement, s.label
            FROM v_accepted_claims a JOIN sources s ON s.id = a.source_id ORDER BY a.topic_id, a.source_id"""
     ):
         kept[r["topic_id"]].append(r)
@@ -271,7 +308,7 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
     undecided = {r["topic_id"] for r in conn.execute("SELECT topic_id FROM v_peer_conflicts")}
 
     def step_node(topic: str) -> Tuple[int, str]:
-        nodes = [(pos[k["node_id"]], k["node_id"]) for k in kept[topic] if k["node_id"]]
+        nodes = [(pos[k["node_id"]], k["node_id"]) for k in kept[topic] if k["node_id"] in pos]
         return min(nodes) if nodes else (0, "")
 
     order = sorted(set(rejected) | undecided, key=lambda x: (step_node(x)[0], x))
@@ -286,6 +323,9 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
         "Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt "
         "(Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text.",
         "",
+        "O numbers are steps, C numbers are claims and S numbers are sources. They are permanent: a claim keeps its number even if it "
+        "stops being kept or rejected.",
+        "",
         "To search: `./askDb rejected flood` (any word, source or question).",
         "",
         "## Find by question",
@@ -297,17 +337,17 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
         keep = " / ".join(short_source(k["label"]) for k in kept[t]) + (" (undecided)" if t in undecided else "")
         lose = ", ".join(short_source(r["later_label"]) for r in rejected[t]) or "—"
         st, snid = step_node(t)
-        step_cell = f"[{st}](origins_plain.md#{snid})" if st else "—"
+        step_cell = f"[O{step_num[snid]}](origins_plain.md#{snid})" if st else "—"
         lines.append(f"| [{topics[t]}](#{t}) | {step_cell} | {keep} | {lose} |")
 
-    by_source: Dict[Tuple[int, str], List[str]] = defaultdict(list)
+    by_source: Dict[Tuple[int, str, str], List[str]] = defaultdict(list)
     for t in order:
         for r in rejected[t]:
-            by_source[(r["later_stratum"], r["later_label"])].append(t)
-    lines.extend(["", "## Find by rejected source", "", "| Source | Date | Rejected on |", "|---|---|---|"])
-    for (stratum, label), ts in sorted(by_source.items()):
+            by_source[(r["later_stratum"], r["later_label"], r["later_source_id"])].append(t)
+    lines.extend(["", "## Find by rejected source", "", "| No. | Source | Date | Rejected on |", "|---|---|---|---|"])
+    for (stratum, label, sid), ts in sorted(by_source.items()):
         links = "<br>".join(f"[{topics[t]}](#{t})" for t in ts)
-        lines.append(f"| {short_source(label)} | {source_date(label, stratum)} | {links} |")
+        lines.append(f"| S{source_num[sid]} | {short_source(label)} | {source_date(label, stratum)} | {links} |")
 
     lines.extend(["", "## Details"])
     for t in order:
@@ -316,12 +356,12 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
             lines.extend([f"{readings[t]}. *(Our reading of the kept texts together.)*", ""])
         for k in kept[t]:
             word = "Undecided" if t in undecided else "Kept"
-            where = f", [step {pos[k['node_id']]}](origins_plain.md#{k['node_id']})" if k["node_id"] else ""
-            lines.append(f"- **{word}: {short_source(k['label'])}** (Stratum {k['stratum']}{where}). {k['statement']}")
+            where = f", [step O{step_num[k['node_id']]}](origins_plain.md#{k['node_id']})" if k["node_id"] in pos else ""
+            lines.append(f"- **C{claim_num[k['source_id'], t]} {word}: {short_source(k['label'])}** (Stratum {k['stratum']}{where}). {k['statement']}")
         for r in rejected[t]:
             why = "physical evidence" if r["resolution_type"] == "physical_defeat" else "later source"
             lines.append(
-                f"- **Rejected: {short_source(r['later_label'])}** "
+                f"- **C{claim_num[r['later_source_id'], t]} Rejected: {short_source(r['later_label'])}** "
                 f"({source_date(r['later_label'], r['later_stratum'])}; {why}). {r['later_statement']}"
             )
             match = inferred.get((t, r["later_source_id"]))
@@ -330,6 +370,11 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
                     f"  - *Rests on an inferred match:* only holds if \"{match['name']}\" here are the same figures as "
                     f"[{match['figure_id']}](figures.md#{match['figure_id']})."
                 )
+    fallen = fallen_steps(conn)
+    if fallen:
+        lines.extend(["", '<a id="fallen"></a>', "", "## Steps that fell", "",
+                      "Left out of the story because they need a claim that was rejected, or need a step that fell.", ""])
+        lines.extend(f"- **O{num}** {name}. Needs {', '.join(why)}." for num, name, why in fallen)
     aside = conn.execute("SELECT * FROM set_aside ORDER BY decided_on, id").fetchall()
     if aside:
         lines.extend(["", "## Set aside", "", "Left out by decision, not defeated by an earlier source.", ""])
@@ -339,7 +384,7 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
     if cleared:
         lines.extend(["", "## Not contradictions", "", "Evidence that seemed to contradict the story, but does not.", ""])
         lines.extend(
-            f'- <a id="{r["id"]}"></a>**{r["evidence"]}** ([step {pos[r["node_id"]]}](origins_plain.md#{r["node_id"]}), {r["decided_on"]}). {r["reason"]}'
+            f'- <a id="{r["id"]}"></a>**{r["evidence"]}** ([step O{step_num[r["node_id"]]}]({"origins_plain.md#" + r["node_id"] if r["node_id"] in pos else "#fallen"}), {r["decided_on"]}). {r["reason"]}'
             for r in cleared
         )
     return "\n".join(lines) + "\n"

@@ -2,15 +2,18 @@
 
 PRAGMA foreign_keys = ON;
 
+-- `num` on sources (S), nodes (O) and source_claims (C) is a permanent number from db/keys.tsv. It says nothing about order.
 CREATE TABLE sources (
   id      TEXT    PRIMARY KEY,
+  num     INTEGER UNIQUE,
   label   TEXT    NOT NULL,
   stratum INTEGER NOT NULL CHECK (stratum BETWEEN -4 AND 9)
 );
 
--- A step of the story. It carries no number: where it falls comes only from its links to other steps (v_before).
+-- A step of the story. Its number is only a name: where it falls comes only from its links to other steps (v_before).
 CREATE TABLE nodes (
   id      TEXT    PRIMARY KEY,
+  num     INTEGER UNIQUE,
   name    TEXT    NOT NULL,
   layer   TEXT    NOT NULL CHECK (layer IN ('observation', 'tradition', 'history', 'inference')),
   kind    TEXT    NOT NULL CHECK (kind IN ('environment', 'agent', 'event')),
@@ -24,11 +27,13 @@ CREATE TABLE phases (
 );
 
 -- What each step rests on, one row per dependency; a step may have many. This table alone puts the story in order.
+-- A row points at one thing: another step, or a claim. A step that needs a rejected claim falls (v_fallen_steps).
 --   needs: the step could not happen without the other.  after: it only comes later; nothing is inherited through it.
 --   basis: a source says so, both steps are dated, or it is our inference.
 CREATE TABLE dependencies (
   node_id       TEXT NOT NULL REFERENCES nodes(id)   ON UPDATE CASCADE ON DELETE RESTRICT,
-  depends_on_id TEXT NOT NULL REFERENCES nodes(id)   ON UPDATE CASCADE ON DELETE RESTRICT,
+  depends_on_id TEXT REFERENCES nodes(id)            ON UPDATE CASCADE ON DELETE RESTRICT,
+  claim_num     INTEGER REFERENCES source_claims(num) ON UPDATE CASCADE ON DELETE RESTRICT,
   source_id     TEXT REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   note          TEXT NOT NULL,
   kind          TEXT NOT NULL DEFAULT 'needs'  CHECK (kind IN ('needs', 'after')),
@@ -36,7 +41,10 @@ CREATE TABLE dependencies (
   passage_id    TEXT REFERENCES passages(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   PRIMARY KEY (node_id, depends_on_id),
   CHECK (node_id <> depends_on_id),
-  CHECK (source_id IS NOT NULL OR (kind = 'after' AND basis <> 'source')),
+  UNIQUE (node_id, claim_num),
+  CHECK ((depends_on_id IS NULL) <> (claim_num IS NULL)),
+  CHECK (claim_num IS NULL OR kind = 'needs'),
+  CHECK (source_id IS NOT NULL OR claim_num IS NOT NULL OR (kind = 'after' AND basis <> 'source')),
   CHECK (passage_id IS NOT NULL OR kind = 'needs' OR basis <> 'source')  -- a text can put one step after another only by quote
 );
 
@@ -146,7 +154,7 @@ FROM node_requires r JOIN inferred i ON i.fact_id = r.fact_id;
 
 CREATE VIEW v_depends_on AS
 WITH RECURSIVE closure(node_id, depends_on_id) AS (
-  SELECT node_id, depends_on_id FROM dependencies WHERE kind = 'needs'
+  SELECT node_id, depends_on_id FROM dependencies WHERE kind = 'needs' AND depends_on_id IS NOT NULL
   UNION
   SELECT c.node_id, d.depends_on_id
   FROM closure c
@@ -158,7 +166,7 @@ SELECT node_id, depends_on_id FROM closure;
 CREATE VIEW v_hasse_edges AS
 SELECT d.depends_on_id AS parent_id, d.node_id AS child_id
 FROM dependencies d
-WHERE d.kind = 'needs' AND NOT EXISTS (
+WHERE d.kind = 'needs' AND d.depends_on_id IS NOT NULL AND NOT EXISTS (
   SELECT 1
   FROM v_depends_on c1
   JOIN v_depends_on c2 ON c1.node_id = c2.depends_on_id
@@ -171,7 +179,7 @@ WHERE d.kind = 'needs' AND NOT EXISTS (
 CREATE VIEW v_roots AS
 SELECT id AS node_id
 FROM nodes
-WHERE NOT EXISTS (SELECT 1 FROM dependencies d WHERE d.node_id = nodes.id);
+WHERE NOT EXISTS (SELECT 1 FROM dependencies d WHERE d.node_id = nodes.id AND d.depends_on_id IS NOT NULL);
 
 -- Every required fact of a node must be provided by at least one strict ancestor in v_depends_on.
 CREATE VIEW v_unsatisfied_requirements AS
@@ -343,6 +351,7 @@ CREATE TABLE topics (
 );
 
 CREATE TABLE source_claims (
+  num              INTEGER UNIQUE,
   source_id        TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   topic_id         TEXT NOT NULL REFERENCES topics(id)  ON UPDATE CASCADE ON DELETE RESTRICT,
   value            TEXT NOT NULL,
@@ -354,6 +363,30 @@ CREATE TABLE source_claims (
 
 -- Age tier of each claim. Strata -4..-2 are the physical record. Strata -1 (Egypt) and 0 (Sumer) are both
 -- baseline texts and share tier 0, because age only decides between texts from Stratum 1 onward.
+CREATE TRIGGER trg_sources_num_permanent
+BEFORE UPDATE OF num ON sources
+FOR EACH ROW
+WHEN OLD.num IS NOT NULL AND NEW.num IS NOT OLD.num
+BEGIN
+  SELECT RAISE(ABORT, 'sources.num is permanent and cannot be changed');
+END;
+
+CREATE TRIGGER trg_nodes_num_permanent
+BEFORE UPDATE OF num ON nodes
+FOR EACH ROW
+WHEN OLD.num IS NOT NULL AND NEW.num IS NOT OLD.num
+BEGIN
+  SELECT RAISE(ABORT, 'nodes.num is permanent and cannot be changed');
+END;
+
+CREATE TRIGGER trg_source_claims_num_permanent
+BEFORE UPDATE OF num ON source_claims
+FOR EACH ROW
+WHEN OLD.num IS NOT NULL AND NEW.num IS NOT OLD.num
+BEGIN
+  SELECT RAISE(ABORT, 'source_claims.num is permanent and cannot be changed');
+END;
+
 CREATE VIEW v_claim_tiers AS
 -- `answer` replaces a figure's name with its stable key, so a change of name alone is never a contradiction.
 -- Inferred matches are not merged: they are this model's opinion.
@@ -522,7 +555,7 @@ CREATE TABLE cleared_conflicts (
 CREATE VIEW v_set_aside_in_use AS
 WITH used(place, body) AS (
   SELECT 'nodes:' || id, id || ' ' || name || ' ' || summary FROM nodes
-  UNION ALL SELECT 'dependencies:' || node_id || '->' || depends_on_id, note FROM dependencies
+  UNION ALL SELECT 'dependencies:' || node_id || '->' || COALESCE(depends_on_id, 'C' || claim_num), note FROM dependencies
   UNION ALL SELECT 'facts:' || id, id || ' ' || description FROM facts
   UNION ALL SELECT 'sources:' || id, id || ' ' || label FROM sources
   UNION ALL SELECT 'source_claims:' || source_id || '/' || topic_id, value || ' ' || statement FROM source_claims
@@ -720,7 +753,7 @@ CREATE TABLE node_passages (
 -- Everything told before each step: every dependency of either kind, followed all the way back.
 CREATE VIEW v_before AS
 WITH RECURSIVE link(earlier_id, later_id) AS (
-  SELECT depends_on_id, node_id FROM dependencies
+  SELECT depends_on_id, node_id FROM dependencies WHERE depends_on_id IS NOT NULL
 ), closure(earlier_id, later_id) AS (
   SELECT earlier_id, later_id FROM link
   UNION
@@ -785,3 +818,32 @@ SELECT s.*, (SELECT COUNT(*) FROM v_statement_passages p WHERE p.kind = s.kind A
 CREATE VIEW v_unsupported AS
 SELECT kind, ref, statement, COALESCE(gap, 'No passage is attached.') AS reason
 FROM v_statements WHERE loaded AND (passages = 0 OR gap IS NOT NULL);
+
+-- Steps told on the strength of a rejected claim, and every step that needs one of those. They are left out of the story.
+CREATE VIEW v_fallen_steps AS
+WITH RECURSIVE lost(node_id, claim_num) AS (
+  SELECT d.node_id, d.claim_num
+  FROM dependencies d JOIN source_claims c ON c.num = d.claim_num
+  WHERE EXISTS (SELECT 1 FROM v_rejected_claims r WHERE r.later_source_id = c.source_id AND r.topic_id = c.topic_id)
+), fallen(node_id) AS (
+  SELECT node_id FROM lost
+  UNION
+  SELECT d.node_id FROM dependencies d JOIN fallen f ON d.depends_on_id = f.node_id AND d.kind = 'needs'
+)
+SELECT node_id FROM fallen;
+
+-- Steps from a text or from history that cite no claim and no quote, and do not say so. Must be empty.
+CREATE VIEW v_unfounded_steps AS
+SELECT n.id AS node_id FROM nodes n
+WHERE n.layer IN ('tradition', 'history')
+  AND NOT EXISTS (SELECT 1 FROM dependencies d WHERE d.node_id = n.id AND d.claim_num IS NOT NULL)
+  AND NOT EXISTS (SELECT 1 FROM node_passages l WHERE l.node_id = n.id)
+  AND NOT EXISTS (SELECT 1 FROM node_gaps g WHERE g.node_id = n.id)
+  AND n.id NOT IN (SELECT node_id FROM v_fallen_steps);
+
+-- 'Needs' links said to come from a text we hold, with no quote or with a quote from another text. Must be empty.
+CREATE VIEW v_unquoted_links AS
+SELECT d.node_id, d.depends_on_id, d.source_id FROM dependencies d
+WHERE d.kind = 'needs' AND d.basis = 'source' AND d.depends_on_id IS NOT NULL
+  AND d.source_id IN (SELECT source_id FROM source_texts)
+  AND NOT EXISTS (SELECT 1 FROM passages p WHERE p.id = d.passage_id AND p.source_id = d.source_id);

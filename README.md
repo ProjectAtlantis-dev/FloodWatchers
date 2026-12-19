@@ -11,7 +11,9 @@ A rule-checked reconstruction of the earliest human origins narrative, traced fr
 
 ## Order of the Story
 
-A step has no number. Its place comes only from the `dependencies` table, which has one row per dependency, so a step may have many. Each row says whether the step `needs` the other or only comes `after` it, and whether we know that from a source, from dates, or by our own inference. If nothing says which of two steps comes first, `./runDb` fails. Headings (`phases`) point to the step they start at. Ask `./askDb "before(?Earlier, humans)"`.
+Steps (`O31`), claims (`C12`) and sources (`S7`) have permanent numbers, kept in [db/keys.tsv](db/keys.tsv) and loaded into `solaris.db`. `./runDb` gives each new row the next free number; a number is never changed or used again. It is only a name and says nothing about order.
+
+A step's place comes only from the `dependencies` table, which has one row per dependency, so a step may have many. A row points at another step or at a claim (`CLAIMS_NEEDED`). If a claim a step needs is rejected, the step leaves the story, and so does every step that needs it; `./askDb fallen` and the end of [rejected.md](rejected.md) list them. A link said to come from a text we hold must cite the quote that shows it, or be marked as our inference (`./askDb needs O35`). Each row says whether the step `needs` the other or only comes `after` it, and whether we know that from a source, from dates, or by our own inference. If nothing says which of two steps comes first, `./runDb` fails. Headings (`phases`) point to the step they start at. Ask `./askDb "before(?Earlier, humans)"`.
 
 ## Strata
 

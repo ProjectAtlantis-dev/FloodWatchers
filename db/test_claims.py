@@ -9,6 +9,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
+import keys
 import texts
 
 # Test fixtures, never seeded: (label, stratum, topic_id, contradictory value, statement)
@@ -589,7 +590,49 @@ def verify_hybrid_rules(conn: sqlite3.Connection) -> None:
         conn.execute("RELEASE hybrid_test")
 
 
+def verify_permanent_numbers(conn: sqlite3.Connection) -> None:
+    """Every row has a number, new rows take the next one, and no number is changed or used again."""
+    for table in ("nodes", "sources", "source_claims"):
+        missing = conn.execute(f"SELECT COUNT(*) FROM {table} WHERE num IS NULL").fetchone()[0]
+        assert not missing, f"{missing} rows of {table} have no permanent number"
+        try:
+            conn.execute(f"UPDATE {table} SET num = num + 100000")
+            raise AssertionError(f"A permanent number in {table} was changed!")
+        except sqlite3.IntegrityError:
+            pass
+    old = {("O", "a"): 1, ("O", "gone"): 2, ("O", "b"): 3, ("S", "a"): 1}
+    new = keys.with_new(old, [("O", "b"), ("O", "inserted"), ("O", "a"), ("S", "a")])
+    assert new == {**old, ("O", "inserted"): 4}, f"Adding a step disturbed the numbers: {new}"
+
+
+def verify_fallen_steps(conn: sqlite3.Connection) -> None:
+    """A step falls with a claim it needs, takes the steps that need it along, and leaves steps that only come after it."""
+    src = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
+    lost = conn.execute(
+        "SELECT c.num FROM source_claims c JOIN v_rejected_claims r ON r.later_source_id = c.source_id AND r.topic_id = c.topic_id LIMIT 1").fetchone()[0]
+    kept = conn.execute(
+        """SELECT num FROM source_claims c WHERE NOT EXISTS
+           (SELECT 1 FROM v_rejected_claims r WHERE r.later_source_id = c.source_id AND r.topic_id = c.topic_id) LIMIT 1""").fetchone()[0]
+    fallen = lambda: {r[0] for r in conn.execute("SELECT node_id FROM v_fallen_steps WHERE node_id LIKE '__test_f%'")}
+    conn.execute("SAVEPOINT fallen_test")
+    try:
+        conn.executemany("INSERT INTO nodes (id, name, layer, kind, summary) VALUES (?, 'test', 'tradition', 'event', 'test')",
+                         [("__test_f1__",), ("__test_f2__",), ("__test_f3__",)])
+        assert conn.execute("SELECT COUNT(*) FROM v_unfounded_steps WHERE node_id LIKE '__test_f%'").fetchone()[0] == 3, "A step resting on nothing passed!"
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_f2__', '__test_f1__', ?, 'test')", (src,))
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, note, kind, basis) VALUES ('__test_f3__', '__test_f1__', 'test', 'after', 'inference')")
+        conn.execute("INSERT INTO dependencies (node_id, claim_num, note) VALUES ('__test_f1__', ?, 'test')", (kept,))
+        assert not fallen(), f"Steps fell on a kept claim: {fallen()}"
+        conn.execute("INSERT INTO dependencies (node_id, claim_num, note) VALUES ('__test_f1__', ?, 'test')", (lost,))
+        assert fallen() == {"__test_f1__", "__test_f2__"}, f"Wrong steps fell: {fallen()}"
+    finally:
+        conn.execute("ROLLBACK TO fallen_test")
+        conn.execute("RELEASE fallen_test")
+
+
 def verify_all(conn: sqlite3.Connection) -> None:
+    verify_fallen_steps(conn)
+    verify_permanent_numbers(conn)
     verify_late_rewrites_are_defeated(conn)
     verify_claim_rules(conn)
     verify_figure_rules(conn)

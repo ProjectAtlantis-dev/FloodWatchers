@@ -14,7 +14,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Deep physical floor prior to the **Great Oxidation Event** stratum boundary (`~2.45–2.32 Ga`). Covers planetary accretion, volcanic outgassing, liquid surface waters (the primeval sea / **Nammu**) under an anoxic atmosphere with no substantial free oxygen, and early oceanic oxygenic cyanobacteria before O₂ accumulates in the air.*
 
-- **Planetary Formation, Crustal Water & Anoxic Baselines** — `geologicPreOxidation`
+- **Planetary Formation, Crustal Water & Anoxic Baselines** — `S43` `geologicPreOxidation`
   - **Primary Specimens & Physical Thresholds:**
     - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): **~4,540,000,000 yrs BP** (Earth formation).
     - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral / liquid surface water inference).
@@ -28,7 +28,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending with human creation, step [`humans`](origins_plain.md#humans), the boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (step [`enki_sickness`](origins_plain.md#enki_sickness), step [`labor_breaking_point`](origins_plain.md#labor_breaking_point)), and aerobic terrestrial vegetation.*
 
-- **Great Oxidation Threshold** — `geologicPreHuman`
+- **Great Oxidation Threshold** — `S44` `geologicPreHuman`
   - **Primary Threshold:**
     - **Great Oxidation Event Boundary** (~2.45–2.32 Ga): Atmospheric oxygen accumulation poisoning old anaerobic regimes, triggering non-aerobic Watcher/Dilmun oxidative distress (step [`enki_sickness`](origins_plain.md#enki_sickness), step [`labor_breaking_point`](origins_plain.md#labor_breaking_point)), and enabling complex aerobic land flora/fauna.
   - **Boundary Out (`Human Creation`, step [`humans`](origins_plain.md#humans)):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -3` (post-oxidation pre-human) into `Stratum -2` (human biological & archaeological record).
@@ -39,11 +39,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Post-creation biological, archaeological, and ancient DNA record (source `geologicHumanEra`, Stratum `-2`), strictly downstream of both the Great Oxidation Event and human creation, and preceding written strata (`Stratum -1` onward). Earth and human lineages precede writing (`node_dates`); who built the undocumented sites is left open (`v_possible_builders`).*
 
-- **Radiometric Hominin Benchmarks** — `geologicHumanEra`
+- **Radiometric Hominin Benchmarks** — `S45` `geologicHumanEra`
   - **Primary Specimens & Measurements:**
     - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al., *Nature* 2017): **~315,000 yrs BP** (earliest known anatomically modern *Homo sapiens*).
   - **Role in model:** Establishes that Earth precedes humans (`node_dates`: `great_oxidation` before `homo_record`) across the Stratum `-4` $\rightarrow$ `-3` $\rightarrow$ `-2` oxidation and creation boundaries (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (topic `gods_before_humans`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200; *not in the database*).
-- **Pre-Literate Global Infrastructure, Hydraulic & Temple-Provisioning Archaeology** — `geologicHumanEra`
+- **Pre-Literate Global Infrastructure, Hydraulic & Temple-Provisioning Archaeology** — `S45` `geologicHumanEra`
   - **Who built them (`v_possible_builders` in `solaris.db`):** Earthworks, mines, wells, dams and canals prove *that* something was built, not *who* built it. Of the 22 sites below marked "direct human evidence" or "builder unknown", **2** are tied directly to humans. The other **20** (including all **5** American sites older than 3000 BCE) and Kalambo Falls have no direct evidence of a builder. They are open to every workforce that existed by then, and since all 21 are later than the first humans, that means Watchers, humans or both. No builder is assumed. The open sites are rows of `unattributed_sites`.
   - **Primary Sites & Archives (22 Pre-Literate Sites, Kalambo Falls & Temple Archives):**
     - **Kalambo Falls** (Zambia, ~476,000 ± 23,000 BP; Barham et al., *Nature* 2023; pIRIR feldspar luminescence): Notched, interlocking logs with stone-tool cut marks and Acheulean tools. Later than early *Homo*, older than *Homo sapiens*. Preserved by waterlogged, oxygen-poor sediment. No builder remains; Watchers, humans or both could have built it (`v_possible_builders`). Counted separately from the 22 sites below.
@@ -74,7 +74,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Liangzhu Hydraulic System** (Yangtze Delta, China, ~3100 BCE): Earliest state-scale hydraulic dam, levee, and urban canal complex (builder unknown: `unattributed_sites.liangzhu`, perpetual alluvial dredging).
     - **Scorpion Macehead** (Hierakonpolis, Egypt, ~3100 BCE, Ashmolean Museum): Predynastic royal relief depicting a human king holding a hoe opening an irrigation canal (**direct human evidence**).
   - **Role in model:** The 22 sites all begin before Stratum `-1` Egypt and Stratum `0` Sumer. The 20 with no known builder, plus Kalambo Falls, are in `solaris.db` as data and stay out of the story, except Kalambo Falls. The Eridu and Uruk finds support early temple-provisioning institutions and say nothing about the gods themselves (the Eridu canals are `unattributed_sites.eridu_canals`; the temple finds are *not in the database*, see the site and tablet entries above).
-- **Prehistoric Pigment & Early Bronze Iconography Horizon** — `geologicHumanEra`
+- **Prehistoric Pigment & Early Bronze Iconography Horizon** — `S45` `geologicHumanEra`
   - **Primary Specimens & Artifacts:**
     - **Blombos Cave** (South Africa, ~73,000 BP / ~71,000 BCE; Henshilwood et al., *Nature* 2018): Earliest consensus abstract drawing (red ochre cross-hatched lines on silcrete, strictly predating the ~60,000 BP Out-of-Africa expansion).
     - **Leang Karampuang** (Sulawesi, Indonesia, ~51,200 BP / ~49,200 BCE; Oktaviana et al., *Nature* 2024): Earliest consensus figurative cave painting (red ochre, U-series dated).
@@ -92,7 +92,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
       - **Çatalhöyük** (central Anatolia, ~7400–6000 BCE): Plastered bull-horn shrines (*bucrania*) mounted in rows on walls (architectural, not yet worn as a crown).
       - **Early Dynastic III → Sargonic Horned Crowns:** Single-pair horned divine headdresses on ED III seals & the **Stele of the Vultures** (Louvre `AO 50`, ~2450 BCE), evolving into stacked multi-tiered council crowns on the **Adda Seal** (`BM 89115`, ~2300 BCE: Enki, Inanna, Shamash) and **Victory Stele of Naram-Sin** (Louvre `Sb 4`, ~2250 BCE) (*not in the database*; the museum numbers are the reference).
   - **Role in model:** Establishes that material vivid-blue lapis divine iconography, black-haired human depictions, Anatolian bull-horn ritual architecture, Early Dynastic/Sargonic horned-crown progression, and non-Near-Eastern megalithic societies (Stonehenge / Preseli bluestones) physically predate Stratum `0` Sumerian literature, while keeping Preseli bluish-grey dolerite formally distinct from Sumerian vivid royal-blue lapis and establishing Mesopotamia (`za-gìn`, ~2550 BCE) as the earliest documented divine-worship vivid blue ahead of later South Asian traditions (*Yajurveda* *Nīlagrīva*, ~900 BCE) (*not in the database*, except the earliest pictures, step [`early_symbolic_art`](origins_plain.md#early_symbolic_art); the rest is cited in the entries above).
-- **Ancient DNA (aDNA) Out-of-Africa Bottleneck, Early *Homo*, Sahul & Pigmentation Benchmarks** — `geologicHumanEra`
+- **Ancient DNA (aDNA) Out-of-Africa Bottleneck, Early *Homo*, Sahul & Pigmentation Benchmarks** — `S45` `geologicHumanEra`
   - **Primary Sequenced Specimens & Genomic Horizons:**
     - **Early African vs. Asian Genus *Homo* Fossils:** **Ledi-Geraru** (`LD 350-1`, Ethiopia, ~2.80 Ma; earliest genus *Homo*), **Drimolen** (`DNH 134`, South Africa, ~2.00 Ma; earliest *H. erectus*), **Dmanisi** (Georgia, ~1.85 Ma; earliest *Homo* outside Africa), and **Lantian** (China, ~1.63 Ma) (step [`homo_record`](origins_plain.md#homo_record)).
     - **Recent Out-of-Africa Bottleneck & Shared Neanderthal Admixture Pulse** (~70,000–50,000 BP / ~58,000–50,000 BCE; Green et al., *Science* 2010): Majority (~95–98%) non-African ancestry branching from East African lineages (mtDNA L3 / Y-DNA CT) into an already-occupied Eurasia (archaic lineages ~600,000 BP), picking up a shared ~1–2% Neanderthal DNA pulse before Eurasian, Oceanian, and American populations diverged (step [`homo_record`](origins_plain.md#homo_record), step [`human_dispersal`](origins_plain.md#human_dispersal)).
@@ -115,7 +115,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Old Kingdom royal funerary inscriptions carved in limestone at Saqqara — the earliest deciphered mythological corpus, strictly preceding Stratum 0 Sumerian literary tablets (~2100–1900 BCE).*
 
-- ***Pyramid Texts*** — `pyramidTexts`
+- ***Pyramid Texts*** — `S1` `pyramidTexts`
   - **Catalog & Witnesses:** Saqqara royal pyramids of **Unas** (~2375–2345 BCE), **Teti**, **Pepi I** (~2332–2283 BCE), **Merenre**, and **Pepi II** (~2278–2184 BCE); specifically **`PT 217`** (Unas), **`PT 486`** (§1040a–d, Pepi I), **`PT 527`** (§1248a–d, Pepi I), **`PT 571`** (§1466b–d, Pepi I), and **`PT 600`** (§1652a–1655b, Pepi II).
   - **Dating:** ~2375–2184 BCE (5th–6th Dynasties, Old Kingdom Egypt).
   - **Role in model:** Primordial abyssal waters (`Nun`), pre-human cosmos (sky & earth preceding humans in `PT 571`), plural divine council (Great Ennead in `PT 600`, `PT 217`), creation without divine slaughter (`PT 527`, `PT 600`), and baseline mortality with rare exemption (`PT 571`, `PT 217`).
@@ -126,69 +126,69 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Ur III / Isin–Larsa literary tradition, preserved primarily on Old Babylonian Nippur tablets (~18th–17th c. BCE). Standard composite corpus: Electronic Text Corpus of Sumerian Literature (ETCSL).*
 
-- ***Enki and Ninmah*** — `enkiAndNinmah`
+- ***Enki and Ninmah*** — `S2` `enkiAndNinmah`
   - **Catalog & Witnesses:** ETCSL `1.1.2`; `CBS 2168 + 2202 + 11327 + 12738 + 13386 + N 1889`, `CBS 2210`, `BM 12845` (principal Nippur / OB witnesses).
   - **Dating:** Tradition ~2100–1900 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Junior gods' canal-labor crisis; peaceful mediation via Nammu in the Apsu; Apsu-clay creation by Nammu, Ninmah, and the seven birth-goddesses (*Šassūrātu*); drunken banquet prototypes (six impaired humans + Umul).
 
-- ***Enki and Ninhursag*** — `enkiAndNinhursag`
+- ***Enki and Ninhursag*** — `S3` `enkiAndNinhursag`
   - **Catalog & Witnesses:** ETCSL `1.1.1`; `CBS 4561` (Penn Museum, Nippur).
   - **Dating:** Tradition ~2000 BCE; OB MS ~18th–17th c. BCE.
   - **Role in model:** Pre-human divine-only Dilmun; Enki's eight forbidden plants; the Sumerian `ti` ("rib" / "life") pun in the birth of **Ninti** (*Lady of the Rib* / *Lady of Life*).
 
-- ***Eridu Genesis*** *(Sumerian Flood Story)* — `eriduGenesis`
+- ***Eridu Genesis*** *(Sumerian Flood Story)* — `S6` `eriduGenesis`
   - **Catalog & Witnesses:** ETCSL `1.7.4`; `CBS 10673` (Penn Museum, Nippur — bottom third of a 6-column tablet).
   - **Dating:** Tradition ~2000 BCE; OB MS ~1650–1600 BCE (ed. Jacobsen 1981).
   - **Role in model:** Assembly decree of the Flood (An and Enlil); Enki's reed-wall warning to Ziusudra; 7-day storm; Ziusudra granted immortality and admitted to Dilmun (Segment E).
 
-- ***The Song of the Hoe*** *(Creation of the Pickaxe)* — `songOfTheHoe`
+- ***The Song of the Hoe*** *(Creation of the Pickaxe)* — `S4` `songOfTheHoe`
   - **Catalog & Witnesses:** ETCSL `5.5.4`; principal witnesses include `CBS 8111`, `CBS 13122`, `CBS 13382`, `CBS 13864` (Penn Museum, Nippur) and `BM 80170` (British Museum).
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Enlil has the first human placed in the brick mould at *Uzumua*, and people break through the soil. Read together with the womb account in *Enki and Ninmah*: the human is planted in the womb. (`node_inferences` row `humans` / `joining`, shown by `./askDb inferences`; step [`humans`](origins_plain.md#humans).)
 
-- ***Enmerkar and the Lord of Aratta*** — `enmerkar`
+- ***Enmerkar and the Lord of Aratta*** — `S11` `enmerkar`
   - **Catalog & Witnesses:** ETCSL `1.8.2.3`, lines 136–155; `CBS 10435`, `CBS 10436`, `CBS 13644`, `CBS 14232`, `CBS 15110`.
   - **Dating:** Tradition ~2100–2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Primeval single tongue praising Enlil, followed by Enki altering human speech without a rebellious tower.
   - **Audit note:** Follows Kramer's past-tense estrangement reading; modern Sumerologists (Vanstiphout, Alster, Mittermayer) debate whether lines 147–155 describe past speech fragmentation or future speech unification under Enlil.
 
-- ***Sumerian King List*** — `sumerianKingList`
+- ***Sumerian King List*** — `S7` `sumerianKingList`
   - **Catalog & Witnesses:** ETCSL `2.1.1`; `WB 444` (Weld-Blundell Prism, Ashmolean Museum, ~1817–1800 BCE) and `WB 62` (Larsa tablet, Ashmolean Museum, ~2000 BCE).
   - **Dating:** Ur III / Isin–Larsa tradition (~2100–1800 BCE).
   - **Role in model:** Antediluvian longevity baseline (reigns measured in *sars* of 3,600 years; uneven post-Flood decline); `WB 444` places **Enmeduranki** of Sippar as the 7th antediluvian king (paralleled with Enoch; `WB 62` uses a longer 10-king variant).
 
-- ***Debate Between Sheep and Grain*** *(Lahar and Ashnan)* — `sheepAndGrain`
+- ***Debate Between Sheep and Grain*** *(Lahar and Ashnan)* — `S5` `sheepAndGrain`
   - **Catalog & Witnesses:** ETCSL `5.3.2`, lines 1–42; `CBS 14005`, `CBS 14078`, `CBS 6983 + 11085 + 15303`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Wild, naked humans grazing on grass, then divine intervention sending down Sheep (wool) and Grain (bread) so humanity can clothe itself and feed the gods.
 
-- ***Inanna and Enki*** — `inannaAndEnki`
+- ***Inanna and Enki*** — `S8` `inannaAndEnki`
   - **Catalog & Witnesses:** ETCSL `1.3.1`; `CBS 13571 + 13602 + 13617 + 13623 + 13629`, `CBS 15283`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Transfer of the *me* (decrees of kingship, priesthood, law, crafts, music) from Eridu to Uruk via Enki's drunken gift rather than illicit Watcher theft.
 
-- ***The Death of Gilgamesh*** — `deathOfGilgamesh` in `db/seed.py`
+- ***The Death of Gilgamesh*** — `S12` `deathOfGilgamesh` in `db/seed.py`
   - **Catalog & Witnesses:** ETCSL `1.8.1.3`.
   - **Role in model:** The gods recall swearing, after Ziusudra, that no human would live forever again; Gilgamesh dies and becomes governor and judge in the underworld.
 
-- ***Gilgamesh, Enkidu and the Nether World*** — `gilgameshNetherWorld`
+- ***Gilgamesh, Enkidu and the Nether World*** — `S13` `gilgameshNetherWorld`
   - **Catalog & Witnesses:** ETCSL `1.8.1.4`, lines 1–26.
   - **Role in model:** Heaven goes to An, earth to Enlil and the nether world to Ereshkigal (step [`realms_divided`](origins_plain.md#realms_divided)).
 
-- ***How Grain Came to Sumer*** — `grainToSumer`
+- ***How Grain Came to Sumer*** — `S14` `grainToSumer`
   - **Catalog & Witnesses:** ETCSL `1.7.6`. The text breaks off after line 32.
   - **Role in model:** An brings grain down from heaven, Enlil locks it in the mountain, and Ninazu and Ninmada want to bring it to Sumer (step [`grain_to_sumer`](origins_plain.md#grain_to_sumer)).
 
-- ***Ninurta's Exploits*** *(Lugal-e)* — `ninurtaExploits`
+- ***Ninurta's Exploits*** *(Lugal-e)* — `S15` `ninurtaExploits`
   - **Catalog & Witnesses:** ETCSL `1.6.2`, lines 334–346 and 390–410.
   - **Role in model:** A second Sumerian witness that the gods did forced labor with hoe and basket (step [`terraforming_infra`](origins_plain.md#terraforming_infra)), and says outright that Ninmah was renamed Ninhursag.
 
-- ***Enlil and Ninlil*** — `enlilAndNinlil`
+- ***Enlil and Ninlil*** — `S9` `enlilAndNinlil`
   - **Catalog & Witnesses:** ETCSL `1.2.1`, lines 53–62; `CBS 9205`, `CBS 8176 + 8315 + 13853`, `CBS 10309 + 10412`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** The Assembly of Fifty Great Gods arrests chief executive Enlil in Nippur for sexual impurity and banishes him to Kur (rule of law over the chief executive).
 
-- ***Enki and the World Order*** — `enkiWorldOrder`
+- ***Enki and the World Order*** — `S10` `enkiWorldOrder`
   - **Catalog & Witnesses:** ETCSL `1.1.3`; `CBS 4562`, `CBS 6888`, `CBS 6901`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Enki's allotment of lands, rivers, and crafts across Sumer, Akkad, Elam, Martu, Dilmun, Magan, and Meluhha.
@@ -199,27 +199,27 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Akkadian (Old Babylonian) compositions preserved on contemporary 19th–17th c. BCE tablets.*
 
-- ***Atrahasis*** — `atrahasis`
+- ***Atrahasis*** — `S16` `atrahasis`
   - **Catalog & Witnesses:** Old Babylonian Sippar tablets, Ku-Aya (Ipiq-Aya) recension (reign of Ammi-saduqa, ~1646–1626 BCE): `BM 78941 + 78943` (Tablet I), `BM 78942 + 78971` (Tablets II–III), British Museum (ed. Lambert & Millard 1969, *CT* 46).
   - **Dating:** Composition ~18th–17th c. BCE; dated colophons ~1646–1626 BCE.
   - **Role in model:** Creation-time birth-brick (*libittu*), 10-month gestation, and marriage institutions (I 260–305); overpopulation noise (*rigmu*), three 1,200-year sabotaged culls (Namtar, Adad, blockade), Assembly Flood oath, Nintu's complicity confession (III iii–iv), lapis-lazuli fly necklace, and permanent post-Flood reproductive caps (III vi–vii).
 
-- ***Old Babylonian Ark Tablet*** — `arkTablet`
+- ***Old Babylonian Ark Tablet*** — `S18` `arkTablet`
   - **Catalog & Witnesses:** `MS 3026` (Schøyen Collection, ed. Irving Finkel 2014).
   - **Dating:** ~1900–1750 BCE (Old Babylonian).
   - **Role in model:** Earliest Flood-vessel blueprint—a massive round reed-and-bitumen coracle (*quffa*), defeating Genesis's rectangular wooden barge geometry.
 
-- ***Sumerian Adapa*** — `adapaSumerian`
+- ***Sumerian Adapa*** — `S21` `adapaSumerian`
   - **Catalog & Witnesses:** Two Old Babylonian copies from Tell Haddad (ancient Meturan), ed. A. Cavigneaux, *ZA* 104 (2014) 1–41, in French.
-  - **What we hold:** Only the opening, partly translated and partly paraphrased in English by Neil Godfrey. The edition itself has not been checked.
-  - **Role in model:** The oldest version of Adapa. It opens after the Flood, with Kish leading and Etana king, so Adapa is placed there (step [`adapa_obedience_mortality`](origins_plain.md#adapa_obedience_mortality)).
+  - **What we hold:** CDLI's composite text, [P480325](https://cdli.earth/P480325): the Sumerian, with an English translation credited to A. Annus, A. Cavigneaux and B. Özdemir. The tablets are broken in places.
+  - **Role in model:** The oldest version of Adapa, so it decides his step and its place, after the Flood with Kish as the pillar of the land ([`adapa_obedience_mortality`](origins_plain.md#adapa_obedience_mortality)). Its opening is the step [`world_restart`](origins_plain.md#world_restart). The tablet does not name the man chosen as shepherd.
 
-- ***The Rulers of Lagash*** — `rulersOfLagash`
+- ***The Rulers of Lagash*** — `S20` `rulersOfLagash`
   - **Catalog & Witnesses:** ETCSL `2.1.2`.
   - **Dating:** Filed under Stratum 1 as an Old Babylonian school composition in Sumerian ("Written in the school", line 200).
   - **Role in model:** After the Flood and before kingship returns, people live long but do no work and go hungry, until they are given farming tools again (step [`post_flood_famine`](origins_plain.md#post_flood_famine)).
 
-- ***Old Babylonian Epic of Gilgamesh*** — `gilgameshOB`
+- ***Old Babylonian Epic of Gilgamesh*** — `S17` `gilgameshOB`
   - **Catalog & Witnesses:**
     - **Pennsylvania Tablet:** `CBS 7771` (Penn Museum, ~18th c. BCE — Enkidu's wild-to-civilized transition via bread, beer, and garments).
     - **Yale Tablet:** `YBC 2178` (Yale Babylonian Collection, ~18th c. BCE).
@@ -227,7 +227,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~18th–17th c. BCE (ed. A. R. George 2003).
   - **Role in model:** Sinless cultural transition (Enkidu); creation-assigned human mortality (Siduri's speech), conservatively extending Stratum 0 and defeating Fall-only mortality.
 
-- ***Old Babylonian Etana Epic*** — `etanaOB`
+- ***Old Babylonian Etana Epic*** — `S19` `etanaOB`
   - **Catalog & Witnesses:** Old Babylonian tablets from Susa and the Morgan Library Collection (`MLC 1363`, ~18th–17th c. BCE; ed. Kinnier Wilson / Haul).
   - **Dating:** ~18th–17th c. BCE (Old Babylonian).
   - **Role in model:** Post-Flood delegation of kingship (scepter, crown, tiara) from the Anunnaki to human rulers (Etana of Kish, matching `WB 444`), and Etana's sky-ascent quest for the Plant of Birth to overcome childlessness (step [`post_flood_kingship`](origins_plain.md#post_flood_kingship)).
@@ -237,7 +237,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~18th–17th c. BCE (Old Babylonian).
   - **Role in model:** Shows executive authority inside the council is backed by a physical, transferable artifact—the **Tablet of Destinies** (*ṭuppi šīmāti*)—rather than innate omnipotence, with younger-god promotion (Ninurta/Ningirsu) upon recovering it (*not in the database*; see the tablets cited above).
 
-- ***Code of Hammurabi* (Prologue & Epilogue)** — `hammurabiCode`
+- ***Code of Hammurabi* (Prologue & Epilogue)** — `S22` `hammurabiCode`
   - **Catalog & Witnesses:** Diorite stele, **Louvre `Sb 8`** (originally erected in Sippar/Babylon, excavated at Susa; ~1755–1750 BCE).
   - **Dating:** ~1755–1750 BCE (reign of Hammurabi of Babylon).
   - **Role in model:** Monumental dated witness to layered delegation of authority—Anu and Enlil grant regional mandate to Marduk and civil law (under Shamash) to Hammurabi to govern the **"black-headed people"** (*ṣalmāt qaqqadim* / Sumerian *sag-gíg-ga*, standard idiom for humankind) (step [`hammurabi_delegation`](origins_plain.md#hammurabi_delegation)).
@@ -250,17 +250,17 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ### Modeled Sources
 
-- ***Myth of Adapa*** *(Adapa and the South Wind)* — `adapa`
+- ***Myth of Adapa*** *(Adapa and the South Wind)* — `S23` `adapa`
   - **Catalog & Witnesses:** Amarna Tablet `EA 356` / `VAT 348` (Vorderasiatisches Museum, Berlin; excavated at Tell el-Amarna, Egypt).
   - **Dating:** ~1350 BCE (Amarna period, 14th c. BCE).
   - **Role in model:** Adapa refuses Anu's Bread and Water of Life by *obeying* his creator Enki's warning, defeating disobedience-only explanations for lost immortality.
 
-- ***Ugaritic Baal Cycle*** — `ugarit`
+- ***Ugaritic Baal Cycle*** — `S24` `ugarit`
   - **Catalog & Witnesses:** `KTU 1.4 VI 46` (Ras Shamra / Ugarit, Syria; *CAT* 1.4 VI 46).
   - **Dating:** ~1400–1200 BCE (Late Bronze Age).
   - **Role in model:** Four-tier divine household (Senior Council / El & Athirat, **seventy sons of Athirat**, craftsman deity Kothar-wa-Khasis, messenger gods), establishing the pre-monotheistic council structure.
 
-- ***Standard Babylonian Epic of Gilgamesh*** — `gilgameshSB`
+- ***Standard Babylonian Epic of Gilgamesh*** — `S25` `gilgameshSB`
   - **Catalog & Witnesses:** 12-tablet Sin-lēqi-unninni recension:
     - **Tablet XI (Flood Tablet):** `K 3375` (Kuyunjik Collection, British Museum; Nineveh MS, 7th c. BCE).
     - **Tablet I (Gilgamesh's 2/3-divine lineage, I 48):** Reconstructed from Nineveh, Assur, and Babylonian MSS (ed. A. R. George 2003).
@@ -281,7 +281,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Iron Age Mesopotamian sage traditions, Archaic Greek epic, and **early / pre-Genesis Israelite writings** (Archaic Biblical Hebrew poetry & 8th-c. pre-exilic prophets strictly predating Exilic/Persian `Genesis` final synthesis).*
 
-- ***Apkallu* Texts (*Erra Epic* & *Bīt Mēseri*)** — `apkalluTexts`
+- ***Apkallu* Texts (*Erra Epic* & *Bīt Mēseri*)** — `S27` `apkalluTexts`
   - **Catalog & Witnesses:**
     - ***Erra Epic* (*Erra and Išum*):** Tablet I 147 (banishment of the craftsmen/*ummânū* to the Apsû) & I 162 (the Seven Sages/*apkallū* of the Apsû); composed by Kabti-ilāni-Marduk (~8th c. BCE), preserved on Neo-Assyrian and Neo-Babylonian tablets.
     - ***Bīt Mēseri* ("House of Confinement"):** Neo-Assyrian protective ritual series listing the seven antediluvian *apkallu* sages (Library of Ashurbanipal, 7th c. BCE, plus later Babylonian/Seleucid copies).
@@ -296,13 +296,13 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - **Iron Age Israelite Monarchy & Pre-Exilic Yahwism (`Tel Dan Stele`, ~9th c. BCE)** — *Epigraphic horizon*
   - **Role in model:** Aramaic Tel Dan Stele attests both the royal kingdoms of *"Israel"* and the *"House of David"* (`bytdwd`). Epigraphically and archaeologically, First-Temple **Israelite Yahwism** still featured regional polytheism/henotheism (Yahweh alongside Asherah/Baal and divine-council plurality preserved in pre-exilic Psalms/`4QDeut^j`), distinct from post-Exilic **Judaism**.
 
-- **Deuteronomy 32:8 (Archaic Song of Moses, Pre-Masoretic Reading)** — `dssDeut32_8`
+- **Deuteronomy 32:8 (Archaic Song of Moses, Pre-Masoretic Reading)** — `S28` `dssDeut32_8`
   - **Catalog & Witnesses:** **`4QDeut^j`** (`4Q37`, Qumran Cave 4) and the **Septuagint (LXX)** (*angelōn theou* / *huiōn theou*), preserving *"according to the number of the sons of God"* (*bĕnê ʾĕlōhîm*).
   - **Dating:** Archaic Biblical Hebrew poetic stratum (~12th–8th c. BCE, predating Exilic/Persian `Genesis` synthesis); manuscript witness `4QDeut^j` copied ~1st c. BCE–1st c. CE.
   - **Role in model:** Divine-council territorial allotment of nations (`ʾElyôn` + *bĕnê ʾĕlōhîm*); defeats the later MT scribal alteration *"sons of Israel"* (Stratum 5) and precedes Stratum 4's unified *Genesis* redaction.
   - **Audit note (`4QDeut^j` vs. `4QDeut^q`):** `4QDeut^j` (`4Q37`) is the Qumran manuscript that preserves **Deut 32:8**. `4QDeut^q` (`4Q44`) does **not** preserve 32:8; it preserves **Deut 32:37–43**, providing a parallel pre-Masoretic divine-council reading at **Deut 32:43** (*"bow down to him, all you gods"*, matching LXX). Both are frequently cited together for Song of Moses textual criticism, but only `4QDeut^j` directly attests 32:8.
 
-- **Archaic & Monarchic Psalms (`Ps 29`, `Ps 82`, `Ps 89`)** — `dssDeut32_8`
+- **Archaic & Monarchic Psalms (`Ps 29`, `Ps 82`, `Ps 89`)** — `S28` `dssDeut32_8`
   - **Catalog & Witnesses:** MT / LXX; `Ps 29` (*bĕnê ʾēlîm* storm-theophany), `Ps 82` (divine council *ʿēdat-ʾēl* sentencing gods to die like mortals), & `Ps 89:6–8`.
   - **Dating:** Archaic / Pre-Exilic monarchic Israelite poetry (~10th–7th c. BCE, Ugaritic grammatical & council continuity).
   - **Role in model:** Preserves pre-Genesis West-Semitic divine council plurality and mortal-sentenced gods without `Genesis 2–3` Fall doctrine.
@@ -318,18 +318,18 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Biblical compositions shaped in or after the **Babylonian Exile** (`597–586–539 BCE`) and the **Persian province of *Yehud*** (`539–332 BCE`)—distinct from **pre-Genesis Archaic/Monarchic Israelite texts at Stratum 3**. Pivots on the Exile: Strata `0–2` depict built-in mortal frailty (*Enki & Ninmah*, Siduri) and obedient/sinless mortality without a moral "Fall," and Stratum `3` preserves archaic council plurality without `Gen 2–3`, whereas around the Exile—when Jerusalem and Solomon's Temple fell (`586 BCE`)—exilic **Ezekiel** (`28:11–19`) and the exilic/Persian final shaping of **Genesis** (`Gen 1–11` + `Gen 12–50` preamble) first crystallized **human fallenness / Eden expulsion** and the **Abrahamic boundary**. Under **Persian *Yehud*** (Second Temple rebuilt ~`516 BCE`, Torah canonization/public reading), ancient **Israelite religion** formally transitions into **Second Temple Judaism** (*Yehudim*): strict monotheism, eradication of consort/polytheistic cults, and Torah/Sabbath observance—before Hellenistic post-Alexander fragmentation at Stratum 5.*
 
-- **2 Samuel 7 & Exilic/Post-Exilic Prophets (Davidic Restoration & Ezekiel 28)** — `prophetsExilic`
+- **2 Samuel 7 & Exilic/Post-Exilic Prophets (Davidic Restoration & Ezekiel 28)** — `S31` `prophetsExilic`
   - **Catalog & Witnesses:** `2 Samuel 7` (Nathan's oracle, late monarchic/exilic ~7th–6th c. BCE shaping), **Isaiah 9 & 11**, **Jeremiah 23:5–6**, **Ezekiel 28, 34, 37 & 40–48**, **Amos 9:11**, and **Zechariah**.
   - **Role in model:** First explicit exilic/post-exilic pairing of Sanctuary/Eden fallenness (`Ezek 28`) with earthly Davidic royal restoration (`586 BCE` aftermath); treated as later than Strata `0–2` creation/delegated-kingship baselines (Case `29` in [rejected.md](rejected.md)), while serving as the **first-occurrence restoration baseline** against subsequent post-Alexander Stratum `5–6` apocalyptic/messianic divergences (Case `30`).
 
-- **Genesis** — `genesis`
+- **Genesis** — `S29` `genesis`
   - **Catalog & Witnesses:**
     - **Masoretic Text (MT):** Gen 1–11 + Gen 12–50 (attested in Qumran fragments `4QGen` / `4Q1–12`; complete codices: Aleppo & Leningrad).
     - **Septuagint (LXX):** Old Greek translation (~3rd c. BCE), specifically Codex Alexandrinus for the Genesis 5 chronology variant (Methuselah surviving the Flood by 14 years).
   - **Dating:** Torah composition/redaction ~6th–5th c. BCE (exilic / immediate post-exilic synthesis following the Babylonian Exile `597–539 BCE`; zero contemporary Bronze Age inscriptions attest Abraham, and the *"Ur of the Chaldeans"* phrasing reflects 1st-millennium editorial updating).
   - **Role in model:** Chronologies (Gen 5 & 11), plural council language ("Let us make man", Gen 1:26), dust-and-breath constitution (Gen 2:7), temple-garden **Eden expulsion & human fallenness** (Gen 2–3, mirroring Judah's exile past the Temple's cherubim alongside contemporary exilic **Ezekiel 28**), Nephilim (Gen 6:1–4), and the **Abrahamic Stratum Boundary** (`Gen 11:27–12:1`: departing Ur for Canaan, splitting universal ANE-parallel Primeval History `Gen 1–11` from particular Abrahamic covenant history `Gen 12+`, including `Gen 17:19` Isaac lineage vs. Stratum 8 `Q 2:127`).
 
-- **Numbers** — `numbers`
+- **Numbers** — `S30` `numbers`
   - **Catalog & Witnesses:** MT / LXX; Num 13:22, 13:32–33.
   - **Dating:** Torah composition/redaction ~6th–5th c. BCE.
   - **Role in model:** Post-Flood Nephilim / Anakim report (Num 13:33) and the Readings A/B resolution (`Nephilim`).
@@ -347,12 +347,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ### Modeled Sources
 
-- **Aramaic *1 Enoch* (*Book of the Watchers*)** — `dssEnoch`
+- **Aramaic *1 Enoch* (*Book of the Watchers*)** — `S33` `dssEnoch`
   - **Catalog & Witnesses:** Qumran Cave 4 Aramaic MSS **`4Q201–202`**, **`4Q204–212`** (*4QEn^a–g ar* & Astronomical Enoch; specifically the *Book of the Watchers* [1 Enoch 1–36] is preserved in `4Q201–202`, `4Q204–206`), supplemented by Greek (Codex Panopolitanus / Syncellus) and Ethiopic (Ge'ez) translations. *(Note: `4Q203` belongs to the Book of Giants, not 1 Enoch.)*
   - **Dating:** Composition ~3rd–2nd c. BCE; Qumran MSS ~2nd–1st c. BCE.
   - **Role in model:** Mount Hermon oath in the days of Jared (1 Enoch 6:6); Azazel & Semjaza teaching forbidden arts (7–8); bound Watchers (10); denied intercession (14–16); disembodied giant spirits (15:8–12).
 
-- ***Book of Giants* & Related Qumran Texts** — `dssGiants`
+- ***Book of Giants* & Related Qumran Texts** — `S34` `dssGiants`
   - **Catalog & Witnesses:**
     - ***Book of Giants*:** `4Q203` (*4QEnGiants^a ar*), `4Q530–533` (names Gilgamesh as a giant in `4Q530`).
     - ***Genesis Apocryphon*:** `1QapGen` (`1Q20`, col. 2 — Noah's human paternity verified against Watcher parentage).
@@ -360,12 +360,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~2nd–1st c. BCE.
   - **Role in model:** Watcher/giant continuity (Gilgamesh as giant), Noah's uncorrupted lineage, and post-Flood territorial spirits awaiting final judgment.
 
-- ***Jubilees*** — `dssJubilees`
+- ***Jubilees*** — `S35` `dssJubilees`
   - **Catalog & Witnesses:** Qumran Cave 4 Hebrew MSS `4Q216–224` (`4QJub`), supplemented by Ethiopic (Ge'ez) and Latin translations.
   - **Dating:** Composition ~160–150 BCE.
   - **Role in model:** Day-1 creation of angels (Jub 2:2); faithful Watchers initially sent to instruct (Jub 4:15); Mastema's 1/10th rule for post-Flood evil spirits (Jub 10:8–9).
 
-- **Daniel** — `daniel`
+- **Daniel** — `S36` `daniel`
   - **Catalog & Witnesses:** MT / Qumran (`4QDan`) / LXX–Theodotion; Dan 4 (*"watcher, a holy one"*), Dan 7–11 (four-kingdom & Seleucid crisis anchored directly on **Alexander the Great** and his Diadochi successors), & Dan 10 (*"prince of the kingdom of Persia"*).
   - **Dating:** Final redaction ~165 BCE (Hellenistic / Maccabean crisis).
   - **Role in model:** Faithful Watchers commissioned by God (Dan 4) and active post-Flood territorial princes (Dan 10).
@@ -388,7 +388,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 *Early Roman period texts attesting the reception of earlier Watcher and Enochic traditions alongside varied Roman-era Second Temple **messianic** expectations of a Davidic deliverer and new age.*
 
-- **New Testament (Jude & 2 Peter)** — `newTestament`
+- **New Testament (Jude & 2 Peter)** — `S41` `newTestament`
   - **Catalog & Witnesses:** Greek New Testament (`P72`, Codex Sinaiticus, Codex Vaticanus, etc.); **Jude 6** (angels who left their proper estate, bound in chains), **Jude 14** (*"Enoch, the seventh from Adam"*), and **2 Peter 2:4** (angels cast into *Tartarus*).
   - **Dating:** ~60–120 CE.
   - **Role in model:** Reception of Watcher realm-boundary theology, Tartarus terminology, and Enoch's seventh-generation lineage.

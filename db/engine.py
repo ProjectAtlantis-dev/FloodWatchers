@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sqlite3
 from pathlib import Path
 
+import keys
 import render
 import seed
 import test_claims
@@ -14,6 +16,13 @@ import texts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "solaris.db"
+
+
+def number_sources_md(conn: sqlite3.Connection, text: str) -> str:
+    """sources.md is written by hand; only the permanent number in front of each entry's id is filled in here."""
+    nums = {r["id"]: r["num"] for r in conn.execute("SELECT id, num FROM sources")}
+    return re.sub(r"(?m)^(- \*\*.*?— )(?:`S\d+` )?`(\w+)`",
+                  lambda m: f"{m[1]}`S{nums[m[2]]}` `{m[2]}`" if m[2] in nums else m[0], text)
 
 
 def verify_sqlite(conn: sqlite3.Connection) -> dict:
@@ -60,11 +69,15 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         """SELECT s.ref FROM v_statements s JOIN source_motifs m ON s.ref = m.source_id || '/' || m.motif_id
            WHERE s.kind = 'motif' AND s.loaded AND m.checked <> (s.passages > 0)""")]
     assert not hand_marked, f"Motifs whose checked mark disagrees with their passages: {hand_marked}"
+    unfounded = [r["node_id"] for r in conn.execute("SELECT node_id FROM v_unfounded_steps")]
+    assert not unfounded, f"Steps with no claim, no quote and no recorded gap: {unfounded}"
+    unquoted = [tuple(r) for r in conn.execute("SELECT * FROM v_unquoted_links")]
+    assert not unquoted, f"Links said to come from a text we hold, without a quote from it: {unquoted}"
     misquoted = texts.misquoted_passages(conn) + texts.unbacked_quotes(conn)
     assert not misquoted, f"Quotes that do not match the text: {misquoted}"
 
     # Generic constraint checks (using existing rows dynamically, rolled back cleanly)
-    sample_dep = conn.execute("SELECT node_id, depends_on_id, source_id FROM dependencies LIMIT 1").fetchone()
+    sample_dep = conn.execute("SELECT node_id, depends_on_id, source_id FROM dependencies WHERE depends_on_id IS NOT NULL LIMIT 1").fetchone()
     if sample_dep:
         node_a, node_b, src_id = sample_dep["node_id"], sample_dep["depends_on_id"], sample_dep["source_id"]
         conn.execute("SAVEPOINT sql_tests")
@@ -144,9 +157,23 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
 
     test_claims.verify_all(conn)
 
+    # The pages must still render when a step falls out of the middle of the story.
+    conn.execute("SAVEPOINT fall_render")
+    try:
+        conn.execute("""INSERT INTO dependencies (node_id, claim_num, note)
+            SELECT (SELECT d.depends_on_id FROM dependencies d WHERE d.kind = 'after' ORDER BY d.rowid DESC LIMIT 1), c.num, 'test'
+            FROM source_claims c JOIN v_rejected_claims r ON r.later_source_id = c.source_id AND r.topic_id = c.topic_id LIMIT 1""")
+        for page in (render.render_origins_md, render.render_origins_plain_md, render.render_rejected_md):
+            page(conn)
+    finally:
+        conn.execute("ROLLBACK TO fall_render")
+        conn.execute("RELEASE fall_render")
+
     tree = render.compute_walked_tree(conn)
     pos = {nid: i for i, nid in enumerate(tree["topo_order"])}
-    for row in conn.execute("SELECT node_id, depends_on_id FROM dependencies"):
+    for row in conn.execute("SELECT node_id, depends_on_id FROM dependencies WHERE depends_on_id IS NOT NULL"):
+        if row["node_id"] not in pos or row["depends_on_id"] not in pos:
+            continue  # one of them fell
         assert pos[row["depends_on_id"]] < pos[row["node_id"]], (
             f"Topological order violated: {row['depends_on_id']} -> {row['node_id']}"
         )
@@ -159,6 +186,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
 
     return {
         "nodes": len(tree["nodes"]),
+        "fallen": [r[0] for r in conn.execute("SELECT 'O' || num FROM v_fallen_steps JOIN nodes ON id = node_id ORDER BY num")],
         "deps": conn.execute("SELECT COUNT(*) FROM dependencies").fetchone()[0],
         "closure": len(tree["closure"]),
         "hasse": len(tree["hasse_edges"]),
@@ -192,6 +220,9 @@ def main() -> int:
             f"{stats['claims']} claims -> {stats['rejected']} defeats, {stats['peers']} peer conflicts): PASSED"
         )
 
+        if stats["fallen"]:
+            print(f"  Out of the story, because a claim they need is rejected: {', '.join(stats['fallen'])} (./askDb fallen)")
+
         origins_text = render.render_origins_md(conn)
         plain_text = render.render_origins_plain_md(conn)
         leaked = [r[0] for r in conn.execute("SELECT DISTINCT later_statement FROM v_rejected_claims") if r[0].rstrip(".") in plain_text]
@@ -206,24 +237,37 @@ def main() -> int:
         figures_text = render.render_figures_md(conn)
         figures_path = ROOT_DIR / "figures.md"
 
+        sources_path = ROOT_DIR / "sources.md"
+        sources_text = number_sources_md(conn, sources_path.read_text(encoding="utf-8"))
+        all_keys = keys.with_new(keys.read_keys(), seed.key_rows())
+
         if args.check:
+            unsaved = set(all_keys) - set(keys.read_keys())
+            if unsaved:
+                raise SystemExit(f"No permanent number saved yet for {sorted(unsaved)}. Run ./runDb first.")
             mismatches = [
                 p.name for p, txt in [
                     (origins_path, origins_text),
                     (plain_path, plain_text),
                     (rejected_path, rejected_text),
                     (figures_path, figures_text),
+                    (sources_path, sources_text),
                 ]
                 if not p.exists() or p.read_text(encoding="utf-8") != txt
             ]
             if mismatches:
                 raise SystemExit(f"Out of sync with solaris.db: {', '.join(mismatches)}. Run ./runDb first.")
-            print("  origins.md, origins_plain.md, rejected.md & figures.md: IN SYNC")
+            print("  origins.md, origins_plain.md, rejected.md, figures.md & sources.md: IN SYNC")
         elif args.write_origins:
             origins_path.write_text(origins_text, encoding="utf-8")
             plain_path.write_text(plain_text, encoding="utf-8")
             rejected_path.write_text(rejected_text, encoding="utf-8")
             figures_path.write_text(figures_text, encoding="utf-8")
+            if sources_path.read_text(encoding="utf-8") != sources_text:
+                sources_path.write_text(sources_text, encoding="utf-8")
+            added = keys.append_new(all_keys)
+            if added:
+                print("  New permanent numbers: " + ", ".join(line.replace("\t", " ") for line in added))
             print("  Rebuilt origins.md, origins_plain.md, rejected.md, and figures.md.")
     finally:
         conn.close()
