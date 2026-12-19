@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Incremental SQLite seeder: Pre-Oxidation (Stratum -4) -> GOE & Watcher Canal Labor (Stratum -3) -> Humans & Homo Record (Stratum -2) -> Sumerian Phase 2 Civilization, Antediluvian Cities & Flood (Stratum 0)."""
+"""Incremental SQLite seeder: Pre-Oxidation (Phase -4) -> GOE & Watcher Canal Labor (Phase -3) -> Humans & Homo Record (Phase -2) -> Antediluvian Civilization & Flood (Phase 0) -> Post-Flood & Old Babylonian (Phase 1) -> Late Bronze Age (Phase 2) -> Iron Age / Pre-Genesis Israelite (Phase 3) -> Exilic / Persian Yehud (Phase 4)."""
 
 from __future__ import annotations
 
@@ -18,6 +18,20 @@ SOURCES = [
     ("eriduGenesis", "Eridu Genesis / Sumerian Flood Story (Stratum 0)", 0),
     ("sumerianKingList", "Sumerian King List (Stratum 0)", 0),
     ("inannaAndEnki", "Inanna and Enki (Stratum 0)", 0),
+    ("enlilAndNinlil", "Enlil and Ninlil (Stratum 0)", 0),
+    ("enkiWorldOrder", "Enki and the World Order (Stratum 0)", 0),
+    ("enmerkar", "Enmerkar and the Lord of Aratta (Stratum 0)", 0),
+    ("atrahasis", "Atrahasis (Stratum 1, Old Babylonian)", 1),
+    ("arkTablet", "Old Babylonian Ark Tablet, MS 3026 (Stratum 1, ~1900–1750 BCE)", 1),
+    ("etanaOB", "Old Babylonian Etana Epic (Stratum 1)", 1),
+    ("hammurabiCode", "Code of Hammurabi, Louvre Sb 8 (Stratum 1, ~1755 BCE)", 1),
+    ("adapa", "Myth of Adapa, EA 356 (Stratum 2, ~1350 BCE)", 2),
+    ("ugarit", "Ugaritic Baal Cycle, KTU 1.4 VI 46 (Stratum 2, ~1400–1200 BCE)", 2),
+    ("gilgameshSB", "Standard Babylonian Epic of Gilgamesh, K 3375 (Stratum 2, ~12th–10th c. BCE)", 2),
+    ("merneptahStele", "Merneptah Stele, Cairo CG 34025 (Stratum 2, ~1208 BCE)", 2),
+    ("apkalluTexts", "Apkallu Texts: Erra Epic & Bit Meseri (Stratum 3, ~8th–7th c. BCE)", 3),
+    ("dssDeut32_8", "Pre-Masoretic Deut 32:8 (4QDeut^j) & Monarchic Psalms / Tel Dan (Stratum 3, ~10th–7th c. BCE)", 3),
+    ("genesis", "Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE)", 4),
     ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -4)", -4),
     ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3)", -3),
     ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -2)", -2),
@@ -25,58 +39,92 @@ SOURCES = [
 
 NODES = [
     # --- Stratum -4: Pre-Oxidation Anoxic World, Terraforming Crew & Biosphere Seeding ---
-    ("nammu", "Nammu (Primeval Liquid Ocean under Oxygen-Free Air)", -4, "tradition",
+    ("nammu", "Nammu (Primeval Liquid Ocean under Oxygen-Free Air)", -4, "tradition", "environment",
      "Primeval liquid ocean (Nammu) covers the world under an oxygen-free (anoxic) atmosphere before dry surface terraforming begins."),
-    ("ki", "Ki (Dry Anoxic Earth Separated from Sky An)", -4, "tradition",
+    ("ki", "Ki (Dry Anoxic Earth Separated from Sky An)", -4, "tradition", "environment",
      "Heaven (An) and Earth (Ki) are separated (Song of the Hoe; Enki & Ninmah), establishing dry, barren, unwatered surface land under an oxygen-free sky."),
-    ("abzu", "Abzu / Engur (Anoxic Freshwater Subterranean Deep)", -4, "tradition",
+    ("abzu", "Abzu / Engur (Anoxic Freshwater Subterranean Deep)", -4, "tradition", "environment",
      "Subterranean anoxic freshwater Abzu / Engur sits beneath the earth and waters, capped by wet abyssal clay (im ugu abzu-ka) and available to feed surface waterworks."),
-    ("enki", "Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu)", -4, "tradition",
+    ("enki", "Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu)", -4, "tradition", "agent",
      "Nammu gives birth to Enki, skilled in generative wisdom, who dwells underwater inside the deep subterranean anoxic Abzu / Engur rather than on dry land."),
-    ("ninhursag", "Ninhursag & Senior Birth-Goddesses", -4, "tradition",
+    ("ninhursag", "Ninhursag & Senior Birth-Goddesses", -4, "tradition", "agent",
      "Within that same senior generation, Nammu also gives birth to the other senior gods and goddesses—including Ninhursag and the birth-goddesses skilled in womb-gestation and midwifery."),
-    ("watchers", "Junior Gods / dingir tur-tur (later Watchers)", -4, "tradition",
+    ("watchers", "Junior Gods / dingir tur-tur (later Watchers)", -4, "tradition", "agent",
      "The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers)."),
-    ("dilmun", "Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed)", -4, "tradition",
-     "Dilmun begins as dry, unwatered surface land (Ki) until Enki channels fresh water up from underwater in the anoxic Abzu to sweeten its waters and irrigate its marshes and soil—while the wider planet still lacks atmospheric oxygen, so no aging split exists yet."),
-    ("the_planting", "The Planting in Watered Dilmun Ground", -4, "tradition",
-     "Ninhursag plants Enki's seed, sprouting eight unfamiliar plants."),
-    ("plants_cyanobacteria", "Oxygenic Photosynthesis Producing O2", -4, "observation",
+    ("dilmun", "Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed)", -4, "tradition", "environment",
+     "Dilmun begins as dry, unwatered surface land (Ki) until Enki channels fresh water up from underwater in the anoxic Abzu to sweeten its waters and irrigate its barren ground—while the wider planet still lacks atmospheric oxygen, so no aging split exists yet."),
+    ("the_planting", "The Planting in Watered Dilmun Ground", -4, "tradition", "event",
+     "Ninhursag plants Enki's seed, sprouting eight unfamiliar plants (in Sumerian, the single word 'a' means both water and semen/seed, so irrigation and biological seeding use the same term)."),
+    ("plants_cyanobacteria", "Oxygenic Photosynthesis Producing O2", -4, "observation", "agent",
      "Oxygen production begins in water before the atmosphere oxidizes—whether driven by the eight Dilmun plants, aquatic cyanobacteria, or both, the exact biological source does not matter to the oxidation chain."),
 
     # --- Stratum -3: Great Oxidation Event -> Enki's Sickness -> Eight Deities -> Pause -> Canal Labor -> Breaking Point ---
-    ("great_oxidation", "Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun)", -3, "observation",
+    ("great_oxidation", "Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun)", -3, "observation", "environment",
      "Photosynthetic oxygen overwhelms marine sinks and oxidizes Earth's atmosphere (~2.45–2.32 Ga), exposing both Dilmun and the wider terrestrial surface to free oxygen, enabling aerobic wood-bearing flora, and straining the old anaerobic regime."),
-    ("enki_sickness", "Enki Poisoned by Unfamiliar Flora / Oxidation", -3, "tradition",
-     "The eight plants have no decreed destinies, so Enki samples some of each to determine what they are; doing so as oxidizing air exposes Dilmun and poisons the old anaerobic world triggers eight acute organ ailments."),
-    ("eight_deities", "Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag", -3, "tradition",
-     "Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—assigning the plants (under Abu, king of the plants) and outward terrestrial offices to Earth's oxidizing surface while sealing Dilmun as a sheltered non-oxidizing sanctuary under Ensag; whether these newly born deities tolerate the oxidizing surface better than the earlier Watchers is left open by the text."),
-    ("terraforming_pause", "Long Terraforming Pause (Model Inference)", -3, "inference",
+    ("enki_sickness", "Enki Cursed & Poisoned by Unfamiliar Flora / Oxidation", -3, "tradition", "event",
+     "The eight plants have no decreed destinies, so Enki samples some of each to determine what they are; outraged, Ninhursag curses him—withholding her eye of life until he dies—and as oxidizing air exposes Dilmun and poisons the old anaerobic world, Enki suffers eight acute organ ailments."),
+    ("eight_deities", "Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag", -3, "tradition", "agent",
+     "Persuaded to return, Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—assigning the plants (under Abu, king of the plants) and outward terrestrial offices to Earth's oxidizing surface while placing Dilmun under Ensag (model inference: sealing Dilmun as a sheltered non-oxidizing, ageless sanctuary; whether these newly born deities tolerate the oxidizing surface better than the earlier Watchers is left open by the text)."),
+    ("terraforming_pause", "Long Terraforming Pause (Model Inference)", -3, "inference", "event",
      "Model inference: Earth is left alone while the newly oxidized, plant-seeded biosphere develops and terraforming takes effect, with the Watchers sheltering inside sealed non-oxidizing Dilmun during the interval."),
-    ("terraforming_infra", "Watcher Canal Labor & Silt Hauling (Harali)", -3, "tradition",
+    ("terraforming_infra", "Watcher Canal Labor & Silt Hauling (Harali)", -3, "tradition", "event",
      "For the first time, the junior Watchers are put to heavy canal labor in Earth's oxidizing air—digging canals and piling up silt in Harali under senior oversight."),
-    ("labor_breaking_point", "Oxidative Canal Labor Breaking Point & Appeal via Nammu", -3, "tradition",
+    ("labor_breaking_point", "Oxidative Canal Labor Breaking Point & Appeal via Nammu", -3, "tradition", "event",
      "This toil pushes the non-aerobic junior Watchers past their oxidative breaking point, and they appeal peacefully through Nammu to Enki for substitute workers."),
 
     # --- Stratum -2: O2-Adapted Terrestrial Workforce, Homo Lineages & Persisting Watchers ---
-    ("humans", "Phase 1 Humans (Oxygen-Adapted Clay-Formed Womb-Gestated Workers)", -2, "tradition",
-     "Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work while Watchers retire from forced toil to non-oxidizing Dilmun; excluded from Dilmun refuge, humans roll out naked, helpless, wild, fertile from Day 1, and subject to Earth aging and mortality."),
-    ("homo_record", "Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud)", -2, "observation",
+    ("humans", "Phase 1 Humans (Oxygen-Adapted Clay-Formed Womb-Gestated Workers)", -2, "tradition", "agent",
+     "Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work while Watchers retire from forced toil to non-oxidizing Dilmun; excluded from Dilmun refuge, humans roll out naked, unprovisioned, wild, fertile from Day 1, and subject to Earth aging and mortality."),
+    ("impaired_prototypes", "Banquet Impaired Prototypes & Umul (Enki & Ninmah)", -2, "tradition", "event",
+     "At the feast, Ninmah shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to feed himself."),
+    ("homo_record", "Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud)", -2, "observation", "agent",
      "From this fertile, wild, mortal human population, biological Homo lineages diversify across the terrestrial biosphere—including early Homo, parallel archaic lines, and anatomically early Homo sapiens (~300 ka Jebel Irhoud)—well before written history begins."),
 
-    # --- Stratum 0: Sumerian Phase 2 Civilization, Antediluvian Cities, Me & The Flood ---
-    ("sheep_and_grain", "Phase 2 Civilization: Sheep & Grain Brought Down from the Holy Mound", 0, "tradition",
-     "Because early humans go naked, eat grass with their mouths, and drink from ditches, Enki and Enlil bring Sheep (wool) and Grain (bread) down from the Holy Mound so humanity can clothe itself, farm, and provision the temples."),
-    ("antediluvian_cities", "Kingship Lowered & Five Antediluvian Cities Founded", 0, "tradition",
+    # --- Stratum 0: Sumerian Phase 2 Civilization, Assembly Rule of Law, Antediluvian Cities & The Flood ---
+    ("assembly_rule_of_law", "Divine Assembly Arrest & Expulsion of Enlil (Nippur)", 0, "tradition", "event",
+     "In Nippur's Ki-ur precinct, the fifty great gods and the seven gods who decide destinies arrest Enlil as ritually impure against Ninlil and expel him from the city—establishing assembly rule of law even over the chief executive deity (its order relative to Sheep and Grain and the Flood is undated in the text, and his expulsion is temporary)."),
+    ("sheep_and_grain", "Phase 2 Civilization: Sheep & Grain Brought Down from the Holy Mound", 0, "tradition", "event",
+     "In the Land, early humans go naked, eat grass and drink from ditches. The gods create Sheep and Grain on the Holy Mound but are not sated by them, so for their own well-being they give them to mankind, and Enki and Enlil send them down. Humans can now weave, farm and fill the storehouses. (Enki and Ninmah instead has bread at the feast after human creation; this model follows Sheep and Grain.) Model inference: organized human labor begins here."),
+    ("antediluvian_cities", "Kingship Lowered & Five Antediluvian Cities Founded", 0, "tradition", "event",
      "Kingship descends from heaven and the five antediluvian cities are founded and assigned to patron deities—Eridu (Enki), Bad-tibira, Larak, Sippar (Utu; 7th king Enmeduranki in WB 444), and Shuruppak (Sud)—with long antediluvian reigns measured in sars."),
-    ("flood_warning", "Assembly Flood Decree & Enki's Wall-Warning to Ziusudra", 0, "tradition",
-     "When the divine assembly (An and Enlil) decrees a Flood to sweep over the land—for a reason not preserved in the surviving Sumerian fragment (later Old Babylonian Atrahasis supplies human noise)—Enki speaks to King Ziusudra of Shuruppak through a wall, instructing him to build a great boat to preserve the seed of humanity and animals."),
-    ("the_flood", "Seven-Day Flood & Ziusudra Admitted to Immortal Dilmun", 0, "tradition",
-     "A seven-day, seven-night storm sweeps over the land (the Sumerian text describes 'the land' of Mesopotamia without establishing whether it reached human populations already dispersed worldwide); Ziusudra survives, sacrifices to An and Enlil, and is granted eternal 'life like a god'—which also enables this oxygen-adapted human to live permanently in sealed non-oxidizing Dilmun."),
-    ("post_flood_kingship", "Post-Flood Kingship Restored & Uneven Lifespan Decline", 0, "tradition",
-     "After the Flood sweeps over, kingship is lowered from heaven a second time (beginning at Kish), with human reign lengths declining unevenly from antediluvian sars toward normal historical lifespans."),
-    ("me_transfer", "Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk", 0, "tradition",
+    ("flood_warning", "Assembly Flood Decree & Enki's Wall-Warning to Ziusudra", 0, "tradition", "event",
+     "When the divine assembly (An and Enlil) decrees a Flood to sweep over the land—for a reason not preserved in the surviving Sumerian fragment (later Old Babylonian Atrahasis supplies human noise)—Enki speaks to King Ziusudra of Shuruppak through a wall, instructing him to build a great boat to preserve the seed of humanity and animals (the Old Babylonian Ark Tablet describes it as a round reed-and-bitumen boat)."),
+    ("the_flood", "Seven-Day Flood & Ziusudra Admitted to Immortal Dilmun", 0, "tradition", "event",
+     "A seven-day, seven-night storm sweeps over the land (the Sumerian text describes 'the land' of Mesopotamia without establishing whether it reached human populations already dispersed worldwide); Ziusudra survives, bows to Utu, offers sacrifices (no recipient named), and is afterward granted eternal 'life like a god' by An and Enlil—which also enables this oxygen-adapted human to live permanently in sealed non-oxidizing Dilmun. Model inference: the deluge is lethal to mortal oxygen-breathing terrestrial flesh, not to the anoxic-origin gods or Watchers."),
+
+    # --- Stratum 1: Post-Flood Horizon (Kingship Restored, Population Caps, Uruk & Early Historical Law) ---
+    ("post_flood_kingship", "Post-Flood Kingship Restored & Uneven Lifespan Decline", 1, "tradition", "event",
+     "After the Flood sweeps over, kingship is lowered from heaven a second time (beginning at Kish, where the Anunnaki delegate scepter and crown to human rulers such as Etana), with human reign lengths declining unevenly from antediluvian sars toward normal historical lifespans."),
+    ("post_flood_population_caps", "Permanent Post-Flood Reproductive & Mortality Caps", 1, "tradition", "event",
+     "To prevent another Flood crisis after the deluge, Enki and Nintu institute permanent demographic limits on humanity—infant mortality, barren women, and celibate priestess orders (Atrahasis III vi–vii; conservative post-Flood extension of Stratum 0)."),
+    ("me_transfer", "Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk", 1, "tradition", "event",
      "Civilizational decrees (me—kingship, priesthood, law, crafts, music) are transferred from Enki's Eridu to Inanna's Uruk via Enki's drunken banquet gift (placed after post-Flood Kish by inference from the King List, as the text itself gives no date)."),
+    ("world_order_allotment", "Enki's Allotment of Lands, Rivers & Crafts", 1, "tradition", "event",
+     "Enki allots lands, rivers (including the Tigris and Euphrates), and crafts across Sumer, Akkad, Elam, Martu, Magan, and Meluhha, assigning patron deities to each office (placed in the post-Flood regional horizon by inference, as the text gives no date; its assignment of Dilmun to Ninsikila is set aside in favor of Ensag, though Ninsikila also holds Dilmun at the opening of Enki and Ninhursag before Ensag is appointed at the end)."),
+    ("speech_diversification", "Enki's Alteration of Human Speech (Incantation of Nudimmud)", 1, "tradition", "event",
+     "In Enmerkar's Uruk (post-Flood First Dynasty of Uruk in WB 444), the Incantation of Nudimmud recalls a single tongue praising Enlil and Enki altering human speech across Shubur, Hamazi, Sumer, Akkad, and Martu without any rebellious tower (noting the Sumerological debate over past fragmentation vs. future unification)."),
+    ("hammurabi_delegation", "Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE)", 1, "history", "event",
+     "Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): Anu and Enlil grant regional mandate to Marduk and civil law under Shamash to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human kingship and law in historical Babylon."),
+
+    # --- Stratum 2: Late Bronze Age (~1400–1100 BCE) ---
+    ("adapa_obedience_mortality", "Adapa Refuses Bread & Water of Life by Obeying Enki (EA 356, ~1350 BCE)", 2, "tradition", "event",
+     "Adapa, sage of Eridu, refuses Anu's Bread and Water of Life by obeying his creator Enki's warning—confirming that mortal humans remain mortal without any act of disobedience."),
+    ("ugarit_council", "Levantine Four-Tier Divine Council (Ugarit, KTU 1.4 VI 46)", 2, "tradition", "event",
+     "The Ugaritic Baal Cycle (~1400–1200 BCE) attests a four-tier divine household (El and Athirat, seventy sons of Athirat, craftsman Kothar-wa-Khasis, and messengers), corroborating the plural senior-council and junior-deity structure in the Levant."),
+    ("gilgamesh_sb_rejuvenation", "Standard Babylonian Gilgamesh & Lost Rejuvenation Plant (K 3375)", 2, "tradition", "event",
+     "In the Standard Babylonian recension (Tablet I 48; Tablet XI), Uruk's 2/3-divine king Gilgamesh briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a serpent—confirming mortality persists post-Flood (its later relocation of the survivor to 'the mouth of the rivers' and solo-Enlil Flood blame are rejected in favor of earlier Stratum 0–1 witnesses)."),
+    ("merneptah_israel", "Earliest Extrabiblical Attestation of Israel (Merneptah Stele, ~1208 BCE)", 2, "history", "event",
+     "Pharaoh Merneptah's Year 5 victory stele (Cairo CG 34025, ~1208 BCE) records 'Israel' (ysrỉꜣr) as a tribal people in Canaan—strictly downstream of Sumerian (Stratum 0) and Old Babylonian (Stratum 1) civilization."),
+
+    # --- Phase 3: Early 1st Millennium BCE (~10th–7th c. BCE, Iron Age & Pre-Genesis Israelite) ---
+    ("apkallu_sages", "Seven Antediluvian Apkallu Sages Banished to the Apsu (Erra & Bit Meseri)", 3, "tradition", "event",
+     "Iron Age Mesopotamian texts (Erra Epic I 147, 162; Bit Meseri, ~8th–7th c. BCE) describe seven antediluvian fish-sages (apkallu) of the Apsu who instructed humanity and were later banished back to the Apsu—downstream of Enki's Abzu/Eridu tradition and preceding Stratum 5 Watcher accounts."),
+    ("israelite_monarchy_council", "Iron Age Israelite Monarchy & Pre-Exilic Divine Council (Tel Dan, 4QDeut^j, Ps 82)", 3, "history", "event",
+     "The Aramaic Tel Dan Stele (~9th c. BCE) attests the kingdoms of Israel and the House of David, while pre-exilic Israelite poetry (Deut 32:8 'sons of God' territorial allotment, preserved in the later manuscript 4QDeut^j; Ps 29, 82, 89) preserves West-Semitic divine-council plurality with no Genesis 2–3 Fall doctrine."),
+
+    # --- Phase 4: Exilic & Persian Yehud (~6th–5th c. BCE, Genesis Synthesis) ---
+    ("exilic_yehud_transition", "Babylonian Exile & Persian Yehud Synthesis (Genesis 1–50, ~6th–5th c. BCE)", 4, "history", "event",
+     "Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50 (whose contradictions of earlier Strata 0–2 witnesses are logged in rejected_claims)."),
 ]
 
 DEPENDENCIES = [
@@ -125,11 +173,14 @@ DEPENDENCIES = [
     ("humans", "nammu", "enkiAndNinmah", "Nammu participates with Enki and the birth-goddesses in forming humanity."),
     ("humans", "ninhursag", "enkiAndNinmah", "Ninhursag and seven of the senior birth-goddesses gestate Day-1 fertile humans."),
 
-    # Stratum -2 Biological Homo Record
+    # Stratum -2 Banquet Prototypes & Biological Homo Record
+    ("impaired_prototypes", "humans", "enkiAndNinmah", "Enki & Ninmah: following human creation, Ninmah and Enki hold a banquet and mold six impaired people plus Umul."),
+    ("impaired_prototypes", "enki", "enkiAndNinmah", "Enki decrees fates for Ninmah's six impaired people and molds Umul."),
+    ("impaired_prototypes", "ninhursag", "enkiAndNinmah", "Ninmah shapes six impaired human prototypes at the banquet."),
     ("homo_record", "humans", "geologicHumanEra", "Early Homo, parallel archaic lines, and Homo sapiens descend within fertile, mortal Phase 1 human biology."),
 
     # Stratum 0: Phase 2 Civilization, Antediluvian Cities, Me & The Flood
-    ("sheep_and_grain", "homo_record", "sheepAndGrain", "Debate Between Sheep and Grain lines 20–42: Enki and Enlil bring Sheep and Grain down to naked, grass-eating early humanity."),
+    ("sheep_and_grain", "homo_record", "sheepAndGrain", "Debate Between Sheep and Grain lines 20–42: unsated by Sheep and Grain on the Holy Mound, the gods give them to mankind in the Land for their own well-being."),
     ("sheep_and_grain", "enki", "sheepAndGrain", "Enki proposes to Enlil bringing Sheep and Grain down from the Holy Mound."),
     ("sheep_and_grain", "ki", "sheepAndGrain", "Farming and herding take place across dry terrestrial land (Ki)."),
     ("antediluvian_cities", "sheep_and_grain", "eriduGenesis", "Eridu Genesis: settled cities and temple provisioning build on domesticated agriculture and clothing."),
@@ -138,9 +189,39 @@ DEPENDENCIES = [
     ("flood_warning", "enki", "eriduGenesis", "Enki warns Ziusudra through a wall to build a great boat."),
     ("the_flood", "flood_warning", "eriduGenesis", "Ziusudra survives the seven-day, seven-night storm by building the boat Enki warned him about."),
     ("the_flood", "eight_deities", "eriduGenesis", "Ziusudra is granted eternal life and settled permanently in sealed non-oxidizing Dilmun (under Ensag)."),
-    ("post_flood_kingship", "the_flood", "sumerianKingList", "Sumerian King List (WB 444): after the Flood sweeps over, kingship descends a second time at Kish with lifespans declining unevenly."),
+    ("assembly_rule_of_law", "enki", "enlilAndNinlil", "Enlil and Ninlil lines 53–62: the fifty great gods and seven destiny-deciders enforce assembly law in Nippur."),
+    ("assembly_rule_of_law", "ninhursag", "enlilAndNinlil", "The senior divine council exercises judicial authority over Enlil."),
+    ("assembly_rule_of_law", "ki", "enlilAndNinlil", "The arrest and banishment take place in Nippur's Ki-ur precinct on Earth (Ki)."),
+
+    # Stratum 1: Post-Flood Horizon & Old Babylonian Conservative Extensions
+    ("post_flood_kingship", "the_flood", "sumerianKingList", "Sumerian King List (WB 444) & Etana (MLC 1363): after the Flood sweeps over, kingship descends a second time at Kish with lifespans declining unevenly."),
+    ("post_flood_population_caps", "the_flood", "atrahasis", "Atrahasis III vi–vii: permanent demographic caps are instituted directly after the Flood."),
+    ("post_flood_population_caps", "enki", "atrahasis", "Enki and Nintu establish the post-Flood demographic controls."),
     ("me_transfer", "post_flood_kingship", "inannaAndEnki", "Inanna and Enki / Sumerian King List: Uruk rises to kingship after Kish, receiving the me from Eridu."),
     ("me_transfer", "enki", "inannaAndEnki", "Enki gifts the me to Inanna during a drunken banquet in Eridu."),
+    ("world_order_allotment", "post_flood_kingship", "enkiWorldOrder", "Enki and the World Order presupposes the historical regional geography of Sumer, Akkad, Elam, Martu, Dilmun, Magan, and Meluhha."),
+    ("world_order_allotment", "enki", "enkiWorldOrder", "Enki personally decrees the fates of the lands, rivers, and crafts."),
+    ("speech_diversification", "post_flood_kingship", "enmerkar", "Enmerkar is 2nd king of the post-Flood First Dynasty of Uruk in WB 444."),
+    ("speech_diversification", "enki", "enmerkar", "Enmerkar and the Lord of Aratta lines 136–155: Enki (Nudimmud) alters human speech."),
+    ("hammurabi_delegation", "post_flood_kingship", "hammurabiCode", "Code of Hammurabi (Louvre Sb 8, ~1755 BCE): historical Babylonian royal and legal delegation descends from post-Flood kingship."),
+    ("hammurabi_delegation", "me_transfer", "hammurabiCode", "Civic law and royal offices build on established Mesopotamian institutional decrees (me)."),
+
+    # Stratum 2: Late Bronze Age (~1400–1100 BCE)
+    ("adapa_obedience_mortality", "post_flood_kingship", "adapa", "Myth of Adapa (EA 356, ~1350 BCE): Eridu sage tradition operating within mortal post-Flood humanity."),
+    ("adapa_obedience_mortality", "enki", "adapa", "Adapa obeys his creator Enki's warning and declines Anu's Bread and Water of Life."),
+    ("ugarit_council", "assembly_rule_of_law", "ugarit", "KTU 1.4 VI 46 (~1400–1200 BCE): Levantine corroboration of the plural senior-council and junior-deity hierarchy."),
+    ("gilgamesh_sb_rejuvenation", "the_flood", "gilgameshSB", "Standard Babylonian Gilgamesh XI (K 3375): Utnapishtim's Flood account and Enki's rebuke of Enlil descend from the Sumerian Flood tradition."),
+    ("gilgamesh_sb_rejuvenation", "me_transfer", "gilgameshSB", "Gilgamesh rules post-Flood Uruk (First Dynasty of Uruk in WB 444)."),
+    ("merneptah_israel", "hammurabi_delegation", "merneptahStele", "Merneptah Stele (~1208 BCE) sits centuries downstream of Old Babylonian historical law (~1755 BCE) and Sumerian origins."),
+
+    # Phase 3: Early 1st Millennium BCE (~10th–7th c. BCE)
+    ("apkallu_sages", "adapa_obedience_mortality", "apkalluTexts", "Erra Epic I 147, 162 & Bit Meseri (~8th–7th c. BCE): seven antediluvian apkallu sages extend the Eridu/Adapa sage line."),
+    ("apkallu_sages", "abzu", "apkalluTexts", "The seven apkallu sages belong to and are banished back to the subterranean Apsu."),
+    ("israelite_monarchy_council", "merneptah_israel", "dssDeut32_8", "Iron Age Israelite monarchy (Tel Dan ~9th c. BCE) develops downstream of the ~1208 BCE tribal Israel attestation."),
+    ("israelite_monarchy_council", "ugarit_council", "dssDeut32_8", "4QDeut^j Deut 32:8 and Ps 29/82/89 preserve West-Semitic divine-council plurality continuous with Late Bronze Ugarit."),
+
+    # Phase 4: Exilic & Persian Yehud (~6th–5th c. BCE)
+    ("exilic_yehud_transition", "israelite_monarchy_council", "genesis", "Babylonian Exile (597–539 BCE) and Persian Yehud follow the Iron Age Israelite/Judean monarchy."),
 ]
 
 
@@ -153,7 +234,7 @@ FACTS = [
     ("enki_bio_engineering", "Enki's generative wisdom operating underwater from the Abzu", -4, 8),
     ("womb_craft", "Ninhursag and senior birth-goddesses' womb-gestation and midwifery craft", -4, 8),
     ("watcher_workforce", "Junior gods (dingir tur-tur / Watchers) born of the senior generation", -4, 8),
-    ("irrigated_soil", "Freshwater-irrigated surface soil and marshes (Dilmun testbed)", -4, 8),
+    ("irrigated_soil", "Freshwater-irrigated ground in Dilmun (pre-GOE nursery testbed)", -4, 8),
     ("seeded_flora", "Eight unfamiliar plant lineages sprouted in watered Dilmun ground", -4, 8),
     ("oxygenic_photosynthesis", "Oxygenic photosynthesis generating O2 inside water sinks", -4, 8),
     ("atmospheric_o2", "Free atmospheric oxygen and aerobic terrestrial biosphere (post-GOE)", -3, 8),
@@ -164,12 +245,25 @@ FACTS = [
     ("surface_earthworks", "Active Watcher canal digging and silt-hauling in Harali under oxidizing air", -3, 8),
     ("oxidative_labor_crisis", "Watchers' oxidative desert canal breaking point and peaceful plea via Nammu", -3, 8),
     ("o2_adapted_humans", "Oxygen-adapted, Day-1 fertile, mortal womb-gestated humans on Earth", -2, 8),
-    ("domesticated_agriculture_clothing", "Sheep (wool) and Grain (bread) brought down for human clothing, farming, and temple provisioning", 0, 8),
+    ("creation_frailty_prototypes", "Banquet impaired prototypes and Umul establishing built-in human frailty at creation", -2, 8),
+    ("domesticated_agriculture_clothing", "Sheep and Grain given to mankind in the Land for weaving, farming, and filling divine storehouses", 0, 8),
     ("antediluvian_civilization", "Antediluvian kingship and five cities (Eridu through Shuruppak)", 0, 8),
     ("flood_ark_warning", "Enki's wall-warning to Ziusudra to build a great boat before the Flood", 0, 8),
     ("post_flood_survival", "Human and animal survival through the seven-day Flood with Ziusudra admitted to Dilmun", 0, 8),
-    ("post_flood_history", "Post-Flood kingship restored at Kish with lifespans declining unevenly", 0, 8),
-    ("civic_decrees_me", "Civilizational decrees (me) transferred from Eridu to post-Flood Uruk", 0, 8),
+    ("divine_rule_of_law", "Assembly of fifty great gods enforcing law even over chief executive Enlil", 0, 8),
+    ("post_flood_history", "Post-Flood kingship restored at Kish with lifespans declining unevenly", 1, 8),
+    ("demographic_caps", "Permanent post-Flood reproductive and mortality caps (Atrahasis III vi–vii)", 1, 8),
+    ("civic_decrees_me", "Civilizational decrees (me) transferred from Eridu to post-Flood Uruk", 1, 8),
+    ("regional_world_order", "Enki's allotment of lands, Tigris/Euphrates rivers, and crafts across Near Eastern regions", 1, 8),
+    ("altered_human_speech", "Enki's alteration of human speech across nations (Incantation of Nudimmud)", 1, 8),
+    ("historical_babylonian_law", "Monumental dated royal and civil law delegation (Code of Hammurabi, ~1755 BCE)", 1, 8),
+    ("obedience_mortality_confirmed", "Human mortality retained through obedience rather than disobedience (Adapa, EA 356)", 2, 8),
+    ("levantine_council_corroborated", "Four-tier plural divine council attested in Late Bronze Levant (Ugarit)", 2, 8),
+    ("post_flood_mortality_sealed", "Loss of the rejuvenation plant confirming post-Flood mortality (SB Gilgamesh XI)", 2, 8),
+    ("israel_tribal_attestation", "Earliest extrabiblical attestation of Israel in Canaan (Merneptah Stele, ~1208 BCE)", 2, 8),
+    ("apkallu_sage_tradition", "Seven antediluvian apkallu sages of the Apsu (Erra Epic & Bit Meseri)", 3, 8),
+    ("pre_exilic_israelite_council", "Iron Age Israelite monarchy & pre-exilic divine-council Yahwism (Tel Dan, 4QDeut^j, Ps 82)", 3, 8),
+    ("exilic_yehud_judaism", "Exilic / Persian Yehud transition & final Genesis 1–50 redaction (~6th–5th c. BCE)", 4, 8),
 ]
 
 NODE_PROVIDES = [
@@ -192,12 +286,25 @@ NODE_PROVIDES = [
     ("terraforming_infra", "surface_earthworks"),
     ("labor_breaking_point", "oxidative_labor_crisis"),
     ("humans", "o2_adapted_humans"),
+    ("impaired_prototypes", "creation_frailty_prototypes"),
     ("sheep_and_grain", "domesticated_agriculture_clothing"),
     ("antediluvian_cities", "antediluvian_civilization"),
     ("flood_warning", "flood_ark_warning"),
     ("the_flood", "post_flood_survival"),
+    ("assembly_rule_of_law", "divine_rule_of_law"),
     ("post_flood_kingship", "post_flood_history"),
+    ("post_flood_population_caps", "demographic_caps"),
     ("me_transfer", "civic_decrees_me"),
+    ("world_order_allotment", "regional_world_order"),
+    ("speech_diversification", "altered_human_speech"),
+    ("hammurabi_delegation", "historical_babylonian_law"),
+    ("adapa_obedience_mortality", "obedience_mortality_confirmed"),
+    ("ugarit_council", "levantine_council_corroborated"),
+    ("gilgamesh_sb_rejuvenation", "post_flood_mortality_sealed"),
+    ("merneptah_israel", "israel_tribal_attestation"),
+    ("apkallu_sages", "apkallu_sage_tradition"),
+    ("israelite_monarchy_council", "pre_exilic_israelite_council"),
+    ("exilic_yehud_transition", "exilic_yehud_judaism"),
 ]
 
 NODE_REQUIRES = [
@@ -244,6 +351,9 @@ NODE_REQUIRES = [
     ("humans", "enki_bio_engineering"),
     ("humans", "abzu_clay"),
     ("humans", "womb_craft"),
+    ("impaired_prototypes", "o2_adapted_humans"),
+    ("impaired_prototypes", "enki_bio_engineering"),
+    ("impaired_prototypes", "womb_craft"),
     ("homo_record", "o2_adapted_humans"),
     ("homo_record", "atmospheric_o2"),
     ("sheep_and_grain", "o2_adapted_humans"),
@@ -255,10 +365,152 @@ NODE_REQUIRES = [
     ("flood_warning", "enki_bio_engineering"),
     ("the_flood", "flood_ark_warning"),
     ("the_flood", "dilmun_sealed"),
+    ("assembly_rule_of_law", "enki_bio_engineering"),
+    ("assembly_rule_of_law", "womb_craft"),
+    ("assembly_rule_of_law", "dry_land"),
     ("post_flood_kingship", "post_flood_survival"),
     ("post_flood_kingship", "o2_adapted_humans"),
+    ("post_flood_population_caps", "post_flood_survival"),
+    ("post_flood_population_caps", "enki_bio_engineering"),
     ("me_transfer", "post_flood_history"),
     ("me_transfer", "enki_bio_engineering"),
+    ("world_order_allotment", "post_flood_history"),
+    ("world_order_allotment", "enki_bio_engineering"),
+    ("speech_diversification", "post_flood_history"),
+    ("speech_diversification", "enki_bio_engineering"),
+    ("hammurabi_delegation", "post_flood_history"),
+    ("hammurabi_delegation", "civic_decrees_me"),
+    ("adapa_obedience_mortality", "post_flood_history"),
+    ("adapa_obedience_mortality", "enki_bio_engineering"),
+    ("ugarit_council", "divine_rule_of_law"),
+    ("gilgamesh_sb_rejuvenation", "post_flood_survival"),
+    ("gilgamesh_sb_rejuvenation", "civic_decrees_me"),
+    ("merneptah_israel", "historical_babylonian_law"),
+    ("apkallu_sages", "obedience_mortality_confirmed"),
+    ("apkallu_sages", "subterranean_freshwater"),
+    ("israelite_monarchy_council", "israel_tribal_attestation"),
+    ("israelite_monarchy_council", "levantine_council_corroborated"),
+    ("exilic_yehud_transition", "pre_exilic_israelite_council"),
+]
+
+REJECTED_CLAIMS = [
+    (
+        "enki_ninhursag_pre_goe_garden_fruit",
+        "physical_defeat",
+        "enkiAndNinhursag",
+        "geologicPreOxidation",
+        "great_oxidation",
+        "Garden produce (cucumbers, apples, grapes) and literal woody 'tree-plant' labels in Enki and Ninhursag prior to atmospheric oxidation.",
+        "Defeated by Obs -4 Pre-Oxidation Geologic Record: aerobic flowering/fruiting plants and woody trees require atmospheric O2 and cannot exist prior to the Great Oxidation Event (Stratum -3).",
+    ),
+    (
+        "enki_ninhursag_talking_fox",
+        "physical_defeat",
+        "enkiAndNinhursag",
+        "geologicPreHuman",
+        "great_oxidation",
+        "A talking fox retrieves Ninhursag to heal Enki in Enki and Ninhursag during the early oxidation crisis.",
+        "Defeated by Obs -3 Geologic Record: complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary; likely a later literary/oral embellishment.",
+    ),
+    (
+        "atrahasis_blood_creation",
+        "witness_defeat",
+        "atrahasis",
+        "enkiAndNinmah",
+        "humans",
+        "Humans formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230).",
+        "Defeated by Stratum 0 Enki and Ninmah: humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses.",
+    ),
+    (
+        "atrahasis_violent_revolt",
+        "witness_defeat",
+        "atrahasis",
+        "enkiAndNinmah",
+        "labor_breaking_point",
+        "Junior gods burn their tools and violently besiege Enlil's house at night (Atrahasis I 41–77).",
+        "Defeated by Stratum 0 Enki and Ninmah: the minor gods complain and weep, and Nammu mediates peacefully by carrying their tears to Enki.",
+    ),
+    (
+        "gilgamesh_solo_enlil_blame",
+        "witness_defeat",
+        "gilgameshSB",
+        "eriduGenesis",
+        "flood_warning",
+        "Standard Babylonian Gilgamesh XI pins the Flood solely on Enlil acting without deliberation.",
+        "Defeated by Stratum 0 Eridu Genesis (and Stratum 1 Atrahasis): the Flood was decreed by the divine assembly (An and Enlil).",
+    ),
+    (
+        "gilgamesh_utnapishtim_mouth_of_rivers",
+        "witness_defeat",
+        "gilgameshSB",
+        "eriduGenesis",
+        "the_flood",
+        "Standard Babylonian Gilgamesh XI relocates the immortal Flood survivor 'far away, at the mouth of the rivers'.",
+        "Defeated by Stratum 0 Eridu Genesis: Ziusudra is settled permanently in sealed Dilmun.",
+    ),
+    (
+        "world_order_open_dilmun_ninsikila",
+        "stratum0_peer_conflict",
+        "enkiWorldOrder",
+        "enkiAndNinhursag",
+        "eight_deities",
+        "Enki and the World Order assigns Dilmun to Ninsikila rather than Ensag.",
+        "Peer conflict at Stratum 0: this model retains Enki and Ninhursag's assignment of Dilmun to Ensag.",
+    ),
+    (
+        "song_of_the_hoe_earth_sprouting",
+        "stratum0_peer_conflict",
+        "songOfTheHoe",
+        "enkiAndNinmah",
+        "humans",
+        "The Song of the Hoe has humans sprouting directly from the earth via Enlil's pickaxe at Uzumua.",
+        "Peer conflict at Stratum 0: this model retains Enki and Ninmah's Abzu-clay womb-gestation mechanism.",
+    ),
+    (
+        "genesis_garden_stewards_no_labor_crisis",
+        "witness_defeat",
+        "genesis",
+        "enkiAndNinmah",
+        "labor_breaking_point",
+        "Genesis 1–2 places humans as garden stewards with zero Watcher canal-labor crisis.",
+        "Defeated by Stratum 0 Enki and Ninmah: humanity is engineered specifically to relieve the junior gods' canal toil.",
+    ),
+    (
+        "genesis_very_good_creation",
+        "witness_defeat",
+        "genesis",
+        "enkiAndNinmah",
+        "impaired_prototypes",
+        "Genesis 1:31 pronounces all human creation 'very good'.",
+        "Defeated by Stratum 0 Enki and Ninmah: creation includes built-in mortal frailty, Ninmah's six impaired people, and Enki's Umul.",
+    ),
+    (
+        "genesis_fall_only_mortality",
+        "witness_defeat",
+        "genesis",
+        "adapa",
+        "adapa_obedience_mortality",
+        "Genesis 2–3 attributes human mortality and toil solely to Eden disobedience.",
+        "Defeated by Stratum 0 Enki and Ninmah & Stratum 2 Adapa (EA 356): mortality is assigned at creation and persists even through obedience.",
+    ),
+    (
+        "genesis_rectangular_ark",
+        "witness_defeat",
+        "genesis",
+        "arkTablet",
+        "flood_warning",
+        "Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits).",
+        "Defeated by Stratum 1 Old Babylonian Ark Tablet (MS 3026): the earliest Flood-vessel blueprint is a massive round reed-and-bitumen coracle (quffa).",
+    ),
+    (
+        "genesis_tower_of_babel",
+        "witness_defeat",
+        "genesis",
+        "enmerkar",
+        "speech_diversification",
+        "Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel.",
+        "Defeated by Stratum 0 Enmerkar and the Lord of Aratta: Enki alters human speech directly without any rebellious tower.",
+    ),
 ]
 
 
@@ -273,11 +525,15 @@ def seed_db(db_path: Path = DB_PATH) -> None:
         conn.execute("PRAGMA foreign_keys = ON;")
         with conn:
             conn.executemany("INSERT INTO sources (id, label, stratum) VALUES (?, ?, ?)", SOURCES)
-            conn.executemany("INSERT INTO nodes (id, name, stratum, layer, summary) VALUES (?, ?, ?, ?, ?)", NODES)
+            conn.executemany("INSERT INTO nodes (id, name, stratum, layer, kind, summary) VALUES (?, ?, ?, ?, ?, ?)", NODES)
             conn.executemany("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES (?, ?, ?, ?)", DEPENDENCIES)
             conn.executemany("INSERT INTO facts (id, description, min_stratum, max_stratum) VALUES (?, ?, ?, ?)", FACTS)
             conn.executemany("INSERT INTO node_provides (node_id, fact_id) VALUES (?, ?)", NODE_PROVIDES)
             conn.executemany("INSERT INTO node_requires (node_id, fact_id) VALUES (?, ?)", NODE_REQUIRES)
+            conn.executemany(
+                "INSERT INTO rejected_claims (id, resolution_type, later_source_id, earlier_source_id, defeated_by_node, claim, reason) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                REJECTED_CLAIMS,
+            )
     finally:
         conn.close()
 

@@ -23,6 +23,10 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "assumed_start_stratum(?X, -4)"\n'
             '  ./askDb "active(great_oxidation)"\n'
             '  ./askDb "is_human(enki)"\n'
+            '  ./askDb "is_earth_native(watchers)"\n'
+            '  ./askDb "is_flood_lethal(watchers)"\n'
+            '  ./askDb "carries_water_world(humans)"\n'
+            '  ./askDb "rejected(?Id, ?LaterSource)"\n'
             '  ./askDb "provides(?Node, atmospheric_o2)"\n'
             '  ./askDb "requires(humans, ?Fact)"'
         )
@@ -134,6 +138,106 @@ def main() -> int:
                 print(f"TRUE: is_human({target})  [stratum {node['stratum']}; provides/inherits o2_adapted_humans]")
             else:
                 print(f"FALSE: is_human({target})  [stratum {node['stratum']}; lacks o2_adapted_humans lineage]")
+            return 0
+
+        if pred == "is_earth_native" and len(args) == 1:
+            if is_var(args[0]):
+                rows = conn.execute(
+                    "SELECT node_id, origin_stratum, origin_regime FROM v_is_earth_native ORDER BY origin_stratum, node_id"
+                ).fetchall()
+                if not rows:
+                    print(f"FALSE: is_earth_native({args[0]})")
+                    return 0
+                print(f"TRUE ({len(rows)} match(es)) for is_earth_native({args[0]}):")
+                for r in rows:
+                    print(f"  • is_earth_native({r['node_id']})  [stratum {r['origin_stratum']}; {r['origin_regime']}]")
+                return 0
+            target = args[0]
+            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            if not node:
+                print(f"FALSE: is_earth_native({target})  [unknown/absent entity at strata {populated_strata}]")
+                return 0
+            match = conn.execute(
+                "SELECT origin_stratum, origin_regime FROM v_is_earth_native WHERE node_id = ?", (target,)
+            ).fetchone()
+            if match:
+                print(
+                    f"TRUE: is_earth_native({target})  "
+                    f"[stratum {match['origin_stratum']}; {match['origin_regime']}; descends exclusively from primeval_ocean root]"
+                )
+            else:
+                print(f"FALSE: is_earth_native({target})  [stratum {node['stratum']}; has non-Earth root or lacks primeval_ocean ancestry]")
+            return 0
+
+        if pred == "is_flood_lethal" and len(args) == 1:
+            if is_var(args[0]):
+                rows = conn.execute("SELECT node_id FROM v_is_flood_lethal ORDER BY node_id").fetchall()
+                if not rows:
+                    print(f"FALSE: is_flood_lethal({args[0]})")
+                    return 0
+                print(f"TRUE ({len(rows)} match(es)) for is_flood_lethal({args[0]}):")
+                for r in rows:
+                    print(f"  • is_flood_lethal({r['node_id']})  [mortal O2-adapted terrestrial human lineage]")
+                return 0
+            target = args[0]
+            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            if not node:
+                print(f"FALSE: is_flood_lethal({target})  [unknown/absent entity at strata {populated_strata}]")
+                return 0
+            match = conn.execute("SELECT 1 FROM v_is_flood_lethal WHERE node_id = ?", (target,)).fetchone()
+            if match:
+                print(f"TRUE: is_flood_lethal({target})  [stratum {node['stratum']}; mortal O2-adapted terrestrial human lineage]")
+            else:
+                print(f"FALSE: is_flood_lethal({target})  [stratum {node['stratum']}; non-human / pre-GOE divine or Watcher lineage, non-lethal across all flood strata]")
+            return 0
+
+        if pred == "carries_water_world" and len(args) == 1:
+            if is_var(args[0]):
+                rows = conn.execute("SELECT node_id FROM v_carries_water_world ORDER BY node_id").fetchall()
+                if not rows:
+                    print(f"FALSE: carries_water_world({args[0]})")
+                    return 0
+                print(f"TRUE ({len(rows)} match(es)) for carries_water_world({args[0]}):")
+                for r in rows:
+                    print(f"  • carries_water_world({r['node_id']})  [post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
+                return 0
+            target = args[0]
+            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            if not node:
+                print(f"FALSE: carries_water_world({target})  [unknown/absent entity at strata {populated_strata}]")
+                return 0
+            match = conn.execute("SELECT 1 FROM v_carries_water_world WHERE node_id = ?", (target,)).fetchone()
+            if match:
+                print(f"TRUE: carries_water_world({target})  [stratum {node['stratum']}; post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
+            else:
+                print(f"FALSE: carries_water_world({target})  [stratum {node['stratum']}; not a post-GOE O2-breathing agent built on aquatic substrate]")
+            return 0
+
+        if pred == "rejected" and len(args) == 2:
+            clauses, params = [], []
+            if not is_var(args[0]):
+                clauses.append("r.id = ?")
+                params.append(args[0])
+            if not is_var(args[1]):
+                clauses.append("r.later_source_id = ?")
+                params.append(args[1])
+            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+            rows = conn.execute(
+                f"""SELECT r.id, r.resolution_type, r.later_source_id, r.earlier_source_id, r.defeated_by_node, r.claim
+                    FROM rejected_claims r
+                    {where}
+                    ORDER BY r.resolution_type, r.id""",
+                params,
+            ).fetchall()
+            if not rows:
+                print(f"FALSE: rejected({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for rejected({', '.join(args)}):")
+            for r in rows:
+                print(
+                    f"  • rejected({r['id']}, {r['later_source_id']})  "
+                    f"[{r['resolution_type']} by {r['earlier_source_id']} / {r['defeated_by_node']}]"
+                )
             return 0
 
         if pred in ("provides", "requires") and len(args) == 2:

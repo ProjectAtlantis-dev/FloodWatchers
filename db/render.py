@@ -148,6 +148,20 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
     return "\n".join(lines) + "\n"
 
 
+EPOCH_LABELS = {
+    -4: "Phase -4: Pre-Oxidation Anoxic World",
+    -3: "Phase -3: Post-Oxidation, Pre-Human Era",
+    -2: "Phase -2: Human Creation & Pre-Literate Era",
+    -1: "Phase -1: Old Kingdom Egypt Horizon",
+    0: "Phase 0: Antediluvian Civilization & The Flood",
+    1: "Phase 1: Post-Flood & Old Babylonian Era",
+    2: "Phase 2: Late Bronze Age",
+    3: "Phase 3: Early 1st Millennium BCE",
+    4: "Phase 4: Exilic / Persian Era",
+    5: "Phase 5: Hellenistic / Qumran Era",
+}
+
+
 def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
@@ -157,6 +171,37 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         n = nodes_map[nid]
         if n["stratum"] != current_stratum:
             current_stratum = n["stratum"]
-            lines.extend(["", f"## Stratum {current_stratum}", ""])
+            heading = EPOCH_LABELS.get(current_stratum, f"Phase {current_stratum}")
+            lines.extend(["", f"## {heading}", ""])
         lines.append(f"{idx}. {n['summary']}")
+    return "\n".join(lines) + "\n"
+
+
+def render_rejected_md(conn: sqlite3.Connection) -> str:
+    rows = conn.execute(
+        """SELECT r.id, r.resolution_type, r.claim, r.reason, r.defeated_by_node,
+                  ls.label AS later_label, ls.stratum AS later_stratum,
+                  es.label AS earlier_label, es.stratum AS earlier_stratum
+           FROM rejected_claims r
+           JOIN sources ls ON ls.id = r.later_source_id
+           JOIN sources es ON es.id = r.earlier_source_id
+           ORDER BY ls.stratum, r.resolution_type, r.rowid"""
+    ).fetchall()
+    lines = [
+        "# Rejected Claims (SQLite Witness-Defeat & Physical-Floor Registry)",
+        "",
+        f"Rendered directly from [solaris.db](solaris.db) (`{len(rows)}` rejected claims; verified by `v_invalid_rejections`).",
+        "Rule: **earliest uncontradicted witness wins** (`witness_defeat`: `earlier_stratum < later_stratum`, `later_stratum >= 1`), physical/geologic records defeat impossible textual details (`physical_defeat`: `earlier_stratum < 0`), and Stratum `0` peer conflicts record the retained baseline (`stratum0_peer_conflict`).",
+    ]
+    current_stratum = None
+    for idx, r in enumerate(rows, start=1):
+        if r["later_stratum"] != current_stratum:
+            current_stratum = r["later_stratum"]
+            lines.extend(["", f"## Stratum {current_stratum}"])
+        lines.extend([
+            "",
+            f"### {idx}. `{r['id']}` (`{r['resolution_type']}`)",
+            f"- **Rejected ({r['later_label']}):** {r['claim']}",
+            f"- **Defeated by ({r['earlier_label']} / `{r['defeated_by_node']}`):** {r['reason']}",
+        ])
     return "\n".join(lines) + "\n"

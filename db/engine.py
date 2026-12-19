@@ -38,6 +38,11 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
     ).fetchall()
     assert not bad_fact_strata, f"Fact stratum boundary violations: {[tuple(r) for r in bad_fact_strata]}"
 
+    bad_rejections = conn.execute(
+        "SELECT id, later_stratum, earlier_stratum FROM v_invalid_rejections"
+    ).fetchall()
+    assert not bad_rejections, f"Invalid witness-defeat ordering in rejected_claims: {[tuple(r) for r in bad_rejections]}"
+
     # Generic constraint checks (using existing rows dynamically, rolled back cleanly)
     sample_dep = conn.execute("SELECT node_id, depends_on_id, source_id FROM dependencies LIMIT 1").fetchone()
     if sample_dep:
@@ -101,6 +106,57 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
             finally:
                 conn.execute("ROLLBACK TO stratum_fact_tests")
                 conn.execute("RELEASE stratum_fact_tests")
+
+            # Declarative flood-lethality tests: derived purely from kind='agent' + stratum>-4 + requires(atmospheric_o2)
+            flood_lethal = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_flood_lethal").fetchall()}
+            assert "humans" in flood_lethal and "homo_record" in flood_lethal, f"Expected O2-breathing humans in v_is_flood_lethal: {flood_lethal}"
+            assert "watchers" not in flood_lethal and "enki" not in flood_lethal, f"Anoxic deities/Watchers must not be in v_is_flood_lethal: {flood_lethal}"
+            conn.execute("SAVEPOINT flood_lethality_tests")
+            try:
+                conn.execute("DELETE FROM node_requires WHERE node_id = 'humans' AND fact_id = 'atmospheric_o2'")
+                after_drop = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_flood_lethal").fetchall()}
+                assert "humans" not in after_drop, "v_is_flood_lethal failed to react when atmospheric_o2 requirement was removed!"
+            finally:
+                conn.execute("ROLLBACK TO flood_lethality_tests")
+                conn.execute("RELEASE flood_lethality_tests")
+
+            # Declarative internal-water-world tests: O2-breathing terrestrial agents built on aquatic substrate
+            water_carriers = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_carries_water_world").fetchall()}
+            assert "humans" in water_carriers and "homo_record" in water_carriers, (
+                f"Expected humans & homo_record in v_carries_water_world: {water_carriers}"
+            )
+            assert "watchers" not in water_carriers and "enki" not in water_carriers, (
+                f"Stratum -4 anoxic agents must not be in v_carries_water_world: {water_carriers}"
+            )
+            conn.execute("SAVEPOINT water_world_tests")
+            try:
+                conn.execute("DELETE FROM node_requires WHERE node_id = 'humans' AND fact_id = 'abzu_clay'")
+                after_drop = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_carries_water_world").fetchall()}
+                assert "humans" not in after_drop and "homo_record" not in after_drop, (
+                    "v_carries_water_world failed to react when aquatic substrate (abzu_clay) requirement was removed!"
+                )
+            finally:
+                conn.execute("ROLLBACK TO water_world_tests")
+                conn.execute("RELEASE water_world_tests")
+
+            # Witness-precedence & physical-defeat negative tests
+            conn.execute("SAVEPOINT rejection_order_tests")
+            try:
+                conn.execute(
+                    """INSERT INTO rejected_claims (id, resolution_type, later_source_id, earlier_source_id, defeated_by_node, claim, reason)
+                       VALUES ('__bad_order__', 'witness_defeat', 'enkiAndNinmah', 'atrahasis', 'humans', 'test', 'test')"""
+                )
+                bad = conn.execute("SELECT id FROM v_invalid_rejections WHERE id = '__bad_order__'").fetchall()
+                assert bad, "v_invalid_rejections failed to catch reversed witness-defeat ordering!"
+                conn.execute(
+                    """INSERT INTO rejected_claims (id, resolution_type, later_source_id, earlier_source_id, defeated_by_node, claim, reason)
+                       VALUES ('__bad_phys__', 'physical_defeat', 'atrahasis', 'enkiAndNinmah', 'humans', 'test', 'test')"""
+                )
+                bad_phys = conn.execute("SELECT id FROM v_invalid_rejections WHERE id = '__bad_phys__'").fetchall()
+                assert bad_phys, "v_invalid_rejections failed to reject non-geologic physical_defeat!"
+            finally:
+                conn.execute("ROLLBACK TO rejection_order_tests")
+                conn.execute("RELEASE rejection_order_tests")
         finally:
             conn.execute("ROLLBACK TO sql_tests")
             conn.execute("RELEASE sql_tests")
@@ -113,6 +169,9 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         )
 
     conn.execute("SELECT node_id FROM v_is_human").fetchall()
+    conn.execute("SELECT node_id FROM v_is_earth_native").fetchall()
+    conn.execute("SELECT node_id FROM v_is_flood_lethal").fetchall()
+    conn.execute("SELECT node_id FROM v_carries_water_world").fetchall()
 
     return {
         "nodes": len(tree["nodes"]),
@@ -121,6 +180,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         "hasse": len(tree["hasse_edges"]),
         "facts": conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0],
         "requires": conn.execute("SELECT COUNT(*) FROM node_requires").fetchone()[0],
+        "rejected": conn.execute("SELECT COUNT(*) FROM rejected_claims").fetchone()[0],
     }
 
 
@@ -142,26 +202,33 @@ def main() -> int:
         print(
             f"Verified solaris.db ({stats['nodes']} nodes, {stats['deps']} FK deps, "
             f"{stats['closure']} transitive, {stats['hasse']} Hasse, "
-            f"{stats['facts']} facts, {stats['requires']} requirements): PASSED"
+            f"{stats['facts']} facts, {stats['requires']} requirements, {stats['rejected']} rejected claims): PASSED"
         )
 
         origins_text = render.render_origins_md(conn)
         plain_text = render.render_origins_plain_md(conn)
+        rejected_text = render.render_rejected_md(conn)
         origins_path = ROOT_DIR / "origins.md"
         plain_path = ROOT_DIR / "origins_plain.md"
+        rejected_path = ROOT_DIR / "rejected.md"
 
         if args.check:
             mismatches = [
-                p.name for p, txt in [(origins_path, origins_text), (plain_path, plain_text)]
+                p.name for p, txt in [
+                    (origins_path, origins_text),
+                    (plain_path, plain_text),
+                    (rejected_path, rejected_text),
+                ]
                 if not p.exists() or p.read_text(encoding="utf-8") != txt
             ]
             if mismatches:
                 raise SystemExit(f"Out of sync with solaris.db: {', '.join(mismatches)}. Run ./runDb first.")
-            print("  origins.md & origins_plain.md: IN SYNC")
+            print("  origins.md, origins_plain.md & rejected.md: IN SYNC")
         elif args.write_origins:
             origins_path.write_text(origins_text, encoding="utf-8")
             plain_path.write_text(plain_text, encoding="utf-8")
-            print("  Rebuilt origins.md and origins_plain.md.")
+            rejected_path.write_text(rejected_text, encoding="utf-8")
+            print("  Rebuilt origins.md, origins_plain.md, and rejected.md.")
     finally:
         conn.close()
     return 0

@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`23` nodes, `52` direct FK dependencies, `239` transitive links, `26` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`36` nodes, `77` direct FK dependencies, `501` transitive links, `42` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md
@@ -15,29 +15,44 @@ Walked directly from [solaris.db](solaris.db) (`23` nodes, `52` direct FK depend
    │  └─ [tradition] Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu) (`enki`)
    │     ├─ [tradition] Junior Gods / dingir tur-tur (later Watchers) (`watchers`)
    │     │     ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
-   │     └─ [tradition] Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed) (`dilmun`)
-   │           ↳ [also requires: Ki (Dry Anoxic Earth Separated from Sky An)]
-   │        └─ [tradition] The Planting in Watered Dilmun Ground (`the_planting`)
-   │              ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
-   │           └─ [observation] Oxygenic Photosynthesis Producing O2 (`plants_cyanobacteria`)
-   │              └─ [observation] Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun) (`great_oxidation`)
-   │                 └─ [tradition] Enki Poisoned by Unfamiliar Flora / Oxidation (`enki_sickness`)
-   │                    └─ [tradition] Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag (`eight_deities`)
-   │                       └─ [inference] Long Terraforming Pause (Model Inference) (`terraforming_pause`)
-   │                          └─ [tradition] Watcher Canal Labor & Silt Hauling (Harali) (`terraforming_infra`)
-   │                                ↳ [also requires: Junior Gods / dingir tur-tur (later Watchers)]
-   │                             └─ [tradition] Oxidative Canal Labor Breaking Point & Appeal via Nammu (`labor_breaking_point`)
-   │                                └─ [tradition] Phase 1 Humans (Oxygen-Adapted Clay-Formed Womb-Gestated Workers) (`humans`)
-   │                                   └─ [observation] Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud) (`homo_record`)
-   │                                      └─ [tradition] Phase 2 Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
-   │                                         └─ [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
-   │                                            └─ [tradition] Assembly Flood Decree & Enki's Wall-Warning to Ziusudra (`flood_warning`)
-   │                                               └─ [tradition] Seven-Day Flood & Ziusudra Admitted to Immortal Dilmun (`the_flood`)
-   │                                                  └─ [tradition] Post-Flood Kingship Restored & Uneven Lifespan Decline (`post_flood_kingship`)
-   │                                                     └─ [tradition] Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk (`me_transfer`)
+   │     ├─ [tradition] Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed) (`dilmun`)
+   │     │     ↳ [also requires: Ki (Dry Anoxic Earth Separated from Sky An)]
+   │     │  └─ [tradition] The Planting in Watered Dilmun Ground (`the_planting`)
+   │     │        ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
+   │     │     └─ [observation] Oxygenic Photosynthesis Producing O2 (`plants_cyanobacteria`)
+   │     │        └─ [observation] Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun) (`great_oxidation`)
+   │     │           └─ [tradition] Enki Cursed & Poisoned by Unfamiliar Flora / Oxidation (`enki_sickness`)
+   │     │              └─ [tradition] Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag (`eight_deities`)
+   │     │                 └─ [inference] Long Terraforming Pause (Model Inference) (`terraforming_pause`)
+   │     │                    └─ [tradition] Watcher Canal Labor & Silt Hauling (Harali) (`terraforming_infra`)
+   │     │                          ↳ [also requires: Junior Gods / dingir tur-tur (later Watchers)]
+   │     │                       └─ [tradition] Oxidative Canal Labor Breaking Point & Appeal via Nammu (`labor_breaking_point`)
+   │     │                          └─ [tradition] Phase 1 Humans (Oxygen-Adapted Clay-Formed Womb-Gestated Workers) (`humans`)
+   │     │                             ├─ [tradition] Banquet Impaired Prototypes & Umul (Enki & Ninmah) (`impaired_prototypes`)
+   │     │                             └─ [observation] Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud) (`homo_record`)
+   │     │                                └─ [tradition] Phase 2 Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
+   │     │                                   └─ [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
+   │     │                                      └─ [tradition] Assembly Flood Decree & Enki's Wall-Warning to Ziusudra (`flood_warning`)
+   │     │                                         └─ [tradition] Seven-Day Flood & Ziusudra Admitted to Immortal Dilmun (`the_flood`)
+   │     │                                            ├─ [tradition] Post-Flood Kingship Restored & Uneven Lifespan Decline (`post_flood_kingship`)
+   │     │                                            │  ├─ [tradition] Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk (`me_transfer`)
+   │     │                                            │  │  ├─ [history] Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE) (`hammurabi_delegation`)
+   │     │                                            │  │  │  └─ [history] Earliest Extrabiblical Attestation of Israel (Merneptah Stele, ~1208 BCE) (`merneptah_israel`)
+   │     │                                            │  │  │     └─ [history] Iron Age Israelite Monarchy & Pre-Exilic Divine Council (Tel Dan, 4QDeut^j, Ps 82) (`israelite_monarchy_council`)
+   │     │                                            │  │  │           ↳ [also requires: Levantine Four-Tier Divine Council (Ugarit, KTU 1.4 VI 46)]
+   │     │                                            │  │  │        └─ [history] Babylonian Exile & Persian Yehud Synthesis (Genesis 1–50, ~6th–5th c. BCE) (`exilic_yehud_transition`)
+   │     │                                            │  │  └─ [tradition] Standard Babylonian Gilgamesh & Lost Rejuvenation Plant (K 3375) (`gilgamesh_sb_rejuvenation`)
+   │     │                                            │  ├─ [tradition] Enki's Allotment of Lands, Rivers & Crafts (`world_order_allotment`)
+   │     │                                            │  ├─ [tradition] Enki's Alteration of Human Speech (Incantation of Nudimmud) (`speech_diversification`)
+   │     │                                            │  └─ [tradition] Adapa Refuses Bread & Water of Life by Obeying Enki (EA 356, ~1350 BCE) (`adapa_obedience_mortality`)
+   │     │                                            │     └─ [tradition] Seven Antediluvian Apkallu Sages Banished to the Apsu (Erra & Bit Meseri) (`apkallu_sages`)
+   │     │                                            └─ [tradition] Permanent Post-Flood Reproductive & Mortality Caps (`post_flood_population_caps`)
+   │     └─ [tradition] Divine Assembly Arrest & Expulsion of Enlil (Nippur) (`assembly_rule_of_law`)
+   │           ↳ [also requires: Ki (Dry Anoxic Earth Separated from Sky An), Ninhursag & Senior Birth-Goddesses]
+   │        └─ [tradition] Levantine Four-Tier Divine Council (Ugarit, KTU 1.4 VI 46) (`ugarit_council`)
    └─ [tradition] Ninhursag & Senior Birth-Goddesses (`ninhursag`)
 ```
 
 - **Roots (default `-4`):** `nammu`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `sheep_and_grain`, `antediluvian_cities`, `flood_warning`, `the_flood`, `post_flood_kingship`, `me_transfer` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `impaired_prototypes`, `assembly_rule_of_law`, `sheep_and_grain`, `antediluvian_cities`, `flood_warning`, `the_flood`, `post_flood_kingship`, `post_flood_population_caps`, `me_transfer`, `world_order_allotment`, `speech_diversification`, `hammurabi_delegation`, `adapa_obedience_mortality`, `ugarit_council`, `gilgamesh_sb_rejuvenation`, `merneptah_israel`, `apkallu_sages`, `israelite_monarchy_council`, `exilic_yehud_transition`
