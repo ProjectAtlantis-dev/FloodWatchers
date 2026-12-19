@@ -142,11 +142,71 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
     return "\n".join(lines) + "\n"
 
 
+def name_changes_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[str]]:
+    """New names for already-known figures, keyed by the stratum where each name first appears.
+
+    Baseline names (Stratum <= 0) are keyed under 0 as 'Enki = Nudimmud'; later ones read 'Enki → Ea'."""
+    suffix = {"same_role": " (same role)", "inference": " (suspected match)"}
+    changes: Dict[int, List[str]] = defaultdict(list)
+    for fig in conn.execute("SELECT id FROM figures ORDER BY rowid").fetchall():
+        main, seen = None, set()
+        new: Dict[int, List[str]] = defaultdict(list)
+        for r in conn.execute(
+            """SELECT n.name, n.link, s.stratum FROM figure_names n JOIN sources s ON s.id = n.source_id
+               WHERE n.figure_id = ? ORDER BY s.stratum, n.link <> 'primary', n.rowid""",
+            (fig["id"],),
+        ):
+            if r["name"].lower() in seen:
+                continue
+            seen.add(r["name"].lower())
+            if main is None:
+                main = r["name"]
+            else:
+                new[max(r["stratum"], 0)].append(r["name"] + suffix.get(r["link"], ""))
+        for stratum, names in new.items():
+            if stratum > 0:
+                changes[stratum].append(f"{main} → {', '.join(names)}")
+                continue
+            sure = [n for n in names if not n.endswith(suffix["inference"])]
+            maybe = [n for n in names if n.endswith(suffix["inference"])]
+            changes[0].append(" = ".join([main, *sure]) + (f", possibly also {', '.join(maybe)}" if maybe else ""))
+    return changes
+
+
+def claim_changes_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[str]]:
+    """One line per later text that changes an earlier answer, keyed by the stratum where the change appears.
+
+    Read from v_rejected_claims, so it always matches rejected.md. Physical defeats are not rewrites and are left out."""
+    rows: Dict[Tuple[int, str, str], dict] = {}
+    for r in conn.execute(
+        """SELECT r.*, t.description AS question
+           FROM v_rejected_claims r JOIN topics t ON t.id = r.topic_id
+           WHERE r.resolution_type = 'witness_defeat'
+           ORDER BY r.later_stratum, t.rowid, r.later_source_id, r.earlier_source_id"""
+    ):
+        row = rows.setdefault((r["later_stratum"], r["topic_id"], r["later_source_id"]), {"later": r, "earlier": []})
+        row["earlier"].append(f"{r['earlier_statement'].rstrip('.')} ({short_source(r['earlier_label'])})")
+    changes: Dict[int, List[str]] = defaultdict(list)
+    for (stratum, topic, _), row in rows.items():
+        r = row["later"]
+        changes[stratum].append(
+            f"- [{r['question']}](rejected.md#{topic}) **{short_source(r['later_label'])}:** {r['later_statement']} "
+            f"*Earlier: {'; or '.join(row['earlier'])}.*"
+        )
+    return changes
+
+
 def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
     phase_labels = {r["stratum"]: r["label"] for r in conn.execute("SELECT stratum, label FROM phases")}
+    changes = name_changes_by_stratum(conn)
+    rewrites = claim_changes_by_stratum(conn)
     lines = ["# The Origin"]
+    if changes[0]:
+        # The story is told with Stratum 0 (Sumerian) names from its first phase, so these come before any phase.
+        lines.extend(["", f"*Same figure, different Sumerian names: {'; '.join(changes[0])}. "
+                          "Later name changes are listed where they begin; see [figures.md](figures.md).*"])
     current_stratum = None
     for idx, nid in enumerate(tree["topo_order"], start=1):
         n = nodes_map[nid]
@@ -154,6 +214,10 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
             current_stratum = n["stratum"]
             heading = phase_labels.get(current_stratum, f"Phase {current_stratum}")
             lines.extend(["", f"## {heading}", ""])
+            if current_stratum > 0 and changes[current_stratum]:
+                lines.extend([f"*Names that change here: {'; '.join(changes[current_stratum])}.*", ""])
+            if rewrites[current_stratum]:
+                lines.extend(["Claims that change here (all rejected):", "", *rewrites[current_stratum], ""])
         lines.append(f"{idx}. {n['summary']}")
     return "\n".join(lines) + "\n"
 
@@ -186,6 +250,10 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
            FROM v_rejected_claims ORDER BY topic_id, later_stratum, later_source_id"""
     ):
         rejected[r["topic_id"]].append(r)
+    inferred = {
+        (r["topic_id"], r["later_source_id"]): r
+        for r in conn.execute("SELECT topic_id, later_source_id, figure_id, name FROM v_rejections_on_inferred_match")
+    }
     undecided = {r["topic_id"] for r in conn.execute("SELECT topic_id FROM v_peer_conflicts")}
 
     def step(topic: str) -> int:
@@ -196,7 +264,7 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
     lines = [
         "# Rejected Claims",
         "",
-        f"{n_claims} rejected claims and {len(undecided)} undecided questions, in the order they come up in "
+        f"{n_claims} rejected claims and {len(undecided)} undecided question{'' if len(undecided) == 1 else 's'}, in the order they come up in "
         "[origins_plain.md](origins_plain.md).",
         "",
         "When two sources answer the same question differently, the earlier one is kept and the later one is rejected. "
@@ -237,4 +305,52 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
                 f"- **Rejected: {short_source(r['later_label'])}** "
                 f"({source_date(r['later_label'], r['later_stratum'])}; {why}). {r['later_statement']}"
             )
+            match = inferred.get((t, r["later_source_id"]))
+            if match:
+                lines.append(
+                    f"  - *Rests on an inferred match:* only holds if \"{match['name']}\" here are the same figures as "
+                    f"[{match['figure_id']}](figures.md#{match['figure_id']})."
+                )
+    return "\n".join(lines) + "\n"
+
+
+LINK_WORDS = {
+    "primary": "earliest name",
+    "translation": "same figure, another language",
+    "other_name": "another name for the same figure",
+    "same_role": "same role in a retold story",
+    "inference": "**suspected match only, not stated by any source**",
+}
+
+
+def render_figures_md(conn: sqlite3.Connection) -> str:
+    """Who's who: every figure by stable key, with the names it goes by in each source."""
+    rows = conn.execute(
+        """SELECT f.id, f.role, n.name, n.link, n.checked, s.label, s.stratum
+           FROM figures f JOIN figure_names n ON n.figure_id = f.id JOIN sources s ON s.id = n.source_id
+           ORDER BY f.rowid, s.stratum, n.rowid"""
+    ).fetchall()
+    figures: Dict[str, dict] = {}
+    for r in rows:
+        fig = figures.setdefault(r["id"], {"role": r["role"], "names": {}})
+        entry = fig["names"].setdefault((r["name"], r["link"]), [])
+        entry.append(f"{short_source(r['label'])} ({r['stratum']}){'' if r['checked'] else '*'}".replace("*", "\\*"))
+    lines = [
+        "# Who's Who",
+        "",
+        "Names shift over time, so each figure has a fixed key based on its role. The key never changes; the names are "
+        "listed under it with the sources that use them. A change of name alone is never treated as a contradiction.",
+        "",
+        "To search: `./askDb who Ea`. Numbers in brackets are strata. \\* = not yet checked against that source's translation.",
+        "",
+        "| Key | Role | Names, earliest first |",
+        "|---|---|---|",
+    ]
+    for fid, fig in figures.items():
+        names = " → ".join(dict.fromkeys(name for name, _ in fig["names"]))
+        lines.append(f"| [{fid}](#{fid}) | {fig['role']} | {names} |")
+    for fid, fig in figures.items():
+        lines.extend(["", f'<a id="{fid}"></a>', "", f"## {fid}", "", f"{fig['role']}.", ""])
+        for (name, link), e in fig["names"].items():
+            lines.append(f"- **{name}**: {LINK_WORDS[link]}. {', '.join(e)}")
     return "\n".join(lines) + "\n"

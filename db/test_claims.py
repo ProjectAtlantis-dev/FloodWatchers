@@ -140,9 +140,63 @@ def verify_claim_rules(conn: sqlite3.Connection) -> None:
             conn.execute("RELEASE claim_rule_test")
 
 
+def verify_figure_rules(conn: sqlite3.Connection) -> None:
+    """A name change alone is no contradiction, an inferred match is not merged but is flagged, and keys are fixed."""
+    conn.execute("SAVEPOINT figure_test")
+    try:
+        conn.execute("INSERT INTO figures (id, role) VALUES ('__test_figure__', 'test')")
+        conn.execute("INSERT INTO topics (id, description, figure_id) VALUES ('__test_who__', 'test', '__test_figure__')")
+        for source, stratum, name, link in [
+            ("__test_old__", 0, "Oldname", "primary"),
+            ("__test_new__", 2, "Newname", "translation"),
+            ("__test_guess__", 5, "Guessname", "inference"),
+        ]:
+            conn.execute("INSERT INTO sources (id, label, stratum) VALUES (?, ?, ?)", (source, source, stratum))
+            conn.execute(
+                "INSERT INTO figure_names (figure_id, name, source_id, link) VALUES ('__test_figure__', ?, ?, ?)",
+                (name, source, link),
+            )
+            conn.execute(
+                "INSERT INTO source_claims (source_id, topic_id, value, statement) VALUES (?, '__test_who__', ?, 'test')",
+                (source, name.lower()),
+            )
+        conn.execute("INSERT INTO figures (id, role) VALUES ('__test_other__', 'test')")
+        add_name = "INSERT INTO figure_names (figure_id, name, source_id, link) VALUES ('__test_other__', 'Oldname', '__test_old__', ?)"
+        try:
+            conn.execute(add_name, ("primary",))
+        except sqlite3.IntegrityError:
+            pass
+        else:
+            raise AssertionError("One name was given to two figures in the same source!")
+        conn.execute(add_name, ("inference",))  # a suspected match may reuse the name, and must change nothing below
+        lost = {
+            r["later_source_id"]
+            for r in conn.execute("SELECT later_source_id FROM v_rejected_claims WHERE topic_id = '__test_who__'")
+        }
+        assert "__test_new__" not in lost, "A change of name alone was treated as a contradiction!"
+        assert "__test_guess__" in lost, "An inferred match was silently merged with the original figure!"
+        flagged = {
+            r["later_source_id"]
+            for r in conn.execute(
+                "SELECT later_source_id FROM v_rejections_on_inferred_match WHERE topic_id = '__test_who__'"
+            )
+        }
+        assert flagged == {"__test_guess__"}, f"Wrong rejections flagged as resting on an inferred match: {flagged}"
+        try:
+            conn.execute("UPDATE figures SET id = '__test_renamed__' WHERE id = '__test_figure__'")
+        except sqlite3.IntegrityError as e:
+            assert "stable key" in str(e), f"Figure key protected only by accident: {e}"
+        else:
+            raise AssertionError("A figure's stable key could be changed!")
+    finally:
+        conn.execute("ROLLBACK TO figure_test")
+        conn.execute("RELEASE figure_test")
+
+
 def verify_all(conn: sqlite3.Connection) -> None:
     verify_late_rewrites_are_defeated(conn)
     verify_claim_rules(conn)
+    verify_figure_rules(conn)
 
 
 if __name__ == "__main__":
@@ -152,4 +206,4 @@ if __name__ == "__main__":
         verify_all(db)
     finally:
         db.close()
-    print(f"{len(LATE_REWRITE_FIXTURES)} late-rewrite fixtures and {len(RULE_CASES)} rule cases: PASSED")
+    print(f"{len(LATE_REWRITE_FIXTURES)} late-rewrite fixtures and {len(RULE_CASES)} rule cases, plus figure rules: PASSED")

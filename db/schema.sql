@@ -201,9 +201,41 @@ WHERE n.kind = 'agent'
   );
 
 -- Typed topics & source claims: contradictions are discovered declaratively in SQL, never hand-authored.
+-- Figures are keyed by role, never by name, because names shift between languages and centuries.
+CREATE TABLE figures (
+  id      TEXT PRIMARY KEY,
+  role    TEXT NOT NULL,
+  node_id TEXT REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TRIGGER trg_figure_id_immutable
+BEFORE UPDATE OF id ON figures
+FOR EACH ROW
+WHEN NEW.id <> OLD.id
+BEGIN
+  SELECT RAISE(ABORT, 'figures.id is a stable key and cannot be changed');
+END;
+
+-- What each source calls a figure. Within one source, a name means one figure; only suspected matches may reuse it.
+--   primary:     the name in the earliest texts
+--   translation: the same figure in another language (Enki -> Ea)
+--   other_name:  another name or epithet for the same figure (Enki -> Nudimmud)
+--   same_role:   same part in a retold story, but not one name translated (Ziusudra -> Noah, dingir tur-tur -> Watchers)
+--   inference:   a match this model only suspects; rejections that depend on it are flagged
+CREATE TABLE figure_names (
+  figure_id TEXT NOT NULL REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  name      TEXT NOT NULL COLLATE NOCASE,
+  source_id TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE  ON DELETE RESTRICT,
+  link      TEXT NOT NULL CHECK (link IN ('primary', 'translation', 'other_name', 'same_role', 'inference')),
+  checked   INTEGER NOT NULL DEFAULT 0 CHECK (checked IN (0, 1)),  -- 1 = name read in the source's translation
+  PRIMARY KEY (source_id, name, figure_id)
+);
+CREATE UNIQUE INDEX idx_figure_names_one_figure ON figure_names (source_id, name) WHERE link <> 'inference';
+
 CREATE TABLE topics (
   id          TEXT PRIMARY KEY,
-  description TEXT NOT NULL
+  description TEXT NOT NULL,
+  figure_id   TEXT REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT  -- figure the question is about, if one
 );
 
 CREATE TABLE source_claims (
@@ -219,7 +251,14 @@ CREATE TABLE source_claims (
 -- Age tier of each claim. Strata -4..-2 are the physical record. Strata -1 (Egypt) and 0 (Sumer) are both
 -- baseline texts and share tier 0, because age only decides between texts from Stratum 1 onward.
 CREATE VIEW v_claim_tiers AS
-SELECT c.*, s.label, s.stratum, CASE WHEN s.stratum = -1 THEN 0 ELSE s.stratum END AS tier
+-- `answer` replaces a figure's name with its stable key, so a change of name alone is never a contradiction.
+-- Inferred matches are not merged: they are this model's opinion.
+SELECT c.*, s.label, s.stratum, CASE WHEN s.stratum = -1 THEN 0 ELSE s.stratum END AS tier,
+  COALESCE(
+    (SELECT f.figure_id FROM figure_names f
+     WHERE f.source_id = c.source_id AND f.name = c.value AND f.link <> 'inference'),
+    c.value
+  ) AS answer
 FROM source_claims c
 JOIN sources s ON s.id = c.source_id;
 
@@ -260,7 +299,7 @@ JOIN v_claim_tiers c_early ON c_early.topic_id = c_later.topic_id AND c_early.ti
 WHERE c_early.tier < c_later.tier
   AND c_later.tier >= 0
   AND c_early.epistemic_status <> 'inference'
-  AND c_early.value <> c_later.value;
+  AND c_early.answer <> c_later.answer;
 
 -- Undecided: two texts in the same tier disagree and nothing earlier settles the topic.
 CREATE VIEW v_peer_conflicts AS
@@ -282,7 +321,14 @@ JOIN v_claim_tiers c2 ON c2.topic_id = c1.topic_id AND c2.tier = c1.tier AND c1.
 WHERE c1.tier >= 0
   AND c1.epistemic_status <> 'inference'
   AND c2.epistemic_status <> 'inference'
-  AND c1.value <> c2.value;
+  AND c1.answer <> c2.answer;
+
+-- Rejections that hold only if this model's own match between two figures is right.
+CREATE VIEW v_rejections_on_inferred_match AS
+SELECT DISTINCT r.topic_id, r.later_source_id, t.figure_id, f.name
+FROM v_rejected_claims r
+JOIN topics t ON t.id = r.topic_id
+JOIN figure_names f ON f.figure_id = t.figure_id AND f.source_id = r.later_source_id AND f.link = 'inference';
 
 -- =============================================================================
 -- Native SQLite Enforcement Triggers (self-enforcing even in raw sqlite3)

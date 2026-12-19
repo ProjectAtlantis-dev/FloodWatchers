@@ -1,6 +1,6 @@
 # Rejected Claims
 
-16 rejected claims and 2 undecided questions, in the order they come up in [origins_plain.md](origins_plain.md).
+16 rejected claims and 1 undecided question, in the order they come up in [origins_plain.md](origins_plain.md).
 
 When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt (Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text.
 
@@ -12,7 +12,6 @@ To search: `./askDb rejected flood` (any word, source or question).
 |---|---|---|---|
 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals) | 10 | Post-Oxidation Pre-Human Geologic & Paleolithic Record | Enki & Ninhursag |
 | [Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) | 10 | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
-| [Who rules Dilmun?](#dilmun_patron_ruler) | 12 | Enki & Ninhursag / Enki and the World Order (undecided) | — |
 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) | 15 | Enki & Ninmah | Atrahasis, Genesis, Aramaic 1 Enoch / Book of Watchers, New Testament: Jude & 2 Peter |
 | [How were humans made?](#human_creation_mechanism) | 16 | Enki & Ninmah / The Song of the Hoe (undecided) | Atrahasis |
 | [Why do humans die?](#human_mortality_origin) | 16 | Enki & Ninmah | Genesis |
@@ -54,13 +53,6 @@ To search: `./askDb rejected flood` (any word, source or question).
 - **Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -4, step 10). No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event (Stratum -3).
 - **Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Garden produce (cucumbers, apples, grapes) and literal woody 'tree-plant' labels appear prior to atmospheric oxidation.
 
-<a id="dilmun_patron_ruler"></a>
-
-### Who rules Dilmun?
-
-- **Undecided: Enki & Ninhursag** (Stratum 0, step 12). Dilmun is placed under Ensag at the resolution of Enki and Ninhursag.
-- **Undecided: Enki and the World Order** (Stratum 0, step 27). Enki and the World Order assigns Dilmun to Ninsikila.
-
 <a id="watcher_labor_crisis_nature"></a>
 
 ### What did the junior gods (Watchers) do about their labor?
@@ -76,7 +68,7 @@ To search: `./askDb rejected flood` (any word, source or question).
 ### How were humans made?
 
 - **Undecided: Enki & Ninmah** (Stratum 0, step 16). Humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses.
-- **Undecided: The Song of the Hoe** (Stratum 0, step 16). Humans sprout directly from the earth via Enlil's pickaxe at Uzumua.
+- **Undecided: The Song of the Hoe** (Stratum 0, step 16). Enlil has the hoe place the first model of mankind in the brick mould at Uzumua, and people break through the soil (lines 18-27).
 - **Rejected: Atrahasis** (Stratum 1; later source). Humans are formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230).
 
 <a id="human_mortality_origin"></a>

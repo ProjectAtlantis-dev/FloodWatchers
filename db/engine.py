@@ -210,6 +210,8 @@ def main() -> int:
         origins_path = ROOT_DIR / "origins.md"
         plain_path = ROOT_DIR / "origins_plain.md"
         rejected_path = ROOT_DIR / "rejected.md"
+        figures_text = render.render_figures_md(conn)
+        figures_path = ROOT_DIR / "figures.md"
 
         if args.check:
             mismatches = [
@@ -217,17 +219,19 @@ def main() -> int:
                     (origins_path, origins_text),
                     (plain_path, plain_text),
                     (rejected_path, rejected_text),
+                    (figures_path, figures_text),
                 ]
                 if not p.exists() or p.read_text(encoding="utf-8") != txt
             ]
             if mismatches:
                 raise SystemExit(f"Out of sync with solaris.db: {', '.join(mismatches)}. Run ./runDb first.")
-            print("  origins.md, origins_plain.md & rejected.md: IN SYNC")
+            print("  origins.md, origins_plain.md, rejected.md & figures.md: IN SYNC")
         elif args.write_origins:
             origins_path.write_text(origins_text, encoding="utf-8")
             plain_path.write_text(plain_text, encoding="utf-8")
             rejected_path.write_text(rejected_text, encoding="utf-8")
-            print("  Rebuilt origins.md, origins_plain.md, and rejected.md.")
+            figures_path.write_text(figures_text, encoding="utf-8")
+            print("  Rebuilt origins.md, origins_plain.md, rejected.md, and figures.md.")
     finally:
         conn.close()
     return 0

@@ -74,7 +74,7 @@ NODES = [
     ("watchers", "Junior Gods / dingir tur-tur (later Watchers)", -4, "tradition", "agent",
      "The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers)."),
     ("dilmun", "Dilmun (Pre-GOE Irrigated Surface Sanctuary & Nursery Testbed)", -4, "tradition", "environment",
-     "Dilmun begins as dry, unwatered surface land (Ki) until Enki channels fresh water up from underwater in the anoxic Abzu to sweeten its waters and irrigate its barren ground—while the wider planet still lacks atmospheric oxygen, so no aging split exists yet."),
+     "Dilmun begins as dry, unwatered surface land (Ki). Enki gives it to Ninsikila, who complains that it has no water, so he channels fresh water up from underwater in the anoxic Abzu to sweeten its waters and irrigate its barren ground—while the wider planet still lacks atmospheric oxygen, so no aging split exists yet."),
     ("the_planting", "The Planting in Watered Dilmun Ground", -4, "tradition", "event",
      "Ninhursag plants Enki's seed, sprouting eight unfamiliar plants (in Sumerian, the single word 'a' means both water and semen/seed, so irrigation and biological seeding use the same term)."),
     ("plants_cyanobacteria", "Oxygenic Photosynthesis Producing O2", -4, "observation", "agent",
@@ -86,7 +86,7 @@ NODES = [
     ("enki_sickness", "Enki Cursed & Poisoned by Unfamiliar Flora / Oxidation", -3, "tradition", "event",
      "The eight plants have no decreed destinies, so Enki samples some of each to determine what they are; outraged, Ninhursag curses him—withholding her eye of life until he dies—and as oxidizing air exposes Dilmun and poisons the old anaerobic world, Enki suffers eight acute organ ailments."),
     ("eight_deities", "Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag", -3, "tradition", "agent",
-     "Persuaded to return, Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—assigning the plants (under Abu, king of the plants) and outward terrestrial offices to Earth's oxidizing surface while placing Dilmun under Ensag (model inference: sealing Dilmun as a sheltered non-oxidizing, ageless sanctuary; whether these newly born deities tolerate the oxidizing surface better than the earlier Watchers is left open by the text)."),
+     "Persuaded to return, Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—assigning the plants (under Abu, king of the plants) and outward terrestrial offices to Earth's oxidizing surface while making Ninsikila, who was given Dilmun at the start, lord of Magan, and Ensag lord of Dilmun (model inference: sealing Dilmun as a sheltered non-oxidizing, ageless sanctuary; whether these newly born deities tolerate the oxidizing surface better than the earlier Watchers is left open by the text)."),
     ("terraforming_pause", "Long Terraforming Pause (Model Inference)", -3, "inference", "event",
      "Model inference: Earth is left alone while the newly oxidized, plant-seeded biosphere develops and terraforming takes effect, with the Watchers sheltering inside sealed non-oxidizing Dilmun during the interval."),
     ("terraforming_infra", "Watcher Canal Labor & Silt Hauling (Harali)", -3, "tradition", "event",
@@ -98,7 +98,7 @@ NODES = [
     ("humans", "Phase 1 Humans (Oxygen-Adapted Clay-Formed Womb-Gestated Workers)", -2, "tradition", "agent",
      "Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape oxygen-adapted, womb-gestated humans to bear Earth surface work, freeing the Watchers from forced toil (model inference: Watchers retire to sealed non-oxidizing Dilmun, while humans—excluded from Dilmun refuge—roll out naked, unprovisioned, wild, fertile from Day 1, and subject to Earth aging and mortality)."),
     ("impaired_prototypes", "Banquet Impaired Prototypes & Umul (Enki & Ninmah)", -2, "tradition", "event",
-     "At the feast, Ninmah shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to feed himself."),
+     "At the feast, Ninmah (another name for Ninhursag) shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to feed himself."),
     ("homo_record", "Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud)", -2, "observation", "agent",
      "From this fertile, wild, mortal human population, biological Homo lineages diversify across the terrestrial biosphere—including early Homo, parallel archaic lines, and anatomically early Homo sapiens (~300 ka Jebel Irhoud)—well before written history begins."),
 
@@ -122,9 +122,9 @@ NODES = [
     ("me_transfer", "Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk", 1, "tradition", "event",
      "Civilizational decrees (me—kingship, priesthood, law, crafts, music) are transferred from Enki's Eridu to Inanna's Uruk via Enki's drunken banquet gift (placed after post-Flood Kish by inference from the King List, as the text itself gives no date)."),
     ("world_order_allotment", "Enki's Allotment of Lands, Rivers & Crafts", 1, "tradition", "event",
-     "Enki allots lands, rivers (including the Tigris and Euphrates), and crafts across Sumer, Akkad, Elam, Martu, Magan, and Meluhha, assigning patron deities to each office (placed in the post-Flood regional horizon by inference, as the text gives no date; its assignment of Dilmun to Ninsikila is set aside in favor of Ensag, though Ninsikila also holds Dilmun at the opening of Enki and Ninhursag before Ensag is appointed at the end)."),
+     "Enki allots lands, rivers (including the Tigris and Euphrates), and crafts across Sumer, Akkad, Elam, Martu, Magan, and Meluhha, assigning patron deities to each office (placed in the post-Flood regional horizon by inference, as the text gives no date). The same text, Enki and the World Order, has him purify Dilmun and put Ninsikila in charge, which agrees with the opening of Enki and Ninhursag."),
     ("speech_diversification", "Enki's Alteration of Human Speech (Incantation of Nudimmud)", 1, "tradition", "event",
-     "In Enmerkar's Uruk (post-Flood First Dynasty of Uruk in WB 444), the Incantation of Nudimmud recalls a single tongue praising Enlil and Enki altering human speech across Shubur, Hamazi, Sumer, Akkad, and Martu without any rebellious tower (noting the Sumerological debate over past fragmentation vs. future unification)."),
+     "In Enmerkar's Uruk (post-Flood First Dynasty of Uruk in WB 444), the Incantation of Nudimmud (another name for Enki) recalls a single tongue praising Enlil and Enki altering human speech across Shubur, Hamazi, Sumer, Akkad, and Martu without any rebellious tower (noting the Sumerological debate over past fragmentation vs. future unification)."),
     ("hammurabi_delegation", "Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE)", 1, "history", "event",
      "Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): Anu and Enlil grant regional mandate to Marduk and civil law under Shamash to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human kingship and law in historical Babylon."),
 
@@ -134,7 +134,7 @@ NODES = [
     ("ugarit_council", "Levantine Four-Tier Divine Council (Ugarit, KTU 1.4 VI 46)", 2, "tradition", "event",
      "The Ugaritic Baal Cycle (~1400–1200 BCE) attests a four-tier divine household (El and Athirat, seventy sons of Athirat, craftsman Kothar-wa-Khasis, and messengers), corroborating the plural senior-council and junior-deity structure in the Levant."),
     ("gilgamesh_sb_rejuvenation", "Standard Babylonian Gilgamesh & Lost Rejuvenation Plant (K 3375)", 2, "tradition", "event",
-     "In the Standard Babylonian recension (Tablet I 48; Tablet XI), Uruk's 2/3-divine king Gilgamesh briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a serpent—confirming mortality persists post-Flood (its later relocation of the survivor to 'the mouth of the rivers' and solo-Enlil Flood blame are rejected in favor of earlier Stratum 0–1 witnesses)."),
+     "In the Standard Babylonian recension (Tablet I 48; Tablet XI), Uruk's 2/3-divine king Gilgamesh briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a serpent—confirming mortality persists post-Flood."),
     ("merneptah_israel", "Earliest Extrabiblical Attestation of Israel (Merneptah Stele, ~1208 BCE)", 2, "history", "event",
      "Pharaoh Merneptah's Year 5 victory stele (Cairo CG 34025, ~1208 BCE) records 'Israel' (ysrỉꜣr) as a tribal people in Canaan—strictly downstream of Sumerian (Stratum 0) and Old Babylonian (Stratum 1) civilization."),
 
@@ -146,15 +146,15 @@ NODES = [
 
     # --- Phase 4: Exilic & Persian Yehud (~6th–5th c. BCE, Genesis Synthesis) ---
     ("exilic_yehud_transition", "Babylonian Exile & Persian Yehud Synthesis (Genesis 1–50, ~6th–5th c. BCE)", 4, "history", "event",
-     "Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50 (whose contradictions of earlier Strata 0–2 witnesses are logged in rejected_claims)."),
+     "Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50."),
 
     # --- Phase 5: Hellenistic & Qumran Apocalyptic Horizon (~3rd–1st c. BCE) ---
     ("hellenistic_qumran_horizon", "Hellenistic / Qumran Apocalyptic Horizon (Post-Alexander, ~3rd–1st c. BCE)", 5, "history", "event",
-     "Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10), while their contradictions of earlier Strata 0–3 witnesses are logged in rejected_claims."),
+     "Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10)."),
 
     # --- Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE) ---
     ("roman_watcher_reception", "Early Roman Reception of Watcher & Enochic Traditions (Jude & 2 Peter, ~60–120 CE)", 6, "history", "event",
-     "Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with Stratum 6 overrides of Strata 0–5 logged in rejected_claims)."),
+     "Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5."),
 ]
 
 DEPENDENCIES = [
@@ -437,11 +437,94 @@ NODE_REQUIRES = [
     ("roman_watcher_reception", "hellenistic_apocalyptic_corpus"),
 ]
 
+# (stable key, role, node) -- keys describe the role and must never change; names live in FIGURE_NAMES.
+FIGURES = [
+    ("primeval_sea", "The primeval sea, mother of the senior gods", "nammu"),
+    ("sky_god", "God of the sky and head of the assembly", None),
+    ("executive_god", "Chief executive of the assembly", None),
+    ("freshwater_wisdom_god", "God of the fresh water below the earth, and of wisdom", "enki"),
+    ("mother_goddess", "Mother and birth goddess", "ninhursag"),
+    ("sun_god", "God of the sun", None),
+    ("love_war_goddess", "Goddess of love and war, patron of Uruk", None),
+    ("junior_gods", "The junior gods who do the labor", "watchers"),
+    ("fish_sages", "The seven sages of the Apsu", None),
+    ("flood_survivor", "The man who survives the Flood by boat", None),
+    ("uruk_hero_king", "King of Uruk and hero of the epic", None),
+    ("dilmun_first_ruler", "Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan", None),
+    ("dilmun_later_lord", "Lord of Dilmun, born to heal Enki", None),
+]
+
+# (figure, name, source, link, checked) -- checked = 1 when the name was read in the ETCSL translation.
+FIGURE_NAMES = [
+    ("primeval_sea", "Nammu", "enkiAndNinmah", "primary", 1),
+    ("sky_god", "An", "eriduGenesis", "primary", 1),
+    ("sky_god", "An", "enkiAndNinmah", "primary", 1),
+    ("sky_god", "Anu", "atrahasis", "translation", 0),
+    ("sky_god", "Anu", "hammurabiCode", "translation", 0),
+    ("sky_god", "Anu", "adapa", "translation", 0),
+    ("sky_god", "Anu", "gilgameshSB", "translation", 0),
+    ("executive_god", "Enlil", "enlilAndNinlil", "primary", 1),
+    ("executive_god", "Nunamnir", "enlilAndNinlil", "other_name", 1),
+    ("executive_god", "Enlil", "eriduGenesis", "primary", 1),
+    ("executive_god", "Enlil", "atrahasis", "primary", 0),
+    ("executive_god", "Enlil", "gilgameshSB", "primary", 0),
+    ("freshwater_wisdom_god", "Enki", "enkiAndNinmah", "primary", 1),
+    ("freshwater_wisdom_god", "Nudimmud", "enkiAndNinmah", "other_name", 1),
+    ("freshwater_wisdom_god", "Enki", "enkiAndNinhursag", "primary", 1),
+    ("freshwater_wisdom_god", "Enki", "eriduGenesis", "primary", 1),
+    ("freshwater_wisdom_god", "Nudimmud", "eriduGenesis", "other_name", 1),
+    ("freshwater_wisdom_god", "Enki", "inannaAndEnki", "primary", 1),
+    ("freshwater_wisdom_god", "Enki", "enmerkar", "primary", 1),
+    ("freshwater_wisdom_god", "Nudimmud", "enmerkar", "other_name", 1),
+    ("freshwater_wisdom_god", "Enki", "atrahasis", "primary", 0),
+    ("freshwater_wisdom_god", "Ea", "adapa", "translation", 0),
+    ("freshwater_wisdom_god", "Ea", "gilgameshSB", "translation", 0),
+    ("mother_goddess", "Ninhursag", "enkiAndNinhursag", "primary", 1),
+    ("mother_goddess", "Nintud", "enkiAndNinhursag", "other_name", 1),
+    ("mother_goddess", "Ninmah", "enkiAndNinmah", "other_name", 1),
+    ("mother_goddess", "Ninhursag", "eriduGenesis", "primary", 1),
+    ("mother_goddess", "Nintud", "eriduGenesis", "other_name", 1),
+    ("mother_goddess", "Nintu", "atrahasis", "other_name", 0),
+    ("mother_goddess", "Mami", "atrahasis", "other_name", 0),
+    ("mother_goddess", "Belet-ili", "gilgameshSB", "other_name", 0),
+    ("sun_god", "Utu", "eriduGenesis", "primary", 1),
+    ("sun_god", "Shamash", "hammurabiCode", "translation", 0),
+    ("sun_god", "Shamash", "gilgameshSB", "translation", 0),
+    ("love_war_goddess", "Inanna", "inannaAndEnki", "primary", 1),
+    ("love_war_goddess", "Inanna", "enmerkar", "primary", 1),
+    ("love_war_goddess", "Ishtar", "gilgameshSB", "translation", 0),
+    ("junior_gods", "minor gods (dingir tur-tur)", "enkiAndNinmah", "primary", 1),
+    ("junior_gods", "Igigi", "atrahasis", "same_role", 0),
+    ("junior_gods", "Watchers", "dssEnoch", "same_role", 0),
+    ("junior_gods", "Watchers", "daniel", "same_role", 0),
+    ("junior_gods", "angels who sinned", "newTestament", "same_role", 0),
+    ("fish_sages", "apkallu", "apkalluTexts", "primary", 0),
+    ("flood_survivor", "Ziusudra", "eriduGenesis", "primary", 1),
+    ("flood_survivor", "Atrahasis", "atrahasis", "same_role", 0),
+    ("flood_survivor", "Atrahasis", "arkTablet", "same_role", 0),
+    ("flood_survivor", "Utnapishtim", "gilgameshSB", "same_role", 0),
+    ("flood_survivor", "Noah", "genesis", "same_role", 0),
+    ("uruk_hero_king", "Gilgamesh", "sumerianKingList", "primary", 1),
+    ("uruk_hero_king", "Gilgamesh", "gilgameshSB", "primary", 0),
+    ("uruk_hero_king", "Gilgamesh", "dssGiants", "primary", 0),
+    # Not Ninhursag: she calls Enki father (line 29), and Ninhursag gives birth to her (lines 254-280).
+    ("dilmun_first_ruler", "Ninsikila", "enkiAndNinhursag", "primary", 1),
+    ("dilmun_first_ruler", "Ninsikila", "enkiWorldOrder", "primary", 1),
+    ("dilmun_later_lord", "Ensag", "enkiAndNinhursag", "primary", 1),
+]
+
+# Topics that are about one figure: a rejection there depends on the later source meaning the same figure.
+TOPIC_FIGURES = {
+    "watcher_labor_crisis_nature": "junior_gods",
+    "flood_survivor_residence": "flood_survivor",
+    "gilgamesh_historical_era": "uruk_hero_king",
+}
+
 TOPICS = [
     ("pre_goe_aerobic_flora", "Were there fruit and trees before oxygen?"),
     ("early_goe_talking_mammals", "Was there a talking fox when oxygen first appeared?"),
     ("human_creation_mechanism", "How were humans made?"),
-    ("dilmun_patron_ruler", "Who rules Dilmun?"),
+    ("dilmun_patron_ruler", "Who is first given Dilmun?"),
     ("watcher_labor_crisis_nature", "What did the junior gods (Watchers) do about their labor?"),
     ("creation_perfection", "Were humans created flawless?"),
     ("human_mortality_origin", "Why do humans die?"),
@@ -470,15 +553,15 @@ SOURCE_CLAIMS = [
     ("enkiAndNinmah", "human_creation_mechanism", "abzu_clay_womb_gestation", "humans", "text",
      "Humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses."),
     ("songOfTheHoe", "human_creation_mechanism", "earth_sprouting_pickaxe", "humans", "text",
-     "Humans sprout directly from the earth via Enlil's pickaxe at Uzumua."),
+     "Enlil has the hoe place the first model of mankind in the brick mould at Uzumua, and people break through the soil (lines 18-27)."),
     ("atrahasis", "human_creation_mechanism", "slain_god_blood_clay", "humans", "text",
      "Humans are formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230)."),
 
     # Dilmun patron ruler (Stratum 0 peer conflict)
-    ("enkiAndNinhursag", "dilmun_patron_ruler", "ensag", "eight_deities", "text",
-     "Dilmun is placed under Ensag at the resolution of Enki and Ninhursag."),
+    ("enkiAndNinhursag", "dilmun_patron_ruler", "ninsikila", "dilmun", "text",
+     "Enki gives Dilmun to Ninsikila at the opening (lines 29-32); Ensag becomes its lord only at the end (lines 272-280)."),
     ("enkiWorldOrder", "dilmun_patron_ruler", "ninsikila", "world_order_allotment", "text",
-     "Enki and the World Order assigns Dilmun to Ninsikila."),
+     "Enki purifies Dilmun and puts Ninsikila in charge of it (lines 238-247)."),
 
     # Watcher labor crisis nature (Stratum 0 baseline vs Strata 1, 4, 5, 6)
     ("enkiAndNinmah", "watcher_labor_crisis_nature", "tearful_appeal_via_nammu", "labor_breaking_point", "text",
@@ -567,7 +650,14 @@ def seed_db(db_path: Path = DB_PATH) -> None:
             conn.executemany("INSERT INTO facts (id, description, min_stratum, max_stratum) VALUES (?, ?, ?, ?)", FACTS)
             conn.executemany("INSERT INTO node_provides (node_id, fact_id) VALUES (?, ?)", NODE_PROVIDES)
             conn.executemany("INSERT INTO node_requires (node_id, fact_id) VALUES (?, ?)", NODE_REQUIRES)
-            conn.executemany("INSERT INTO topics (id, description) VALUES (?, ?)", TOPICS)
+            conn.executemany("INSERT INTO figures (id, role, node_id) VALUES (?, ?, ?)", FIGURES)
+            conn.executemany(
+                "INSERT INTO figure_names (figure_id, name, source_id, link, checked) VALUES (?, ?, ?, ?, ?)", FIGURE_NAMES
+            )
+            conn.executemany(
+                "INSERT INTO topics (id, description, figure_id) VALUES (?, ?, ?)",
+                [(tid, desc, TOPIC_FIGURES.get(tid)) for tid, desc in TOPICS],
+            )
             conn.executemany(
                 "INSERT INTO source_claims (source_id, topic_id, value, node_id, epistemic_status, statement) VALUES (?, ?, ?, ?, ?, ?)",
                 SOURCE_CLAIMS,

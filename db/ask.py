@@ -26,6 +26,7 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "is_earth_native(watchers)"\n'
             '  ./askDb "is_flood_lethal(watchers)"\n'
             '  ./askDb "carries_water_world(humans)"\n'
+            '  ./askDb who Ea                    # find a figure by any of its names\n'
             '  ./askDb rejected flood            # search rejected claims for any word\n'
             '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
             '  ./askDb "claims(?Topic, ?Source)"\n'
@@ -213,6 +214,27 @@ def main() -> int:
                 print(f"TRUE: carries_water_world({target})  [stratum {node['stratum']}; post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
             else:
                 print(f"FALSE: carries_water_world({target})  [stratum {node['stratum']}; not a post-GOE O2-breathing agent built on aquatic substrate]")
+            return 0
+
+        if pred == "who" and args:
+            wanted = " ".join(args)
+            figs = conn.execute(
+                """SELECT id, role FROM figures f
+                   WHERE id = ?1 COLLATE NOCASE
+                      OR EXISTS (SELECT 1 FROM figure_names n WHERE n.figure_id = f.id AND (n.name = ?1 OR n.name LIKE ?1 || ' (%'))""",
+                (wanted,),
+            ).fetchall()
+            if not figs:
+                print(f"No figure is called '{wanted}'.")
+                return 0
+            for fig in figs:
+                print(f"{fig['id']}: {fig['role']}")
+                for r in conn.execute(
+                    """SELECT n.name, n.link, n.checked, s.label FROM figure_names n JOIN sources s ON s.id = n.source_id
+                       WHERE n.figure_id = ? ORDER BY s.stratum, n.rowid""",
+                    (fig["id"],),
+                ):
+                    print(f"  {r['name']:<28} {r['link']:<12} {r['label']}{'' if r['checked'] else '  [unchecked]'}")
             return 0
 
         # `rejected flood` / `rejected book of giants`: plain-word search (the two-argument form needs parentheses).
