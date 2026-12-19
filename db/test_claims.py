@@ -193,10 +193,38 @@ def verify_figure_rules(conn: sqlite3.Connection) -> None:
         conn.execute("RELEASE figure_test")
 
 
+def verify_motif_trace(conn: sqlite3.Connection) -> None:
+    """The walk goes back one tier at a time to the earliest holders, never sideways, forwards, or across motifs."""
+    conn.execute("SAVEPOINT motif_test")
+    try:
+        for motif in ("__test_rib__", "__test_lone__"):
+            conn.execute("INSERT INTO motifs (id, description) VALUES (?, 'test')", (motif,))
+        for source, stratum, motif in [
+            ("sumer_a", 0, "__test_rib__"), ("egypt", -1, "__test_rib__"), ("babylon", 2, "__test_rib__"),
+            ("genesis", 4, "__test_rib__"), ("exile", 4, "__test_rib__"), ("enoch", 5, "__test_lone__"),
+        ]:
+            conn.execute("INSERT INTO sources (id, label, stratum) VALUES (?, 'test', ?)", (f"__test_{source}__", stratum))
+            conn.execute(
+                "INSERT INTO source_motifs (source_id, motif_id, detail) VALUES (?, ?, 'test')", (f"__test_{source}__", motif)
+            )
+        walk = {
+            (r["start_source_id"].strip("_")[5:], r["source_id"].strip("_")[5:], r["depth"])
+            for r in conn.execute("SELECT * FROM v_motif_trace WHERE substr(motif_id, 1, 7) = '__test_'")
+        }
+        want = {("babylon", "sumer_a", 1), ("babylon", "egypt", 1)}
+        for late in ("genesis", "exile"):
+            want |= {(late, "babylon", 1), (late, "sumer_a", 2), (late, "egypt", 2)}
+        assert walk == want, f"Wrong motif walk: {walk ^ want}"
+    finally:
+        conn.execute("ROLLBACK TO motif_test")
+        conn.execute("RELEASE motif_test")
+
+
 def verify_all(conn: sqlite3.Connection) -> None:
     verify_late_rewrites_are_defeated(conn)
     verify_claim_rules(conn)
     verify_figure_rules(conn)
+    verify_motif_trace(conn)
 
 
 if __name__ == "__main__":
@@ -206,4 +234,4 @@ if __name__ == "__main__":
         verify_all(db)
     finally:
         db.close()
-    print(f"{len(LATE_REWRITE_FIXTURES)} late-rewrite fixtures and {len(RULE_CASES)} rule cases, plus figure rules: PASSED")
+    print(f"{len(LATE_REWRITE_FIXTURES)} late-rewrite fixtures and {len(RULE_CASES)} rule cases, plus figure and motif rules: PASSED")

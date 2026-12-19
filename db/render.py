@@ -196,12 +196,63 @@ def claim_changes_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[str]]:
     return changes
 
 
+def motif_trace(conn: sqlite3.Connection, source_id: str) -> Tuple[List[dict], List[Tuple[str, int]]]:
+    """Walk one source's motifs back through the strata: (chains, how many motifs each earlier source shares)."""
+    chains: Dict[str, dict] = {}
+    shared: Dict[str, int] = defaultdict(int)
+    for r in conn.execute(
+        """SELECT w.motif_id, w.depth, m.description, own.detail AS own_detail, e.detail, s.label, s.stratum
+           FROM v_motif_trace w JOIN motifs m ON m.id = w.motif_id JOIN sources s ON s.id = w.source_id
+           JOIN source_motifs own ON own.source_id = w.start_source_id AND own.motif_id = w.motif_id
+           JOIN source_motifs e ON e.source_id = w.source_id AND e.motif_id = w.motif_id
+           WHERE w.start_source_id = ? ORDER BY m.rowid, w.depth, s.rowid""",
+        (source_id,),
+    ):
+        chain = chains.setdefault(r["motif_id"], {"motif": r["description"], "detail": r["own_detail"], "steps": {}})
+        chain["steps"].setdefault(r["depth"], []).append((short_source(r["label"]), r["stratum"], r["detail"]))
+        shared[short_source(r["label"])] += 1
+    return list(chains.values()), sorted(shared.items(), key=lambda kv: -kv[1])
+
+
+def parallels_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[str]]:
+    """Every later source's motifs walked back to their earliest holders, keyed by the later source's stratum."""
+    lines: Dict[int, List[str]] = defaultdict(list)
+    for s in conn.execute(
+        """SELECT * FROM sources WHERE id IN (SELECT start_source_id FROM v_motif_trace) ORDER BY stratum, rowid"""
+    ).fetchall():
+        for chain in motif_trace(conn, s["id"])[0]:
+            walk = " ← ".join(
+                "; and ".join(f"{name}: {detail}" for name, _, detail in step) for step in chain["steps"].values()
+            )
+            lines[s["stratum"]].append(f"- {chain['motif']}. **{short_source(s['label'])}:** {chain['detail']} ← {walk}.")
+    return lines
+
+
+def undecided_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[str]]:
+    """One line per question on which equally early texts disagree, keyed by the stratum of the step it concerns."""
+    questions: Dict[Tuple[int, str, str], Dict[str, str]] = {}
+    for r in conn.execute(
+        """SELECT p.*, t.description AS question, n.stratum AS step_stratum
+           FROM v_peer_conflicts p JOIN topics t ON t.id = p.topic_id JOIN nodes n ON n.id = p.node_a
+           ORDER BY t.rowid, p.source_a, p.source_b"""
+    ):
+        answers = questions.setdefault((r["step_stratum"], r["topic_id"], r["question"]), {})
+        for side in ("a", "b"):
+            answers[r[f"source_{side}"]] = f"{r[f'statement_{side}'].rstrip('.')} ({short_source(r[f'label_{side}'])})"
+    lines: Dict[int, List[str]] = defaultdict(list)
+    for (stratum, topic, question), answers in questions.items():
+        lines[stratum].append(f"- [{question}](rejected.md#{topic}) {'; or '.join(answers.values())}.")
+    return lines
+
+
 def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
     phase_labels = {r["stratum"]: r["label"] for r in conn.execute("SELECT stratum, label FROM phases")}
     changes = name_changes_by_stratum(conn)
     rewrites = claim_changes_by_stratum(conn)
+    undecided = undecided_by_stratum(conn)
+    parallels = parallels_by_stratum(conn)
     lines = ["# The Origin"]
     if changes[0]:
         # The story is told with Stratum 0 (Sumerian) names from its first phase, so these come before any phase.
@@ -218,6 +269,11 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
                 lines.extend([f"*Names that change here: {'; '.join(changes[current_stratum])}.*", ""])
             if rewrites[current_stratum]:
                 lines.extend(["Claims that change here (all rejected):", "", *rewrites[current_stratum], ""])
+            if undecided[current_stratum]:
+                lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current_stratum], ""])
+            if parallels[current_stratum]:
+                lines.extend(["Older parallels (shared motifs walked back through the strata; borrowing is our inference):", "",
+                              *parallels[current_stratum], ""])
         lines.append(f"{idx}. {n['summary']}")
     return "\n".join(lines) + "\n"
 

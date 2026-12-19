@@ -43,7 +43,7 @@ God of the sky and head of the assembly.
 
 Chief executive of the assembly.
 
-- **Enlil**: earliest name. Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
+- **Enlil**: earliest name. Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
 - **Nunamnir**: another name for the same figure. Enlil and Ninlil (0)
 
 <a id="freshwater_wisdom_god"></a>
@@ -52,7 +52,7 @@ Chief executive of the assembly.
 
 God of the fresh water below the earth, and of wisdom.
 
-- **Enki**: earliest name. Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), Atrahasis (1)\*
+- **Enki**: earliest name. Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), The Death of Gilgamesh (0), Atrahasis (1)\*
 - **Nudimmud**: another name for the same figure. Enki & Ninmah (0), Eridu Genesis / Sumerian Flood Story (0), Enmerkar and the Lord of Aratta (0)
 - **Ea**: same figure, another language. Myth of Adapa (2)\*, Standard Babylonian Epic of Gilgamesh (2)\*
 
@@ -112,7 +112,7 @@ The seven sages of the Apsu.
 
 The man who survives the Flood by boat.
 
-- **Ziusudra**: earliest name. Eridu Genesis / Sumerian Flood Story (0)
+- **Ziusudra**: earliest name. Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0)
 - **Atrahasis**: same role in a retold story. Atrahasis (1)\*, Old Babylonian Ark Tablet (1)\*
 - **Utnapishtim**: same role in a retold story. Standard Babylonian Epic of Gilgamesh (2)\*
 - **Noah**: same role in a retold story. Genesis (4)\*
@@ -123,7 +123,7 @@ The man who survives the Flood by boat.
 
 King of Uruk and hero of the epic.
 
-- **Gilgamesh**: earliest name. Sumerian King List (0), Standard Babylonian Epic of Gilgamesh (2)\*, Qumran Book of Giants (5)\*
+- **Gilgamesh**: earliest name. Sumerian King List (0), The Death of Gilgamesh (0), Standard Babylonian Epic of Gilgamesh (2)\*, Qumran Book of Giants (5)\*
 
 <a id="dilmun_first_ruler"></a>
 

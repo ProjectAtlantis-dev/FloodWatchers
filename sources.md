@@ -167,6 +167,10 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
   - **Role in model:** Transfer of the *me* (decrees of kingship, priesthood, law, crafts, music) from Eridu to Uruk via Enki's drunken gift rather than illicit Watcher theft.
 
+- ***The Death of Gilgamesh*** — `deathOfGilgamesh` in `db/seed.py`
+  - **Catalog & Witnesses:** ETCSL `1.8.1.3`.
+  - **Role in model:** The gods recall swearing, after Ziusudra, that no human would live forever again; Gilgamesh dies and becomes governor and judge in the underworld.
+
 - ***Enlil and Ninlil*** — `Source.enlilAndNinlil`
   - **Catalog & Witnesses:** ETCSL `1.2.1`, lines 53–62; `CBS 9205`, `CBS 8176 + 8315 + 13853`, `CBS 10309 + 10412`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.

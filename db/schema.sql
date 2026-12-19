@@ -323,6 +323,42 @@ WHERE c1.tier >= 0
   AND c2.epistemic_status <> 'inference'
   AND c1.answer <> c2.answer;
 
+-- Story motifs, tagged per source. No row links one source to another: the views below find the links.
+CREATE TABLE motifs (
+  id          TEXT PRIMARY KEY,
+  description TEXT NOT NULL
+);
+
+CREATE TABLE source_motifs (
+  source_id TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  motif_id  TEXT NOT NULL REFERENCES motifs(id)  ON UPDATE CASCADE ON DELETE RESTRICT,
+  detail    TEXT NOT NULL,
+  checked   INTEGER NOT NULL DEFAULT 0 CHECK (checked IN (0, 1)),  -- 1 = passage read in translation
+  PRIMARY KEY (source_id, motif_id)
+);
+
+-- One step back: from a source to the nearest earlier tier that has the same motif.
+CREATE VIEW v_motif_steps AS
+WITH tagged AS (
+  SELECT m.source_id, m.motif_id, CASE WHEN s.stratum = -1 THEN 0 ELSE s.stratum END AS tier
+  FROM source_motifs m JOIN sources s ON s.id = m.source_id
+)
+SELECT l.motif_id, l.source_id AS later_source_id, e.source_id AS earlier_source_id
+FROM tagged l
+JOIN tagged e ON e.motif_id = l.motif_id
+WHERE e.tier = (SELECT MAX(x.tier) FROM tagged x WHERE x.motif_id = l.motif_id AND x.tier < l.tier);
+
+-- The whole walk back, from every source to the earliest holders of each of its motifs.
+-- A shared motif shows a parallel. That the later text borrowed it is an inference.
+CREATE VIEW v_motif_trace AS
+WITH RECURSIVE walk(start_source_id, motif_id, source_id, depth) AS (
+  SELECT source_id, motif_id, source_id, 0 FROM source_motifs
+  UNION
+  SELECT w.start_source_id, w.motif_id, s.earlier_source_id, w.depth + 1
+  FROM walk w JOIN v_motif_steps s ON s.motif_id = w.motif_id AND s.later_source_id = w.source_id
+)
+SELECT * FROM walk WHERE depth > 0;
+
 -- Rejections that hold only if this model's own match between two figures is right.
 CREATE VIEW v_rejections_on_inferred_match AS
 SELECT DISTINCT r.topic_id, r.later_source_id, t.figure_id, f.name

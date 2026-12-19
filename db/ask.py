@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from typing import List, Tuple
 
+import render
 import seed
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -27,6 +28,7 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "is_flood_lethal(watchers)"\n'
             '  ./askDb "carries_water_world(humans)"\n'
             '  ./askDb who Ea                    # find a figure by any of its names\n'
+            '  ./askDb trace genesis             # walk a text\'s motifs back to their earliest sources\n'
             '  ./askDb rejected flood            # search rejected claims for any word\n'
             '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
             '  ./askDb "claims(?Topic, ?Source)"\n'
@@ -214,6 +216,31 @@ def main() -> int:
                 print(f"TRUE: carries_water_world({target})  [stratum {node['stratum']}; post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
             else:
                 print(f"FALSE: carries_water_world({target})  [stratum {node['stratum']}; not a post-GOE O2-breathing agent built on aquatic substrate]")
+            return 0
+
+        if pred == "trace" and args:
+            wanted = " ".join(args)
+            found = conn.execute(
+                "SELECT id, label FROM sources WHERE id = ?1 COLLATE NOCASE OR label LIKE '%' || ?1 || '%' ORDER BY stratum, rowid",
+                (wanted,),
+            ).fetchall()
+            traced = False
+            for s in found:
+                chains, shared = render.motif_trace(conn, s["id"])
+                if not chains:
+                    continue
+                traced = True
+                print(s["label"])
+                for chain in chains:
+                    print(f"\n  {chain['motif']}\n    {chain['detail']}")
+                    for depth, step in chain["steps"].items():
+                        for name, stratum, detail in step:
+                            print(f"    {'   ' * (depth - 1)}<- {name} (Stratum {stratum}): {detail}")
+                print("\n  Motifs shared with each earlier source:")
+                for name, count in shared:
+                    print(f"    {count}  {name}")
+            if not traced:
+                print(f"Nothing to trace for '{wanted}'.")
             return 0
 
         if pred == "who" and args:
