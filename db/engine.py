@@ -19,26 +19,24 @@ DB_PATH = ROOT_DIR / "solaris.db"
 def verify_sqlite(conn: sqlite3.Connection) -> dict:
     assert not conn.execute("PRAGMA foreign_key_check").fetchall(), "Foreign key check failed!"
 
-    # Every root (zero incoming dependencies) defaults to Stratum -4; later strata must have prerequisites.
-    unanchored = conn.execute("SELECT node_id, stratum FROM v_roots WHERE stratum <> -4").fetchall()
-    assert not unanchored, f"Unanchored non-(-4) roots: {[tuple(r) for r in unanchored]}"
-
-    bad_stratum = conn.execute(
-        """SELECT d.node_id, d.depends_on_id
-           FROM dependencies d
-           JOIN nodes n ON n.id = d.node_id
-           JOIN nodes p ON p.id = d.depends_on_id
-           WHERE p.stratum > n.stratum"""
-    ).fetchall()
-    assert not bad_stratum, f"Backward stratum dependency: {[tuple(r) for r in bad_stratum]}"
+    # Order comes only from links between steps: no loops, and no two steps that could be swapped.
+    loops = [r["earlier_id"] for r in conn.execute("SELECT earlier_id FROM v_before WHERE earlier_id = later_id")]
+    assert not loops, f"Steps told before themselves: {loops}"
+    unlinked = [tuple(r) for r in conn.execute(
+        """SELECT a.node_id, b.node_id FROM v_story a JOIN v_story b ON a.place = b.place AND a.node_id < b.node_id""")]
+    assert not unlinked, f"Nothing says which of these steps comes first (add a dependency): {unlinked}"
+    roots = [r["node_id"] for r in conn.execute("SELECT node_id FROM v_roots")]
+    first = conn.execute("SELECT node_id FROM v_story WHERE place = 1").fetchone()["node_id"]
+    assert roots == [first], f"Only the first step may rest on nothing: {roots}"
+    unheaded = [r["node_id"] for r in conn.execute("SELECT node_id FROM v_story WHERE phase IS NULL")]
+    assert not unheaded, f"Steps before the first heading: {unheaded}"
+    undated = [tuple(r) for r in conn.execute(
+        """SELECT node_id, depends_on_id FROM dependencies WHERE basis = 'date'
+           AND (node_id NOT IN (SELECT node_id FROM node_dates) OR depends_on_id NOT IN (SELECT node_id FROM node_dates))""")]
+    assert not undated, f"Ordered by date, but a date is missing: {undated}"
 
     unsatisfied = conn.execute("SELECT node_id, fact_id FROM v_unsatisfied_requirements").fetchall()
     assert not unsatisfied, f"Unsatisfied causal requirements: {[tuple(r) for r in unsatisfied]}"
-
-    bad_fact_strata = conn.execute(
-        "SELECT node_id, fact_id, node_stratum, min_stratum, max_stratum FROM v_fact_stratum_violations"
-    ).fetchall()
-    assert not bad_fact_strata, f"Fact stratum boundary violations: {[tuple(r) for r in bad_fact_strata]}"
 
     misdated = conn.execute("SELECT node_id, conflicts_with, problem FROM v_date_violations").fetchall()
     assert not misdated, f"Dates contradict the order: {[tuple(r) for r in misdated]}"
@@ -120,44 +118,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
                 except sqlite3.IntegrityError:
                     pass
 
-            # 2. Updating a node's stratum below its dependency's stratum must abort via trg_node_stratum_guards
-            cross_dep = conn.execute(
-                """SELECT d.node_id, p.stratum AS parent_stratum
-                   FROM dependencies d
-                   JOIN nodes n ON n.id = d.node_id
-                   JOIN nodes p ON p.id = d.depends_on_id
-                   WHERE p.stratum > -4
-                   LIMIT 1"""
-            ).fetchone()
-            if cross_dep:
-                try:
-                    conn.execute(
-                        "UPDATE nodes SET stratum = ? WHERE id = ?",
-                        (cross_dep["parent_stratum"] - 1, cross_dep["node_id"]),
-                    )
-                    raise AssertionError("trg_node_stratum_guards failed to block backward node stratum update!")
-                except sqlite3.IntegrityError:
-                    pass
-
-            # 3. Narrowing a fact's min_stratum past an existing provider must abort via trg_fact_window_guards
-            prov_fact = conn.execute(
-                """SELECT p.fact_id, n.stratum
-                   FROM node_provides p
-                   JOIN nodes n ON n.id = p.node_id
-                   WHERE n.stratum < 8
-                   LIMIT 1"""
-            ).fetchone()
-            if prov_fact:
-                try:
-                    conn.execute(
-                        "UPDATE facts SET min_stratum = ? WHERE id = ?",
-                        (prov_fact["stratum"] + 1, prov_fact["fact_id"]),
-                    )
-                    raise AssertionError("trg_fact_window_guards failed to block fact window narrowing!")
-                except sqlite3.IntegrityError:
-                    pass
-
-            # 4. Deleting a load-bearing provided fact must abort via trg_provides_no_orphan_delete
+            # 2. Deleting a load-bearing provided fact must abort via trg_provides_no_orphan_delete
             load_prov = conn.execute(
                 """SELECT p.node_id, p.fact_id
                    FROM node_provides p

@@ -160,7 +160,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Debate Between Sheep and Grain*** *(Lahar and Ashnan)* — `sheepAndGrain`
   - **Catalog & Witnesses:** ETCSL `5.3.2`, lines 1–42; `CBS 14005`, `CBS 14078`, `CBS 6983 + 11085 + 15303`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Wild, naked humans grazing on grass (Phase -2), then divine intervention (Phase 0) sending down Sheep (wool) and Grain (bread) so humanity can clothe itself and feed the gods.
+  - **Role in model:** Wild, naked humans grazing on grass, then divine intervention sending down Sheep (wool) and Grain (bread) so humanity can clothe itself and feed the gods.
 
 - ***Inanna and Enki*** — `inannaAndEnki`
   - **Catalog & Witnesses:** ETCSL `1.3.1`; `CBS 13571 + 13602 + 13617 + 13623 + 13629`, `CBS 15283`.
@@ -208,6 +208,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Catalog & Witnesses:** `MS 3026` (Schøyen Collection, ed. Irving Finkel 2014).
   - **Dating:** ~1900–1750 BCE (Old Babylonian).
   - **Role in model:** Earliest Flood-vessel blueprint—a massive round reed-and-bitumen coracle (*quffa*), defeating Genesis's rectangular wooden barge geometry.
+
+- ***Sumerian Adapa*** — `adapaSumerian`
+  - **Catalog & Witnesses:** Two Old Babylonian copies from Tell Haddad (ancient Meturan), ed. A. Cavigneaux, *ZA* 104 (2014) 1–41, in French.
+  - **What we hold:** Only the opening, partly translated and partly paraphrased in English by Neil Godfrey. The edition itself has not been checked.
+  - **Role in model:** The oldest version of Adapa. It opens after the Flood, with Kish leading and Etana king, so Adapa is placed there (step [`adapa_obedience_mortality`](origins_plain.md#adapa_obedience_mortality)).
 
 - ***The Rulers of Lagash*** — `rulersOfLagash`
   - **Catalog & Witnesses:** ETCSL `2.1.2`.

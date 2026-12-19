@@ -34,11 +34,11 @@ def print_table(title: str, headers: Sequence[str], rows: Sequence[Sequence[obje
 
 def show_deps(conn: sqlite3.Connection) -> None:
     rows = conn.execute(
-        """SELECT d.node_id, d.depends_on_id, s.label, d.note
-           FROM dependencies d JOIN sources s ON s.id = d.source_id
+        """SELECT d.node_id, d.kind, d.depends_on_id, d.basis, s.label, d.note
+           FROM dependencies d LEFT JOIN sources s ON s.id = d.source_id
            ORDER BY d.rowid"""
     ).fetchall()
-    print_table("Dependencies (dependencies)", ["Node", "Depends On", "Source", "Note"], rows)
+    print_table("Dependencies (dependencies)", ["Node", "Kind", "Depends On", "Basis", "Source", "Note"], rows)
 
 
 def show_closure(conn: sqlite3.Connection) -> None:
@@ -47,8 +47,9 @@ def show_closure(conn: sqlite3.Connection) -> None:
 
 
 def show_nodes(conn: sqlite3.Connection) -> None:
-    rows = conn.execute("SELECT id, stratum, layer, name FROM nodes ORDER BY stratum, id").fetchall()
-    print_table("Nodes (nodes)", ["ID", "Stratum", "Layer", "Name"], rows)
+    rows = conn.execute(
+        "SELECT n.id, s.phase, n.layer, n.name FROM nodes n JOIN v_story s ON s.node_id = n.id ORDER BY s.place").fetchall()
+    print_table("Nodes (nodes)", ["ID", "Heading", "Layer", "Name"], rows)
 
 
 def show_sources(conn: sqlite3.Connection) -> None:
@@ -61,7 +62,7 @@ def show_tree(conn: sqlite3.Connection) -> None:
     print("\n=== Walked Hasse Tree ===")
     for line in render.format_walked_tree_lines(tree):
         print(line)
-    roots_str = ", ".join(f"{r} ({tree['nodes'][r]['stratum']})" for r in tree["roots"])
+    roots_str = ", ".join(tree["roots"])
     print(f"\nRoots (v_roots): {roots_str} | Hasse edges: {len(tree['hasse_edges'])} | Cycles: {len(tree['cycles'])}")
 
 

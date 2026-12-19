@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import heapq
 import re
 import sqlite3
 from collections import defaultdict
@@ -11,7 +10,8 @@ from typing import Dict, List, Set, Tuple
 
 
 def compute_walked_tree(conn: sqlite3.Connection) -> dict:
-    nodes_map = {r["id"]: r for r in conn.execute("SELECT * FROM nodes ORDER BY stratum, rowid")}
+    nodes_map = {r["id"]: r for r in conn.execute(
+        "SELECT n.*, s.phase FROM nodes n JOIN v_story s ON s.node_id = n.id ORDER BY s.place")}
     node_ids: Set[str] = set(nodes_map.keys())
 
     closure: Set[Tuple[str, str]] = {
@@ -31,22 +31,7 @@ def compute_walked_tree(conn: sqlite3.Connection) -> dict:
 
     order_idx = {nid: i for i, nid in enumerate(nodes_map.keys())}
 
-    # Topological sort (Kahn)
-    in_deg = {n: len(parents[n]) for n in node_ids}
-    out_adj: Dict[str, List[str]] = defaultdict(list)
-    for p, c in hasse_edges:
-        out_adj[p].append(c)
-    heap = [(order_idx[n], n) for n in node_ids if in_deg[n] == 0]
-    heapq.heapify(heap)
-    topo_order: List[str] = []
-    while heap:
-        _, u = heapq.heappop(heap)
-        topo_order.append(u)
-        for v in out_adj[u]:
-            in_deg[v] -= 1
-            if in_deg[v] == 0:
-                heapq.heappush(heap, (order_idx[v], v))
-    assert len(topo_order) == len(node_ids)
+    topo_order: List[str] = list(nodes_map)  # v_story gives the order; nothing is sorted here
 
     topo_depth: Dict[str, int] = {}
 
@@ -116,8 +101,6 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
         "- **Human classification (`v_is_human`):** "
         f"`TRUE`: {', '.join(f'`{h}`' for h in human_ids)} | "
         f"`FALSE`: {', '.join(f'`{n}`' for n in non_human_ids)}"
-        if conn.execute("SELECT COUNT(*) FROM nodes WHERE stratum >= -2").fetchone()[0] > 0
-        else "- **UNDEFINED:** `is_human` (human strata not yet populated)"
     )
 
     lines = [
@@ -128,32 +111,39 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
         "```sh",
         "./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md",
         "./viewDb tree  # print walked dependency tree & audit",
-        "./askDb ...    # query `depends_on`, `is_human`, `assumed_start_stratum`, `active`",
+        "./askDb ...    # query `depends_on`, `is_human`, `root`, `active`",
         "```",
         "",
         "```text",
         *format_walked_tree_lines(tree),
         "```",
         "",
-        "- **Roots (default `-4`):** " + ", ".join(f"`{r}`" for r in tree["roots"]),
+        "- **Roots:** " + ", ".join(f"`{r}`" for r in tree["roots"]),
         f"- **Cycles:** `{len(tree['cycles'])}`",
         human_line,
     ]
     return "\n".join(lines) + "\n"
 
 
-def name_changes_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[Tuple[str, str, str]]]:
-    """New names for already-known figures, keyed by the stratum where each name first appears.
+def name_changes_by_phase(conn: sqlite3.Connection) -> Dict[str, List[Tuple[str, str, str]]]:
+    """New names for already-known figures, keyed by the heading over the first step that rests on the name's source.
 
-    Rows are (earliest name, new names, how they match). Baseline names (Stratum <= 0) are keyed under 0."""
+    Rows are (earliest name, new names, how they match). The story is told in the names of the earliest texts
+    (Stratum <= 0), so those are keyed under "". A source no step rests on must add no new name."""
+    starts = {r["source_id"]: r["phase"] for r in conn.execute(
+        """SELECT d.source_id, s.phase, MIN(s.place) FROM dependencies d JOIN v_story s ON s.node_id = d.node_id
+           WHERE d.kind = 'needs' GROUP BY d.source_id""")}
     match = {"same_role": "same role", "inference": "suspected match"}
-    changes: Dict[int, List[Tuple[str, str, str]]] = defaultdict(list)
+    changes: Dict[str, List[Tuple[str, str, str]]] = defaultdict(list)
     for fig in conn.execute("SELECT id FROM figures ORDER BY rowid").fetchall():
         main, seen = None, set()
-        new: Dict[Tuple[int, str], List[str]] = defaultdict(list)
+        new: Dict[Tuple[str, str], List[str]] = defaultdict(list)
         for r in conn.execute(
-            """SELECT n.name, n.link, s.stratum FROM figure_names n JOIN sources s ON s.id = n.source_id
-               WHERE n.figure_id = ? ORDER BY s.stratum, n.link <> 'primary', n.rowid""",
+            """SELECT n.name, n.link, n.source_id, s.stratum FROM figure_names n JOIN sources s ON s.id = n.source_id
+               LEFT JOIN (SELECT d.source_id, MIN(v.place) AS place FROM dependencies d JOIN v_story v ON v.node_id = d.node_id
+                          WHERE d.kind = 'needs' GROUP BY d.source_id) f ON f.source_id = n.source_id
+               WHERE n.figure_id = ? ORDER BY MAX(s.stratum, 0) > 0, CASE WHEN s.stratum <= 0 THEN s.stratum END,
+                        CASE WHEN s.stratum > 0 THEN IFNULL(f.place, 1e9) END, n.link <> 'primary', n.rowid""",
             (fig["id"],),
         ):
             if r["name"].lower() in seen:
@@ -162,9 +152,9 @@ def name_changes_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[Tuple[st
             if main is None:
                 main = r["name"]
             else:
-                new[(max(r["stratum"], 0), match.get(r["link"], "same figure"))].append(r["name"])
-        for (stratum, how), names in new.items():
-            changes[stratum].append((f"[{main}](figures.md#{fig['id']})", ", ".join(names), how))
+                new[("" if r["stratum"] <= 0 else starts[r["source_id"]], match.get(r["link"], "same figure"))].append(r["name"])
+        for (phase, how), names in new.items():
+            changes[phase].append((f"[{main}](figures.md#{fig['id']})", ", ".join(names), how))
     return changes
 
 
@@ -190,20 +180,20 @@ def motif_trace(conn: sqlite3.Connection, source_id: str) -> Tuple[List[dict], L
     return list(chains.values()), sorted(shared.items(), key=lambda kv: -kv[1])
 
 
-def undecided_by_stratum(conn: sqlite3.Connection) -> Dict[int, List[str]]:
-    """One line per question on which equally early texts disagree, keyed by the stratum of the step it concerns."""
-    questions: Dict[Tuple[int, str, str], Dict[str, str]] = {}
+def undecided_by_phase(conn: sqlite3.Connection) -> Dict[str, List[str]]:
+    """One line per question on which equally early texts disagree, keyed by the heading over the step it concerns."""
+    questions: Dict[Tuple[str, str, str], Dict[str, str]] = {}
     for r in conn.execute(
-        """SELECT p.*, t.description AS question, n.stratum AS step_stratum
-           FROM v_peer_conflicts p JOIN topics t ON t.id = p.topic_id JOIN nodes n ON n.id = p.node_a
+        """SELECT p.*, t.description AS question, n.phase
+           FROM v_peer_conflicts p JOIN topics t ON t.id = p.topic_id JOIN v_story n ON n.node_id = p.node_a
            ORDER BY t.rowid, p.source_a, p.source_b"""
     ):
-        answers = questions.setdefault((r["step_stratum"], r["topic_id"], r["question"]), {})
+        answers = questions.setdefault((r["phase"], r["topic_id"], r["question"]), {})
         for side in ("a", "b"):
             answers[r[f"source_{side}"]] = f"{r[f'statement_{side}'].rstrip('.')} ({short_source(r[f'label_{side}'])})"
-    lines: Dict[int, List[str]] = defaultdict(list)
-    for (stratum, topic, question), answers in questions.items():
-        lines[stratum].append(f"- [{question}](rejected.md#{topic}) {'; or '.join(answers.values())}.")
+    lines: Dict[str, List[str]] = defaultdict(list)
+    for (phase, topic, question), answers in questions.items():
+        lines[phase].append(f"- [{question}](rejected.md#{topic}) {'; or '.join(answers.values())}.")
     return lines
 
 
@@ -211,19 +201,16 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     """The story only. Rejected claims belong in rejected.md; which parts are our own is listed by `./askDb inferences`."""
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
-    phase_labels = {r["stratum"]: r["label"] for r in conn.execute("SELECT stratum, label FROM phases")}
-    changes = name_changes_by_stratum(conn)
-    undecided = undecided_by_stratum(conn)
+    starts = {r["label"]: r["first_node_id"] for r in conn.execute("SELECT * FROM phases")}
+    changes = name_changes_by_phase(conn)
+    undecided = undecided_by_phase(conn)
 
     # Causes we infer are told as part of the story, unlabelled; notes on order and on joining texts are not.
     causes = {r["node_id"]: " " + r["statement"] for r in conn.execute(
         "SELECT node_id, statement FROM node_inferences WHERE kind = 'mechanism'")}
 
-    strata_in_order = list(dict.fromkeys(nodes_map[nid]["stratum"] for nid in tree["topo_order"]))
-    toc = " · ".join(
-        f"[{phase_labels.get(s, f'Phase {s}').split(':')[0]}](#phase-{s})"
-        for s in strata_in_order
-    )
+    headings = list(dict.fromkeys(n["phase"] for n in nodes_map.values()))
+    toc = " · ".join(f"[{h}](#from-{starts[h]})" for h in headings)
     lines = [
         "# The Origin",
         "",
@@ -231,21 +218,19 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         "",
         f"Jump to: {toc}",
     ]
-    if changes[0]:
-        # The story is told with Stratum 0 (Sumerian) names from its first phase, so these come before any phase.
-        lines.extend(["", *name_table(changes[0], "Also called"), "",
+    if changes[""]:
+        lines.extend(["", *name_table(changes[""], "Also called"), "",
                       "Later name changes are listed where they begin; see [figures.md](figures.md)."])
-    current_stratum = None
+    current = None
     for idx, nid in enumerate(tree["topo_order"], start=1):
         n = nodes_map[nid]
-        if n["stratum"] != current_stratum:
-            current_stratum = n["stratum"]
-            heading = phase_labels.get(current_stratum, f"Phase {current_stratum}")
-            lines.extend(["", f'<a id="phase-{current_stratum}"></a>', "", f"## {heading}", ""])
-            if current_stratum > 0 and changes[current_stratum]:
-                lines.extend([*name_table(changes[current_stratum], "New name here"), ""])
-            if undecided[current_stratum]:
-                lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current_stratum], ""])
+        if n["phase"] != current:
+            current = n["phase"]
+            lines.extend(["", f'<a id="from-{nid}"></a>', "", f"## {current}", ""])
+            if changes[current]:
+                lines.extend([*name_table(changes[current], "New name here"), ""])
+            if undecided[current]:
+                lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current], ""])
         lines.append(f'{idx}. <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}')
     return "\n".join(lines) + "\n"
 

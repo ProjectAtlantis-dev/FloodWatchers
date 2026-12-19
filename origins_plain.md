@@ -2,7 +2,7 @@
 
 See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)
 
-Jump to: [Phase -4](#phase--4) · [Phase -3](#phase--3) · [Phase -2](#phase--2) · [Phase 0](#phase-0) · [Phase 1](#phase-1) · [Phase 2](#phase-2) · [Phase 3](#phase-3) · [Phase 4](#phase-4) · [Phase 5](#phase-5) · [Phase 6](#phase-6)
+Jump to: [The World Without Oxygen](#from-nammu) · [After Oxygen, Before Humans](#from-great_oxidation) · [The First Humans](#from-humans) · [Grain & Sheep Come Down](#from-grain_to_sumer) · [The First Kings & Cities](#from-antediluvian_cities) · [The Flood](#from-flood_warning) · [After the Flood](#from-post_flood_population_caps) · [Late Bronze Age Texts](#from-ugarit_council) · [Early 1st Millennium BCE Texts](#from-israelite_monarchy_council) · [Exilic / Persian Era](#from-exilic_yehud_transition) · [Hellenistic / Qumran Era](#from-hellenistic_qumran_horizon) · [Late Second Temple Era](#from-late_second_temple) · [Jesus & Early Christian Reception](#from-roman_watcher_reception)
 
 | Earliest name | Also called | Match |
 |---|---|---|
@@ -12,9 +12,9 @@ Jump to: [Phase -4](#phase--4) · [Phase -3](#phase--3) · [Phase -2](#phase--2)
 
 Later name changes are listed where they begin; see [figures.md](figures.md).
 
-<a id="phase--4"></a>
+<a id="from-nammu"></a>
 
-## Phase -4: Pre-Oxidation Anoxic World
+## The World Without Oxygen
 
 1. <a id="nammu"></a>Nammu is the primeval mother, who gives birth to the senior gods. Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world under air with no oxygen.
 2. <a id="ki"></a>Heaven (An) and Earth (Ki) are separated (Song of the Hoe). The land is dry, barren and unwatered, under a sky with no oxygen.
@@ -23,100 +23,113 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 5. <a id="ninhursag"></a>Within that same senior generation, Nammu also gives birth to the other senior gods and goddesses—including Ninhursag and the birth-goddesses skilled in womb-gestation and midwifery.
 6. <a id="realms_divided"></a>Once heaven and earth are apart, An takes the heavens for himself and Enlil takes the earth, and the nether world (Kur) is given to Ereshkigal. Enki sets sail for the nether world, and hailstones batter him on the way (Gilgamesh, Enkidu and the Nether World).
 7. <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers).
-8. <a id="dilmun"></a>Dilmun begins as dry, unwatered surface land (Ki). Enki gives it to Ninsikila, who complains that it has no water, so he channels fresh water up from underground to sweeten its waters and irrigate its barren ground. (Enki and the World Order likewise has him purify Dilmun and put Ninsikila in charge.) The air of the wider planet still has no oxygen, so there is no aging split yet.
-9. <a id="the_planting"></a>Ninhursag takes Enki's seed from Uttu and grows eight plants that Enki does not know. She plants the seed in the watered ground; the Sumerian word 'a' means both water and semen.
-10. <a id="plants_cyanobacteria"></a>Oxygen production begins in water before the atmosphere oxidizes—whether driven by the eight Dilmun plants, aquatic cyanobacteria, or both, the exact biological source does not matter to the oxidation chain.
+8. <a id="assembly_rule_of_law"></a>In Nippur, Enlil has sex with Ninlil after she refuses him, and she conceives the moon god Suen, also called Nanna. In the Ki-ur, the fifty great gods and the seven gods who decide destinies arrest Enlil as ritually impure and expel him from the city, so even the chief god answers to the assembly. Ninlil follows him. At the river of the underworld (Kur) she conceives Ninazu, and at the ferry Enbilulu. The poem ends by praising Enlil as king, without describing his return (Enlil and Ninlil).
+9. <a id="dilmun"></a>Dilmun begins as dry, unwatered surface land (Ki). Enki gives it to Ninsikila, who complains that it has no water, so he channels fresh water up from underground to sweeten its waters and irrigate its barren ground. (Enki and the World Order likewise has him purify Dilmun and put Ninsikila in charge.) The air of the wider planet still has no oxygen, so there is no aging split yet.
+10. <a id="the_planting"></a>Ninhursag takes Enki's seed from Uttu and grows eight plants that Enki does not know. She plants the seed in the watered ground; the Sumerian word 'a' means both water and semen.
+11. <a id="plants_cyanobacteria"></a>Oxygen production begins in water before the atmosphere oxidizes—whether driven by the eight Dilmun plants, aquatic cyanobacteria, or both, the exact biological source does not matter to the oxidation chain.
 
-<a id="phase--3"></a>
+<a id="from-great_oxidation"></a>
 
-## Phase -3: Post-Oxidation, Pre-Human Era
+## After Oxygen, Before Humans
 
-11. <a id="great_oxidation"></a>Photosynthetic oxygen overwhelms marine sinks and oxidizes Earth's atmosphere (~2.45–2.32 Ga), exposing both Dilmun and the wider terrestrial surface to free oxygen, enabling aerobic wood-bearing flora, and straining the old anaerobic regime.
-12. <a id="enki_sickness"></a>The eight plants have no decreed destinies, so Enki samples some of each to determine what they are; outraged, Ninhursag curses him—withholding her eye of life until he dies—and Enki falls ill with pain in eight parts of his body. This is when oxygen in the air reaches Dilmun and poisons the old world that lived without it.
-13. <a id="eight_deities"></a>Persuaded to return, Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—giving them offices: Abu becomes king of the plants, Ninsikila lord of Magan and Ensag lord of Dilmun (the poem has Ninsikila born here although she was given Dilmun at the start, and does not explain it). Dilmun is now sealed off from the oxidizing air as an ageless sanctuary. Anyone left outside ages, which begins the aging split.
-14. <a id="terraforming_pause"></a>Earth is left alone while the newly oxidized, plant-seeded biosphere develops and terraforming takes effect, with the Watchers sheltering inside sealed non-oxidizing Dilmun during the interval.
-15. <a id="terraforming_infra"></a>The junior Watchers are put to heavy canal labor—digging canals and piling up silt in Harali under senior oversight. This is the first time the Watchers do heavy work in Earth's oxidizing air.
-16. <a id="labor_breaking_point"></a>This toil pushes the junior Watchers to breaking point, and they appeal in tears through Nammu to Enki for substitute workers. The oxidizing air is what wore the Watchers down, because they come from the world before oxygen.
+12. <a id="great_oxidation"></a>Photosynthetic oxygen overwhelms marine sinks and oxidizes Earth's atmosphere (~2.45–2.32 Ga), exposing both Dilmun and the wider terrestrial surface to free oxygen, enabling aerobic wood-bearing flora, and straining the old anaerobic regime.
+13. <a id="enki_sickness"></a>The eight plants have no decreed destinies, so Enki samples some of each to determine what they are; outraged, Ninhursag curses him—withholding her eye of life until he dies—and Enki falls ill with pain in eight parts of his body. This is when oxygen in the air reaches Dilmun and poisons the old world that lived without it.
+14. <a id="eight_deities"></a>Persuaded to return, Ninhursag cures Enki by birthing eight specialist deities (Abu through Ensag)—giving them offices: Abu becomes king of the plants, Ninsikila lord of Magan and Ensag lord of Dilmun (the poem has Ninsikila born here although she was given Dilmun at the start, and does not explain it). Dilmun is now sealed off from the oxidizing air as an ageless sanctuary. Anyone left outside ages, which begins the aging split.
+15. <a id="terraforming_pause"></a>Earth is left alone while the newly oxidized, plant-seeded biosphere develops and terraforming takes effect, with the Watchers sheltering inside sealed non-oxidizing Dilmun during the interval.
+16. <a id="terraforming_infra"></a>The junior Watchers are put to heavy canal labor—digging canals and piling up silt in Harali under senior oversight. This is the first time the Watchers do heavy work in Earth's oxidizing air.
+17. <a id="labor_breaking_point"></a>This toil pushes the junior Watchers to breaking point, and they appeal in tears through Nammu to Enki for substitute workers. The oxidizing air is what wore the Watchers down, because they come from the world before oxygen.
 
-<a id="phase--2"></a>
+<a id="from-humans"></a>
 
-## Phase -2: Human Creation & Pre-Literate Era
+## The First Humans
 
-17. <a id="humans"></a>Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape womb-gestated humans to take over the work, freeing the Watchers from forced toil. Enki has them set to work as soon as they are made, carrying baskets. In the Song of the Hoe, Enlil has the first human placed in a brick mould and people break through the soil like plants. The Sumerian Flood Story has An, Enlil, Enki and Ninhursag make humans together. Humans are adapted to oxygen so they can work on Earth's surface, but the oxidizing air slowly poisons them, which makes them mortal. The Watchers retire to sealed Dilmun—they can still walk the Earth, they just start to oxidize like humans when outside Dilmun—while humans are left outside it: naked, unprovisioned, wild and fertile from Day 1.
-18. <a id="impaired_prototypes"></a>At the feast, Enki and Ninmah drink beer, Ninmah (another name for Ninhursag) shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to take bread or feed himself.
-19. <a id="homo_record"></a>From this fertile, wild, mortal human population, biological Homo lineages diversify across the terrestrial biosphere—including early Homo, parallel archaic lines, and anatomically early Homo sapiens (~300 ka Jebel Irhoud)—well before written history begins.
-20. <a id="kalambo_falls"></a>At Kalambo Falls in Zambia, two logs are notched and fitted together (~476,000 years ago), after the first humans appear. Watchers and humans both existed by then, so either or both could have built it. The wood survives because it lay in waterlogged ground with almost no oxygen: the same oxygen that lets trees grow also rots them.
-21. <a id="early_symbolic_art"></a>People begin to make pictures: a cross-hatched ochre drawing at Blombos Cave in South Africa (~73,000 years ago), then painted figures on cave walls in Sulawesi, Indonesia (at least ~51,200 years ago).
-22. <a id="human_dispersal"></a>Homo sapiens spread out of Africa and across the world. The ancestors of all non-Africans mix with Neanderthals (~50,000–43,000 years ago), people are living in Australia by about 50,000 years ago, and footprints at White Sands, New Mexico put them in the Americas by ~23,000–21,000 years ago (that date is still debated).
+18. <a id="humans"></a>Drawing on Enki's wisdom and the birth-goddesses' established womb-craft, Enki, Nammu, Ninhursag, and seven of the birth-goddesses pinch off wet clay from above the Abzu (im ugu abzu-ka) and shape womb-gestated humans to take over the work, freeing the Watchers from forced toil. Enki has them set to work as soon as they are made, carrying baskets. In the Song of the Hoe, Enlil has the first human placed in a brick mould and people break through the soil like plants. The Sumerian Flood Story has An, Enlil, Enki and Ninhursag make humans together. Humans are adapted to oxygen so they can work on Earth's surface, but the oxidizing air slowly poisons them, which makes them mortal. The Watchers retire to sealed Dilmun—they can still walk the Earth, they just start to oxidize like humans when outside Dilmun—while humans are left outside it: naked, unprovisioned, wild and fertile from Day 1.
+19. <a id="impaired_prototypes"></a>At the feast, Enki and Ninmah drink beer, Ninmah (another name for Ninhursag) shapes six impaired people and Enki gives each a fate. Enki then makes Umul, who is too weak to take bread or feed himself.
+20. <a id="homo_record"></a>From this fertile, wild, mortal human population, biological Homo lineages diversify across the terrestrial biosphere—including early Homo, parallel archaic lines, and anatomically early Homo sapiens (~300 ka Jebel Irhoud)—well before written history begins.
+21. <a id="kalambo_falls"></a>At Kalambo Falls in Zambia, two logs are notched and fitted together (~476,000 years ago), after the first humans appear. Watchers and humans both existed by then, so either or both could have built it. The wood survives because it lay in waterlogged ground with almost no oxygen: the same oxygen that lets trees grow also rots them.
+22. <a id="early_symbolic_art"></a>People begin to make pictures: a cross-hatched ochre drawing at Blombos Cave in South Africa (~73,000 years ago), then painted figures on cave walls in Sulawesi, Indonesia (at least ~51,200 years ago).
+23. <a id="human_dispersal"></a>Homo sapiens spread out of Africa and across the world. The ancestors of all non-Africans mix with Neanderthals (~50,000–43,000 years ago), people are living in Australia by about 50,000 years ago, and footprints at White Sands, New Mexico put them in the Americas by ~23,000–21,000 years ago (that date is still debated).
 
-<a id="phase-0"></a>
+<a id="from-grain_to_sumer"></a>
 
-## Phase 0: Antediluvian Civilization & The Flood
+## Grain & Sheep Come Down
 
-23. <a id="assembly_rule_of_law"></a>In Nippur's Ki-ur precinct, the fifty great gods and the seven gods who decide destinies arrest Enlil as ritually impure against Ninlil and expel him from the city—establishing assembly rule of law even over the chief executive deity. His road takes him past the river of the underworld (Kur). The poem never describes his return, but it ends by praising him as king, and he is giving orders again in Sheep and Grain (its order relative to Sheep and Grain and the Flood is undated in the text).
-24. <a id="sheep_and_grain"></a>In the Land, early humans go naked, eat grass and drink from ditches. The gods create Sheep and Grain on the Holy Mound but are not sated by them, so for their own well-being they give them to mankind as sustenance, and Enki and Enlil send them down. Sheep gets a sheepfold, Grain gets a field, plough and team, and together they fill the storerooms of the Land. People now have wool and farmed food.
-25. <a id="grain_to_sumer"></a>An brings grain, barley and flax down from heaven, but Enlil piles the barley up in the mountain and locks it away, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. Enlil has not allowed it, so they turn to the sun god Utu for help (How Grain Came to Sumer; the tablet breaks off here).
-26. <a id="antediluvian_cities"></a>Kingship descends from heaven and the five antediluvian cities are founded and assigned to patron deities—Eridu (Enki), Bad-tibira, Larak, Sippar (Utu; 7th king Enmeduranki in WB 444), and Shuruppak (Sud)—with long antediluvian reigns measured in sars.
-27. <a id="human_noise_culls"></a>Humans multiply with no limit on births, and their noise keeps Enlil from sleeping. Every few centuries (600 or 1,200 years, depending on the translation) he tries to cut their numbers, first with plague, then drought, then famine, and each time Enki helps them survive (from Atrahasis, Stratum 1, as the Sumerian text is broken here).
-28. <a id="flood_warning"></a>When the divine assembly (An and Enlil) decrees a Flood to sweep over the land, because the culls have failed to quiet humanity (the reason is lost in the Sumerian text and comes from Atrahasis), Enki warns King Ziusudra through a wall, telling him to build a great boat to preserve the seed of humanity and animals (Enki's name and instructions come from Atrahasis, as the Sumerian lines are broken; the Old Babylonian Ark Tablet describes it as a round reed-and-bitumen boat).
-29. <a id="the_flood"></a>A seven-day, seven-night storm sweeps over the land (the Sumerian text describes 'the land' of Mesopotamia without establishing whether it reached human populations already dispersed worldwide). With no one left to bring offerings, the gods go hungry and thirsty (Atrahasis). Ziusudra survives, bows to Utu, offers sacrifices (no recipient named), and is afterward granted eternal 'life like a god' by An and Enlil and settled in Dilmun. Eternal life lets Ziusudra, an oxygen-adapted human, live in sealed Dilmun. The Flood kills people who breathe oxygen on land, but not the gods or Watchers, who come from the world before oxygen.
+24. <a id="grain_to_sumer"></a>People eat grass like sheep and do not know grain, barley or flax. An brings these down from heaven, but Enlil piles the barley up in the mountain and locks it away, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. Enlil has not allowed it, so they turn to the sun god Utu for help (How Grain Came to Sumer; the tablet breaks off here).
+25. <a id="sheep_and_grain"></a>In the Land, early humans go naked, eat grass and drink from ditches. The gods create Sheep and Grain on the Holy Mound but are not sated by them, so for their own well-being they give them to mankind as sustenance, and Enki and Enlil send them down. Sheep gets a sheepfold, Grain gets a field, plough and team, and together they fill the storerooms of the Land. People now have wool and farmed food.
 
-<a id="phase-1"></a>
+<a id="from-antediluvian_cities"></a>
 
-## Phase 1: Post-Flood & Old Babylonian Era
+## The First Kings & Cities
 
 | Earliest name | New name here | Match |
 |---|---|---|
 | [An](figures.md#sky_god) | Anu | same figure |
+| [Enki](figures.md#freshwater_wisdom_god) | Ea | same figure |
 | [Ninhursag](figures.md#mother_goddess) | Nintu, Mami | same figure |
-| [Utu](figures.md#sun_god) | Shamash | same figure |
 | [minor gods (dingir tur-tur)](figures.md#junior_gods) | Igigi | same role |
 | [Ziusudra](figures.md#flood_survivor) | Atrahasis | same role |
 
-30. <a id="post_flood_famine"></a>The Flood destroys the countries, but the seed of mankind is preserved and An and Enlil call mankind by name again. Kingship has not yet come back from heaven. People stay young for 100 years and live another 100 after that, but they do no work: no canals are dug, they rely on rain, and there is famine in Girsu. They are then given the pickaxe, the spade, the earth basket and the plough, and barley grows again (The Rulers of Lagash).
-31. <a id="post_flood_kingship"></a>After the Flood sweeps over, kingship is lowered from heaven a second time (beginning at Kish, where the Anunnaki delegate scepter and crown to human rulers such as Etana), with human reign lengths declining unevenly from antediluvian sars toward normal historical lifespans.
-32. <a id="divine_human_hybrids"></a>Gods and humans produce mortal divine-human offspring: in the post-Flood First Dynasty of Uruk, Meskiaggasher is named as the son of the sun god Utu, and four kings later Gilgamesh is born to the goddess Ninsumun (later Ninsun), a king without equal yet still mortal.
-33. <a id="gilgamesh"></a>Post-Flood king of the First Dynasty of Uruk (Sumerian King List), born to the goddess Ninsumun (later Ninsun), praised as a king without equal yet still mortal (The Death of Gilgamesh).
-34. <a id="post_flood_population_caps"></a>So that human numbers and noise never again lead to a Flood, Enki and Nintu institute permanent demographic limits on humanity—infant mortality, barren women, and celibate priestess orders (Atrahasis III vi–vii; conservative post-Flood extension of Stratum 0).
-35. <a id="me_transfer"></a>Civilizational decrees (me—kingship, priesthood, law, crafts, music) are transferred from Enki's Eridu to Inanna's Uruk via Enki's drunken banquet gift.
-36. <a id="world_order_allotment"></a>Enki decrees the fates of Sumer and Meluhha, puts Ninsikila in charge of Dilmun and gives animals to the Martu nomads, while Elam's houses are destroyed. He fills the Tigris and puts a god in charge of each task, such as Enbilulu over the Tigris and Euphrates.
-37. <a id="speech_diversification"></a>In Enmerkar's Uruk (post-Flood First Dynasty of Uruk in WB 444), the Incantation of Nudimmud (another name for Enki) recalls a single tongue praising Enlil and Enki altering human speech across Shubur, Hamazi, Sumer, Akkad, and Martu (noting the Sumerological debate over past fragmentation vs. future unification).
-38. <a id="hammurabi_delegation"></a>Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): Anu and Enlil grant regional mandate to Marduk and civil law under Shamash to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human kingship and law in historical Babylon.
+26. <a id="antediluvian_cities"></a>Kingship descends from heaven and the five antediluvian cities are founded and assigned to patron deities—Eridu (Enki), Bad-tibira, Larak, Sippar (Utu; 7th king Enmeduranki in WB 444), and Shuruppak (Sud)—with long antediluvian reigns measured in sars.
+27. <a id="apkallu_sages"></a>Seven fish-sages (apkallu) of the Apsu, wise like Enki their lord, teach people and advise the kings before the Flood. After the Flood they are sent back down to the Apsu and told not to come up again (from the Erra Epic and later sage lists, Stratum 3 and after, as no Sumerian text we hold tells of them).
+28. <a id="human_noise_culls"></a>Humans multiply with no limit on births, and their noise keeps Enlil from sleeping. Every few centuries (600 or 1,200 years, depending on the translation) he tries to cut their numbers, first with plague, then drought, then famine, and each time Enki helps them survive (from Atrahasis, Stratum 1, as the Sumerian text is broken here).
 
-<a id="phase-2"></a>
+<a id="from-flood_warning"></a>
 
-## Phase 2: Late Bronze Age
+## The Flood
+
+29. <a id="flood_warning"></a>When the divine assembly (An and Enlil) decrees a Flood to sweep over the land, because the culls have failed to quiet humanity (the reason is lost in the Sumerian text and comes from Atrahasis), Enki warns King Ziusudra through a wall, telling him to build a great boat to preserve the seed of humanity and animals (Enki's name and instructions come from Atrahasis, as the Sumerian lines are broken; the Old Babylonian Ark Tablet describes it as a round reed-and-bitumen boat).
+30. <a id="the_flood"></a>A seven-day, seven-night storm sweeps over the land (the Sumerian text describes 'the land' of Mesopotamia without establishing whether it reached human populations already dispersed worldwide). With no one left to bring offerings, the gods go hungry and thirsty (Atrahasis). Ziusudra survives, bows to Utu, offers sacrifices (no recipient named), and is afterward granted eternal 'life like a god' by An and Enlil and settled in Dilmun. Eternal life lets Ziusudra, an oxygen-adapted human, live in sealed Dilmun. The Flood kills people who breathe oxygen on land, but not the gods or Watchers, who come from the world before oxygen.
+
+<a id="from-post_flood_population_caps"></a>
+
+## After the Flood
+
+| Earliest name | New name here | Match |
+|---|---|---|
+| [Ninhursag](figures.md#mother_goddess) | Belet-ili | same figure |
+| [Utu](figures.md#sun_god) | Shamash | same figure |
+| [Inanna](figures.md#love_war_goddess) | Ishtar | same figure |
+| [Ziusudra](figures.md#flood_survivor) | Utnapishtim | same role |
+
+31. <a id="post_flood_population_caps"></a>So that human numbers and noise never again lead to a Flood, Enki and Nintu institute permanent demographic limits on humanity—infant mortality, barren women, and celibate priestess orders (Atrahasis III vi–vii; conservative post-Flood extension of Stratum 0).
+32. <a id="post_flood_famine"></a>The Flood destroys the countries, but the seed of mankind is preserved and An and Enlil call mankind by name again. Kingship has not yet come back from heaven. People stay young for 100 years and live another 100 after that, but they do no work: no canals are dug, they rely on rain, and there is famine in Girsu. They are then given the pickaxe, the spade, the earth basket and the plough, and barley grows again (The Rulers of Lagash).
+33. <a id="post_flood_kingship"></a>After the Flood sweeps over, kingship is lowered from heaven a second time (beginning at Kish, where the Anunnaki delegate scepter and crown to human rulers such as Etana), with human reign lengths declining unevenly from antediluvian sars toward normal historical lifespans.
+34. <a id="adapa_obedience_mortality"></a>After the Flood, Kish leads the country and Etana is king, but people have no one to guide them (Sumerian version). Adapa, the wise man of Eridu, has wisdom from Enki but not eternal life. While he is out fishing for Enki's temple the South Wind capsizes him, and he breaks its wings. An calls him up to heaven. Enki has warned him not to eat or drink there, so he refuses the Bread and Water of Life and is sent back to earth, still mortal (Amarna tablet EA 356).
+35. <a id="world_order_allotment"></a>Enki decrees the fates of Sumer and Meluhha, puts Ninsikila in charge of Dilmun and gives animals to the Martu nomads, while Elam's houses are destroyed. He fills the Tigris and puts a god in charge of each task, such as Enbilulu over the Tigris and Euphrates.
+36. <a id="me_transfer"></a>Civilizational decrees (me—kingship, priesthood, law, crafts, music) are transferred from Enki's Eridu to Inanna's Uruk via Enki's drunken banquet gift.
+37. <a id="divine_human_hybrids"></a>Gods and humans produce mortal divine-human offspring: in the post-Flood First Dynasty of Uruk, Meskiaggasher is named as the son of the sun god Utu, and four kings later Gilgamesh is born to the goddess Ninsumun (later Ninsun), a king without equal yet still mortal.
+38. <a id="speech_diversification"></a>In Enmerkar's Uruk (post-Flood First Dynasty of Uruk in WB 444), the Incantation of Nudimmud (another name for Enki) recalls a single tongue praising Enlil and Enki altering human speech across Shubur, Hamazi, Sumer, Akkad, and Martu (noting the Sumerological debate over past fragmentation vs. future unification).
+39. <a id="gilgamesh"></a>Post-Flood king of the First Dynasty of Uruk (Sumerian King List), born to the goddess Ninsumun (later Ninsun), praised as a king without equal yet still mortal (The Death of Gilgamesh).
+40. <a id="gilgamesh_sb_rejuvenation"></a>In the Standard Babylonian recension (Tablet I 48; Tablet XI), Uruk's 2/3-divine king Gilgamesh briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a serpent—confirming mortality persists post-Flood.
+41. <a id="gilgamesh_death"></a>After reaching Ziusudra in his dwelling place, Gilgamesh dies. Enki asks the gods whether his divine mother can spare him, but after Ziusudra they had sworn that no human would live forever again. Enlil gave him kingship, not eternal life, so he goes down to the underworld (Kur) as its governor and judge of the dead (The Death of Gilgamesh, a Stratum 0 poem).
+42. <a id="hammurabi_delegation"></a>Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): Anu and Enlil grant regional mandate to Marduk and civil law under Shamash to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human kingship and law in historical Babylon.
+
+<a id="from-ugarit_council"></a>
+
+## Late Bronze Age Texts
 
 | Earliest name | New name here | Match |
 |---|---|---|
 | [An](figures.md#sky_god) | El | same role |
-| [Enki](figures.md#freshwater_wisdom_god) | Ea | same figure |
-| [Ninhursag](figures.md#mother_goddess) | Belet-ili | same figure |
-| [Inanna](figures.md#love_war_goddess) | Ishtar | same figure |
 | [minor gods (dingir tur-tur)](figures.md#junior_gods) | seventy sons of Athirat | same role |
-| [Ziusudra](figures.md#flood_survivor) | Utnapishtim | same role |
 
-39. <a id="adapa_obedience_mortality"></a>Adapa, sage of Eridu, refuses Anu's Bread and Water of Life by obeying his creator Enki's warning—confirming that humans remain mortal.
-40. <a id="ugarit_council"></a>The Ugaritic Baal Cycle (~1400–1200 BCE) attests a four-tier divine household (El and Athirat, seventy sons of Athirat, craftsman Kothar-wa-Khasis, and messengers), corroborating the plural senior-council and junior-deity structure in the Levant.
-41. <a id="gilgamesh_sb_rejuvenation"></a>In the Standard Babylonian recension (Tablet I 48; Tablet XI), Uruk's 2/3-divine king Gilgamesh briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a serpent—confirming mortality persists post-Flood.
-42. <a id="gilgamesh_death"></a>Gilgamesh dies. Enki asks the gods whether his divine mother can spare him, but after Ziusudra they had sworn that no human would live forever again. Enlil gave him kingship, not eternal life, so he goes down to the underworld (Kur) as its governor and judge of the dead (The Death of Gilgamesh, a Stratum 0 poem).
-43. <a id="merneptah_israel"></a>Pharaoh Merneptah's Year 5 victory stele (Cairo CG 34025, ~1208 BCE) records 'Israel' (ysrỉꜣr) as a tribal people in Canaan—strictly downstream of Sumerian (Stratum 0) and Old Babylonian (Stratum 1) civilization.
+43. <a id="ugarit_council"></a>The Ugaritic Baal Cycle (~1400–1200 BCE) attests a four-tier divine household (El and Athirat, seventy sons of Athirat, craftsman Kothar-wa-Khasis, and messengers), corroborating the plural senior-council and junior-deity structure in the Levant.
+44. <a id="merneptah_israel"></a>Pharaoh Merneptah's Year 5 victory stele (Cairo CG 34025, ~1208 BCE) records 'Israel' (ysrỉꜣr) as a tribal people in Canaan—strictly downstream of Sumerian (Stratum 0) and Old Babylonian (Stratum 1) civilization.
 
-<a id="phase-3"></a>
+<a id="from-israelite_monarchy_council"></a>
 
-## Phase 3: Early 1st Millennium BCE
+## Early 1st Millennium BCE Texts
 
 | Earliest name | New name here | Match |
 |---|---|---|
 | [An](figures.md#sky_god) | Elyon | same role |
 | [minor gods (dingir tur-tur)](figures.md#junior_gods) | sons of God | same role |
 
-44. <a id="apkallu_sages"></a>Iron Age Mesopotamian texts (Erra Epic I 147, 162; Bit Meseri, ~8th–7th c. BCE) describe seven antediluvian fish-sages (apkallu) of the Apsu who instructed humanity and were later banished back to the Apsu—downstream of Enki's Abzu/Eridu tradition and preceding Stratum 5 Watcher accounts.
 45. <a id="israelite_monarchy_council"></a>The Aramaic Tel Dan Stele (~9th c. BCE) attests the kingdoms of Israel and the House of David, while pre-exilic Israelite poetry (Deut 32:8 'sons of God' territorial allotment, preserved in the later manuscript 4QDeut^j; Ps 29, 82, 89) preserves West-Semitic divine-council plurality.
 
-<a id="phase-4"></a>
+<a id="from-exilic_yehud_transition"></a>
 
-## Phase 4: Exilic / Persian Era
+## Exilic / Persian Era
 
 | Earliest name | New name here | Match |
 |---|---|---|
@@ -124,9 +137,9 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 
 46. <a id="exilic_yehud_transition"></a>Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50.
 
-<a id="phase-5"></a>
+<a id="from-hellenistic_qumran_horizon"></a>
 
-## Phase 5: Hellenistic / Qumran Era
+## Hellenistic / Qumran Era
 
 | Earliest name | New name here | Match |
 |---|---|---|
@@ -134,12 +147,18 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 
 47. <a id="hellenistic_qumran_horizon"></a>Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10).
 
-<a id="phase-6"></a>
+<a id="from-late_second_temple"></a>
 
-## Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE)
+## Late Second Temple Era
+
+48. <a id="late_second_temple"></a>Late Second Temple Jewish writings before and around the turn of the era (such as the Parables of Enoch, 1 Enoch 37–71) expand earlier Hellenistic Watcher traditions—introducing the Son of Man figure and placing a Watcher (Gadreel) in Eden.
+
+<a id="from-roman_watcher_reception"></a>
+
+## Jesus & Early Christian Reception
 
 | Earliest name | New name here | Match |
 |---|---|---|
 | [minor gods (dingir tur-tur)](figures.md#junior_gods) | angels who sinned | same role |
 
-48. <a id="roman_watcher_reception"></a>Early Roman-era and Christian writings (~50–120 CE) build directly on Stratum 4–5 Jewish traditions: Paul (Rom 5; 1 Cor 15) extends Genesis 3's Adam-mortality framing, Jude 6, 14 and 2 Peter 2:4–5 cite 1 Enoch's Watcher-binding and seventh-from-Adam lineage, Revelation 12/20 merges the Eden serpent with abyss-bound rebels, and Parables of Enoch (69:6) places a Watcher in Eden.
+49. <a id="roman_watcher_reception"></a>Early Christian writings (~50–120 CE) build directly on Stratum 4–6 Jewish traditions: Paul (Rom 5; 1 Cor 15) extends Genesis 3's Adam-mortality framing, Jude 6, 14 and 2 Peter 2:4–5 cite 1 Enoch's Watcher-binding and seventh-from-Adam lineage, and Revelation 12/20 merges the Eden serpent with abyss-bound rebels.

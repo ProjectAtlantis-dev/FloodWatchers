@@ -5,13 +5,17 @@ A rule-checked reconstruction of the earliest human origins narrative, traced fr
 ## What the Rule Set Does
 
 1. **Builds a logically consistent human origins story from the earliest actual artifacts.** The earliest uncontradicted primary texts establish the baseline for each topic (creation, civilization, mortality, the Flood, and post-Flood terms).
-2. **Witness ordering applies from Stratum 1 onward; prior to Stratum 0 we check logic & concrete dependency ordering.** Whenever a later redaction stratum (`stratum ≥ 1`) contradicts an earlier witness, the earlier witness strictly defeats it (view `v_rejected_claims`). Prior to Stratum 0 (the Stratum `-2` physical record, Stratum `-1` Old Kingdom Egypt, and the Stratum `0` baseline), witness-defeat ordering does **not** apply (view `v_claim_tiers` ranks Stratum `-1` and `0` as equals, and `v_rejected_claims` never rejects a claim from before Stratum `0`); those inputs are checked for logical consistency and ordered strictly by concrete causal dependencies (triggers `trg_dep_no_backward_insert` and `trg_dep_no_cycle_insert`, view `v_date_violations`), where dates only matter when they translate into a concrete dependency.
+2. **Witness ordering applies from Stratum 1 onward; prior to Stratum 0 we check logic & concrete dependency ordering.** Whenever a later redaction stratum (`stratum ≥ 1`) contradicts an earlier witness, the earlier witness strictly defeats it (view `v_rejected_claims`). Prior to Stratum 0 (the Stratum `-2` physical record, Stratum `-1` Old Kingdom Egypt, and the Stratum `0` baseline), witness-defeat ordering does **not** apply (view `v_claim_tiers` ranks Stratum `-1` and `0` as equals, and `v_rejected_claims` never rejects a claim from before Stratum `0`); those inputs are checked for logical consistency and ordered strictly by concrete causal dependencies (table `dependencies`, trigger `trg_dep_no_cycle_insert`, view `v_date_violations`), where dates only matter when they translate into a concrete dependency.
 3. **Later contradictory artifacts are never trusted because of possible censorship and sanitization.** Later scribes and redactors routinely smooth over, censor, or sanitize uncomfortable earlier details—so any later claim that conflicts with an earlier witness is formally rejected and logged in [rejected.md](rejected.md).
 4. **Written strata assume earlier prehistoric oral transmission.** A core assumption of this project is that whatever Stratum `-1` Egypt and Stratum `0` Sumer first wrote down about human origins (~2375–1900 BCE) was likely passed down orally from earlier prehistoric times—centuries or millennia after physical humanity (`315 ka`), canal irrigation (`~5700 BCE`), and Eridu/Uruk temple provisioning (`~3800 BCE`) were already underway. Because only surviving artifacts can be audited, texts are ranked by composition stratum while explicitly keeping prehistoric roots open. **The Sumerian account is therefore canon by default:** it is assumed to be the faithfully transmitted prehistoric story unless physical evidence actually contradicts it. Physical-record findings are tested for contradiction against the canon, not required to independently prove it. The Sumerian stories give no dates, so a dated find cannot contradict when something in them happened (`./askDb cleared`). A prehistoric site with no direct evidence of its builders is open to anyone who could have worked there by then: Watchers only before the first humans, and Watchers, humans or both afterwards. All 21 such sites in the database are later than the first humans (`./askDb "could_have_built(?Who, ?Site)"`).
 
+## Order of the Story
+
+A step has no number. Its place comes only from the `dependencies` table, which has one row per dependency, so a step may have many. Each row says whether the step `needs` the other or only comes `after` it, and whether we know that from a source, from dates, or by our own inference. If nothing says which of two steps comes first, `./runDb` fails. Headings (`phases`) point to the step they start at. Ask `./askDb "before(?Earlier, humans)"`.
+
 ## Strata
 
-Each source is assigned a stratum by its composition / textual era (see [sources.md](sources.md) for full tablet and manuscript catalogs):
+A stratum belongs to a source, not to a step: it says how early the text is, which decides who wins when texts disagree. Each source is assigned a stratum by its composition / textual era (see [sources.md](sources.md) for full tablet and manuscript catalogs):
 
 | Stratum | Era | Key Primary Artifacts |
 |---|---|---|
@@ -29,7 +33,7 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 ## Repository Files
 
 - [origins.md](origins.md) — The dependency tree. Generated from `solaris.db` by `./runDb`.
-- [origins_plain.md](origins_plain.md) — Plain-English narrative, with the names that change in each phase. Generated from `solaris.db` by `./runDb`.
+- [origins_plain.md](origins_plain.md) — Plain-English narrative, with the names that change under each heading. Generated from `solaris.db` by `./runDb`.
 - [sources.md](sources.md) — Primary source catalog by stratum (museum sigla, Qumran manuscripts, and dating).
 - [figures.md](figures.md) — Who's who: each figure under a fixed, role-based key, with the names it goes by in each source. Generated by `./runDb`; search it with `./askDb who <name>`.
 - [rejected.md](rejected.md) — Later claims defeated by earlier artifacts, indexed by question and by source. Generated from `solaris.db` by `./runDb`; search it with `./askDb rejected <word>`. It ends with the evidence set aside by decision and why (`./askDb dropped`). To walk a text's motifs back to their earliest sources, use `./askDb trace <text>`.

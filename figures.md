@@ -44,9 +44,9 @@ The primeval sea, mother of the senior gods.
 God of the sky and head of the assembly.
 
 - **An**: earliest name. Eridu Genesis / Sumerian Flood Story (0), Enki & Ninmah (0)
-- **Anu**: same figure, another language. Atrahasis (1)\*, Code of Hammurabi (1)\*, Myth of Adapa (2)\*, Standard Babylonian Epic of Gilgamesh (2)\*
+- **Anu**: same figure, another language. Atrahasis (1)\*, Code of Hammurabi (1)\*, Myth of Adapa (2), Standard Babylonian Epic of Gilgamesh (2)\*
 - **El**: same role in a retold story. Ugaritic Baal Cycle (2)\*
-- **Elyon**: same role in a retold story. Pre-Masoretic Deut 32:8 (3)\*
+- **Elyon**: same role in a retold story. Pre-Masoretic Deut 32:8 (3)
 
 <a id="executive_god"></a>
 
@@ -65,7 +65,7 @@ God of the fresh water below the earth, and of wisdom.
 
 - **Enki**: earliest name. Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), The Death of Gilgamesh (0), Atrahasis (1)\*
 - **Nudimmud**: another name for the same figure. Enki & Ninmah (0), Eridu Genesis / Sumerian Flood Story (0), Enmerkar and the Lord of Aratta (0)
-- **Ea**: same figure, another language. Myth of Adapa (2)\*, Standard Babylonian Epic of Gilgamesh (2)\*, Apkallu Texts: Erra Epic & Bit Meseri (3)\*
+- **Ea**: same figure, another language. Myth of Adapa (2), Standard Babylonian Epic of Gilgamesh (2)\*, Apkallu Texts: Erra Epic & Bit Meseri (3)\*
 
 <a id="mother_goddess"></a>
 
@@ -73,9 +73,9 @@ God of the fresh water below the earth, and of wisdom.
 
 Mother and birth goddess.
 
-- **Ninhursag**: earliest name. Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0)
+- **Ninhursag**: earliest name. Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Ninurta's Exploits / Lugal-e (0)
 - **Nintud**: another name for the same figure. Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0)
-- **Ninmah**: another name for the same figure. Enki & Ninmah (0)
+- **Ninmah**: another name for the same figure. Enki & Ninmah (0), Ninurta's Exploits / Lugal-e (0)
 - **Nintu**: another name for the same figure. Atrahasis (1)\*
 - **Mami**: another name for the same figure. Atrahasis (1)\*
 - **Belet-ili**: another name for the same figure. Standard Babylonian Epic of Gilgamesh (2)\*
@@ -107,9 +107,9 @@ The junior gods who do the labor.
 - **minor gods (dingir tur-tur)**: earliest name. Enki & Ninmah (0)
 - **Igigi**: same role in a retold story. Atrahasis (1)\*
 - **seventy sons of Athirat**: same role in a retold story. Ugaritic Baal Cycle (2)\*
-- **sons of God**: same role in a retold story. Pre-Masoretic Deut 32:8 (3)\*, Genesis (4)\*
-- **Watchers**: same role in a retold story. Aramaic 1 Enoch / Book of Watchers (5)\*, Daniel (5)\*
-- **angels who sinned**: same role in a retold story. New Testament: Jude & 2 Peter (6)\*
+- **sons of God**: same role in a retold story. Pre-Masoretic Deut 32:8 (3), Genesis (4), Book of Job (4)
+- **Watchers**: same role in a retold story. Aramaic 1 Enoch / Book of Watchers (5), Daniel (5), Jubilees (5)
+- **angels who sinned**: same role in a retold story. New Testament: Jude & 2 Peter (7)
 
 <a id="fish_sages"></a>
 
@@ -128,7 +128,7 @@ The man who survives the Flood by boat.
 - **Ziusudra**: earliest name. Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0)
 - **Atrahasis**: same role in a retold story. Atrahasis (1)\*, Old Babylonian Ark Tablet (1)\*
 - **Utnapishtim**: same role in a retold story. Standard Babylonian Epic of Gilgamesh (2)\*
-- **Noah**: same role in a retold story. Genesis (4)\*
+- **Noah**: same role in a retold story. Genesis (4)
 
 <a id="uruk_hero_king"></a>
 
@@ -136,7 +136,7 @@ The man who survives the Flood by boat.
 
 King of Uruk and hero of the epic.
 
-- **Gilgamesh**: earliest name. Sumerian King List (0), The Death of Gilgamesh (0), Standard Babylonian Epic of Gilgamesh (2)\*, Qumran Book of Giants (5)\*
+- **Gilgamesh**: earliest name. Sumerian King List (0), The Death of Gilgamesh (0), Standard Babylonian Epic of Gilgamesh (2)\*, Qumran Book of Giants (5)
 
 <a id="dilmun_first_ruler"></a>
 

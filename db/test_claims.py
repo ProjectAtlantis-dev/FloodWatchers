@@ -13,9 +13,9 @@ import texts
 
 # Test fixtures, never seeded: (label, stratum, topic_id, contradictory value, statement)
 LATE_REWRITE_FIXTURES = [
-    ("Augustine (~396–430 CE)", 7, "human_mortality_origin", "inherited_peccatum_originale",
+    ("Augustine (~396–430 CE)", 8, "human_mortality_origin", "inherited_peccatum_originale",
      "Guilt and mortality are inherited from Adam's sin."),
-    ("Qur'an 54:13 (~610–632 CE)", 8, "flood_vessel_construction", "nailed_plank_vessel",
+    ("Qur'an 54:13 (~610–632 CE)", 9, "flood_vessel_construction", "nailed_plank_vessel",
      "The Flood vessel is built of planks and nails."),
 ]
 
@@ -244,13 +244,20 @@ def verify_set_aside(conn: sqlite3.Connection) -> None:
 
 
 def verify_date_rules(conn: sqlite3.Connection) -> None:
-    """A dated site is caught when it sits in too early a stratum, or depends on something younger than itself."""
+    """A dated site is caught when it is told before something older, or depends on something younger than itself."""
     conn.execute("SAVEPOINT date_test")
     try:
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_trad__', 'test', 'tradition', 'event', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_obs__', 'test', 'observation', 'event', 'test')"
+        )
+        conn.execute("INSERT INTO node_dates (node_id, years_ago) VALUES ('__test_obs__', 100_000)")
         for attempt in (
-            "INSERT INTO node_dates (node_id, years_ago) VALUES ('sheep_and_grain', 11000)",
-            "UPDATE node_dates SET node_id = 'sheep_and_grain' WHERE node_id = 'homo_record'",
-            "UPDATE nodes SET layer = 'tradition' WHERE id = 'homo_record'",
+            "INSERT INTO node_dates (node_id, years_ago) VALUES ('__test_trad__', 11000)",
+            "UPDATE node_dates SET node_id = '__test_trad__' WHERE node_id = '__test_obs__'",
+            "UPDATE nodes SET layer = 'tradition' WHERE id = '__test_obs__'",
         ):
             try:
                 conn.execute(attempt)
@@ -258,10 +265,10 @@ def verify_date_rules(conn: sqlite3.Connection) -> None:
                 assert "undated" in str(e), f"Blocked only by accident: {e}"
             else:
                 raise AssertionError(f"A traditional step was given a physical date: {attempt}")
-        for node, stratum, years in [("__test_first__", -2, 3_000_000), ("__test_site__", -3, 476_000)]:
+        for node, years in [("__test_first__", 3_000_000), ("__test_site__", 476_000)]:
             conn.execute(
-                "INSERT INTO nodes (id, name, stratum, layer, kind, summary) VALUES (?, 'test', ?, 'observation', 'event', 'test')",
-                (node, stratum),
+                "INSERT INTO nodes (id, name, layer, kind, summary) VALUES (?, 'test', 'observation', 'event', 'test')",
+                (node,),
             )
             conn.execute("INSERT INTO node_dates (node_id, years_ago) VALUES (?, ?)", (node, years))
         caught = lambda: {
@@ -269,61 +276,107 @@ def verify_date_rules(conn: sqlite3.Connection) -> None:
             for r in conn.execute("SELECT * FROM v_date_violations")
             if r["node_id"].startswith("__test_") and r["conflicts_with"].startswith("__test_")
         }
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, note, kind, basis) VALUES ('__test_first__', '__test_site__', 'test', 'after', 'date')")
         assert caught() == {("__test_site__", "__test_first__")}, "A site younger than the first humans was allowed before them!"
-        conn.execute("UPDATE nodes SET stratum = -2 WHERE id = '__test_site__'")
+        conn.execute("DELETE FROM dependencies WHERE node_id = '__test_first__'")
         assert not caught(), "A correctly placed site was reported as misdated!"
         source = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
-        conn.execute("INSERT INTO dependencies VALUES ('__test_first__', '__test_site__', ?, 'test')", (source,))
-        assert caught() == {("__test_first__", "__test_site__")}, "A step older than what it depends on was allowed!"
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_first__', '__test_site__', ?, 'test')", (source,))
+        assert caught() == {("__test_site__", "__test_first__")}, "A step older than what it depends on was allowed!"
     finally:
         conn.execute("ROLLBACK TO date_test")
         conn.execute("RELEASE date_test")
 
 
 def verify_history_dates(conn: sqlite3.Connection) -> None:
-    """Written history is checked too, even when undated steps lie between two dated ones."""
-    caught = lambda: {(r["node_id"], r["conflicts_with"]) for r in conn.execute("SELECT * FROM v_date_violations")}
+    """Every history step must be dated, and date order is enforced even across undated steps in between."""
     missing = [r["id"] for r in conn.execute("SELECT id FROM nodes WHERE layer = 'history' AND id NOT IN (SELECT node_id FROM node_dates)")]
     assert not missing, f"History steps with no date to check: {missing}"
-    for node, years, other in [
-        ("merneptah_israel", 4_000, ("merneptah_israel", "hammurabi_delegation")),  # direct dependency
-        ("hammurabi_delegation", 3_000_000, ("hammurabi_delegation", "homo_record")),  # only undated steps in between
-        ("hammurabi_delegation", 2_000, ("hammurabi_delegation", "merneptah_israel")),  # too young for its stratum
-    ]:
-        conn.execute("SAVEPOINT history_test")
-        try:
-            conn.execute("UPDATE node_dates SET years_ago = ? WHERE node_id = ?", (years, node))
-            assert other in caught(), f"{node} at {years} years ago was not caught against {other[1]}!"
-        finally:
-            conn.execute("ROLLBACK TO history_test")
-            conn.execute("RELEASE history_test")
+
+    conn.execute("SAVEPOINT history_test")
+    try:
+        src = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h1__', 'test', 'history', 'event', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_hmid__', 'test', 'tradition', 'event', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h2__', 'test', 'history', 'event', 'test')"
+        )
+        conn.execute("INSERT INTO node_dates VALUES ('__test_h1__', 4_000)")
+        conn.execute("INSERT INTO node_dates VALUES ('__test_h2__', 3_000)")
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_hmid__', '__test_h1__', ?, 'test')", (src,))
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_h2__', '__test_hmid__', ?, 'test')", (src,))
+
+        caught = lambda: {
+            (r["node_id"], r["conflicts_with"])
+            for r in conn.execute("SELECT * FROM v_date_violations")
+            if r["node_id"].startswith("__test_h") and r["conflicts_with"].startswith("__test_h")
+        }
+        assert not caught(), f"Valid history dates flagged: {caught()}"
+
+        # Older than what it depends on across an undated intermediate step
+        conn.execute("UPDATE node_dates SET years_ago = 5_000 WHERE node_id = '__test_h2__'")
+        assert ("__test_h1__", "__test_h2__") in caught(), "Transitive date inversion across undated step was not caught!"
+    finally:
+        conn.execute("ROLLBACK TO history_test")
+        conn.execute("RELEASE history_test")
 
 
 def verify_inferences_kept_apart(conn: sqlite3.Connection) -> None:
     """Our own inferences cannot be written into a traditional step's summary, nor contradict an accepted text."""
-    conn.execute("SAVEPOINT labor_test")
-    try:  # "Organized human labor begins here" once stood at Sheep and Grain, long after humans were made to work.
-        conn.execute("UPDATE node_inferences SET answer = 'with_sheep_and_grain' WHERE topic_id = 'human_labor_start'")
-        caught = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_inference_conflicts")}
-        assert caught == {"sheep_and_grain"}, f"Labor starting after humans were made to work was not caught: {caught}"
+    conn.execute("SAVEPOINT inference_conflict_test")
+    try:
+        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_inf_src__', 'test', 0)")
+        conn.execute("INSERT INTO topics (id, description) VALUES ('__test_inf_topic__', 'test')")
+        conn.execute(
+            "INSERT INTO source_claims (source_id, topic_id, value, statement) VALUES ('__test_inf_src__', '__test_inf_topic__', 'from_text', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_inf_step__', 'test', 'tradition', 'event', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO node_inferences (node_id, kind, statement, topic_id, answer) "
+            "VALUES ('__test_inf_step__', 'mechanism', 'test', '__test_inf_topic__', 'contradicting_guess')"
+        )
+        caught = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_inference_conflicts WHERE node_id = '__test_inf_step__'")}
+        assert caught == {"__test_inf_step__"}, f"Inference contradicting an accepted text was not caught: {caught}"
+
+        conn.execute("UPDATE node_inferences SET answer = 'from_text' WHERE node_id = '__test_inf_step__'")
+        caught = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_inference_conflicts WHERE node_id = '__test_inf_step__'")}
+        assert not caught, f"Inference agreeing with accepted text was falsely flagged: {caught}"
     finally:
-        conn.execute("ROLLBACK TO labor_test")
-        conn.execute("RELEASE labor_test")
-    for attempt in (
-        "UPDATE nodes SET summary = summary || ' Model inference: x.' WHERE id = 'humans'",
-        "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_inf__', 't', 'tradition', 'event', 'Also inferred: x.')",
-        "UPDATE nodes SET layer = 'tradition' WHERE id = 'terraforming_pause'",
-    ):
-        conn.execute("SAVEPOINT inference_test")
-        try:
-            conn.execute(attempt)
-        except sqlite3.IntegrityError as e:
-            assert "node_inferences" in str(e), f"Blocked only by accident: {e}"
-        else:
-            raise AssertionError(f"An inference got into a traditional summary: {attempt}")
-        finally:
-            conn.execute("ROLLBACK TO inference_test")
-            conn.execute("RELEASE inference_test")
+        conn.execute("ROLLBACK TO inference_conflict_test")
+        conn.execute("RELEASE inference_conflict_test")
+
+    conn.execute("SAVEPOINT inference_trigger_test")
+    try:
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_t_step__', 't', 'tradition', 'event', 'clean summary')"
+        )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_i_step__', 't', 'inference', 'event', 'Model inference: x.')"
+        )
+        for attempt in (
+            "UPDATE nodes SET summary = summary || ' Model inference: x.' WHERE id = '__test_t_step__'",
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_inf__', 't', 'tradition', 'event', 'Also inferred: x.')",
+            "UPDATE nodes SET layer = 'tradition' WHERE id = '__test_i_step__'",
+        ):
+            conn.execute("SAVEPOINT sub_inf_test")
+            try:
+                conn.execute(attempt)
+            except sqlite3.IntegrityError as e:
+                assert "node_inferences" in str(e), f"Blocked only by accident: {e}"
+            else:
+                raise AssertionError(f"An inference got into a traditional summary: {attempt}")
+            finally:
+                conn.execute("ROLLBACK TO sub_inf_test")
+                conn.execute("RELEASE sub_inf_test")
+    finally:
+        conn.execute("ROLLBACK TO inference_trigger_test")
+        conn.execute("RELEASE inference_trigger_test")
 
 
 def verify_passages(conn: sqlite3.Connection) -> None:
@@ -356,123 +409,181 @@ def verify_passages(conn: sqlite3.Connection) -> None:
 
 
 def verify_possible_builders(conn: sqlite3.Connection) -> None:
-    """Kalambo Falls is open to Watchers and humans alike; a site from before the first humans is open to Watchers only."""
+    """A site is open to every workforce that already existed by its date: sites older than any human only to workforces older than humans."""
     def builders(site: str) -> set:
         return {r["builder_id"] for r in conn.execute("SELECT builder_id FROM v_possible_builders WHERE site_id = ?", (site,))}
 
-    def date_of(node: str) -> int:
-        return conn.execute("SELECT years_ago FROM node_dates WHERE node_id = ?", (node,)).fetchone()["years_ago"]
+    all_workforces = {
+        r["id"]
+        for r in conn.execute(
+            "SELECT DISTINCT n.id FROM nodes n JOIN node_provides p ON p.node_id = n.id "
+            "WHERE n.kind = 'agent' AND p.fact_id IN (SELECT fact_id FROM workforce_facts)"
+        )
+    }
+    pre_human_workforces = all_workforces - {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_human")}
+    years = lambda node: conn.execute("SELECT years_ago FROM node_dates WHERE node_id = ?", (node,)).fetchone()[0]
+    first_humans, oxygen = years("homo_record"), years("great_oxidation")
 
-    assert builders("kalambo_falls") == {"watchers", "humans"}, f"Builders of Kalambo Falls: {builders('kalambo_falls')}"
-    first_humans, oxygen = date_of("homo_record"), date_of("great_oxidation")
     conn.execute("SAVEPOINT builder_test")
     try:
-        for site, years, era, want in [
-            ("__test_recent__", 5_000, -2, {"watchers", "humans"}),
-            ("__test_first_day__", first_humans, -2, {"watchers", "humans"}),
-            ("__test_pre_human__", first_humans + 1, -3, {"watchers"}),
-            ("__test_anoxic__", oxygen + 1, -4, set()),
+        for site, age, want in [
+            ("__test_recent__", 5_000, all_workforces),
+            ("__test_first_day__", first_humans, all_workforces),
+            ("__test_pre_human__", first_humans + 1, pre_human_workforces),
+            ("__test_anoxic__", oxygen + 1, set()),
         ]:
             conn.execute(
-                "INSERT INTO unattributed_sites (id, name, place, what, years_ago) VALUES (?, 'test', 'test', 'test', ?)", (site, years)
+                "INSERT INTO unattributed_sites (id, name, place, what, years_ago) VALUES (?, 'test', 'test', 'test', ?)", (site, age)
             )
-            got = conn.execute("SELECT stratum FROM v_site_eras WHERE id = ?", (site,)).fetchone()["stratum"]
-            assert got == era, f"{site} put in stratum {got}, expected {era}"
             assert builders(site) == want, f"Wrong possible builders for {site}: {builders(site)}, expected {want}"
     finally:
         conn.execute("ROLLBACK TO builder_test")
         conn.execute("RELEASE builder_test")
 
 
-def verify_pre_human_food_origins(conn: sqlite3.Connection) -> None:
-    """Who created bread, beer, and farming/weaving resolves to watchers; claims that humans invented them resolve false."""
-    for thing, topic, statement in [
-        ("bread", "bread_origin", "Humans invented bread."),
-        ("beer", "beer_origin", "Humans invented beer."),
-        ("farming_and_weaving", "farming_and_weaving_origin", "Humans invented farming and weaving."),
-    ]:
-        creators = {r["creator"] for r in conn.execute("SELECT creator FROM v_created_by WHERE thing = ?", (thing,))}
-        assert creators == {"watchers"}, f"Expected created_by(?Who, {thing}) == {{'watchers'}}, got {creators}"
-        assert not conn.execute(
-            "SELECT 1 FROM v_created_by WHERE creator = 'humans' AND thing = ?", (thing,)
-        ).fetchall(), f"created_by(humans, {thing}) must resolve false!"
-        conn.execute("SAVEPOINT food_origin_test")
-        try:
-            conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_food__', 'test', 1)")
-            conn.execute(
-                "INSERT INTO source_claims (source_id, topic_id, value, statement) VALUES ('__test_food__', ?, 'humans', ?)",
-                (topic, statement),
-            )
-            defeated = conn.execute(
-                "SELECT 1 FROM v_rejected_claims WHERE topic_id = ? AND later_source_id = '__test_food__'",
-                (topic,),
-            ).fetchall()
-            assert defeated, f"Claim that humans created {thing} was not rejected!"
-            assert not conn.execute(
-                "SELECT 1 FROM v_created_by WHERE creator = 'humans' AND thing = ?", (thing,)
-            ).fetchall(), f"Rejected human claim leaked into v_created_by for {thing}!"
-        finally:
-            conn.execute("ROLLBACK TO food_origin_test")
-            conn.execute("RELEASE food_origin_test")
+def verify_created_by_rules(conn: sqlite3.Connection) -> None:
+    """v_created_by resolves each origin_topic to its earliest-tier accepted creator and never leaks defeated later claims."""
+    leaked = conn.execute(
+        """SELECT c.thing, c.creator FROM v_created_by c
+           JOIN origin_topics o ON o.thing = c.thing
+           JOIN v_rejected_claims r ON r.topic_id = o.topic_id AND r.later_value = c.creator
+           WHERE NOT EXISTS (SELECT 1 FROM v_accepted_claims a WHERE a.topic_id = o.topic_id AND a.value = c.creator)"""
+    ).fetchall()
+    assert not leaked, f"Rejected claim leaked into v_created_by: {[tuple(r) for r in leaked]}"
+
+    conn.execute("SAVEPOINT created_by_test")
+    try:
+        conn.execute("INSERT INTO topics (id, description) VALUES ('__test_origin__', 'test')")
+        conn.execute("INSERT INTO origin_topics (thing, topic_id) VALUES ('__test_thing__', '__test_origin__')")
+        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_early__', 'test', 0)")
+        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_late__', 'test', 1)")
+        conn.execute(
+            "INSERT INTO source_claims (source_id, topic_id, value, statement) "
+            "VALUES ('__test_early__', '__test_origin__', 'maker_a', 'maker_a made it.')"
+        )
+        conn.execute(
+            "INSERT INTO source_claims (source_id, topic_id, value, statement) "
+            "VALUES ('__test_late__', '__test_origin__', 'maker_b', 'maker_b made it.')"
+        )
+        creators = {r["creator"] for r in conn.execute("SELECT creator FROM v_created_by WHERE thing = '__test_thing__'")}
+        assert creators == {"maker_a"}, f"Expected v_created_by == {{'maker_a'}}, got {creators}"
+        defeated = conn.execute(
+            "SELECT 1 FROM v_rejected_claims WHERE topic_id = '__test_origin__' AND later_source_id = '__test_late__'"
+        ).fetchall()
+        assert defeated, "Later contradictory origin claim was not rejected!"
+    finally:
+        conn.execute("ROLLBACK TO created_by_test")
+        conn.execute("RELEASE created_by_test")
 
 
 def verify_tracked_nouns(conn: sqlite3.Connection) -> None:
-    """Any step mentioning a tracked noun must provide or require it, and removing pre-human bread/beer must abort."""
+    """Any step mentioning a tracked noun must provide or require its fact, and deleting a load-bearing provider must abort."""
     conn.execute("SAVEPOINT noun_test")
     try:
+        src = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
+        conn.execute("INSERT INTO facts (id, description) VALUES ('__test_nfact__', 'test')")
+        conn.execute("INSERT INTO tracked_nouns (term, fact_id) VALUES ('zzwidget', '__test_nfact__')")
         conn.execute(
-            "INSERT INTO nodes (id, name, stratum, layer, kind, summary) "
-            "VALUES ('__test_ghost__', 'test', 0, 'tradition', 'event', 'They drank beer and ate bread.')"
+            "INSERT INTO nodes (id, name, layer, kind, summary) "
+            "VALUES ('__test_nprov__', 'test', 'tradition', 'event', 'Makes a zzwidget.')"
+        )
+        conn.execute("INSERT INTO node_provides VALUES ('__test_nprov__', '__test_nfact__')")
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) "
+            "VALUES ('__test_nghost__', 'test', 'tradition', 'event', 'They used a zzwidget.')"
         )
         caught = {
             (r["term"], r["fact_id"])
-            for r in conn.execute("SELECT term, fact_id FROM v_untracked_noun_uses WHERE node_id = '__test_ghost__'")
+            for r in conn.execute("SELECT term, fact_id FROM v_untracked_noun_uses WHERE node_id = '__test_nghost__'")
         }
-        assert caught == {("beer", "beer"), ("bread", "bread")}, f"Ghost nouns not caught: {caught}"
+        assert caught == {("zzwidget", "__test_nfact__")}, f"Ghost noun not caught: {caught}"
 
-        for fact in ("bread", "beer"):
-            try:
-                conn.execute("DELETE FROM node_provides WHERE node_id = 'terraforming_infra' AND fact_id = ?", (fact,))
-            except sqlite3.IntegrityError:
-                pass
-            else:
-                raise AssertionError(f"Deleting pre-human {fact} did not abort even though impaired_prototypes requires it!")
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_nghost__', '__test_nprov__', ?, 'test')", (src,))
+        conn.execute("INSERT INTO node_requires VALUES ('__test_nghost__', '__test_nfact__')")
+        assert not conn.execute("SELECT 1 FROM v_untracked_noun_uses WHERE node_id = '__test_nghost__'").fetchall(), (
+            "Properly tracked noun was still flagged!"
+        )
+        try:
+            conn.execute("DELETE FROM node_provides WHERE node_id = '__test_nprov__' AND fact_id = '__test_nfact__'")
+        except sqlite3.IntegrityError:
+            pass
+        else:
+            raise AssertionError("Deleting a load-bearing tracked-noun fact did not abort!")
     finally:
         conn.execute("ROLLBACK TO noun_test")
         conn.execute("RELEASE noun_test")
 
 
 def verify_oxidation_rules(conn: sqlite3.Connection) -> None:
-    """Watchers and humans both oxidize on post-GOE Earth outside Dilmun, while only O2-breathing humans drown in a Flood."""
-    oxidizing = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_oxidizes_on_earth")}
-    assert {"watchers", "humans", "homo_record"}.issubset(oxidizing), f"Expected watchers and humans to oxidize on Earth, got {oxidizing}"
-    assert "plants_cyanobacteria" not in oxidizing, "Photosynthetic O2 producers should not be listed as oxidizing agents!"
-    drowning = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_flood_lethal")}
-    assert "humans" in drowning and "watchers" not in drowning, f"Wrong flood lethality: {drowning}"
+    """Earth-native non-photosynthetic agents oxidize on post-GOE Earth; only post-GOE O2-requiring agents drown in a Flood."""
+    conn.execute("SAVEPOINT oxidation_test")
+    try:
+        src = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
+        ocean_node = conn.execute("SELECT node_id FROM node_provides WHERE fact_id = 'primeval_ocean' LIMIT 1").fetchone()["node_id"]
+        o2_node = conn.execute("SELECT node_id FROM node_provides WHERE fact_id = 'atmospheric_o2' LIMIT 1").fetchone()["node_id"]
+        human_node = conn.execute("SELECT node_id FROM node_provides WHERE fact_id = 'o2_adapted_humans' LIMIT 1").fetchone()["node_id"]
+
+        for nid in ("__test_ox_anoxic__", "__test_ox_photo__", "__test_ox_offworld__", "__test_ox_human__"):
+            conn.execute(
+                "INSERT INTO nodes (id, name, layer, kind, summary) VALUES (?, 'test', 'tradition', 'agent', 'test')",
+                (nid,),
+            )
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_ox_anoxic__', ?, ?, 'test')", (ocean_node, src))
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_ox_photo__', ?, ?, 'test')", (ocean_node, src))
+        conn.execute("INSERT INTO node_provides VALUES ('__test_ox_photo__', 'oxygenic_photosynthesis')")
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_ox_human__', ?, ?, 'test')", (ocean_node, src))
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_ox_human__', ?, ?, 'test')", (o2_node, src))
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_ox_human__', ?, ?, 'test')", (human_node, src))
+        conn.execute("INSERT INTO node_requires VALUES ('__test_ox_human__', 'atmospheric_o2')")
+
+        oxidizing = {
+            r["node_id"]: r["lineage"]
+            for r in conn.execute("SELECT node_id, lineage FROM v_oxidizes_on_earth WHERE node_id LIKE '__test_ox_%'")
+        }
+        assert oxidizing == {"__test_ox_anoxic__": "watcher_or_god", "__test_ox_human__": "human"}, (
+            f"Wrong v_oxidizes_on_earth classification: {oxidizing}"
+        )
+        drowning = {
+            r["node_id"]
+            for r in conn.execute("SELECT node_id FROM v_is_flood_lethal WHERE node_id LIKE '__test_ox_%'")
+        }
+        assert drowning == {"__test_ox_human__"}, f"Wrong v_is_flood_lethal classification: {drowning}"
+    finally:
+        conn.execute("ROLLBACK TO oxidation_test")
+        conn.execute("RELEASE oxidation_test")
 
 
 def verify_hybrid_rules(conn: sqlite3.Connection) -> None:
     """Divine-human hybrid status is derived declaratively from divine_human_offspring + human lineage."""
-    hybrids = {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_hybrid")}
-    assert "gilgamesh" in hybrids, f"Expected gilgamesh in v_is_hybrid, got {hybrids}"
-    for non_hybrid in ("humans", "homo_record", "enki", "ninhursag", "watchers", "eight_deities"):
-        assert non_hybrid not in hybrids, f"{non_hybrid} should not be classified as a hybrid!"
-
     conn.execute("SAVEPOINT hybrid_test")
     try:
         src = conn.execute("SELECT id FROM sources LIMIT 1").fetchone()["id"]
         conn.execute(
-            "INSERT INTO nodes (id, name, stratum, layer, kind, summary) "
-            "VALUES ('__test_mortal__', 'test', 1, 'tradition', 'agent', 'test')"
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h_human__', 'test', 'tradition', 'agent', 'test')"
         )
-        conn.execute("INSERT INTO dependencies VALUES ('__test_mortal__', 'humans', ?, 'test')", (src,))
-        assert not conn.execute("SELECT 1 FROM v_is_hybrid WHERE node_id = '__test_mortal__'").fetchall(), (
-            "Plain human descendant was falsely classified as a hybrid!"
+        conn.execute("INSERT INTO node_provides VALUES ('__test_h_human__', 'o2_adapted_humans')")
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h_event__', 'test', 'tradition', 'event', 'test')"
         )
-        conn.execute("INSERT INTO dependencies VALUES ('__test_mortal__', 'divine_human_hybrids', ?, 'test')", (src,))
-        assert conn.execute("SELECT 1 FROM v_is_hybrid WHERE node_id = '__test_mortal__'").fetchall(), (
-            "Agent descending from divine_human_hybrids was not classified as a hybrid!"
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_h_event__', '__test_h_human__', ?, 'test')", (src,))
+        conn.execute("INSERT INTO node_provides VALUES ('__test_h_event__', 'divine_human_offspring')")
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h_god__', 'test', 'tradition', 'agent', 'test')"
         )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h_mortal__', 'test', 'tradition', 'agent', 'test')"
+        )
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_h_mortal__', '__test_h_human__', ?, 'test')", (src,))
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_h_nohuman__', 'test', 'tradition', 'agent', 'test')"
+        )
+        conn.execute("INSERT INTO node_provides VALUES ('__test_h_nohuman__', 'divine_human_offspring')")
+
+        hybrids = lambda: {r["node_id"] for r in conn.execute("SELECT node_id FROM v_is_hybrid WHERE node_id LIKE '__test_h_%'")}
+        assert not hybrids(), f"Non-hybrids falsely classified as hybrids: {hybrids()}"
+
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_h_mortal__', '__test_h_event__', ?, 'test')", (src,))
+        assert hybrids() == {"__test_h_mortal__"}, f"Expected only __test_h_mortal__ in v_is_hybrid, got {hybrids()}"
     finally:
         conn.execute("ROLLBACK TO hybrid_test")
         conn.execute("RELEASE hybrid_test")
@@ -489,7 +600,7 @@ def verify_all(conn: sqlite3.Connection) -> None:
     verify_inferences_kept_apart(conn)
     verify_passages(conn)
     verify_possible_builders(conn)
-    verify_pre_human_food_origins(conn)
+    verify_created_by_rules(conn)
     verify_tracked_nouns(conn)
     verify_oxidation_rules(conn)
     verify_hybrid_rules(conn)

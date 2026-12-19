@@ -2,33 +2,42 @@
 
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE phases (
-  stratum INTEGER PRIMARY KEY CHECK (stratum BETWEEN -4 AND 8),
-  label   TEXT    NOT NULL
-);
-
 CREATE TABLE sources (
   id      TEXT    PRIMARY KEY,
   label   TEXT    NOT NULL,
-  stratum INTEGER NOT NULL CHECK (stratum BETWEEN -4 AND 8)
+  stratum INTEGER NOT NULL CHECK (stratum BETWEEN -4 AND 9)
 );
 
+-- A step of the story. It carries no number: where it falls comes only from its links to other steps (v_before).
 CREATE TABLE nodes (
   id      TEXT    PRIMARY KEY,
   name    TEXT    NOT NULL,
-  stratum INTEGER NOT NULL DEFAULT -4 REFERENCES phases(stratum) ON UPDATE CASCADE ON DELETE RESTRICT,
   layer   TEXT    NOT NULL CHECK (layer IN ('observation', 'tradition', 'history', 'inference')),
   kind    TEXT    NOT NULL CHECK (kind IN ('environment', 'agent', 'event')),
   summary TEXT    NOT NULL
 );
 
+-- A heading in the story, tied to the step it starts at. It runs until the next heading's step.
+CREATE TABLE phases (
+  first_node_id TEXT PRIMARY KEY REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  label         TEXT NOT NULL UNIQUE
+);
+
+-- What each step rests on, one row per dependency; a step may have many. This table alone puts the story in order.
+--   needs: the step could not happen without the other.  after: it only comes later; nothing is inherited through it.
+--   basis: a source says so, both steps are dated, or it is our inference.
 CREATE TABLE dependencies (
   node_id       TEXT NOT NULL REFERENCES nodes(id)   ON UPDATE CASCADE ON DELETE RESTRICT,
   depends_on_id TEXT NOT NULL REFERENCES nodes(id)   ON UPDATE CASCADE ON DELETE RESTRICT,
-  source_id     TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  source_id     TEXT REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   note          TEXT NOT NULL,
+  kind          TEXT NOT NULL DEFAULT 'needs'  CHECK (kind IN ('needs', 'after')),
+  basis         TEXT NOT NULL DEFAULT 'source' CHECK (basis IN ('source', 'date', 'inference')),
+  passage_id    TEXT REFERENCES passages(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   PRIMARY KEY (node_id, depends_on_id),
-  CHECK (node_id <> depends_on_id)
+  CHECK (node_id <> depends_on_id),
+  CHECK (source_id IS NOT NULL OR (kind = 'after' AND basis <> 'source')),
+  CHECK (passage_id IS NOT NULL OR kind = 'needs' OR basis <> 'source')  -- a text can put one step after another only by quote
 );
 
 -- Sorted unordered-pair index: preserves directed columns while rejecting reversed mirror pairs (A,B) + (B,A) on INSERT.
@@ -68,27 +77,17 @@ BEGIN
   SELECT RAISE(ABORT, 'Traditional steps are undated: no physical date allowed');
 END;
 
--- Among dated steps a lower stratum must be older: a site younger than the first humans cannot sit in the pre-human
--- stratum, and a stele from a later age cannot sit in an earlier one. Nor can a dated step be older than any dated step it
--- depends on, directly or through undated steps in between.
+-- A dated step can never be younger than a dated step told after it.
 CREATE VIEW v_date_violations AS
-SELECT a.node_id AS node_id, b.node_id AS conflicts_with, 'lower stratum but younger' AS problem
-FROM node_dates a JOIN nodes na ON na.id = a.node_id
-JOIN node_dates b JOIN nodes nb ON nb.id = b.node_id
-WHERE na.stratum < nb.stratum AND a.years_ago < b.years_ago
-UNION ALL
-SELECT d.node_id, d.depends_on_id, 'older than what it depends on'
-FROM v_depends_on d
-JOIN node_dates a ON a.node_id = d.node_id
-JOIN node_dates b ON b.node_id = d.depends_on_id
-WHERE a.years_ago > b.years_ago;
+SELECT b.earlier_id AS node_id, b.later_id AS conflicts_with, 'told first but younger' AS problem
+FROM v_before b
+JOIN node_dates e ON e.node_id = b.earlier_id
+JOIN node_dates l ON l.node_id = b.later_id
+WHERE e.years_ago < l.years_ago;
 
 CREATE TABLE facts (
   id          TEXT    PRIMARY KEY,
-  description TEXT    NOT NULL,
-  min_stratum INTEGER NOT NULL DEFAULT -4 CHECK (min_stratum BETWEEN -4 AND 8),
-  max_stratum INTEGER NOT NULL DEFAULT 8  CHECK (max_stratum BETWEEN -4 AND 8),
-  CHECK (min_stratum <= max_stratum)
+  description TEXT    NOT NULL
 );
 
 CREATE TABLE node_provides (
@@ -147,11 +146,11 @@ FROM node_requires r JOIN inferred i ON i.fact_id = r.fact_id;
 
 CREATE VIEW v_depends_on AS
 WITH RECURSIVE closure(node_id, depends_on_id) AS (
-  SELECT node_id, depends_on_id FROM dependencies
+  SELECT node_id, depends_on_id FROM dependencies WHERE kind = 'needs'
   UNION
   SELECT c.node_id, d.depends_on_id
   FROM closure c
-  JOIN dependencies d ON c.depends_on_id = d.node_id
+  JOIN dependencies d ON c.depends_on_id = d.node_id AND d.kind = 'needs'
 )
 SELECT node_id, depends_on_id FROM closure;
 
@@ -159,7 +158,7 @@ SELECT node_id, depends_on_id FROM closure;
 CREATE VIEW v_hasse_edges AS
 SELECT d.depends_on_id AS parent_id, d.node_id AS child_id
 FROM dependencies d
-WHERE NOT EXISTS (
+WHERE d.kind = 'needs' AND NOT EXISTS (
   SELECT 1
   FROM v_depends_on c1
   JOIN v_depends_on c2 ON c1.node_id = c2.depends_on_id
@@ -170,7 +169,7 @@ WHERE NOT EXISTS (
 );
 
 CREATE VIEW v_roots AS
-SELECT id AS node_id, stratum
+SELECT id AS node_id
 FROM nodes
 WHERE NOT EXISTS (SELECT 1 FROM dependencies d WHERE d.node_id = nodes.id);
 
@@ -186,20 +185,11 @@ WHERE NOT EXISTS (
     AND p.fact_id = r.fact_id
 );
 
--- Every provided fact must respect its allowed stratum window [min_stratum, max_stratum].
-CREATE VIEW v_fact_stratum_violations AS
-SELECT p.node_id, p.fact_id, n.stratum AS node_stratum, f.min_stratum, f.max_stratum
-FROM node_provides p
-JOIN nodes n ON n.id = p.node_id
-JOIN facts f ON f.id = p.fact_id
-WHERE n.stratum < f.min_stratum OR n.stratum > f.max_stratum;
-
 -- Pure fact-and-dependency-derived human classification (agents providing or descending from o2_adapted_humans).
 CREATE VIEW v_is_human AS
 SELECT n.id AS node_id
 FROM nodes n
 WHERE n.kind = 'agent'
-  AND n.stratum >= -2
   AND (
     EXISTS (SELECT 1 FROM node_provides p WHERE p.node_id = n.id AND p.fact_id = 'o2_adapted_humans')
     OR EXISTS (
@@ -229,10 +219,9 @@ WHERE EXISTS (SELECT 1 FROM node_provides p WHERE p.node_id = n.id AND p.fact_id
 CREATE VIEW v_is_earth_native AS
 SELECT
   n.id AS node_id,
-  n.stratum AS origin_stratum,
   CASE
-    WHEN n.stratum = -4 THEN 'pre-oxidation (anoxic) Earth'
-    WHEN n.stratum = -3 THEN 'post-GOE pre-human Earth'
+    WHEN n.id IN (SELECT b.earlier_id FROM v_before b JOIN node_provides p ON p.node_id = b.later_id AND p.fact_id = 'atmospheric_o2') THEN 'pre-oxidation (anoxic) Earth'
+    WHEN n.id IN (SELECT b.earlier_id FROM v_before b JOIN node_provides p ON p.node_id = b.later_id AND p.fact_id = 'o2_adapted_humans') THEN 'post-GOE pre-human Earth'
     ELSE 'post-GOE human-era Earth'
   END AS origin_regime
 FROM nodes n
@@ -256,14 +245,13 @@ WHERE (
   );
 
 -- Purely declarative Flood lethality derivation:
--- An agent is vulnerable to drowning in a surface deluge iff it is a post-GOE agent (stratum > -4)
+-- An agent is vulnerable to drowning in a surface deluge iff it is an agent
 -- that biologically requires atmospheric_o2 (submersion cuts off its required oxygen).
--- Anoxic Stratum -4 agents (Enki, Ninhursag, Watchers) do not require atmospheric_o2 and cannot drown.
+-- Agents from before oxygen (Enki, Ninhursag, Watchers) do not require atmospheric_o2 and cannot drown.
 CREATE VIEW v_is_flood_lethal AS
 SELECT n.id AS node_id
 FROM nodes n
 WHERE n.kind = 'agent'
-  AND n.stratum > -4
   AND EXISTS (
     SELECT 1
     FROM node_requires r
@@ -277,7 +265,6 @@ CREATE VIEW v_carries_water_world AS
 SELECT n.id AS node_id
 FROM nodes n
 WHERE n.kind = 'agent'
-  AND n.stratum > -4
   AND EXISTS (
     SELECT 1 FROM node_requires r WHERE r.node_id = n.id AND r.fact_id = 'atmospheric_o2'
   )
@@ -499,7 +486,7 @@ CREATE TABLE workforce_facts (
 );
 
 -- Built sites with no direct evidence of who built them. Most are data only; a site that is also a story step takes its
--- date from node_dates. Strata are never typed in here: v_site_eras works them out from the date.
+-- date from node_dates.
 CREATE TABLE unattributed_sites (
   id        TEXT PRIMARY KEY,
   name      TEXT NOT NULL,
@@ -510,33 +497,16 @@ CREATE TABLE unattributed_sites (
   CHECK ((years_ago IS NULL) <> (node_id IS NULL))
 );
 
--- The latest pre-writing stratum that had already begun by the site's date.
-CREATE VIEW v_site_eras AS
-WITH dated AS (
-  SELECT u.id, u.name, u.place, u.what, COALESCE(u.years_ago, d.years_ago) AS years_ago
-  FROM unattributed_sites u LEFT JOIN node_dates d ON d.node_id = u.node_id
-)
-SELECT dated.*, COALESCE(
-  (SELECT MAX(n.stratum) FROM node_dates d JOIN nodes n ON n.id = d.node_id
-   WHERE n.stratum <= -2 AND d.years_ago >= dated.years_ago),
-  -4
-) AS stratum
-FROM dated;
-
--- Who could have built each one: every workforce that already existed by then. Either it belongs to an earlier stratum,
--- or it (or something descending from it) is dated at least as old as the site. This never picks a builder.
+-- Who could have built each one: every workforce that existed by then, meaning it is, or is told before, some dated step
+-- at least as old as the site. This never picks a builder.
 CREATE VIEW v_possible_builders AS
 SELECT DISTINCT s.id AS site_id, w.id AS builder_id
-FROM v_site_eras s
+FROM (SELECT u.id, COALESCE(u.years_ago, d.years_ago) AS years_ago
+      FROM unattributed_sites u LEFT JOIN node_dates d ON d.node_id = u.node_id) s
 JOIN node_provides p ON p.fact_id IN (SELECT fact_id FROM workforce_facts)
 JOIN nodes w ON w.id = p.node_id AND w.kind = 'agent'
-WHERE w.stratum < s.stratum
-   OR (w.stratum = s.stratum AND EXISTS (
-     SELECT 1 FROM node_dates wd
-     WHERE wd.years_ago >= s.years_ago
-       AND (wd.node_id = w.id
-            OR wd.node_id IN (SELECT d.node_id FROM v_depends_on d WHERE d.depends_on_id = w.id))
-   ));
+JOIN node_dates seen ON seen.years_ago >= s.years_ago
+WHERE seen.node_id = w.id OR seen.node_id IN (SELECT later_id FROM v_before WHERE earlier_id = w.id);
 
 -- Apparent contradictions that were looked at and are not contradictions, so they are not raised again.
 CREATE TABLE cleared_conflicts (
@@ -617,30 +587,13 @@ JOIN figure_names f ON f.figure_id = t.figure_id AND f.source_id = r.later_sourc
 -- Native SQLite Enforcement Triggers (self-enforcing even in raw sqlite3)
 -- =============================================================================
 
--- 1. Reject backward-stratum dependencies (depends_on.stratum > node.stratum).
-CREATE TRIGGER trg_dep_no_backward_insert
-BEFORE INSERT ON dependencies
-FOR EACH ROW
-WHEN (SELECT stratum FROM nodes WHERE id = NEW.depends_on_id) > (SELECT stratum FROM nodes WHERE id = NEW.node_id)
-BEGIN
-  SELECT RAISE(ABORT, 'Backward stratum dependency: depends_on.stratum > node.stratum');
-END;
-
-CREATE TRIGGER trg_dep_no_backward_update
-BEFORE UPDATE ON dependencies
-FOR EACH ROW
-WHEN (SELECT stratum FROM nodes WHERE id = NEW.depends_on_id) > (SELECT stratum FROM nodes WHERE id = NEW.node_id)
-BEGIN
-  SELECT RAISE(ABORT, 'Backward stratum dependency: depends_on.stratum > node.stratum');
-END;
-
--- 2. Reject cycles of any length in dependencies using recursive v_depends_on.
+-- 1. Reject cycles of any length in dependencies of either kind, using recursive v_before.
 CREATE TRIGGER trg_dep_no_cycle_insert
 BEFORE INSERT ON dependencies
 FOR EACH ROW
 WHEN EXISTS (
-  SELECT 1 FROM v_depends_on
-  WHERE node_id = NEW.depends_on_id AND depends_on_id = NEW.node_id
+  SELECT 1 FROM v_before
+  WHERE later_id = NEW.depends_on_id AND earlier_id = NEW.node_id
 )
 BEGIN
   SELECT RAISE(ABORT, 'Cycle detected in dependencies');
@@ -650,33 +603,14 @@ CREATE TRIGGER trg_dep_no_cycle_update
 BEFORE UPDATE ON dependencies
 FOR EACH ROW
 WHEN EXISTS (
-  SELECT 1 FROM v_depends_on
-  WHERE node_id = NEW.depends_on_id AND depends_on_id = NEW.node_id
+  SELECT 1 FROM v_before
+  WHERE later_id = NEW.depends_on_id AND earlier_id = NEW.node_id
 )
 BEGIN
   SELECT RAISE(ABORT, 'Cycle detected in dependencies');
 END;
 
--- 3. Reject node_provides outside the fact's [min_stratum, max_stratum] window.
-CREATE TRIGGER trg_provides_stratum_insert
-BEFORE INSERT ON node_provides
-FOR EACH ROW
-WHEN (SELECT stratum FROM nodes WHERE id = NEW.node_id) < (SELECT min_stratum FROM facts WHERE id = NEW.fact_id)
-  OR (SELECT stratum FROM nodes WHERE id = NEW.node_id) > (SELECT max_stratum FROM facts WHERE id = NEW.fact_id)
-BEGIN
-  SELECT RAISE(ABORT, 'Fact provided outside allowed stratum window');
-END;
-
-CREATE TRIGGER trg_provides_stratum_update
-BEFORE UPDATE ON node_provides
-FOR EACH ROW
-WHEN (SELECT stratum FROM nodes WHERE id = NEW.node_id) < (SELECT min_stratum FROM facts WHERE id = NEW.fact_id)
-  OR (SELECT stratum FROM nodes WHERE id = NEW.node_id) > (SELECT max_stratum FROM facts WHERE id = NEW.fact_id)
-BEGIN
-  SELECT RAISE(ABORT, 'Fact provided outside allowed stratum window');
-END;
-
--- 4. Reject deleting a provided fact if any dependent node's requirement would become unsatisfied.
+-- 2. Reject deleting a provided fact if any dependent node's requirement would become unsatisfied.
 CREATE TRIGGER trg_provides_no_orphan_delete
 BEFORE DELETE ON node_provides
 FOR EACH ROW
@@ -698,7 +632,7 @@ BEGIN
   SELECT RAISE(ABORT, 'Cannot delete provided fact: dependent node_requires would become unsatisfied');
 END;
 
--- 5. Reject node_requires unless satisfied by at least one strict ancestor in v_depends_on.
+-- 3. Reject node_requires unless satisfied by at least one strict ancestor in v_depends_on.
 CREATE TRIGGER trg_requires_satisfied_insert
 BEFORE INSERT ON node_requires
 FOR EACH ROW
@@ -725,7 +659,7 @@ BEGIN
   SELECT RAISE(ABORT, 'Unsatisfied causal requirement: no ancestor provides required fact');
 END;
 
--- 6. Reject deleting or updating dependencies if it leaves any unsatisfied causal requirements.
+-- 4. Reject deleting or updating dependencies if it leaves any unsatisfied causal requirements.
 CREATE TRIGGER trg_dep_no_orphan_delete
 AFTER DELETE ON dependencies
 FOR EACH ROW
@@ -742,32 +676,7 @@ BEGIN
   SELECT RAISE(ABORT, 'Cannot update dependency: would leave unsatisfied causal requirements');
 END;
 
--- 7. Reject updating nodes.stratum if it creates a backward dependency or violates a fact stratum window.
-CREATE TRIGGER trg_node_stratum_guards
-AFTER UPDATE OF stratum ON nodes
-FOR EACH ROW
-WHEN EXISTS (
-  SELECT 1
-  FROM dependencies d
-  JOIN nodes n ON n.id = d.node_id
-  JOIN nodes p ON p.id = d.depends_on_id
-  WHERE p.stratum > n.stratum
-)
-OR EXISTS (SELECT 1 FROM v_fact_stratum_violations)
-BEGIN
-  SELECT RAISE(ABORT, 'Node stratum update violates dependency order or fact stratum window');
-END;
-
--- 8. Reject narrowing a fact's stratum window if existing node_provides rows violate the new bounds.
-CREATE TRIGGER trg_fact_window_guards
-AFTER UPDATE OF min_stratum, max_stratum ON facts
-FOR EACH ROW
-WHEN EXISTS (SELECT 1 FROM v_fact_stratum_violations)
-BEGIN
-  SELECT RAISE(ABORT, 'Fact stratum window update violates existing node_provides');
-END;
-
--- 9. The texts themselves: short quotes that back our statements. A statement from a text we hold must cite a passage;
+-- 5. The texts themselves: short quotes that back our statements. A statement from a text we hold must cite a passage;
 --    where the passage does not say all of it, the difference is recorded in text_gaps, never silently reworded.
 CREATE TABLE source_texts (
   source_id  TEXT PRIMARY KEY REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -808,6 +717,28 @@ CREATE TABLE node_passages (
 );
 
 -- What a statement says that its text does not.
+-- Everything told before each step: every dependency of either kind, followed all the way back.
+CREATE VIEW v_before AS
+WITH RECURSIVE link(earlier_id, later_id) AS (
+  SELECT depends_on_id, node_id FROM dependencies
+), closure(earlier_id, later_id) AS (
+  SELECT earlier_id, later_id FROM link
+  UNION
+  SELECT l.earlier_id, c.later_id FROM closure c JOIN link l ON l.later_id = c.earlier_id
+)
+SELECT earlier_id, later_id FROM closure;
+
+-- The story in order. Nothing here is typed in: place counts what comes before, and the heading is the last one begun.
+CREATE VIEW v_story AS
+WITH placed AS MATERIALIZED (
+  SELECT n.id AS node_id, COUNT(b.earlier_id) + 1 AS place
+  FROM nodes n LEFT JOIN v_before b ON b.later_id = n.id GROUP BY n.id
+)
+SELECT placed.node_id, placed.place,
+       (SELECT p.label FROM phases p JOIN placed s ON s.node_id = p.first_node_id
+        WHERE s.place <= placed.place ORDER BY s.place DESC LIMIT 1) AS phase
+FROM placed;
+
 CREATE TABLE claim_gaps (
   source_id TEXT NOT NULL, topic_id TEXT NOT NULL, gap TEXT NOT NULL,
   PRIMARY KEY (source_id, topic_id),

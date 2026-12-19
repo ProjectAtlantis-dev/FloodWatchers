@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query solaris.db (`depends_on`, `assumed_start_stratum`, `active`, `is_human`, `is_hybrid`, `provides`, `requires`) directly from SQLite."""
+"""Query solaris.db (`depends_on`, `root`, `active`, `is_human`, `is_hybrid`, `provides`, `requires`) directly from SQLite."""
 
 from __future__ import annotations
 
@@ -22,7 +22,8 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
         raise SystemExit(
             'Usage:\n'
             '  ./askDb "depends_on(enki, ?What)"\n'
-            '  ./askDb "assumed_start_stratum(?X, -4)"\n'
+            '  ./askDb "root(?X)"\n'
+            '  ./askDb "before(?Earlier, humans)"  # what comes before a step, and how we know\n'
             '  ./askDb "active(great_oxidation)"\n'
             '  ./askDb "is_human(enki)"\n'
             '  ./askDb "is_hybrid(gilgamesh)"\n'
@@ -66,8 +67,6 @@ def main() -> int:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     try:
-        populated_strata = [r[0] for r in conn.execute("SELECT DISTINCT stratum FROM nodes ORDER BY stratum")]
-
         if pred == "depends_on" and len(args) == 2:
             clauses, params = [], []
             if not is_var(args[0]):
@@ -94,46 +93,41 @@ def main() -> int:
                 print(f"  • depends_on({r['node_id']}, {r['depends_on_id']})  [{r['via']}]")
             return 0
 
-        if pred == "assumed_start_stratum" and len(args) == 2:
-            clauses, params = [], []
-            if not is_var(args[0]):
-                clauses.append("node_id = ?")
-                params.append(args[0])
-            if not is_var(args[1]):
-                clauses.append("stratum = ?")
-                params.append(args[1])
-            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-            rows = conn.execute(f"SELECT node_id, stratum FROM v_roots {where}", params).fetchall()
-            if not rows:
-                print(f"FALSE: assumed_start_stratum({', '.join(args)})")
-                return 0
-            print(f"TRUE ({len(rows)} match(es)) for assumed_start_stratum({', '.join(args)}):")
+        if pred == "root" and len(args) == 1:
+            rows = [r["node_id"] for r in conn.execute("SELECT node_id FROM v_roots") if is_var(args[0]) or r["node_id"] == args[0]]
+            print(f"TRUE ({len(rows)} match(es)) for root({args[0]}):" if rows else f"FALSE: root({args[0]})")
             for r in rows:
-                print(f"  • assumed_start_stratum({r['node_id']}, {r['stratum']})  [zero incoming dependencies]")
+                print(f"  • root({r})  [rests on nothing earlier]")
+            return 0
+
+        if pred == "before" and len(args) == 2:
+            rows = [r for r in conn.execute(
+                """SELECT b.earlier_id, b.later_id, d.kind, d.basis, d.note FROM v_before b
+                   JOIN v_story e ON e.node_id = b.earlier_id JOIN v_story l ON l.node_id = b.later_id
+                   LEFT JOIN dependencies d ON d.depends_on_id = b.earlier_id AND d.node_id = b.later_id
+                   ORDER BY l.place, e.place""")
+                if all(is_var(a) or a == v for a, v in zip(args, (r["earlier_id"], r["later_id"])))]
+            print(f"TRUE ({len(rows)} match(es)) for before({', '.join(args)}):" if rows else f"FALSE: before({', '.join(args)})")
+            for r in rows:
+                how = f"{r['kind']}, by {r['basis']}: {r['note']}" if r["kind"] else "through steps in between"
+                print(f"  • before({r['earlier_id']}, {r['later_id']})  [{how}]")
             return 0
 
         if pred == "active" and len(args) == 1:
             if is_var(args[0]):
-                rows = conn.execute("SELECT id, stratum FROM nodes ORDER BY stratum, id").fetchall()
+                rows = conn.execute("SELECT node_id AS id, phase FROM v_story ORDER BY place").fetchall()
                 print(f"TRUE ({len(rows)} match(es)) for active({args[0]}):")
                 for r in rows:
-                    print(f"  • active({r['id']})  [stratum {r['stratum']}]")
+                    print(f"  • active({r['id']})  [{r['phase']}]")
                 return 0
-            row = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (args[0],)).fetchone()
+            row = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (args[0],)).fetchone()
             if row:
-                print(f"TRUE: active({row['id']})  [stratum {row['stratum']}]")
+                print(f"TRUE: active({row['id']})  [{row['phase']}]")
             else:
                 print(f"FALSE: active({args[0]})")
             return 0
 
         if pred == "is_human" and len(args) == 1:
-            has_human_stratum = conn.execute("SELECT COUNT(*) FROM nodes WHERE stratum >= -2").fetchone()[0] > 0
-            if not has_human_stratum:
-                print(
-                    f"UNDEFINED: query 'is_human' is not defined yet "
-                    f"(currently populated strata: {populated_strata})."
-                )
-                return 0
             if is_var(args[0]):
                 rows = conn.execute("SELECT node_id FROM v_is_human ORDER BY node_id").fetchall()
                 if not rows:
@@ -141,71 +135,71 @@ def main() -> int:
                     return 0
                 print(f"TRUE ({len(rows)} match(es)) for is_human({args[0]}):")
                 for r in rows:
-                    print(f"  • is_human({r['node_id']})  [Stratum >= -2; provides/inherits o2_adapted_humans]")
+                    print(f"  • is_human({r['node_id']})  [provides/inherits o2_adapted_humans]")
                 return 0
             target = args[0]
-            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            node = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (target,)).fetchone()
             if not node:
-                print(f"FALSE: is_human({target})  [unknown/absent entity at strata {populated_strata}]")
+                print(f"FALSE: is_human({target})  [no such step]")
                 return 0
             match = conn.execute("SELECT 1 FROM v_is_human WHERE node_id = ?", (target,)).fetchone()
             if match:
-                print(f"TRUE: is_human({target})  [stratum {node['stratum']}; provides/inherits o2_adapted_humans]")
+                print(f"TRUE: is_human({target})  [{node['phase']}; provides/inherits o2_adapted_humans]")
             else:
-                print(f"FALSE: is_human({target})  [stratum {node['stratum']}; lacks o2_adapted_humans lineage]")
+                print(f"FALSE: is_human({target})  [{node['phase']}; lacks o2_adapted_humans lineage]")
             return 0
 
         if pred == "is_hybrid" and len(args) == 1:
             if is_var(args[0]):
                 rows = conn.execute(
-                    "SELECT v.node_id, n.stratum FROM v_is_hybrid v JOIN nodes n ON n.id = v.node_id ORDER BY n.stratum, v.node_id"
+                    "SELECT v.node_id, s.phase FROM v_is_hybrid v JOIN v_story s ON s.node_id = v.node_id ORDER BY s.place"
                 ).fetchall()
                 if not rows:
                     print(f"FALSE: is_hybrid({args[0]})")
                     return 0
                 print(f"TRUE ({len(rows)} match(es)) for is_hybrid({args[0]}):")
                 for r in rows:
-                    print(f"  • is_hybrid({r['node_id']})  [stratum {r['stratum']}; divine-human hybrid descending from divine_human_offspring and o2_adapted_humans]")
+                    print(f"  • is_hybrid({r['node_id']})  [{r['phase']}; divine-human hybrid descending from divine_human_offspring and o2_adapted_humans]")
                 return 0
             target = args[0]
-            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            node = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (target,)).fetchone()
             if not node:
-                print(f"FALSE: is_hybrid({target})  [unknown/absent entity at strata {populated_strata}]")
+                print(f"FALSE: is_hybrid({target})  [no such step]")
                 return 0
             match = conn.execute("SELECT 1 FROM v_is_hybrid WHERE node_id = ?", (target,)).fetchone()
             if match:
-                print(f"TRUE: is_hybrid({target})  [stratum {node['stratum']}; divine-human hybrid descending from divine_human_offspring and o2_adapted_humans]")
+                print(f"TRUE: is_hybrid({target})  [{node['phase']}; divine-human hybrid descending from divine_human_offspring and o2_adapted_humans]")
             else:
-                print(f"FALSE: is_hybrid({target})  [stratum {node['stratum']}; lacks divine_human_offspring lineage]")
+                print(f"FALSE: is_hybrid({target})  [{node['phase']}; lacks divine_human_offspring lineage]")
             return 0
 
         if pred == "is_earth_native" and len(args) == 1:
             if is_var(args[0]):
                 rows = conn.execute(
-                    "SELECT node_id, origin_stratum, origin_regime FROM v_is_earth_native ORDER BY origin_stratum, node_id"
+                    "SELECT e.node_id, e.origin_regime FROM v_is_earth_native e JOIN v_story s ON s.node_id = e.node_id ORDER BY s.place"
                 ).fetchall()
                 if not rows:
                     print(f"FALSE: is_earth_native({args[0]})")
                     return 0
                 print(f"TRUE ({len(rows)} match(es)) for is_earth_native({args[0]}):")
                 for r in rows:
-                    print(f"  • is_earth_native({r['node_id']})  [stratum {r['origin_stratum']}; {r['origin_regime']}]")
+                    print(f"  • is_earth_native({r['node_id']})  [{r['origin_regime']}]")
                 return 0
             target = args[0]
-            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            node = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (target,)).fetchone()
             if not node:
-                print(f"FALSE: is_earth_native({target})  [unknown/absent entity at strata {populated_strata}]")
+                print(f"FALSE: is_earth_native({target})  [no such step]")
                 return 0
             match = conn.execute(
-                "SELECT origin_stratum, origin_regime FROM v_is_earth_native WHERE node_id = ?", (target,)
+                "SELECT origin_regime FROM v_is_earth_native WHERE node_id = ?", (target,)
             ).fetchone()
             if match:
                 print(
                     f"TRUE: is_earth_native({target})  "
-                    f"[stratum {match['origin_stratum']}; {match['origin_regime']}; descends exclusively from primeval_ocean root]"
+                    f"[{match['origin_regime']}; descends exclusively from primeval_ocean root]"
                 )
             else:
-                print(f"FALSE: is_earth_native({target})  [stratum {node['stratum']}; has non-Earth root or lacks primeval_ocean ancestry]")
+                print(f"FALSE: is_earth_native({target})  [{node['phase']}; has non-Earth root or lacks primeval_ocean ancestry]")
             return 0
 
         if pred == "oxidizes_on_earth" and len(args) == 1:
@@ -219,18 +213,18 @@ def main() -> int:
                     print(f"  • oxidizes_on_earth({r['node_id']})  [{r['lineage']}; oxidizes on post-GOE Earth outside sealed Dilmun]")
                 return 0
             target = args[0]
-            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            node = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (target,)).fetchone()
             if not node:
-                print(f"FALSE: oxidizes_on_earth({target})  [unknown/absent entity at strata {populated_strata}]")
+                print(f"FALSE: oxidizes_on_earth({target})  [no such step]")
                 return 0
             match = conn.execute("SELECT lineage FROM v_oxidizes_on_earth WHERE node_id = ?", (target,)).fetchone()
             if match:
                 print(
                     f"TRUE: oxidizes_on_earth({target})  "
-                    f"[stratum {node['stratum']}; {match['lineage']}; can walk Earth, oxidizes outside sealed Dilmun]"
+                    f"[{node['phase']}; {match['lineage']}; can walk Earth, oxidizes outside sealed Dilmun]"
                 )
             else:
-                print(f"FALSE: oxidizes_on_earth({target})  [stratum {node['stratum']}; not a surface-oxidizing agent]")
+                print(f"FALSE: oxidizes_on_earth({target})  [{node['phase']}; not a surface-oxidizing agent]")
             return 0
 
         if pred == "is_flood_lethal" and len(args) == 1:
@@ -244,15 +238,15 @@ def main() -> int:
                     print(f"  • is_flood_lethal({r['node_id']})  [mortal O2-adapted terrestrial human lineage]")
                 return 0
             target = args[0]
-            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            node = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (target,)).fetchone()
             if not node:
-                print(f"FALSE: is_flood_lethal({target})  [unknown/absent entity at strata {populated_strata}]")
+                print(f"FALSE: is_flood_lethal({target})  [no such step]")
                 return 0
             match = conn.execute("SELECT 1 FROM v_is_flood_lethal WHERE node_id = ?", (target,)).fetchone()
             if match:
-                print(f"TRUE: is_flood_lethal({target})  [stratum {node['stratum']}; mortal O2-adapted terrestrial human lineage]")
+                print(f"TRUE: is_flood_lethal({target})  [{node['phase']}; mortal O2-adapted terrestrial human lineage]")
             else:
-                print(f"FALSE: is_flood_lethal({target})  [stratum {node['stratum']}; non-human / pre-GOE divine or Watcher lineage, non-lethal across all flood strata]")
+                print(f"FALSE: is_flood_lethal({target})  [{node['phase']}; non-human / pre-GOE divine or Watcher lineage, not killed by the Flood]")
             return 0
 
         if pred == "carries_water_world" and len(args) == 1:
@@ -266,15 +260,15 @@ def main() -> int:
                     print(f"  • carries_water_world({r['node_id']})  [post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
                 return 0
             target = args[0]
-            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            node = conn.execute("SELECT node_id AS id, phase FROM v_story WHERE node_id = ?", (target,)).fetchone()
             if not node:
-                print(f"FALSE: carries_water_world({target})  [unknown/absent entity at strata {populated_strata}]")
+                print(f"FALSE: carries_water_world({target})  [no such step]")
                 return 0
             match = conn.execute("SELECT 1 FROM v_carries_water_world WHERE node_id = ?", (target,)).fetchone()
             if match:
-                print(f"TRUE: carries_water_world({target})  [stratum {node['stratum']}; post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
+                print(f"TRUE: carries_water_world({target})  [{node['phase']}; post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
             else:
-                print(f"FALSE: carries_water_world({target})  [stratum {node['stratum']}; not a post-GOE O2-breathing agent built on aquatic substrate]")
+                print(f"FALSE: carries_water_world({target})  [{node['phase']}; not a post-GOE O2-breathing agent built on aquatic substrate]")
             return 0
 
         if pred == "trace" and args:
