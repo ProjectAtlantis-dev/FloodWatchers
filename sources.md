@@ -213,7 +213,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Sumerian Adapa*** — `S21` `adapaSumerian`
   - **Catalog & Witnesses:** Two Old Babylonian copies from Tell Haddad (ancient Meturan), ed. A. Cavigneaux, *ZA* 104 (2014) 1–41, in French.
   - **What we hold:** CDLI's composite text, [P480325](https://cdli.earth/P480325): the Sumerian, with an English translation credited to A. Annus, A. Cavigneaux and B. Özdemir. The tablets are broken in places.
-  - **Role in model:** The oldest version of Adapa, so it decides his step and its place, after the Flood with Kish as the pillar of the land ([`adapa_obedience_mortality`](origins_plain.md#adapa_obedience_mortality)). Its opening is the step [`world_restart`](origins_plain.md#world_restart). The tablet does not name the man chosen as shepherd.
+  - **Role in model:** The oldest version of Adapa, so it decides his step and its place, after the Flood with Kish as the pillar of the land ([`adapa_obedience_mortality`](origins_plain.md#adapa_obedience_mortality)). Its opening is the step [`world_restart`](origins_plain.md#world_restart). The tablet does not name the man chosen as shepherd. It calls Adapa *abgal* (lines 119 and 134), the Sumerian word behind *apkallu*, the title of the seven sages, but it also has him addressed as a young man, fishing from a boat after the Flood, and it never counts him among the seven. Later texts add his name to the first of the seven, Uanna; whether "adapa" is a name or just means "wise" there is disputed.
 
 - ***The Rulers of Lagash*** — `S20` `rulersOfLagash`
   - **Catalog & Witnesses:** ETCSL `2.1.2`.

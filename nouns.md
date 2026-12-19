@@ -17,7 +17,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [kingship](#kingship) | institution | kingship | [O26](origins_plain.md#antediluvian_cities) | [O33](origins_plain.md#post_flood_famine), [O34](origins_plain.md#post_flood_kingship), [O37](origins_plain.md#me_transfer), [O42](origins_plain.md#gilgamesh_death), [O43](origins_plain.md#hammurabi_delegation) |
 | [eridu](#eridu) | place | Eridu | [O26](origins_plain.md#antediluvian_cities) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
 | [boat](#boat) | thing | boat, reed, bitumen | [O29](origins_plain.md#flood_warning) | — |
-| [kish](#kish) | place | Kish | [O34](origins_plain.md#post_flood_kingship) | [O35](origins_plain.md#adapa_obedience_mortality) |
+| [kish](#kish) | place | Kish | [O34](origins_plain.md#post_flood_kingship) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
 | [sumer](#sumer) | place | Sumer | [O36](origins_plain.md#world_order_allotment) | — |
 | [uruk](#uruk) | place | Uruk | [O37](origins_plain.md#me_transfer) | [O38](origins_plain.md#divine_human_hybrids), [O40](origins_plain.md#gilgamesh) |
 | [babylon](#babylon) | place | Babylon | [O43](origins_plain.md#hammurabi_delegation) | — |
@@ -183,7 +183,7 @@ First seat of post-Flood kingship lowered from heaven.
 - **Kind:** place
 - **Terms:** Kish
 - **Introduced at:** [O34](origins_plain.md#post_flood_kingship) — Post-Flood Kingship Restored & Uneven Lifespan Decline
-- **Subsequent uses:** [O35](origins_plain.md#adapa_obedience_mortality)
+- **Subsequent uses:** [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer)
 
 <a id="sumer"></a>
 

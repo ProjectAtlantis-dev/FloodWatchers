@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`40` nodes, `218` direct FK dependencies, `707` transitive links, `45` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`42` nodes, `225` direct FK dependencies, `784` transitive links, `48` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md
@@ -29,9 +29,12 @@ Walked directly from [solaris.db](solaris.db) (`40` nodes, `218` direct FK depen
    │                                ↳ [also requires: Ki (Dry Anoxic Earth Separated from Sky An)]
    │                             └─ O17 [tradition] Oxidative Canal Labor Breaking Point & Appeal via Nammu (`labor_breaking_point`)
    │                                └─ O18 [tradition] First Humans (Oxygen-Adapted Clay Workers Planted in the Womb) (`humans`)
-   │                                   └─ O20 [observation] Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud) (`homo_record`)
-   │                                      └─ O25 [tradition] Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
+   │                                   ├─ O20 [observation] Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud) (`homo_record`)
+   │                                   │  └─ O25 [tradition] Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
+   │                                   └─ O64 [tradition] The Black-Headed People Are Fashioned (`black_headed_people`)
+   │                                      └─ O65 [tradition] The Black-Headed People Are Told to Build Cities (`black_headed_settle`)
    │                                         └─ O26 [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
+   │                                               ↳ [also requires: Civilization: Sheep & Grain Brought Down from the Holy Mound]
    │                                            ├─ O27 [tradition] Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri) (`apkallu_sages`)
    │                                            └─ O28 [tradition] Human Overpopulation & Noise (`human_noise_culls`)
    │                                               └─ O60 [tradition] The First Culling: Plague (`plague_cull`)
@@ -59,4 +62,4 @@ Walked directly from [solaris.db](solaris.db) (`40` nodes, `218` direct FK depen
 
 - **Roots:** `nammu`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `black_headed_settle`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`
