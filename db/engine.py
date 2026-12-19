@@ -10,6 +10,7 @@ from pathlib import Path
 import render
 import seed
 import test_claims
+import texts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "solaris.db"
@@ -38,6 +39,31 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         "SELECT node_id, fact_id, node_stratum, min_stratum, max_stratum FROM v_fact_stratum_violations"
     ).fetchall()
     assert not bad_fact_strata, f"Fact stratum boundary violations: {[tuple(r) for r in bad_fact_strata]}"
+
+    misdated = conn.execute("SELECT node_id, conflicts_with, problem FROM v_date_violations").fetchall()
+    assert not misdated, f"Dates contradict the order: {[tuple(r) for r in misdated]}"
+
+    overruled = conn.execute("SELECT node_id, topic_id, inferred, accepted, source_id FROM v_inference_conflicts").fetchall()
+    assert not overruled, f"Inference contradicts an accepted text: {[tuple(r) for r in overruled]}"
+
+    untested = [r["source_id"] for r in conn.execute("SELECT source_id FROM v_untested_sources")]
+    assert not untested, f"Sources with no claim, motif or dated step: {untested}"
+
+    returned = conn.execute("SELECT set_aside_id, place FROM v_set_aside_in_use").fetchall()
+    assert not returned, f"Set aside on purpose, but back in the model: {[tuple(r) for r in returned]}"
+
+    ghost_nouns = conn.execute("SELECT node_id, term, fact_id FROM v_untracked_noun_uses").fetchall()
+    assert not ghost_nouns, f"Nodes mention tracked nouns without providing or requiring them: {[tuple(r) for r in ghost_nouns]}"
+
+    uncited = [(r["kind"], r["ref"]) for r in conn.execute(
+        "SELECT kind, ref FROM v_statements WHERE loaded AND passages = 0 AND gap IS NULL")]
+    assert not uncited, f"Statements from texts we hold, with neither a passage nor a recorded gap: {uncited}"
+    hand_marked = [r["ref"] for r in conn.execute(
+        """SELECT s.ref FROM v_statements s JOIN source_motifs m ON s.ref = m.source_id || '/' || m.motif_id
+           WHERE s.kind = 'motif' AND s.loaded AND m.checked <> (s.passages > 0)""")]
+    assert not hand_marked, f"Motifs whose checked mark disagrees with their passages: {hand_marked}"
+    misquoted = texts.misquoted_passages(conn) + texts.unbacked_quotes(conn)
+    assert not misquoted, f"Quotes that do not match the text: {misquoted}"
 
     # Generic constraint checks (using existing rows dynamically, rolled back cleanly)
     sample_dep = conn.execute("SELECT node_id, depends_on_id, source_id FROM dependencies LIMIT 1").fetchone()
@@ -206,6 +232,11 @@ def main() -> int:
 
         origins_text = render.render_origins_md(conn)
         plain_text = render.render_origins_plain_md(conn)
+        leaked = [r[0] for r in conn.execute("SELECT DISTINCT later_statement FROM v_rejected_claims") if r[0].rstrip(".") in plain_text]
+        assert not leaked, f"Rejected claims belong in rejected.md, not in the story: {leaked}"
+        catalog = (ROOT_DIR / "sources.md").read_text(encoding="utf-8").lower()
+        stale = [r["name"] for r in conn.execute("SELECT name, search_term FROM set_aside WHERE search_term IS NOT NULL") if r["search_term"].lower() in catalog]
+        assert not stale, f"Set aside on purpose, but still listed in sources.md: {stale}"
         rejected_text = render.render_rejected_md(conn)
         origins_path = ROOT_DIR / "origins.md"
         plain_path = ROOT_DIR / "origins_plain.md"

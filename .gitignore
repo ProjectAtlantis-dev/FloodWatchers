@@ -8,3 +8,5 @@ solaris.db
 *.db-wal
 *.db-shm
 solaris.db
+# Full copies of translations (copyrighted); only short quotes go in db/seed.py
+texts/

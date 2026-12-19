@@ -37,6 +37,52 @@ CREATE UNIQUE INDEX idx_dependencies_no_reverse ON dependencies (
   CASE WHEN node_id < depends_on_id THEN depends_on_id ELSE node_id END
 );
 
+-- Physical dates, where known: the start of what the step describes, in years before present.
+CREATE TABLE node_dates (
+  node_id   TEXT PRIMARY KEY REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE CASCADE,
+  years_ago INTEGER NOT NULL CHECK (years_ago > 0)
+);
+
+-- The story texts give no calendar dates, so a traditional step can never carry one, and no dated find can contradict its timing.
+CREATE TRIGGER trg_no_date_on_tradition_insert
+BEFORE INSERT ON node_dates
+FOR EACH ROW
+WHEN (SELECT layer FROM nodes WHERE id = NEW.node_id) = 'tradition'
+BEGIN
+  SELECT RAISE(ABORT, 'Traditional steps are undated: no physical date allowed');
+END;
+
+CREATE TRIGGER trg_no_date_on_tradition_update
+BEFORE UPDATE ON node_dates
+FOR EACH ROW
+WHEN (SELECT layer FROM nodes WHERE id = NEW.node_id) = 'tradition'
+BEGIN
+  SELECT RAISE(ABORT, 'Traditional steps are undated: no physical date allowed');
+END;
+
+CREATE TRIGGER trg_no_date_on_tradition_relayer
+BEFORE UPDATE OF layer ON nodes
+FOR EACH ROW
+WHEN NEW.layer = 'tradition' AND EXISTS (SELECT 1 FROM node_dates WHERE node_id = NEW.id)
+BEGIN
+  SELECT RAISE(ABORT, 'Traditional steps are undated: no physical date allowed');
+END;
+
+-- Among dated steps a lower stratum must be older: a site younger than the first humans cannot sit in the pre-human
+-- stratum, and a stele from a later age cannot sit in an earlier one. Nor can a dated step be older than any dated step it
+-- depends on, directly or through undated steps in between.
+CREATE VIEW v_date_violations AS
+SELECT a.node_id AS node_id, b.node_id AS conflicts_with, 'lower stratum but younger' AS problem
+FROM node_dates a JOIN nodes na ON na.id = a.node_id
+JOIN node_dates b JOIN nodes nb ON nb.id = b.node_id
+WHERE na.stratum < nb.stratum AND a.years_ago < b.years_ago
+UNION ALL
+SELECT d.node_id, d.depends_on_id, 'older than what it depends on'
+FROM v_depends_on d
+JOIN node_dates a ON a.node_id = d.node_id
+JOIN node_dates b ON b.node_id = d.depends_on_id
+WHERE a.years_ago > b.years_ago;
+
 CREATE TABLE facts (
   id          TEXT    PRIMARY KEY,
   description TEXT    NOT NULL,
@@ -56,6 +102,48 @@ CREATE TABLE node_requires (
   fact_id TEXT NOT NULL REFERENCES facts(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   PRIMARY KEY (node_id, fact_id)
 );
+
+-- What this model adds to a step beyond what its texts say, kept apart from the step's own summary.
+--   placement: where an undated event goes    joining: how several texts fit together    mechanism: how or why it works
+-- fact_id names the fact the step provides only because of this inference, if there is one.
+CREATE TABLE node_inferences (
+  node_id   TEXT NOT NULL REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE CASCADE,
+  kind      TEXT NOT NULL CHECK (kind IN ('placement', 'joining', 'mechanism')),
+  statement TEXT NOT NULL,
+  fact_id   TEXT,
+  topic_id  TEXT REFERENCES topics(id) ON UPDATE CASCADE ON DELETE RESTRICT,  -- question it answers, if it answers one
+  answer    TEXT,
+  CHECK ((topic_id IS NULL) = (answer IS NULL)),
+  PRIMARY KEY (node_id, kind),
+  FOREIGN KEY (node_id, fact_id) REFERENCES node_provides(node_id, fact_id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+-- A traditional step's summary may only say what its texts say.
+CREATE TRIGGER trg_no_inference_in_tradition_insert
+BEFORE INSERT ON nodes
+FOR EACH ROW
+WHEN NEW.layer = 'tradition' AND (NEW.summary LIKE '%inference%' OR NEW.summary LIKE '%inferred%' OR NEW.summary LIKE '%this model%')
+BEGIN
+  SELECT RAISE(ABORT, 'Inference inside a traditional summary: move it to node_inferences');
+END;
+
+CREATE TRIGGER trg_no_inference_in_tradition_update
+BEFORE UPDATE OF summary, layer ON nodes
+FOR EACH ROW
+WHEN NEW.layer = 'tradition' AND (NEW.summary LIKE '%inference%' OR NEW.summary LIKE '%inferred%' OR NEW.summary LIKE '%this model%')
+BEGIN
+  SELECT RAISE(ABORT, 'Inference inside a traditional summary: move it to node_inferences');
+END;
+
+-- Steps that need a fact which only an inference supplies. Not an error, but these fall if the inference does.
+CREATE VIEW v_rests_on_inference AS
+WITH inferred AS (
+  SELECT node_id, fact_id FROM node_inferences WHERE fact_id IS NOT NULL
+  UNION
+  SELECT p.node_id, p.fact_id FROM node_provides p JOIN nodes n ON n.id = p.node_id WHERE n.layer = 'inference'
+)
+SELECT r.node_id, r.fact_id, i.node_id AS inferred_at
+FROM node_requires r JOIN inferred i ON i.fact_id = r.fact_id;
 
 CREATE VIEW v_depends_on AS
 WITH RECURSIVE closure(node_id, depends_on_id) AS (
@@ -200,6 +288,20 @@ WHERE n.kind = 'agent'
     )
   );
 
+-- Declarative oxidation rule (model inference):
+-- Once atmospheric_o2 exists, Watchers and humans alike can walk Earth's surface, and both oxidize/age
+-- when exposed to Earth's oxidizing air outside sealed Dilmun (excluding photosynthetic O2 producers).
+CREATE VIEW v_oxidizes_on_earth AS
+SELECT
+  n.id AS node_id,
+  CASE WHEN h.node_id IS NOT NULL THEN 'human' ELSE 'watcher_or_god' END AS lineage
+FROM nodes n
+JOIN v_is_earth_native e ON e.node_id = n.id
+LEFT JOIN v_is_human h ON h.node_id = n.id
+WHERE n.kind = 'agent'
+  AND EXISTS (SELECT 1 FROM node_provides p WHERE p.fact_id = 'atmospheric_o2')
+  AND NOT EXISTS (SELECT 1 FROM node_provides p WHERE p.node_id = n.id AND p.fact_id = 'oxygenic_photosynthesis');
+
 -- Typed topics & source claims: contradictions are discovered declaratively in SQL, never hand-authored.
 -- Figures are keyed by role, never by name, because names shift between languages and centuries.
 CREATE TABLE figures (
@@ -235,7 +337,8 @@ CREATE UNIQUE INDEX idx_figure_names_one_figure ON figure_names (source_id, name
 CREATE TABLE topics (
   id          TEXT PRIMARY KEY,
   description TEXT NOT NULL,
-  figure_id   TEXT REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT  -- figure the question is about, if one
+  figure_id   TEXT REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT,  -- figure the question is about, if one
+  reading     TEXT  -- how this model joins several equally early texts into one answer, if it does
 );
 
 CREATE TABLE source_claims (
@@ -276,6 +379,42 @@ FROM v_claim_tiers c
 JOIN v_topic_min_tier m ON m.topic_id = c.topic_id AND c.tier = m.min_tier
 WHERE c.epistemic_status <> 'inference';
 
+-- Things whose origin/creator is tracked by a topic in v_accepted_claims (e.g. beer -> beer_origin).
+CREATE TABLE origin_topics (
+  thing    TEXT PRIMARY KEY,
+  topic_id TEXT NOT NULL UNIQUE REFERENCES topics(id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE VIEW v_created_by AS
+SELECT DISTINCT a.value AS creator, o.thing, a.source_id, a.statement
+FROM origin_topics o
+JOIN v_accepted_claims a ON a.topic_id = o.topic_id;
+
+-- Concrete nouns/resources tracked by the causal graph:
+-- Every node whose summary uses `term` (as a whole word) must either provide or require `fact_id`.
+CREATE TABLE tracked_nouns (
+  term    TEXT PRIMARY KEY,
+  fact_id TEXT NOT NULL REFERENCES facts(id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+-- Ghost-noun detector: flags any node whose summary mentions a tracked noun without providing or requiring its fact.
+-- Must always be empty; otherwise a step is using an unmodeled noun that trg_requires_satisfied_* cannot check.
+CREATE VIEW v_untracked_noun_uses AS
+WITH padded AS (
+  SELECT
+    id AS node_id,
+    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(
+      lower(summary),
+      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' ') || ' ' AS words
+  FROM nodes
+)
+SELECT p.node_id, t.term, t.fact_id
+FROM padded p
+JOIN tracked_nouns t
+  ON instr(p.words, ' ' || lower(t.term) || ' ') > 0
+WHERE NOT EXISTS (SELECT 1 FROM node_provides np WHERE np.node_id = p.node_id AND np.fact_id = t.fact_id)
+  AND NOT EXISTS (SELECT 1 FROM node_requires nr WHERE nr.node_id = p.node_id AND nr.fact_id = t.fact_id);
+
 -- Declaratively discovered witness & physical defeats:
 -- Later-tier claim disagrees with an accepted (earliest-tier, non-inference) claim on the SAME topic.
 CREATE VIEW v_rejected_claims AS
@@ -301,6 +440,12 @@ WHERE c_early.tier < c_later.tier
   AND c_early.epistemic_status <> 'inference'
   AND c_early.answer <> c_later.answer;
 
+-- Our own inferences that contradict the accepted texts. Must be empty: an inference may add to a text, never overrule it.
+CREATE VIEW v_inference_conflicts AS
+SELECT i.node_id, i.kind, i.topic_id, i.answer AS inferred, a.value AS accepted, a.source_id
+FROM node_inferences i JOIN v_accepted_claims a ON a.topic_id = i.topic_id
+WHERE a.value <> i.answer;
+
 -- Undecided: two texts in the same tier disagree and nothing earlier settles the topic.
 CREATE VIEW v_peer_conflicts AS
 SELECT
@@ -323,6 +468,87 @@ WHERE c1.tier >= 0
   AND c2.epistemic_status <> 'inference'
   AND c1.answer <> c2.answer;
 
+-- Evidence or ideas deliberately left out of the model, and why. Deleting a row elsewhere leaves no trace, so record it here.
+-- This is not for claims that lose to an earlier source: v_rejected_claims finds those by itself.
+CREATE TABLE set_aside (
+  id          TEXT PRIMARY KEY,
+  name        TEXT NOT NULL,
+  search_term TEXT CHECK (length(search_term) >= 4),  -- must not appear anywhere in the model; NULL if only one use of it was dropped
+  reason      TEXT NOT NULL,
+  decided_by  TEXT NOT NULL CHECK (decided_by IN ('user', 'model')),
+  decided_on  TEXT NOT NULL CHECK (decided_on GLOB '????-??-??')
+);
+
+-- Facts that mean "a workforce able to labor on Earth's surface exists".
+CREATE TABLE workforce_facts (
+  fact_id TEXT PRIMARY KEY REFERENCES facts(id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+-- Built sites with no direct evidence of who built them. Most are data only; a site that is also a story step takes its
+-- date from node_dates. Strata are never typed in here: v_site_eras works them out from the date.
+CREATE TABLE unattributed_sites (
+  id        TEXT PRIMARY KEY,
+  name      TEXT NOT NULL,
+  place     TEXT NOT NULL,
+  what      TEXT NOT NULL,
+  years_ago INTEGER CHECK (years_ago > 0),  -- earliest date given, in years before present
+  node_id   TEXT UNIQUE REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CHECK ((years_ago IS NULL) <> (node_id IS NULL))
+);
+
+-- The latest pre-writing stratum that had already begun by the site's date.
+CREATE VIEW v_site_eras AS
+WITH dated AS (
+  SELECT u.id, u.name, u.place, u.what, COALESCE(u.years_ago, d.years_ago) AS years_ago
+  FROM unattributed_sites u LEFT JOIN node_dates d ON d.node_id = u.node_id
+)
+SELECT dated.*, COALESCE(
+  (SELECT MAX(n.stratum) FROM node_dates d JOIN nodes n ON n.id = d.node_id
+   WHERE n.stratum <= -2 AND d.years_ago >= dated.years_ago),
+  -4
+) AS stratum
+FROM dated;
+
+-- Who could have built each one: every workforce that already existed by then. Either it belongs to an earlier stratum,
+-- or it (or something descending from it) is dated at least as old as the site. This never picks a builder.
+CREATE VIEW v_possible_builders AS
+SELECT DISTINCT s.id AS site_id, w.id AS builder_id
+FROM v_site_eras s
+JOIN node_provides p ON p.fact_id IN (SELECT fact_id FROM workforce_facts)
+JOIN nodes w ON w.id = p.node_id AND w.kind = 'agent'
+WHERE w.stratum < s.stratum
+   OR (w.stratum = s.stratum AND EXISTS (
+     SELECT 1 FROM node_dates wd
+     WHERE wd.years_ago >= s.years_ago
+       AND (wd.node_id = w.id
+            OR wd.node_id IN (SELECT d.node_id FROM v_depends_on d WHERE d.depends_on_id = w.id))
+   ));
+
+-- Apparent contradictions that were looked at and are not contradictions, so they are not raised again.
+CREATE TABLE cleared_conflicts (
+  id         TEXT PRIMARY KEY,
+  node_id    TEXT NOT NULL REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  evidence   TEXT NOT NULL,
+  reason     TEXT NOT NULL,
+  decided_by TEXT NOT NULL CHECK (decided_by IN ('user', 'model')),
+  decided_on TEXT NOT NULL CHECK (decided_on GLOB '????-??-??')
+);
+
+-- Anything set aside that has crept back in. Must always be empty.
+CREATE VIEW v_set_aside_in_use AS
+WITH used(place, body) AS (
+  SELECT 'nodes:' || id, id || ' ' || name || ' ' || summary FROM nodes
+  UNION ALL SELECT 'dependencies:' || node_id || '->' || depends_on_id, note FROM dependencies
+  UNION ALL SELECT 'facts:' || id, id || ' ' || description FROM facts
+  UNION ALL SELECT 'sources:' || id, id || ' ' || label FROM sources
+  UNION ALL SELECT 'source_claims:' || source_id || '/' || topic_id, value || ' ' || statement FROM source_claims
+  UNION ALL SELECT 'node_inferences:' || node_id || '/' || kind, statement FROM node_inferences
+  UNION ALL SELECT 'unattributed_sites:' || id, id || ' ' || name || ' ' || what FROM unattributed_sites
+  UNION ALL SELECT 'source_motifs:' || source_id || '/' || motif_id, detail FROM source_motifs
+)
+SELECT s.id AS set_aside_id, u.place
+FROM set_aside s JOIN used u ON instr(lower(u.body), lower(s.search_term)) > 0;
+
 -- Story motifs, tagged per source. No row links one source to another: the views below find the links.
 CREATE TABLE motifs (
   id          TEXT PRIMARY KEY,
@@ -336,6 +562,13 @@ CREATE TABLE source_motifs (
   checked   INTEGER NOT NULL DEFAULT 0 CHECK (checked IN (0, 1)),  -- 1 = passage read in translation
   PRIMARY KEY (source_id, motif_id)
 );
+
+-- Sources nothing is tested against: no claim, no motif, and not the evidence for a dated step. Must be empty.
+CREATE VIEW v_untested_sources AS
+SELECT s.id AS source_id FROM sources s
+WHERE NOT EXISTS (SELECT 1 FROM source_claims c WHERE c.source_id = s.id)
+  AND NOT EXISTS (SELECT 1 FROM source_motifs m WHERE m.source_id = s.id)
+  AND NOT EXISTS (SELECT 1 FROM dependencies d JOIN node_dates n ON n.node_id = d.node_id WHERE d.source_id = s.id);
 
 -- One step back: from a source to the nearest earlier tier that has the same motif.
 CREATE VIEW v_motif_steps AS
@@ -519,3 +752,91 @@ WHEN EXISTS (SELECT 1 FROM v_fact_stratum_violations)
 BEGIN
   SELECT RAISE(ABORT, 'Fact stratum window update violates existing node_provides');
 END;
+
+-- 9. The texts themselves: short quotes that back our statements. A statement from a text we hold must cite a passage;
+--    where the passage does not say all of it, the difference is recorded in text_gaps, never silently reworded.
+CREATE TABLE source_texts (
+  source_id  TEXT PRIMARY KEY REFERENCES sources(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  translator TEXT NOT NULL,
+  url        TEXT NOT NULL,   -- web address, or publisher of a printed book
+  local_file TEXT NOT NULL,   -- full copy under texts/, which git ignores
+  read_on    TEXT NOT NULL CHECK (read_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+);
+
+CREATE TABLE passages (
+  id        TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES source_texts(source_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  segment   TEXT NOT NULL,    -- '' when the text is not divided into segments
+  lines     TEXT NOT NULL,    -- as numbered by the translation, or its page ('p. 15')
+  quote     TEXT NOT NULL CHECK (length(quote) BETWEEN 1 AND 300),  -- short: translations are copyrighted
+  UNIQUE (id, source_id)
+);
+
+-- A claim or motif can cite only passages from its own source.
+CREATE TABLE claim_passages (
+  source_id TEXT NOT NULL, topic_id TEXT NOT NULL, passage_id TEXT NOT NULL,
+  PRIMARY KEY (source_id, topic_id, passage_id),
+  FOREIGN KEY (source_id, topic_id)   REFERENCES source_claims(source_id, topic_id) ON UPDATE CASCADE ON DELETE CASCADE,
+  FOREIGN KEY (passage_id, source_id) REFERENCES passages(id, source_id)            ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE motif_passages (
+  source_id TEXT NOT NULL, motif_id TEXT NOT NULL, passage_id TEXT NOT NULL,
+  PRIMARY KEY (source_id, motif_id, passage_id),
+  FOREIGN KEY (source_id, motif_id)   REFERENCES source_motifs(source_id, motif_id) ON UPDATE CASCADE ON DELETE CASCADE,
+  FOREIGN KEY (passage_id, source_id) REFERENCES passages(id, source_id)            ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE node_passages (
+  node_id    TEXT NOT NULL REFERENCES nodes(id)    ON UPDATE CASCADE ON DELETE CASCADE,
+  passage_id TEXT NOT NULL REFERENCES passages(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  PRIMARY KEY (node_id, passage_id)
+);
+
+-- What a statement says that its text does not.
+CREATE TABLE claim_gaps (
+  source_id TEXT NOT NULL, topic_id TEXT NOT NULL, gap TEXT NOT NULL,
+  PRIMARY KEY (source_id, topic_id),
+  FOREIGN KEY (source_id, topic_id) REFERENCES source_claims(source_id, topic_id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+CREATE TABLE motif_gaps (
+  source_id TEXT NOT NULL, motif_id TEXT NOT NULL, gap TEXT NOT NULL,
+  PRIMARY KEY (source_id, motif_id),
+  FOREIGN KEY (source_id, motif_id) REFERENCES source_motifs(source_id, motif_id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+CREATE TABLE node_gaps (
+  node_id TEXT PRIMARY KEY REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE CASCADE,
+  gap     TEXT NOT NULL
+);
+
+CREATE VIEW v_statement_passages AS
+SELECT 'claim' AS kind, l.source_id || '/' || l.topic_id AS ref, p.* FROM claim_passages l JOIN passages p ON p.id = l.passage_id
+UNION ALL
+SELECT 'motif', l.source_id || '/' || l.motif_id, p.* FROM motif_passages l JOIN passages p ON p.id = l.passage_id
+UNION ALL
+SELECT 'step', l.node_id, p.* FROM node_passages l JOIN passages p ON p.id = l.passage_id;
+
+-- Every statement that says it comes from a text. loaded = we hold at least one text it draws on.
+CREATE VIEW v_statements AS
+WITH s(kind, ref, source_id, statement, gap, loaded) AS (
+  SELECT 'claim', c.source_id || '/' || c.topic_id, c.source_id, c.statement, g.gap,
+         c.source_id IN (SELECT source_id FROM source_texts)
+  FROM source_claims c LEFT JOIN claim_gaps g USING (source_id, topic_id)
+  WHERE c.epistemic_status = 'text'
+  UNION ALL
+  SELECT 'motif', m.source_id || '/' || m.motif_id, m.source_id, m.detail, g.gap,
+         m.source_id IN (SELECT source_id FROM source_texts)
+  FROM source_motifs m LEFT JOIN motif_gaps g USING (source_id, motif_id)
+  UNION ALL
+  SELECT 'step', n.id, NULL, n.summary, g.gap,
+         EXISTS (SELECT 1 FROM dependencies d JOIN source_texts t USING (source_id) WHERE d.node_id = n.id)
+         OR EXISTS (SELECT 1 FROM node_passages l WHERE l.node_id = n.id)
+  FROM nodes n LEFT JOIN node_gaps g ON g.node_id = n.id
+  WHERE n.layer = 'tradition'
+)
+SELECT s.*, (SELECT COUNT(*) FROM v_statement_passages p WHERE p.kind = s.kind AND p.ref = s.ref) AS passages FROM s;
+
+-- Statements the texts we hold do not fully support.
+CREATE VIEW v_unsupported AS
+SELECT kind, ref, statement, COALESCE(gap, 'No passage is attached.') AS reason
+FROM v_statements WHERE loaded AND (passages = 0 OR gap IS NOT NULL);

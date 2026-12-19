@@ -11,6 +11,7 @@ from typing import List, Tuple
 
 import render
 import seed
+import texts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "solaris.db"
@@ -26,10 +27,18 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "is_human(enki)"\n'
             '  ./askDb "is_earth_native(watchers)"\n'
             '  ./askDb "is_flood_lethal(watchers)"\n'
+            '  ./askDb "oxidizes_on_earth(watchers)"\n'
             '  ./askDb "carries_water_world(humans)"\n'
             '  ./askDb who Ea                    # find a figure by any of its names\n'
             '  ./askDb trace genesis             # walk a text\'s motifs back to their earliest sources\n'
             '  ./askDb rejected flood            # search rejected claims for any word\n'
+            '  ./askDb "could_have_built(?Who, kalambo_falls)"\n'
+            '  ./askDb "created_by(?Who, beer)"\n'
+            '  ./askDb inferences                # what the model adds beyond the texts, and which steps need it\n'
+            '  ./askDb cleared                   # what looked like a contradiction but is not, and why\n'
+            '  ./askDb dropped                   # what was set aside on purpose, and why\n'
+            '  ./askDb text sheep_and_grain      # a step, or a source such as sheepAndGrain, beside the lines it rests on\n'
+            '  ./askDb unsupported               # what our statements say that their texts do not\n'
             '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
             '  ./askDb "claims(?Topic, ?Source)"\n'
             '  ./askDb "provides(?Node, atmospheric_o2)"\n'
@@ -174,6 +183,31 @@ def main() -> int:
                 print(f"FALSE: is_earth_native({target})  [stratum {node['stratum']}; has non-Earth root or lacks primeval_ocean ancestry]")
             return 0
 
+        if pred == "oxidizes_on_earth" and len(args) == 1:
+            if is_var(args[0]):
+                rows = conn.execute("SELECT node_id, lineage FROM v_oxidizes_on_earth ORDER BY node_id").fetchall()
+                if not rows:
+                    print(f"FALSE: oxidizes_on_earth({args[0]})")
+                    return 0
+                print(f"TRUE ({len(rows)} match(es)) for oxidizes_on_earth({args[0]}):")
+                for r in rows:
+                    print(f"  • oxidizes_on_earth({r['node_id']})  [{r['lineage']}; oxidizes on post-GOE Earth outside sealed Dilmun]")
+                return 0
+            target = args[0]
+            node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
+            if not node:
+                print(f"FALSE: oxidizes_on_earth({target})  [unknown/absent entity at strata {populated_strata}]")
+                return 0
+            match = conn.execute("SELECT lineage FROM v_oxidizes_on_earth WHERE node_id = ?", (target,)).fetchone()
+            if match:
+                print(
+                    f"TRUE: oxidizes_on_earth({target})  "
+                    f"[stratum {node['stratum']}; {match['lineage']}; can walk Earth, oxidizes outside sealed Dilmun]"
+                )
+            else:
+                print(f"FALSE: oxidizes_on_earth({target})  [stratum {node['stratum']}; not a surface-oxidizing agent]")
+            return 0
+
         if pred == "is_flood_lethal" and len(args) == 1:
             if is_var(args[0]):
                 rows = conn.execute("SELECT node_id FROM v_is_flood_lethal ORDER BY node_id").fetchall()
@@ -265,6 +299,96 @@ def main() -> int:
             return 0
 
         # `rejected flood` / `rejected book of giants`: plain-word search (the two-argument form needs parentheses).
+        if pred == "created_by" and len(args) == 2:
+            clauses, params = [], []
+            if not is_var(args[0]):
+                clauses.append("creator = ?")
+                params.append(args[0])
+            if not is_var(args[1]):
+                clauses.append("thing = ?")
+                params.append(args[1])
+            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+            rows = conn.execute(
+                f"SELECT DISTINCT creator, thing FROM v_created_by {where} ORDER BY thing, creator",
+                params,
+            ).fetchall()
+            if not rows:
+                print(f"FALSE: created_by({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for created_by({', '.join(args)}):")
+            for r in rows:
+                print(f"  • created_by({r['creator']}, {r['thing']})")
+            return 0
+
+        if pred == "could_have_built" and len(args) == 2:
+            rows = [
+                r for r in conn.execute("SELECT builder_id, site_id FROM v_possible_builders ORDER BY site_id, builder_id")
+                if all(is_var(a) or a == v for a, v in zip(args, (r["builder_id"], r["site_id"])))
+            ]
+            if not rows:
+                print(f"FALSE: could_have_built({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for could_have_built({', '.join(args)}):")
+            for r in rows:
+                print(f"  • could_have_built({r['builder_id']}, {r['site_id']})")
+            return 0
+
+        if pred == "text" and len(args) == 1:
+            rows = conn.execute(
+                "SELECT * FROM v_statements WHERE ref = ?1 OR source_id = ?1 ORDER BY kind, ref", (args[0],)).fetchall()
+            rows = [r for r in rows if r["loaded"]]
+            if not rows:
+                print(f"No passages are stored for '{args[0]}'.")
+                return 0
+            for r in rows:
+                print(f"{r['kind']} {r['ref']}\n  WE SAY: {r['statement']}")
+                for p in conn.execute(
+                    """SELECT p.*, s.label, t.url FROM v_statement_passages p JOIN sources s ON s.id = p.source_id
+                       JOIN source_texts t ON t.source_id = p.source_id WHERE p.kind = ? AND p.ref = ?""",
+                    (r["kind"], r["ref"]),
+                ):
+                    src = conn.execute("SELECT * FROM source_texts WHERE source_id = ?", (p["source_id"],)).fetchone()
+                    full = [t for seg, lines, t in texts.local_copy(src) or [] if (seg, lines) == (p["segment"], p["lines"])]
+                    place = ", ".join(x for x in (p["label"], p["segment"], p["lines"] if p["lines"].startswith("p.") else f"lines {p['lines']}") if x)
+                    print(f"  TEXT ({place}; {p['url']}):\n    {' '.join(full) or p['quote']}")
+                if r["gap"]:
+                    print(f"  NOT IN THE TEXT: {r['gap']}")
+                print()
+            return 0
+
+        if pred == "unsupported":
+            for r in conn.execute("SELECT * FROM v_unsupported"):
+                print(f"{r['kind']} {r['ref']}\n  We say: {r['statement']}\n  But:    {r['reason']}")
+            waiting = conn.execute(
+                "SELECT COUNT(*) FROM v_statements WHERE kind <> 'step' AND NOT loaded").fetchone()[0]
+            print(f"\n{waiting} more claims and motifs rest on sources whose passages are not stored yet.")
+            return 0
+
+        if pred == "inferences":
+            for r in conn.execute("SELECT * FROM node_inferences ORDER BY rowid"):
+                print(f"{r['node_id']}  [{r['kind']}]\n  {r['statement']}")
+            print("\nSteps that need an inferred fact:")
+            for r in conn.execute("SELECT * FROM v_rests_on_inference ORDER BY fact_id, node_id"):
+                print(f"  • {r['node_id']} needs {r['fact_id']}  [inferred at {r['inferred_at']}]")
+            return 0
+
+        if pred == "cleared":
+            for r in conn.execute("SELECT * FROM cleared_conflicts ORDER BY decided_on, id"):
+                print(f"{r['evidence']}  vs  {r['node_id']}  [decided by {r['decided_by']}, {r['decided_on']}]\n  {r['reason']}")
+            return 0
+
+        if pred == "dropped":
+            words = " ".join(args).lower().split()
+            rows = [
+                r for r in conn.execute("SELECT * FROM set_aside ORDER BY decided_on, id")
+                if all(w in f"{r['id']} {r['name']} {r['search_term']} {r['reason']}".lower() for w in words)
+            ]
+            if not rows:
+                print("Nothing set aside matches.")
+            for r in rows:
+                print(f"{r['name']}  [{r['id']}; decided by {r['decided_by']}, {r['decided_on']}]\n  {r['reason']}")
+            return 0
+
         if pred == "rejected" and args and (len(args) == 1 or "(" not in " ".join(sys.argv[1:])):
             words = " ".join(args).lower().split()
             rows = [

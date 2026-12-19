@@ -26,12 +26,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ## Stratum -3 — Post-Oxidation, Pre-Human Geologic & Ecological Era (~2.45 Ga – Pre-Human)
 
-*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending at the `humanCreationFeral` boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (`dilmunPlantsRib` / `laborBreakingPoint`), and aerobic terrestrial vegetation/timber before *Homo sapiens* (`Kalambo Falls`, ~476 ka).*
+*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending at the `humanCreationFeral` boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (`dilmunPlantsRib` / `laborBreakingPoint`), and aerobic terrestrial vegetation.*
 
-- **Great Oxidation Threshold & Pre-Human Timber Horizon** — `Source.geologicPreHuman`
-  - **Primary Thresholds & Pre-Human Sites:**
+- **Great Oxidation Threshold** — `Source.geologicPreHuman`
+  - **Primary Threshold:**
     - **Great Oxidation Event Boundary** (~2.45–2.32 Ga): Atmospheric oxygen accumulation poisoning old anaerobic regimes, triggering non-aerobic Watcher/Dilmun oxidative distress (`dilmunPlantsRib`, `laborBreakingPoint`), and enabling complex aerobic land flora/fauna.
-    - **Kalambo Falls** (Zambia, ~476,000 ± 23,000 BP; Barham et al., *Nature* 2023; pIRIR feldspar luminescence): Deliberately notched, interlocking shaped wooden logs (aerobic land timber) with stone-tool cut marks and associated **Acheulean stone tools**, preserved by permanent anoxic waterlogging—>160,000 years older than *Homo sapiens* (`Jebel Irhoud`, 315 ka); zero builder skeleton tied to the logs (`NoDirectWorkerProof`, assigned to post-GOE pre-human Watchers: `GeologicRecord.kalambo_precedes_homo_sapiens`, `GeologicRecord.kalambo_builder_identity_open`).
   - **Boundary Out (`Human Creation`, `humanCreationFeral`):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -3` (post-oxidation pre-human) into `Stratum -2` (human biological & archaeological record).
 
 ---
@@ -45,8 +44,9 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al., *Nature* 2017): **~315,000 yrs BP** (earliest known anatomically modern *Homo sapiens*).
   - **Role in model:** Establishes `EarthPrecedesHumans` across the Stratum `-4` $\rightarrow$ `-3` $\rightarrow$ `-2` oxidation and creation boundaries (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (`PreHumanEpoch`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200).
 - **Pre-Literate Global Infrastructure, Hydraulic & Temple-Provisioning Archaeology** — `Source.geologicRecord`
-  - **Epistemic Worker-Attribution Rule (`GeologicRecord.watcher_fallback_soundness`):** Physical earthworks, mines, wells, dams, and canals prove *that* infrastructure was built, not *who* built it. Sites are attributed to humans **only** when direct physical proof ties *Homo sapiens* to the dig (**2 of 21** sites below); the remaining **19 of 21** (including all **5** pre-3000 BCE American sites: `GeologicRecord.americas_prehistoric_infra_no_direct_worker_proof`) lack direct worker proof and remain open to Watcher / non-human attribution (`GeologicRecord.unattributed_infra_admits_watchers`).
-  - **Primary Sites & Archives (Post-GOE 21 Cataloged Pre-Literate Infrastructure Projects + Temple Archives):**
+  - **Who built them (`v_possible_builders` in `solaris.db`):** Earthworks, mines, wells, dams and canals prove *that* something was built, not *who* built it. Of the 22 sites below marked `DirectHumanProof` or `NoDirectWorkerProof`, **2** are tied directly to humans. The other **20** (including all **5** American sites older than 3000 BCE) and Kalambo Falls have no direct evidence of a builder. They are open to every workforce that existed by then, and since all 21 are later than the first humans, that means Watchers, humans or both. No builder is assumed. *(The archived Lean files count 19 of 21, without Bruniquel Cave, and default them to Watchers.)*
+  - **Primary Sites & Archives (22 Pre-Literate Sites, Kalambo Falls & Temple Archives):**
+    - **Kalambo Falls** (Zambia, ~476,000 ± 23,000 BP; Barham et al., *Nature* 2023; pIRIR feldspar luminescence): Notched, interlocking logs with stone-tool cut marks and Acheulean tools. Later than early *Homo*, older than *Homo sapiens*. Preserved by waterlogged, oxygen-poor sediment. No builder remains; Watchers, humans or both could have built it (`v_possible_builders`). Counted separately from the 22 sites below.
     - **Bruniquel Cave** (France, ~176,500 ± 2,100 BP; Jaubert et al., *Nature* 2016; U-series): ~400 broken stalagmites arranged into ring structures 336 m deep inside a dark cave with controlled fire; zero builder skeleton inside the cave (`NoDirectWorkerProof`).
     - **Lion Cavern, Ngwenya** (Eswatini, ~48,000–43,000 BP / ~46,000 BCE): Intensive hematite/specularite ochre mining—earliest known systematic mining (`NoDirectWorkerProof`).
     - **Nazlet Khater 4** (Nile Valley, Egypt, ~33,000 BP / ~31,000 BCE; Vermeersch et al.): Surface wadi trenches, vertical shafts, and underground chert-mining galleries directly associated with anatomically modern *Homo sapiens* skeleton `NK2` buried with a bifacial stone mining axe, matching ~38 ± 6 ka ESR date, and heavy-hauling cervical/hand bone pathology (**`DirectHumanProof`**).
@@ -57,7 +57,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Jericho / Tell es-Sultan Rock-Cut Ditch** (Jordan Valley, ~8300–7800 BCE; Kenyon; Bar-Yosef 1986): Massive rock-cut perimeter ditch + wall/tower interpreted as a communal flash-flood/mudflow diversion channel (`NoDirectWorkerProof`).
     - **Kuk Swamp** (Western Highlands, Papua New Guinea, ~8000–7000 BCE; Denham et al., *Science* 2003, UNESCO site): Earliest known artificial agricultural wetland drainage channels on Earth (`NoDirectWorkerProof`).
     - **Wadi Abu Tulayha** (southern Jordan, ~7500–7000 BCE; Fujii): Stone masonry wadi check-dams / barrages for basin irrigation and livestock water reserves (`NoDirectWorkerProof`).
-    - **Nabta Playa** (Nubian Desert, Egypt, ~7500 BCE): Deep desert water wells dug by Neolithic pastoralists (`NoDirectWorkerProof`).
+    - **Nabta Playa** (Nubian Desert, Egypt, ~7500 BCE): Deep desert water wells at a site used by Neolithic pastoralists (`NoDirectWorkerProof`).
     - **Bashidang** (Hunan, China, ~7000–6000 BCE, Pengtoushan culture): Earliest Chinese settlement ring-ditch/moat draining water toward the river (`NoDirectWorkerProof`).
     - **Atlit-Yam** (Carmel coast, Israel, ~6900–6300 BCE): Submerged Neolithic village with the oldest known stone-lined coastal water wells (`NoDirectWorkerProof`).
     - **Keweenaw Peninsula / Old Copper Complex** (Michigan, North America, ~6500 BCE; **Isle Royale** pits ~4500 BCE): Prehistoric copper mining pits corroborated by lake-sediment heavy-metal spikes (`NoDirectWorkerProof`).
@@ -73,7 +73,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Uruk IV–III Proto-Cuneiform Accounting Tablets** (`ATU` / `MSVO` archives, ~3200–3000 BCE): administrative ration and offering records tracking barley, beer, sheep, and corvée labor around the temple.
     - **Liangzhu Hydraulic System** (Yangtze Delta, China, ~3100 BCE): Earliest state-scale hydraulic dam, levee, and urban canal complex (`NoDirectWorkerProof`, perpetual alluvial dredging).
     - **Scorpion Macehead** (Hierakonpolis, Egypt, ~3100 BCE, Ashmolean Museum): Predynastic royal relief depicting a human king holding a hoe opening an irrigation canal (**`DirectHumanProof`**).
-  - **Role in model:** Establishes that all 21 global pre-literate digging/hydraulic/earthwork projects strictly predate Stratum `-1` Egypt and Stratum `0` Sumer (`GeologicRecord.all_prehistoric_infra_precedes_written_strata`), enforces the Watcher-fallback rule on the 19 sites lacking direct human proof—including all 5 pre-3000 BCE American sites (`GeologicRecord.watcher_fallback_soundness`, `GeologicRecord.unattributed_infra_admits_watchers`, `GeologicRecord.americas_prehistoric_infra_no_direct_worker_proof`), and corroborates Eridu/Uruk temple-provisioning institutions while remaining agnostic on deities (`GeologicRecord.temple_provisioning_archaeology_precedes_texts`, `GeologicRecord.archaeology_corroborates_institutions_agnostic_on_deities`).
+  - **Role in model:** The 22 sites all begin before Stratum `-1` Egypt and Stratum `0` Sumer. The 20 with no known builder, plus Kalambo Falls, are in `solaris.db` as data and stay out of the story, except Kalambo Falls. The Eridu and Uruk finds support early temple-provisioning institutions and say nothing about the gods themselves (`GeologicRecord.temple_provisioning_archaeology_precedes_texts`, `GeologicRecord.archaeology_corroborates_institutions_agnostic_on_deities`).
 - **Prehistoric Pigment & Early Bronze Iconography Horizon** — `Source.geologicRecord`
   - **Primary Specimens & Artifacts:**
     - **Blombos Cave** (South Africa, ~73,000 BP / ~71,000 BCE; Henshilwood et al., *Nature* 2018): Earliest consensus abstract drawing (red ochre cross-hatched lines on silcrete, strictly predating the ~60,000 BP Out-of-Africa expansion).
@@ -144,7 +144,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***The Song of the Hoe*** *(Creation of the Pickaxe)* — `Source.songOfTheHoe`
   - **Catalog & Witnesses:** ETCSL `5.5.4`; principal witnesses include `CBS 8111`, `CBS 13122`, `CBS 13382`, `CBS 13864` (Penn Museum, Nippur) and `BM 80170` (British Museum).
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Alternative Sumerian human-origin mechanism (Enlil's pickaxe at *Uzumua*, humans sprouting from the earth), contrasted with womb-gestation in `SumerianStratum.origin_mechanisms_exclusive`.
+  - **Role in model:** Enlil has the first human placed in the brick mould at *Uzumua*, and people break through the soil. Read together with the womb account in *Enki and Ninmah*: the human is planted in the womb. (The archived Lean theorem `SumerianStratum.origin_mechanisms_exclusive` still treats the two as alternatives.)
 
 - ***Enmerkar and the Lord of Aratta*** — `Source.enmerkar`
   - **Catalog & Witnesses:** ETCSL `1.8.2.3`, lines 136–155; `CBS 10435`, `CBS 10436`, `CBS 13644`, `CBS 14232`, `CBS 15110`.
@@ -160,7 +160,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Debate Between Sheep and Grain*** *(Lahar and Ashnan)* — `Source.sheepAndGrain`
   - **Catalog & Witnesses:** ETCSL `5.3.2`, lines 1–42; `CBS 14005`, `CBS 14078`, `CBS 6983 + 11085 + 15303`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Phase 1 wild/naked humans grazing on grass; Phase 2 divine intervention sending down Sheep (wool) and Grain (bread) so humanity can clothe itself and feed the gods.
+  - **Role in model:** Wild, naked humans grazing on grass (Phase -2), then divine intervention (Phase 0) sending down Sheep (wool) and Grain (bread) so humanity can clothe itself and feed the gods.
 
 - ***Inanna and Enki*** — `Source.inannaAndEnki`
   - **Catalog & Witnesses:** ETCSL `1.3.1`; `CBS 13571 + 13602 + 13617 + 13623 + 13629`, `CBS 15283`.
