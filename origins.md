@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`39` nodes, `218` direct FK dependencies, `679` transitive links, `43` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`40` nodes, `218` direct FK dependencies, `707` transitive links, `45` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md
@@ -51,10 +51,12 @@ Walked directly from [solaris.db](solaris.db) (`39` nodes, `218` direct FK depen
    │                                                                 │           └─ O40 [tradition] Gilgamesh (Post-Flood King of Uruk, Son of Ninsumun) (`gilgamesh`)
    │                                                                 │              └─ O42 [tradition] Death of Gilgamesh & His Judgeship in the Underworld (`gilgamesh_death`)
    │                                                                 │                    ↳ [also requires: Heaven, Earth & the Nether World Divided]
-   │                                                                 └─ O32 [tradition] Permanent Post-Flood Reproductive & Mortality Caps (`post_flood_population_caps`)
+   │                                                                 ├─ O32 [tradition] Permanent Post-Flood Reproductive & Mortality Caps (`post_flood_population_caps`)
+   │                                                                 └─ O59 [tradition] Marduk Sends the Craftsmen Down to the Apsu after the Flood (Erra Epic) (`apkallu_banished`)
+   │                                                                       ↳ [also requires: Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri)]
    └─ O5 [tradition] Ninhursag & Senior Birth-Goddesses (`ninhursag`)
 ```
 
 - **Roots:** `nammu`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`

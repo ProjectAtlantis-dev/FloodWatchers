@@ -230,7 +230,7 @@ The gods make humans together. *(Our reading of the kept texts together.)*
 ### Who decreed the Flood?
 
 - **C47 Kept: Eridu Genesis / Sumerian Flood Story** (Stratum 0, [step O29](origins_plain.md#flood_warning)). The Flood is decreed by the divine assembly (An and Enlil).
-- **C100 Rejected: Apkallu Texts: Erra Epic & Bit Meseri** (Stratum 3, ~8th–7th c. BCE; later source). In the Erra Epic, Marduk says that he once grew angry, left his dwelling and caused the Flood himself, and afterwards sent the craftsmen down to the Apsu and ordered them not to come up.
+- **C100 Rejected: Apkallu Texts: Erra Epic & Bit Meseri** (Stratum 3, ~8th–7th c. BCE; later source). In the Erra Epic, Marduk says that he once grew angry, left his dwelling and caused the Flood himself.
 
 <a id="flood_sender_and_rescuer"></a>
 
@@ -305,7 +305,6 @@ Left out of the story because they need a claim that was rejected, or need a ste
 
 - **O49** Late Second Temple Jewish Apocalyptic (Parables of Enoch, ~1st c. BCE–1st c. CE). Needs C80 (rejected: Parables of Enoch (1 Enoch 69:6) claims the Watcher Gadreel misled Eve in Eden).
 - **O51** Early Christian Reception (Paul, Jude, 2 Peter, Revelation, ~50–120 CE). Needs O49 (fell), O54 (set aside), C28 (rejected: Jude 6 and 2 Peter 2:4 adopt the rebellious-angels-bound-in-Tartarus framing from Stratum 5 1 Enoch), C37 (rejected: Paul (Rom 5:12–21; 1 Cor 15:21–22) teaches that death entered the world through one man Adam's sin), C82 (rejected: Revelation 12:9 and 20:2 equate 'the old serpent' with the devil and Satan, cast down from heaven and bound in the abyss).
-- **O59** Marduk Sends the Craftsmen Down to the Apsu after the Flood (Erra Epic). Needs C100 (rejected: In the Erra Epic, Marduk says that he once grew angry, left his dwelling and caused the Flood himself, and afterwards sent the craftsmen down to the Apsu and ordered them not to come up).
 
 ## Set aside
 

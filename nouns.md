@@ -4,11 +4,10 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages) |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished) |
 | [clay](#clay) | thing | clay | [O3](origins_plain.md#abzu) | [O18](origins_plain.md#humans) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_plain.md#realms_divided) | [O42](origins_plain.md#gilgamesh_death) |
-| [nippur](#nippur) | place | Nippur | [O6](origins_plain.md#realms_divided) | [O14](origins_plain.md#eight_deities) |
-| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O11](origins_plain.md#plants_cyanobacteria), [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O36](origins_plain.md#world_order_allotment), [O40](origins_plain.md#gilgamesh) |
+| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh) |
 | [timber](#timber) | thing | timber, wood, tree, log | [O12](origins_plain.md#great_oxidation) | — |
 | [canals](#canals) | thing | canal, silt | [O16](origins_plain.md#terraforming_infra) | [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_plain.md#terraforming_infra) | [O35](origins_plain.md#adapa_obedience_mortality) |
@@ -33,7 +32,7 @@ Deep subterranean anoxic freshwater beneath the earth, feeding surface waterwork
 - **Terms:** Abzu, Apsu
 - **Introduced at:** [O3](origins_plain.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_plain.md#enki), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages)
+- **Subsequent uses:** [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished)
 
 <a id="clay"></a>
 
@@ -59,17 +58,6 @@ The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.
 - **Tracked fact:** `nether_world`
 - **Subsequent uses:** [O42](origins_plain.md#gilgamesh_death)
 
-<a id="nippur"></a>
-
-## Nippur (`nippur`)
-
-Enlil's home city on the earth, Nibru in Sumerian.
-
-- **Kind:** place
-- **Terms:** Nippur
-- **Introduced at:** [O6](origins_plain.md#realms_divided) — Heaven, Earth & the Nether World Divided
-- **Subsequent uses:** [O14](origins_plain.md#eight_deities)
-
 <a id="dilmun"></a>
 
 ## Dilmun (`dilmun`)
@@ -80,7 +68,7 @@ A region of its own, separate from the dry land, with salt pools turned fresh fr
 - **Terms:** Dilmun
 - **Introduced at:** [O9](origins_plain.md#dilmun) — Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)
 - **Tracked fact:** `irrigated_soil`
-- **Subsequent uses:** [O11](origins_plain.md#plants_cyanobacteria), [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O36](origins_plain.md#world_order_allotment), [O40](origins_plain.md#gilgamesh)
+- **Subsequent uses:** [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh)
 
 <a id="timber"></a>
 
