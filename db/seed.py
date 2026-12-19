@@ -54,8 +54,6 @@ SOURCES = [
     ("daniel", "Daniel, MT/4QDan/LXX (Stratum 5, ~165 BCE)", 5),
     ("mtDeut32_8", "Masoretic Text Deut 32:8 Scribal Alteration (Stratum 5)", 5),
     ("newTestament", "New Testament: Jude & 2 Peter (Stratum 6, ~60–120 CE)", 6),
-    ("augustine", "Augustine of Hippo & Council of Carthage (Stratum 7, ~396–430 CE)", 7),
-    ("quran", "Qur'an (Stratum 8, ~610–632 CE)", 8),
     ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -4)", -4),
     ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3)", -3),
     ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -2)", -2),
@@ -156,7 +154,7 @@ NODES = [
 
     # --- Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE) ---
     ("roman_watcher_reception", "Early Roman Reception of Watcher & Enochic Traditions (Jude & 2 Peter, ~60–120 CE)", 6, "history", "event",
-     "Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with later Stratum 6–8 overrides of Strata 0–5 logged in rejected_claims)."),
+     "Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with Stratum 6 overrides of Strata 0–5 logged in rejected_claims)."),
 ]
 
 DEPENDENCIES = [
@@ -440,20 +438,20 @@ NODE_REQUIRES = [
 ]
 
 TOPICS = [
-    ("pre_goe_aerobic_flora", "Existence of aerobic flowering fruit or woody trees prior to atmospheric oxidation"),
-    ("early_goe_talking_mammals", "Existence of aerobic terrestrial mammals / talking foxes at the early GOE boundary"),
-    ("human_creation_mechanism", "Mechanism by which Phase 1 humans were formed"),
-    ("dilmun_patron_ruler", "Patron deity assigned to rule Dilmun"),
-    ("watcher_labor_crisis_nature", "Nature and resolution of the junior gods' / Watchers' labor crisis"),
-    ("creation_perfection", "Whether human creation was pronounced flawless or included built-in frailty and impaired prototypes"),
-    ("human_mortality_origin", "Origin of baseline human mortality"),
-    ("flood_decree_authority", "Divine authority that decreed the Flood"),
-    ("flood_survivor_residence", "Permanent post-Flood residence of the immortal Flood survivor"),
-    ("flood_vessel_construction", "Shape and construction of the Flood vessel"),
-    ("language_diversification_cause", "Cause of human language diversification"),
-    ("civic_crafts_origin", "How human crafts and civic decrees (me) entered civilization"),
-    ("gilgamesh_historical_era", "Chronological era and status of Gilgamesh"),
-    ("deut32_8_territorial_council", "Reading of Deuteronomy 32:8 territorial allotment"),
+    ("pre_goe_aerobic_flora", "Were there fruit and trees before oxygen?"),
+    ("early_goe_talking_mammals", "Was there a talking fox when oxygen first appeared?"),
+    ("human_creation_mechanism", "How were humans made?"),
+    ("dilmun_patron_ruler", "Who rules Dilmun?"),
+    ("watcher_labor_crisis_nature", "What did the junior gods (Watchers) do about their labor?"),
+    ("creation_perfection", "Were humans created flawless?"),
+    ("human_mortality_origin", "Why do humans die?"),
+    ("flood_decree_authority", "Who decreed the Flood?"),
+    ("flood_survivor_residence", "Where does the Flood survivor live?"),
+    ("flood_vessel_construction", "What kind of boat survived the Flood?"),
+    ("language_diversification_cause", "Why are there many languages?"),
+    ("civic_crafts_origin", "Where did crafts and civilization come from?"),
+    ("gilgamesh_historical_era", "When did Gilgamesh live?"),
+    ("deut32_8_territorial_council", "Who were the nations divided among (Deut 32:8)?"),
 ]
 
 SOURCE_CLAIMS = [
@@ -507,8 +505,6 @@ SOURCE_CLAIMS = [
      "Adapa (EA 356) retains human mortality even while obeying his creator Enki."),
     ("genesis", "human_mortality_origin", "fall_disobedience_only", "adapa_obedience_mortality", "text",
      "Genesis 2–3 attributes human mortality and toil solely to Eden disobedience."),
-    ("augustine", "human_mortality_origin", "inherited_peccatum_originale", "adapa_obedience_mortality", "text",
-     "Augustine's peccatum originale transmits guilt and mortality biologically from Adam's sin (~396–430 CE)."),
 
     # Flood decree authority (Stratum 0 vs Stratum 2)
     ("eriduGenesis", "flood_decree_authority", "divine_assembly", "flood_warning", "text",
@@ -527,8 +523,6 @@ SOURCE_CLAIMS = [
      "Old Babylonian Ark Tablet (MS 3026): a round reed-and-bitumen coracle (quffa)."),
     ("genesis", "flood_vessel_construction", "rectangular_wooden_barge", "flood_warning", "text",
      "Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits)."),
-    ("quran", "flood_vessel_construction", "nailed_plank_vessel", "flood_warning", "text",
-     "Qur'an (54:13) describes a nailed-plank Flood vessel."),
 
     # Language diversification (Stratum 0 vs Stratum 4)
     ("enmerkar", "language_diversification_cause", "enki_direct_no_tower", "speech_diversification", "text",

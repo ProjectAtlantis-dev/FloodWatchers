@@ -216,64 +216,73 @@ CREATE TABLE source_claims (
   PRIMARY KEY (source_id, topic_id)
 );
 
-CREATE VIEW v_topic_min_stratum AS
-SELECT c.topic_id, MIN(s.stratum) AS min_stratum
+-- Age tier of each claim. Strata -4..-2 are the physical record. Strata -1 (Egypt) and 0 (Sumer) are both
+-- baseline texts and share tier 0, because age only decides between texts from Stratum 1 onward.
+CREATE VIEW v_claim_tiers AS
+SELECT c.*, s.label, s.stratum, CASE WHEN s.stratum = -1 THEN 0 ELSE s.stratum END AS tier
 FROM source_claims c
-JOIN sources s ON s.id = c.source_id
-GROUP BY c.topic_id;
+JOIN sources s ON s.id = c.source_id;
 
--- Accepted baseline claims: claims at the earliest stratum for each topic.
+-- Earliest tier holding real evidence on each topic. Inferences are skipped, so they can never defeat a text.
+CREATE VIEW v_topic_min_tier AS
+SELECT topic_id, MIN(tier) AS min_tier
+FROM v_claim_tiers
+WHERE epistemic_status <> 'inference'
+GROUP BY topic_id;
+
+-- Accepted baseline claims: text or observation at the earliest tier for each topic.
 CREATE VIEW v_accepted_claims AS
-SELECT c.topic_id, c.source_id, s.stratum, c.value, c.node_id, c.epistemic_status, c.statement
-FROM source_claims c
-JOIN sources s ON s.id = c.source_id
-JOIN v_topic_min_stratum m ON m.topic_id = c.topic_id AND s.stratum = m.min_stratum;
+SELECT c.topic_id, c.source_id, c.stratum, c.value, c.node_id, c.epistemic_status, c.statement
+FROM v_claim_tiers c
+JOIN v_topic_min_tier m ON m.topic_id = c.topic_id AND c.tier = m.min_tier
+WHERE c.epistemic_status <> 'inference';
 
 -- Declaratively discovered witness & physical defeats:
--- Later-stratum claim disagrees with the earliest-stratum claim on the SAME topic.
+-- Later-tier claim disagrees with an accepted (earliest-tier, non-inference) claim on the SAME topic.
 CREATE VIEW v_rejected_claims AS
 SELECT
   c_later.topic_id,
-  CASE WHEN s_early.stratum < 0 THEN 'physical_defeat' ELSE 'witness_defeat' END AS resolution_type,
+  CASE WHEN c_early.tier < 0 THEN 'physical_defeat' ELSE 'witness_defeat' END AS resolution_type,
   c_later.source_id   AS later_source_id,
-  s_later.label       AS later_label,
-  s_later.stratum     AS later_stratum,
+  c_later.label       AS later_label,
+  c_later.stratum     AS later_stratum,
   c_later.value       AS later_value,
   c_later.statement   AS later_statement,
   c_early.source_id   AS earlier_source_id,
-  s_early.label       AS earlier_label,
-  s_early.stratum     AS earlier_stratum,
+  c_early.label       AS earlier_label,
+  c_early.stratum     AS earlier_stratum,
   c_early.value       AS earlier_value,
   c_early.node_id     AS defeated_by_node,
   c_early.statement   AS earlier_statement
-FROM source_claims c_later
-JOIN sources s_later ON s_later.id = c_later.source_id
-JOIN v_topic_min_stratum m ON m.topic_id = c_later.topic_id
-JOIN source_claims c_early ON c_early.topic_id = c_later.topic_id
-JOIN sources s_early ON s_early.id = c_early.source_id AND s_early.stratum = m.min_stratum
-WHERE s_early.stratum < s_later.stratum
-  AND c_early.value <> c_later.value
-  AND (s_early.stratum < 0 OR s_later.stratum >= 1);
+FROM v_claim_tiers c_later
+JOIN v_topic_min_tier m ON m.topic_id = c_later.topic_id
+JOIN v_claim_tiers c_early ON c_early.topic_id = c_later.topic_id AND c_early.tier = m.min_tier
+WHERE c_early.tier < c_later.tier
+  AND c_later.tier >= 0
+  AND c_early.epistemic_status <> 'inference'
+  AND c_early.value <> c_later.value;
 
--- Declaratively discovered Stratum 0 peer conflicts (two Stratum 0 sources asserting different values on the same topic).
+-- Undecided: two texts in the same tier disagree and nothing earlier settles the topic.
 CREATE VIEW v_peer_conflicts AS
 SELECT
   c1.topic_id,
   c1.source_id AS source_a,
-  s1.label     AS label_a,
+  c1.label     AS label_a,
   c1.value     AS value_a,
   c1.node_id   AS node_a,
   c1.statement AS statement_a,
   c2.source_id AS source_b,
-  s2.label     AS label_b,
+  c2.label     AS label_b,
   c2.value     AS value_b,
   c2.node_id   AS node_b,
   c2.statement AS statement_b
-FROM source_claims c1
-JOIN sources s1 ON s1.id = c1.source_id
-JOIN source_claims c2 ON c2.topic_id = c1.topic_id AND c1.source_id < c2.source_id
-JOIN sources s2 ON s2.id = c2.source_id
-WHERE s1.stratum = 0 AND s2.stratum = 0 AND c1.value <> c2.value;
+FROM v_claim_tiers c1
+JOIN v_topic_min_tier m ON m.topic_id = c1.topic_id AND c1.tier = m.min_tier
+JOIN v_claim_tiers c2 ON c2.topic_id = c1.topic_id AND c2.tier = c1.tier AND c1.source_id < c2.source_id
+WHERE c1.tier >= 0
+  AND c1.epistemic_status <> 'inference'
+  AND c2.epistemic_status <> 'inference'
+  AND c1.value <> c2.value;
 
 -- =============================================================================
 -- Native SQLite Enforcement Triggers (self-enforcing even in raw sqlite3)
@@ -385,4 +394,46 @@ WHEN NOT EXISTS (
 )
 BEGIN
   SELECT RAISE(ABORT, 'Unsatisfied causal requirement: no ancestor provides required fact');
+END;
+
+-- 6. Reject deleting or updating dependencies if it leaves any unsatisfied causal requirements.
+CREATE TRIGGER trg_dep_no_orphan_delete
+AFTER DELETE ON dependencies
+FOR EACH ROW
+WHEN EXISTS (SELECT 1 FROM v_unsatisfied_requirements)
+BEGIN
+  SELECT RAISE(ABORT, 'Cannot delete dependency: would leave unsatisfied causal requirements');
+END;
+
+CREATE TRIGGER trg_dep_no_orphan_update
+AFTER UPDATE ON dependencies
+FOR EACH ROW
+WHEN EXISTS (SELECT 1 FROM v_unsatisfied_requirements)
+BEGIN
+  SELECT RAISE(ABORT, 'Cannot update dependency: would leave unsatisfied causal requirements');
+END;
+
+-- 7. Reject updating nodes.stratum if it creates a backward dependency or violates a fact stratum window.
+CREATE TRIGGER trg_node_stratum_guards
+AFTER UPDATE OF stratum ON nodes
+FOR EACH ROW
+WHEN EXISTS (
+  SELECT 1
+  FROM dependencies d
+  JOIN nodes n ON n.id = d.node_id
+  JOIN nodes p ON p.id = d.depends_on_id
+  WHERE p.stratum > n.stratum
+)
+OR EXISTS (SELECT 1 FROM v_fact_stratum_violations)
+BEGIN
+  SELECT RAISE(ABORT, 'Node stratum update violates dependency order or fact stratum window');
+END;
+
+-- 8. Reject narrowing a fact's stratum window if existing node_provides rows violate the new bounds.
+CREATE TRIGGER trg_fact_window_guards
+AFTER UPDATE OF min_stratum, max_stratum ON facts
+FOR EACH ROW
+WHEN EXISTS (SELECT 1 FROM v_fact_stratum_violations)
+BEGIN
+  SELECT RAISE(ABORT, 'Fact stratum window update violates existing node_provides');
 END;

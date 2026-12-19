@@ -66,4 +66,4 @@
 
 ## Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE)
 
-38. Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with later Stratum 6–8 overrides of Strata 0–5 logged in rejected_claims).
+38. Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5 (with Stratum 6 overrides of Strata 0–5 logged in rejected_claims).

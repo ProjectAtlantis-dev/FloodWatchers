@@ -4,7 +4,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ## Scope & Methodological Notes
 
-- **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, Pseudo-Apollodorus `Source.apollodorus`, Augustine `Source.augustine`, and **Stratum 8** Qur'an `Source.quran` overrides) and rejected sub-claims from otherwise retained texts are excluded here and logged in [rejected.md](rejected.md).
+- **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `Source.deuteronomy`, *Parables of Enoch* `Source.enochParables`, and Pseudo-Apollodorus `Source.apollodorus`) and rejected sub-claims from otherwise retained texts are excluded here; those in `solaris.db` are logged in [rejected.md](rejected.md). Augustine and the Qur'an are test fixtures only (see Stratum 7–8 below).
 - **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
 - **Modeled vs. auxiliary sources:** Each entry indicates its Lean constructor in `TextualPrecedence.Source`. Primary texts referenced directly in `FloodWatchersOrig.lean` without their own `Source` constructor (*4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**.
 
@@ -369,9 +369,9 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ---
 
-## Stratum 7–8 — Late Antiquity & Early Islamic Reception (~4th–7th c. CE, Tracked in `rejected.md`)
+## Stratum 7–8 — Late Antiquity & Early Islamic Reception (~4th–7th c. CE, Test Fixtures Only)
 
-*Both **Stratum 7** (Augustine, ~4th–5th c. CE) and **Stratum 8** (**Qur'an**, ~610–632 CE, `Source.quran`) sit strictly downstream of Strata `0–6`. Under the `"always take earlier"` rule, conflicting later claims are logged in [rejected.md](rejected.md) (Cases `27–28` for Stratum 7; Cases `31–36` for Stratum 8—covering angels ordered to bow to Adam, fiery jinn *Iblīs*, *Hārūt & Mārūt* in Babylon, nailed-plank ark / *tannūr* / Mount Jūdī / drowned son, categorical denial of divine-mortal hybrids, and Abraham/Ishmael building the Meccan Kaʿbah against `Gen 17:19`—while noting Stratum 8's agreement with Strata `0–2` on rejecting inherited Original Sin [`Q` 2:37, 35:18] and preserving freshwater rain/springs [`Q` 54:11]).*
+*Stratum 7 (Augustine, ~396–430 CE) and Stratum 8 (Qur'an, ~610–632 CE) are not in the project data and are not logged in [rejected.md](rejected.md). `db/test_claims.py` inserts one claim from each temporarily (inherited guilt; the plank-and-nail Flood vessel of `Q` 54:13) to check that a late contradictory claim is defeated, and that the same source is not defeated when it agrees. Where Stratum 8 agrees with Strata `0–2`, it rejects inherited guilt [`Q` 2:37, 35:18] and keeps a freshwater Flood [`Q` 54:11].*
 
 ---
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import heapq
+import re
 import sqlite3
 from collections import defaultdict
 from typing import Dict, List, Set, Tuple
@@ -157,44 +158,83 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     return "\n".join(lines) + "\n"
 
 
+def short_source(label: str) -> str:
+    """'Genesis, Exilic / Persian Synthesis (Stratum 4, ...)' -> 'Genesis'"""
+    return re.split(r", | \(", label, maxsplit=1)[0]
+
+
+def source_date(label: str, stratum: int) -> str:
+    """Stratum plus the date range when the label carries one."""
+    m = re.search(r"~[^()]*", label)
+    return f"Stratum {stratum}, {m.group(0)}" if m else f"Stratum {stratum}"
+
+
 def render_rejected_md(conn: sqlite3.Connection) -> str:
-    rows = conn.execute(
-        """SELECT topic_id, resolution_type, later_source_id, later_label, later_stratum,
-                  later_value, later_statement, earlier_source_id, earlier_label,
-                  earlier_stratum, earlier_value, defeated_by_node, earlier_statement
-           FROM v_rejected_claims
-           ORDER BY later_stratum, topic_id, later_source_id"""
-    ).fetchall()
-    peers = conn.execute(
-        """SELECT topic_id, source_a, label_a, value_a, statement_a,
-                  source_b, label_b, value_b, statement_b
-           FROM v_peer_conflicts
-           ORDER BY topic_id, source_a"""
-    ).fetchall()
+    """One section per question, in narrative order: what is kept, then every claim it defeats."""
+    pos = {nid: i for i, nid in enumerate(compute_walked_tree(conn)["topo_order"], start=1)}
+    topics = {r["id"]: r["description"] for r in conn.execute("SELECT id, description FROM topics")}
+    kept: Dict[str, list] = defaultdict(list)
+    for r in conn.execute(
+        """SELECT a.topic_id, a.stratum, a.value, a.node_id, a.statement, s.label
+           FROM v_accepted_claims a JOIN sources s ON s.id = a.source_id ORDER BY a.topic_id, a.source_id"""
+    ):
+        kept[r["topic_id"]].append(r)
+    # A claim can lose to several equally early sources; list it once.
+    rejected: Dict[str, list] = defaultdict(list)
+    for r in conn.execute(
+        """SELECT DISTINCT topic_id, later_source_id, later_label, later_stratum, later_statement, resolution_type
+           FROM v_rejected_claims ORDER BY topic_id, later_stratum, later_source_id"""
+    ):
+        rejected[r["topic_id"]].append(r)
+    undecided = {r["topic_id"] for r in conn.execute("SELECT topic_id FROM v_peer_conflicts")}
+
+    def step(topic: str) -> int:
+        return min((pos[k["node_id"]] for k in kept[topic] if k["node_id"]), default=0)
+
+    order = sorted(set(rejected) | undecided, key=lambda x: (step(x), x))
+    n_claims = sum(len(v) for v in rejected.values())
     lines = [
-        "# Rejected Claims (SQL-Discovered Contradictions)",
+        "# Rejected Claims",
         "",
-        f"Discovered declaratively from `source_claims` in [solaris.db](solaris.db) (`{len(rows)}` defeats in `v_rejected_claims`, `{len(peers)}` Stratum 0 peer conflicts in `v_peer_conflicts`).",
-        "Zero hand-authored rejections: SQLite flags a defeat iff an earlier-stratum claim and a later-stratum claim assert **different values on the same typed topic**.",
+        f"{n_claims} rejected claims and {len(undecided)} undecided questions, in the order they come up in "
+        "[origins_plain.md](origins_plain.md).",
+        "",
+        "When two sources answer the same question differently, the earlier one is kept and the later one is rejected. "
+        "Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt "
+        "(Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text.",
+        "",
+        "To search: `./askDb rejected flood` (any word, source or question).",
+        "",
+        "## Find by question",
+        "",
+        "| Question | Step | Kept from | Rejected from |",
+        "|---|---|---|---|",
     ]
-    current_stratum = None
-    for idx, r in enumerate(rows, start=1):
-        if r["later_stratum"] != current_stratum:
-            current_stratum = r["later_stratum"]
-            lines.extend(["", f"## Stratum {current_stratum}"])
-        lines.extend([
-            "",
-            f"### {idx}. `{r['topic_id']}` — `{r['later_source_id']}` (`{r['resolution_type']}`)",
-            f"- **Rejected ({r['later_label']} → `{r['later_value']}`):** {r['later_statement']}",
-            f"- **Defeated by ({r['earlier_label']} → `{r['earlier_value']}` / `{r['defeated_by_node']}`):** {r['earlier_statement']}",
-        ])
-    if peers:
-        lines.extend(["", "## Stratum 0 Peer Conflicts (`v_peer_conflicts`)"])
-        for idx, p in enumerate(peers, start=1):
-            lines.extend([
-                "",
-                f"### P{idx}. `{p['topic_id']}`",
-                f"- **{p['label_a']} (`{p['value_a']}`):** {p['statement_a']}",
-                f"- **{p['label_b']} (`{p['value_b']}`):** {p['statement_b']}",
-            ])
+    for t in order:
+        keep = " / ".join(short_source(k["label"]) for k in kept[t]) + (" (undecided)" if t in undecided else "")
+        lose = ", ".join(short_source(r["later_label"]) for r in rejected[t]) or "—"
+        lines.append(f"| [{topics[t]}](#{t}) | {step(t) or '—'} | {keep} | {lose} |")
+
+    by_source: Dict[Tuple[int, str], List[str]] = defaultdict(list)
+    for t in order:
+        for r in rejected[t]:
+            by_source[(r["later_stratum"], r["later_label"])].append(t)
+    lines.extend(["", "## Find by rejected source", "", "| Source | Date | Rejected on |", "|---|---|---|"])
+    for (stratum, label), ts in sorted(by_source.items()):
+        links = "<br>".join(f"[{topics[t]}](#{t})" for t in ts)
+        lines.append(f"| {short_source(label)} | {source_date(label, stratum)} | {links} |")
+
+    lines.extend(["", "## Details"])
+    for t in order:
+        lines.extend(["", f'<a id="{t}"></a>', "", f"### {topics[t]}", ""])
+        for k in kept[t]:
+            word = "Undecided" if t in undecided else "Kept"
+            where = f", step {pos[k['node_id']]}" if k["node_id"] else ""
+            lines.append(f"- **{word}: {short_source(k['label'])}** (Stratum {k['stratum']}{where}). {k['statement']}")
+        for r in rejected[t]:
+            why = "physical evidence" if r["resolution_type"] == "physical_defeat" else "later source"
+            lines.append(
+                f"- **Rejected: {short_source(r['later_label'])}** "
+                f"({source_date(r['later_label'], r['later_stratum'])}; {why}). {r['later_statement']}"
+            )
     return "\n".join(lines) + "\n"

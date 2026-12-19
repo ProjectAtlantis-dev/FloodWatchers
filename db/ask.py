@@ -26,6 +26,7 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "is_earth_native(watchers)"\n'
             '  ./askDb "is_flood_lethal(watchers)"\n'
             '  ./askDb "carries_water_world(humans)"\n'
+            '  ./askDb rejected flood            # search rejected claims for any word\n'
             '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
             '  ./askDb "claims(?Topic, ?Source)"\n'
             '  ./askDb "provides(?Node, atmospheric_o2)"\n'
@@ -212,6 +213,35 @@ def main() -> int:
                 print(f"TRUE: carries_water_world({target})  [stratum {node['stratum']}; post-GOE O2-breathing agent built on aquatic substrate from primeval_ocean]")
             else:
                 print(f"FALSE: carries_water_world({target})  [stratum {node['stratum']}; not a post-GOE O2-breathing agent built on aquatic substrate]")
+            return 0
+
+        # `rejected flood` / `rejected book of giants`: plain-word search (the two-argument form needs parentheses).
+        if pred == "rejected" and args and (len(args) == 1 or "(" not in " ".join(sys.argv[1:])):
+            words = " ".join(args).lower().split()
+            rows = [
+                r for r in conn.execute(
+                    """SELECT r.*, t.description AS question
+                       FROM v_rejected_claims r JOIN topics t ON t.id = r.topic_id
+                       ORDER BY r.later_stratum, r.topic_id, r.later_source_id, r.earlier_source_id"""
+                )
+                if all(
+                    w in " ".join(str(r[k]) for k in (
+                        "question", "topic_id", "later_source_id", "later_label", "later_statement",
+                        "earlier_source_id", "earlier_label", "earlier_statement",
+                    )).lower()
+                    for w in words
+                )
+            ]
+            if not rows:
+                print(f"No rejected claims match '{' '.join(words)}'.")
+                return 0
+            last = None
+            for r in rows:
+                if (r["topic_id"], r["later_source_id"]) != last:
+                    last = (r["topic_id"], r["later_source_id"])
+                    print(f"\n{r['question']}  [{r['topic_id']}]")
+                    print(f"  REJECTED  {r['later_label']}\n            {r['later_statement']}")
+                print(f"  KEPT      {r['earlier_label']}\n            {r['earlier_statement']}")
             return 0
 
         if pred == "rejected" and len(args) == 2:

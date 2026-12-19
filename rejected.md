@@ -1,106 +1,143 @@
-# Rejected Claims (SQL-Discovered Contradictions)
+# Rejected Claims
 
-Discovered declaratively from `source_claims` in [solaris.db](solaris.db) (`19` defeats in `v_rejected_claims`, `2` Stratum 0 peer conflicts in `v_peer_conflicts`).
-Zero hand-authored rejections: SQLite flags a defeat iff an earlier-stratum claim and a later-stratum claim assert **different values on the same typed topic**.
+16 rejected claims and 2 undecided questions, in the order they come up in [origins_plain.md](origins_plain.md).
 
-## Stratum 0
+When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt (Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text.
 
-### 1. `early_goe_talking_mammals` — `enkiAndNinhursag` (`physical_defeat`)
-- **Rejected (Enki & Ninhursag (Stratum 0) → `present`):** A talking fox retrieves Ninhursag to heal Enki during the early oxidation crisis.
-- **Defeated by (Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3) → `absent` / `great_oxidation`):** Complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary.
+To search: `./askDb rejected flood` (any word, source or question).
 
-### 2. `pre_goe_aerobic_flora` — `enkiAndNinhursag` (`physical_defeat`)
-- **Rejected (Enki & Ninhursag (Stratum 0) → `present`):** Garden produce (cucumbers, apples, grapes) and literal woody 'tree-plant' labels appear prior to atmospheric oxidation.
-- **Defeated by (Pre-Oxidation Anoxic Geologic Record (Obs -4) → `absent` / `great_oxidation`):** No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event (Stratum -3).
+## Find by question
 
-## Stratum 1
+| Question | Step | Kept from | Rejected from |
+|---|---|---|---|
+| [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals) | 10 | Post-Oxidation Pre-Human Geologic & Paleolithic Record | Enki & Ninhursag |
+| [Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) | 10 | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
+| [Who rules Dilmun?](#dilmun_patron_ruler) | 12 | Enki & Ninhursag / Enki and the World Order (undecided) | — |
+| [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) | 15 | Enki & Ninmah | Atrahasis, Genesis, Aramaic 1 Enoch / Book of Watchers, New Testament: Jude & 2 Peter |
+| [How were humans made?](#human_creation_mechanism) | 16 | Enki & Ninmah / The Song of the Hoe (undecided) | Atrahasis |
+| [Why do humans die?](#human_mortality_origin) | 16 | Enki & Ninmah | Genesis |
+| [Were humans created flawless?](#creation_perfection) | 17 | Enki & Ninmah | Genesis |
+| [Who decreed the Flood?](#flood_decree_authority) | 22 | Eridu Genesis / Sumerian Flood Story | Standard Babylonian Epic of Gilgamesh |
+| [What kind of boat survived the Flood?](#flood_vessel_construction) | 22 | Old Babylonian Ark Tablet | Genesis |
+| [Where does the Flood survivor live?](#flood_survivor_residence) | 23 | Eridu Genesis / Sumerian Flood Story | Standard Babylonian Epic of Gilgamesh |
+| [Where did crafts and civilization come from?](#civic_crafts_origin) | 26 | Inanna and Enki | Aramaic 1 Enoch / Book of Watchers |
+| [Why are there many languages?](#language_diversification_cause) | 28 | Enmerkar and the Lord of Aratta | Genesis |
+| [When did Gilgamesh live?](#gilgamesh_historical_era) | 32 | Sumerian King List | Qumran Book of Giants |
+| [Who were the nations divided among (Deut 32:8)?](#deut32_8_territorial_council) | 35 | Pre-Masoretic Deut 32:8 | Masoretic Text Deut 32:8 Scribal Alteration |
 
-### 3. `human_creation_mechanism` — `atrahasis` (`witness_defeat`)
-- **Rejected (Atrahasis (Stratum 1, Old Babylonian) → `slain_god_blood_clay`):** Humans are formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230).
-- **Defeated by (Enki & Ninmah (Stratum 0) → `abzu_clay_womb_gestation` / `humans`):** Humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses.
+## Find by rejected source
 
-### 4. `human_creation_mechanism` — `atrahasis` (`witness_defeat`)
-- **Rejected (Atrahasis (Stratum 1, Old Babylonian) → `slain_god_blood_clay`):** Humans are formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230).
-- **Defeated by (The Song of the Hoe (Stratum 0) → `earth_sprouting_pickaxe` / `humans`):** Humans sprout directly from the earth via Enlil's pickaxe at Uzumua.
+| Source | Date | Rejected on |
+|---|---|---|
+| Enki & Ninhursag | Stratum 0 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals)<br>[Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) |
+| Atrahasis | Stratum 1 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[How were humans made?](#human_creation_mechanism) |
+| Standard Babylonian Epic of Gilgamesh | Stratum 2, ~12th–10th c. BCE | [Who decreed the Flood?](#flood_decree_authority)<br>[Where does the Flood survivor live?](#flood_survivor_residence) |
+| Genesis | Stratum 4, ~6th–5th c. BCE | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[Why do humans die?](#human_mortality_origin)<br>[Were humans created flawless?](#creation_perfection)<br>[What kind of boat survived the Flood?](#flood_vessel_construction)<br>[Why are there many languages?](#language_diversification_cause) |
+| Aramaic 1 Enoch / Book of Watchers | Stratum 5, ~3rd–2nd c. BCE | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[Where did crafts and civilization come from?](#civic_crafts_origin) |
+| Masoretic Text Deut 32:8 Scribal Alteration | Stratum 5 | [Who were the nations divided among (Deut 32:8)?](#deut32_8_territorial_council) |
+| Qumran Book of Giants | Stratum 5, ~2nd–1st c. BCE | [When did Gilgamesh live?](#gilgamesh_historical_era) |
+| New Testament: Jude & 2 Peter | Stratum 6, ~60–120 CE | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) |
 
-### 5. `watcher_labor_crisis_nature` — `atrahasis` (`witness_defeat`)
-- **Rejected (Atrahasis (Stratum 1, Old Babylonian) → `armed_night_siege_enlil`):** Junior gods burn their tools and violently besiege Enlil's house at night (Atrahasis I 41–77).
-- **Defeated by (Enki & Ninmah (Stratum 0) → `tearful_appeal_via_nammu` / `labor_breaking_point`):** Earth-native junior gods (dingir tur-tur) appeal in tears through Nammu and are relieved of their canal toil.
+## Details
 
-## Stratum 2
+<a id="early_goe_talking_mammals"></a>
 
-### 6. `flood_decree_authority` — `gilgameshSB` (`witness_defeat`)
-- **Rejected (Standard Babylonian Epic of Gilgamesh, K 3375 (Stratum 2, ~12th–10th c. BCE) → `solo_enlil_unilateral`):** Standard Babylonian Gilgamesh XI pins the Flood solely on Enlil acting without deliberation.
-- **Defeated by (Eridu Genesis / Sumerian Flood Story (Stratum 0) → `divine_assembly` / `flood_warning`):** The Flood is decreed by the divine assembly (An and Enlil).
+### Was there a talking fox when oxygen first appeared?
 
-### 7. `flood_survivor_residence` — `gilgameshSB` (`witness_defeat`)
-- **Rejected (Standard Babylonian Epic of Gilgamesh, K 3375 (Stratum 2, ~12th–10th c. BCE) → `mouth_of_the_rivers`):** Standard Babylonian Gilgamesh XI relocates the immortal Flood survivor 'far away, at the mouth of the rivers'.
-- **Defeated by (Eridu Genesis / Sumerian Flood Story (Stratum 0) → `dilmun` / `the_flood`):** Ziusudra is granted eternal 'life like a god' and settled permanently in Dilmun.
+- **Kept: Post-Oxidation Pre-Human Geologic & Paleolithic Record** (Stratum -3, step 10). Complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary.
+- **Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). A talking fox retrieves Ninhursag to heal Enki during the early oxidation crisis.
 
-## Stratum 4
+<a id="pre_goe_aerobic_flora"></a>
 
-### 8. `creation_perfection` — `genesis` (`witness_defeat`)
-- **Rejected (Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE) → `all_very_good`):** Genesis 1:31 pronounces all human creation 'very good'.
-- **Defeated by (Enki & Ninmah (Stratum 0) → `built_in_frailty_and_impaired` / `impaired_prototypes`):** Creation includes built-in mortal frailty, Ninmah's six impaired people, and Enki's Umul.
+### Were there fruit and trees before oxygen?
 
-### 9. `flood_vessel_construction` — `genesis` (`witness_defeat`)
-- **Rejected (Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE) → `rectangular_wooden_barge`):** Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits).
-- **Defeated by (Old Babylonian Ark Tablet, MS 3026 (Stratum 1, ~1900–1750 BCE) → `round_reed_bitumen_coracle` / `flood_warning`):** Old Babylonian Ark Tablet (MS 3026): a round reed-and-bitumen coracle (quffa).
+- **Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -4, step 10). No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event (Stratum -3).
+- **Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Garden produce (cucumbers, apples, grapes) and literal woody 'tree-plant' labels appear prior to atmospheric oxidation.
 
-### 10. `human_mortality_origin` — `genesis` (`witness_defeat`)
-- **Rejected (Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE) → `fall_disobedience_only`):** Genesis 2–3 attributes human mortality and toil solely to Eden disobedience.
-- **Defeated by (Enki & Ninmah (Stratum 0) → `built_in_at_creation` / `humans`):** Humans are created mortal from Day 1 outside Dilmun refuge.
+<a id="dilmun_patron_ruler"></a>
 
-### 11. `language_diversification_cause` — `genesis` (`witness_defeat`)
-- **Rejected (Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE) → `rebellious_tower_babel`):** Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel.
-- **Defeated by (Enmerkar and the Lord of Aratta (Stratum 0) → `enki_direct_no_tower` / `speech_diversification`):** Enki alters human speech directly without any rebellious tower (Enmerkar 136–155).
+### Who rules Dilmun?
 
-### 12. `watcher_labor_crisis_nature` — `genesis` (`witness_defeat`)
-- **Rejected (Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE) → `none_garden_stewards`):** Genesis 1–2 places humans as garden stewards with zero Watcher canal-labor crisis.
-- **Defeated by (Enki & Ninmah (Stratum 0) → `tearful_appeal_via_nammu` / `labor_breaking_point`):** Earth-native junior gods (dingir tur-tur) appeal in tears through Nammu and are relieved of their canal toil.
+- **Undecided: Enki & Ninhursag** (Stratum 0, step 12). Dilmun is placed under Ensag at the resolution of Enki and Ninhursag.
+- **Undecided: Enki and the World Order** (Stratum 0, step 27). Enki and the World Order assigns Dilmun to Ninsikila.
 
-## Stratum 5
+<a id="watcher_labor_crisis_nature"></a>
 
-### 13. `civic_crafts_origin` — `dssEnoch` (`witness_defeat`)
-- **Rejected (Aramaic 1 Enoch / Book of Watchers, 4Q201-202 & 4Q204-206 (Stratum 5, ~3rd–2nd c. BCE) → `stolen_by_rebel_watchers`):** 1 Enoch 7–8 claims human crafts, metallurgy, and civic arts entered the world through illicit Watcher theft and corruption.
-- **Defeated by (Inanna and Enki (Stratum 0) → `given_by_enki` / `me_transfer`):** Civic decrees (me) and crafts were given by Enki, not taught by rebel Watchers.
+### What did the junior gods (Watchers) do about their labor?
 
-### 14. `deut32_8_territorial_council` — `mtDeut32_8` (`witness_defeat`)
-- **Rejected (Masoretic Text Deut 32:8 Scribal Alteration (Stratum 5) → `sons_of_israel`):** Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the sons of Israel'.
-- **Defeated by (Pre-Masoretic Deut 32:8 (4QDeut^j) & Monarchic Psalms / Tel Dan (Stratum 3, ~10th–7th c. BCE) → `sons_of_god` / `israelite_monarchy_council`):** Pre-Masoretic Deut 32:8 (preserved in 4QDeut^j and LXX): 'according to the number of the sons of God' (bene elohim).
+- **Kept: Enki & Ninmah** (Stratum 0, step 15). Earth-native junior gods (dingir tur-tur) appeal in tears through Nammu and are relieved of their canal toil.
+- **Rejected: Atrahasis** (Stratum 1; later source). Junior gods burn their tools and violently besiege Enlil's house at night (Atrahasis I 41–77).
+- **Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 1–2 places humans as garden stewards with zero Watcher canal-labor crisis.
+- **Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6–10 reframes the Watchers as rebellious heavenly angels who swear an oath on Mount Hermon and are bound underground.
+- **Rejected: New Testament: Jude & 2 Peter** (Stratum 6, ~60–120 CE; later source). Jude 6 and 2 Peter 2:4 adopt the rebellious-angels-bound-in-Tartarus framing from Stratum 5 1 Enoch.
 
-### 15. `gilgamesh_historical_era` — `dssGiants` (`witness_defeat`)
-- **Rejected (Qumran Book of Giants, 4Q203 & 4Q530-533 (Stratum 5, ~2nd–1st c. BCE) → `antediluvian_giant`):** Qumran Book of Giants (4Q530) reframes Gilgamesh as an antediluvian Watchers' giant destroyed in the Flood era.
-- **Defeated by (Sumerian King List (Stratum 0) → `post_flood_uruk_king` / `gilgamesh_sb_rejuvenation`):** Sumerian King List (WB 444): Gilgamesh is a post-Flood king of the First Dynasty of Uruk.
+<a id="human_creation_mechanism"></a>
 
-### 16. `watcher_labor_crisis_nature` — `dssEnoch` (`witness_defeat`)
-- **Rejected (Aramaic 1 Enoch / Book of Watchers, 4Q201-202 & 4Q204-206 (Stratum 5, ~3rd–2nd c. BCE) → `rebellious_angels_bound`):** 1 Enoch 6–10 reframes the Watchers as rebellious heavenly angels who swear an oath on Mount Hermon and are bound underground.
-- **Defeated by (Enki & Ninmah (Stratum 0) → `tearful_appeal_via_nammu` / `labor_breaking_point`):** Earth-native junior gods (dingir tur-tur) appeal in tears through Nammu and are relieved of their canal toil.
+### How were humans made?
 
-## Stratum 6
+- **Undecided: Enki & Ninmah** (Stratum 0, step 16). Humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses.
+- **Undecided: The Song of the Hoe** (Stratum 0, step 16). Humans sprout directly from the earth via Enlil's pickaxe at Uzumua.
+- **Rejected: Atrahasis** (Stratum 1; later source). Humans are formed by slaughtering rebel god We-ila (Geshtu-e) and mixing his blood with clay (Atrahasis I 208–230).
 
-### 17. `watcher_labor_crisis_nature` — `newTestament` (`witness_defeat`)
-- **Rejected (New Testament: Jude & 2 Peter (Stratum 6, ~60–120 CE) → `rebellious_angels_tartarus`):** Jude 6 and 2 Peter 2:4 adopt the rebellious-angels-bound-in-Tartarus framing from Stratum 5 1 Enoch.
-- **Defeated by (Enki & Ninmah (Stratum 0) → `tearful_appeal_via_nammu` / `labor_breaking_point`):** Earth-native junior gods (dingir tur-tur) appeal in tears through Nammu and are relieved of their canal toil.
+<a id="human_mortality_origin"></a>
 
-## Stratum 7
+### Why do humans die?
 
-### 18. `human_mortality_origin` — `augustine` (`witness_defeat`)
-- **Rejected (Augustine of Hippo & Council of Carthage (Stratum 7, ~396–430 CE) → `inherited_peccatum_originale`):** Augustine's peccatum originale transmits guilt and mortality biologically from Adam's sin (~396–430 CE).
-- **Defeated by (Enki & Ninmah (Stratum 0) → `built_in_at_creation` / `humans`):** Humans are created mortal from Day 1 outside Dilmun refuge.
+- **Kept: Enki & Ninmah** (Stratum 0, step 16). Humans are created mortal from Day 1 outside Dilmun refuge.
+- **Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 2–3 attributes human mortality and toil solely to Eden disobedience.
 
-## Stratum 8
+<a id="creation_perfection"></a>
 
-### 19. `flood_vessel_construction` — `quran` (`witness_defeat`)
-- **Rejected (Qur'an (Stratum 8, ~610–632 CE) → `nailed_plank_vessel`):** Qur'an (54:13) describes a nailed-plank Flood vessel.
-- **Defeated by (Old Babylonian Ark Tablet, MS 3026 (Stratum 1, ~1900–1750 BCE) → `round_reed_bitumen_coracle` / `flood_warning`):** Old Babylonian Ark Tablet (MS 3026): a round reed-and-bitumen coracle (quffa).
+### Were humans created flawless?
 
-## Stratum 0 Peer Conflicts (`v_peer_conflicts`)
+- **Kept: Enki & Ninmah** (Stratum 0, step 17). Creation includes built-in mortal frailty, Ninmah's six impaired people, and Enki's Umul.
+- **Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 1:31 pronounces all human creation 'very good'.
 
-### P1. `dilmun_patron_ruler`
-- **Enki & Ninhursag (Stratum 0) (`ensag`):** Dilmun is placed under Ensag at the resolution of Enki and Ninhursag.
-- **Enki and the World Order (Stratum 0) (`ninsikila`):** Enki and the World Order assigns Dilmun to Ninsikila.
+<a id="flood_decree_authority"></a>
 
-### P2. `human_creation_mechanism`
-- **Enki & Ninmah (Stratum 0) (`abzu_clay_womb_gestation`):** Humans are formed bloodlessly from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses.
-- **The Song of the Hoe (Stratum 0) (`earth_sprouting_pickaxe`):** Humans sprout directly from the earth via Enlil's pickaxe at Uzumua.
+### Who decreed the Flood?
+
+- **Kept: Eridu Genesis / Sumerian Flood Story** (Stratum 0, step 22). The Flood is decreed by the divine assembly (An and Enlil).
+- **Rejected: Standard Babylonian Epic of Gilgamesh** (Stratum 2, ~12th–10th c. BCE; later source). Standard Babylonian Gilgamesh XI pins the Flood solely on Enlil acting without deliberation.
+
+<a id="flood_vessel_construction"></a>
+
+### What kind of boat survived the Flood?
+
+- **Kept: Old Babylonian Ark Tablet** (Stratum 1, step 22). Old Babylonian Ark Tablet (MS 3026): a round reed-and-bitumen coracle (quffa).
+- **Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 6:15 specifies a rectangular wooden barge (300 x 50 x 30 cubits).
+
+<a id="flood_survivor_residence"></a>
+
+### Where does the Flood survivor live?
+
+- **Kept: Eridu Genesis / Sumerian Flood Story** (Stratum 0, step 23). Ziusudra is granted eternal 'life like a god' and settled permanently in Dilmun.
+- **Rejected: Standard Babylonian Epic of Gilgamesh** (Stratum 2, ~12th–10th c. BCE; later source). Standard Babylonian Gilgamesh XI relocates the immortal Flood survivor 'far away, at the mouth of the rivers'.
+
+<a id="civic_crafts_origin"></a>
+
+### Where did crafts and civilization come from?
+
+- **Kept: Inanna and Enki** (Stratum 0, step 26). Civic decrees (me) and crafts were given by Enki, not taught by rebel Watchers.
+- **Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 7–8 claims human crafts, metallurgy, and civic arts entered the world through illicit Watcher theft and corruption.
+
+<a id="language_diversification_cause"></a>
+
+### Why are there many languages?
+
+- **Kept: Enmerkar and the Lord of Aratta** (Stratum 0, step 28). Enki alters human speech directly without any rebellious tower (Enmerkar 136–155).
+- **Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel.
+
+<a id="gilgamesh_historical_era"></a>
+
+### When did Gilgamesh live?
+
+- **Kept: Sumerian King List** (Stratum 0, step 32). Sumerian King List (WB 444): Gilgamesh is a post-Flood king of the First Dynasty of Uruk.
+- **Rejected: Qumran Book of Giants** (Stratum 5, ~2nd–1st c. BCE; later source). Qumran Book of Giants (4Q530) reframes Gilgamesh as an antediluvian Watchers' giant destroyed in the Flood era.
+
+<a id="deut32_8_territorial_council"></a>
+
+### Who were the nations divided among (Deut 32:8)?
+
+- **Kept: Pre-Masoretic Deut 32:8** (Stratum 3, step 35). Pre-Masoretic Deut 32:8 (preserved in 4QDeut^j and LXX): 'according to the number of the sons of God' (bene elohim).
+- **Rejected: Masoretic Text Deut 32:8 Scribal Alteration** (Stratum 5; later source). Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the sons of Israel'.

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import render
 import seed
+import test_claims
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "solaris.db"
@@ -68,9 +69,93 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
                 raise AssertionError("Sorted-pair unique index failed to reject reversed edge!")
             except sqlite3.IntegrityError:
                 pass
+
+            # Adversarial trigger-bypass tests (generic over live rows, rolled back cleanly)
+            # 1. Deleting a load-bearing dependency must abort via trg_dep_no_orphan_delete
+            load_dep = conn.execute(
+                """SELECT d.node_id, d.depends_on_id
+                   FROM dependencies d
+                   JOIN node_provides p ON p.node_id = d.depends_on_id
+                   JOIN node_requires r ON r.node_id = d.node_id AND r.fact_id = p.fact_id
+                   WHERE NOT EXISTS (
+                     SELECT 1 FROM v_depends_on v
+                     JOIN node_provides p2 ON p2.node_id = v.depends_on_id
+                     WHERE v.node_id = d.node_id AND p2.fact_id = r.fact_id AND p2.node_id <> d.depends_on_id
+                   )
+                   LIMIT 1"""
+            ).fetchone()
+            if load_dep:
+                try:
+                    conn.execute(
+                        "DELETE FROM dependencies WHERE node_id = ? AND depends_on_id = ?",
+                        (load_dep["node_id"], load_dep["depends_on_id"]),
+                    )
+                    raise AssertionError("trg_dep_no_orphan_delete failed to block dependency delete!")
+                except sqlite3.IntegrityError:
+                    pass
+
+            # 2. Updating a node's stratum below its dependency's stratum must abort via trg_node_stratum_guards
+            cross_dep = conn.execute(
+                """SELECT d.node_id, p.stratum AS parent_stratum
+                   FROM dependencies d
+                   JOIN nodes n ON n.id = d.node_id
+                   JOIN nodes p ON p.id = d.depends_on_id
+                   WHERE p.stratum > -4
+                   LIMIT 1"""
+            ).fetchone()
+            if cross_dep:
+                try:
+                    conn.execute(
+                        "UPDATE nodes SET stratum = ? WHERE id = ?",
+                        (cross_dep["parent_stratum"] - 1, cross_dep["node_id"]),
+                    )
+                    raise AssertionError("trg_node_stratum_guards failed to block backward node stratum update!")
+                except sqlite3.IntegrityError:
+                    pass
+
+            # 3. Narrowing a fact's min_stratum past an existing provider must abort via trg_fact_window_guards
+            prov_fact = conn.execute(
+                """SELECT p.fact_id, n.stratum
+                   FROM node_provides p
+                   JOIN nodes n ON n.id = p.node_id
+                   WHERE n.stratum < 8
+                   LIMIT 1"""
+            ).fetchone()
+            if prov_fact:
+                try:
+                    conn.execute(
+                        "UPDATE facts SET min_stratum = ? WHERE id = ?",
+                        (prov_fact["stratum"] + 1, prov_fact["fact_id"]),
+                    )
+                    raise AssertionError("trg_fact_window_guards failed to block fact window narrowing!")
+                except sqlite3.IntegrityError:
+                    pass
+
+            # 4. Deleting a load-bearing provided fact must abort via trg_provides_no_orphan_delete
+            load_prov = conn.execute(
+                """SELECT p.node_id, p.fact_id
+                   FROM node_provides p
+                   WHERE EXISTS (
+                     SELECT 1 FROM node_requires r
+                     JOIN v_depends_on d ON d.node_id = r.node_id AND d.depends_on_id = p.node_id
+                     WHERE r.fact_id = p.fact_id
+                   )
+                   LIMIT 1"""
+            ).fetchone()
+            if load_prov:
+                try:
+                    conn.execute(
+                        "DELETE FROM node_provides WHERE node_id = ? AND fact_id = ?",
+                        (load_prov["node_id"], load_prov["fact_id"]),
+                    )
+                    raise AssertionError("trg_provides_no_orphan_delete failed to block provided-fact delete!")
+                except sqlite3.IntegrityError:
+                    pass
         finally:
             conn.execute("ROLLBACK TO sql_tests")
             conn.execute("RELEASE sql_tests")
+
+    test_claims.verify_all(conn)
 
     tree = render.compute_walked_tree(conn)
     pos = {nid: i for i, nid in enumerate(tree["topo_order"])}

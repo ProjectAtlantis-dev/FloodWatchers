@@ -24,14 +24,14 @@ Each source is assigned a stratum by its composition / textual era (see [sources
 | 4 | Biblical (~9th–5th c. BCE) | Genesis, Numbers, pre-Masoretic Deut 32:8 (`4QDeut^j`), Job, Psalms |
 | 5 | Hellenistic / Qumran (~3rd–1st c. BCE) | Aramaic *1 Enoch* (`4Q201–202`, `4Q204–212`), *Book of Giants*, *Jubilees*, Daniel, MT Deut 32:8 |
 | 6 | 1st c. BCE – 2nd c. CE | *Parables of Enoch*, New Testament (Jude, 2 Peter), Pseudo-Apollodorus |
-| 7 | Late Antiquity (4th–5th c. CE) | Augustine of Hippo (*peccatum originale*, ~396–430 CE), Council of Carthage (418 CE) |
+| 7–8 | Late Antiquity & Early Islam (4th–7th c. CE) | None in the project data. Augustine (*peccatum originale*, ~396–430 CE) and the Qur'an (54:13, ~610–632 CE) are used only as test fixtures in `db/test_claims.py`, to check that late contradictory claims are defeated |
 
 ## Repository Files
 
 - [origins.md](origins.md) — The Lean-verified dependency tree printed directly from `FloodWatchers.lean`.
 - [origins_plain.md](origins_plain.md) — Plain-English narrative and resolved contradictions generated directly from `FloodWatchers.lean --plain`.
 - [sources.md](sources.md) — Primary source catalog by stratum (museum sigla, Qumran manuscripts, and dating).
-- [rejected.md](rejected.md) — Registry of later claims formally defeated by earlier artifacts (`FloodWatchers.lean --rejected`).
+- [rejected.md](rejected.md) — Later claims defeated by earlier artifacts, indexed by question and by source. Generated from `solaris.db` by `./runDb`; search it with `./askDb rejected <word>`.
 - [FloodWatchers.lean](FloodWatchers.lean) — First-principles Lean 4 STRIPS/Prolog state-machine, automated contradiction resolver, and walked causal dependency tree (`--plain`, `--rejected`).
 - [FloodWatchersOrig.lean](FloodWatchersOrig.lean) — Archived original Lean 4 formalization of relational domain proofs, chronology/population models, and Stratum 0–7 witness checks.
 
