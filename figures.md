@@ -20,7 +20,9 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [uruk_hero_king](#uruk_hero_king) | King of Uruk and hero of the epic | Gilgamesh |
 | [dilmun_first_ruler](#dilmun_first_ruler) | Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan | Ninsikila |
 | [dilmun_later_lord](#dilmun_later_lord) | Lord of Dilmun, born to heal Enki | Ensag |
-| [nazarene_messiah](#nazarene_messiah) | First-century Judean teacher and messianic figure of the New Testament | Jesus |
+| [god_of_abraham](#god_of_abraham) | God of Abraham and patron deity of Israel, allotted Jacob/Israel in the divine council | YHWH (the LORD) → God of Abraham → Almighty God (El Shaddai) → Jehovah (the LORD) |
+| [abraham](#abraham) | Patriarch called from Ur to Canaan under covenant with the God of Abraham | Abram → Abraham |
+| [nazarene_messiah](#nazarene_messiah) | First-century Judean teacher and messianic figure of the New Testament | Jesus → Christus |
 
 <a id="first_alone_god"></a>
 
@@ -155,6 +157,26 @@ Lord of Dilmun, born to heal Enki.
 
 - **Ensag**: earliest name. Enki & Ninhursag (0)
 
+<a id="god_of_abraham"></a>
+
+## god_of_abraham
+
+God of Abraham and patron deity of Israel, allotted Jacob/Israel in the divine council.
+
+- **YHWH (the LORD)**: earliest name. Pre-Masoretic Deut 32:8 (3)
+- **God of Abraham**: another name for the same figure. Genesis (4)
+- **Almighty God (El Shaddai)**: another name for the same figure. Genesis (4)
+- **Jehovah (the LORD)**: another name for the same figure. 1–2 Kings: Deuteronomistic History (4), Exilic / Early Post-Exilic Prophets: Ezekiel (4), Book of Job (4)
+
+<a id="abraham"></a>
+
+## abraham
+
+Patriarch called from Ur to Canaan under covenant with the God of Abraham.
+
+- **Abram**: earliest name. Genesis (4)
+- **Abraham**: another name for the same figure. Genesis (4)
+
 <a id="nazarene_messiah"></a>
 
 ## nazarene_messiah
@@ -162,3 +184,4 @@ Lord of Dilmun, born to heal Enki.
 First-century Judean teacher and messianic figure of the New Testament.
 
 - **Jesus**: earliest name. Pauline Epistles: Romans 5 & 1 Corinthians 15 (7), Gospels of Matthew & Luke: Birth Narratives (7)
+- **Christus**: another name for the same figure. Tacitus (7)

@@ -37,6 +37,10 @@ Only **Python 3** (with built-in `sqlite3`) is required—no external packages t
 
 To edit the model, change [db/seed.py](db/seed.py) (not the generated `.md` files) and re-run `./runDb`.
 
+## Why SQLite?
+
+This project started in **Lean 4**, growing to ~5,000 lines of rules—but in practice it lacked real rigor and never caught any actual errors in the model. It was then rewritten in **Prolog** for declarative querying, and finally simplified into the current **SQLite dependency-tree database** ([db/schema.sql](db/schema.sql) + [db/seed.py](db/seed.py)), where foreign keys, triggers, recursive views, and automated rule tests ([db/test_claims.py](db/test_claims.py)) catch contradictions, ordering bugs, unbacked quotes, and missing dependencies on every `./runDb`.
+
 ## What the Rule Set Does
 
 1. **Builds a logically consistent human origins story from the earliest actual artifacts.** The earliest uncontradicted primary texts establish the baseline for each topic (creation, civilization, mortality, the Flood, and post-Flood terms).

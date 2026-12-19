@@ -56,6 +56,15 @@ def local_copy(source_text: sqlite3.Row) -> list[tuple[str, str, str]] | None:
     return [("", "", path.read_text(encoding="utf-8", errors="replace"))]  # plain text: no line numbers to look up
 
 
+def missing_copies(conn: sqlite3.Connection) -> list[tuple[str, str, int]]:
+    """[(source, local file, stored quotes)] for texts not on disk, whose quotes therefore go unchecked."""
+    return [(r["source_id"], r["local_file"], r["quotes"]) for r in conn.execute(
+        """SELECT t.source_id, t.local_file, COUNT(p.id) AS quotes
+           FROM source_texts t JOIN passages p ON p.source_id = t.source_id
+           GROUP BY t.source_id, t.local_file ORDER BY t.source_id""")
+        if not (TEXTS_DIR / r["local_file"]).exists()]
+
+
 def quote_is_in(quote: str, text: str) -> bool:
     """Every part of the quote appears in the text, in order."""
     hay, at = squash(text), 0

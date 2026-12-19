@@ -431,16 +431,18 @@ CREATE TABLE tracked_nouns (
   fact_id TEXT NOT NULL REFERENCES facts(id) ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
--- Ghost-noun detector: flags any node whose summary mentions a tracked noun without providing or requiring its fact.
+-- Ghost-noun detector: flags any active node whose rendered text (summary + mechanism inferences)
+-- mentions a tracked noun without providing or requiring its fact.
 -- Must always be empty; otherwise a step is using an unmodeled noun that trg_requires_satisfied_* cannot check.
 CREATE VIEW v_untracked_noun_uses AS
 WITH padded AS (
   SELECT
-    id AS node_id,
-    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(
-      lower(summary),
-      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' ') || ' ' AS words
-  FROM nodes
+    n.id AS node_id,
+    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+      lower(n.summary || ' ' || COALESCE((SELECT group_concat(i.statement, ' ') FROM node_inferences i WHERE i.node_id = n.id AND i.kind = 'mechanism'), '')),
+      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' ') || ' ' AS words
+  FROM nodes n
+  WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps)
 )
 SELECT p.node_id, t.term, t.fact_id
 FROM padded p
@@ -448,6 +450,46 @@ JOIN tracked_nouns t
   ON instr(p.words, ' ' || lower(t.term) || ' ') > 0
 WHERE NOT EXISTS (SELECT 1 FROM node_provides np WHERE np.node_id = p.node_id AND np.fact_id = t.fact_id)
   AND NOT EXISTS (SELECT 1 FROM node_requires nr WHERE nr.node_id = p.node_id AND nr.fact_id = t.fact_id);
+
+-- General figure-reference detector: automatically derived from `figures` + `figure_names`.
+-- Any active node mentioning a figure's name (where that figure has an origin `node_id`) must either:
+--   - be that figure's node,
+--   - causally depend on it (`v_depends_on`), or
+--   - for `observation` nodes only (which don't causally require a mythic agent), occur strictly after it (`v_before`).
+-- Catches both missing dependencies and forward-references to figures not yet introduced.
+CREATE VIEW v_untracked_figure_uses AS
+WITH padded AS (
+  SELECT
+    n.id AS node_id,
+    n.layer,
+    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+      lower(n.summary || ' ' || COALESCE((SELECT group_concat(i.statement, ' ') FROM node_inferences i WHERE i.node_id = n.id AND i.kind = 'mechanism'), '')),
+      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' ') || ' ' AS words
+  FROM nodes n
+  WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps)
+),
+fig_terms AS (
+  SELECT DISTINCT f.id AS figure_id, f.node_id AS origin_node, lower(fn.name) AS term
+  FROM figures f
+  JOIN figure_names fn ON fn.figure_id = f.id
+  WHERE f.node_id IS NOT NULL AND length(fn.name) >= 3
+)
+SELECT p.node_id, ft.figure_id, ft.term, ft.origin_node
+FROM padded p
+JOIN fig_terms ft
+  ON instr(p.words, ' ' || ft.term || ' ') > 0
+WHERE p.node_id <> ft.origin_node
+  AND NOT EXISTS (
+    SELECT 1 FROM v_depends_on d
+    WHERE d.node_id = p.node_id AND d.depends_on_id = ft.origin_node
+  )
+  AND NOT (
+    p.layer = 'observation'
+    AND EXISTS (
+      SELECT 1 FROM v_before b
+      WHERE b.earlier_id = ft.origin_node AND b.later_id = p.node_id
+    )
+  );
 
 -- Declaratively discovered witness & physical defeats:
 -- Later-tier claim disagrees with an accepted (earliest-tier, non-inference) claim on the SAME topic.
@@ -508,6 +550,7 @@ CREATE TABLE set_aside (
   id          TEXT PRIMARY KEY,
   name        TEXT NOT NULL,
   search_term TEXT CHECK (length(search_term) >= 4),  -- must not appear anywhere in the model; NULL if only one use of it was dropped
+  together_with TEXT CHECK (together_with IS NULL OR (length(together_with) >= 4 AND search_term IS NOT NULL)),  -- if set, only the two terms in one place are banned; each may appear alone
   reason      TEXT NOT NULL,
   decided_by  TEXT NOT NULL CHECK (decided_by IN ('user', 'model')),
   decided_on  TEXT NOT NULL CHECK (decided_on GLOB '????-??-??')
@@ -559,12 +602,14 @@ WITH used(place, body) AS (
   UNION ALL SELECT 'facts:' || id, id || ' ' || description FROM facts
   UNION ALL SELECT 'sources:' || id, id || ' ' || label FROM sources
   UNION ALL SELECT 'source_claims:' || source_id || '/' || topic_id, value || ' ' || statement FROM source_claims
-  UNION ALL SELECT 'node_inferences:' || node_id || '/' || kind, statement FROM node_inferences
-  UNION ALL SELECT 'unattributed_sites:' || id, id || ' ' || name || ' ' || what FROM unattributed_sites
+  -- an inference, or a site tied to a step, is read together with that step's text
+  UNION ALL SELECT 'node_inferences:' || i.node_id || '/' || i.kind, i.statement || ' ' || n.summary FROM node_inferences i JOIN nodes n ON n.id = i.node_id
+  UNION ALL SELECT 'unattributed_sites:' || u.id, u.id || ' ' || u.name || ' ' || u.what || ' ' || COALESCE(n.summary, '') FROM unattributed_sites u LEFT JOIN nodes n ON n.id = u.node_id
   UNION ALL SELECT 'source_motifs:' || source_id || '/' || motif_id, detail FROM source_motifs
 )
 SELECT s.id AS set_aside_id, u.place
-FROM set_aside s JOIN used u ON instr(lower(u.body), lower(s.search_term)) > 0;
+FROM set_aside s JOIN used u ON instr(lower(u.body), lower(s.search_term)) > 0
+  AND (s.together_with IS NULL OR instr(lower(u.body), lower(s.together_with)) > 0);
 
 -- Story motifs, tagged per source. No row links one source to another: the views below find the links.
 CREATE TABLE motifs (

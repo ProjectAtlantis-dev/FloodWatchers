@@ -62,6 +62,9 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
     ghost_nouns = conn.execute("SELECT node_id, term, fact_id FROM v_untracked_noun_uses").fetchall()
     assert not ghost_nouns, f"Nodes mention tracked nouns without providing or requiring them: {[tuple(r) for r in ghost_nouns]}"
 
+    ghost_figures = conn.execute("SELECT node_id, figure_id, term, origin_node FROM v_untracked_figure_uses").fetchall()
+    assert not ghost_figures, f"Nodes mention figures without depending on their origin node: {[tuple(r) for r in ghost_figures]}"
+
     uncited = [(r["kind"], r["ref"]) for r in conn.execute(
         "SELECT kind, ref FROM v_statements WHERE loaded AND passages = 0 AND gap IS NULL")]
     assert not uncited, f"Statements from texts we hold, with neither a passage nor a recorded gap: {uncited}"
@@ -223,13 +226,23 @@ def main() -> int:
         if stats["fallen"]:
             print(f"  Out of the story, because a claim they need is rejected: {', '.join(stats['fallen'])} (./askDb fallen)")
 
+        missing = texts.missing_copies(conn)
+        if missing:
+            total = conn.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+            print(f"  NOT CHECKED: {sum(n for _, _, n in missing)} of {total} quotes, because these texts are not in texts/:")
+            for source_id, local_file, n in missing:
+                print(f"    {source_id} ({n}): {local_file}")
+
         origins_text = render.render_origins_md(conn)
         plain_text = render.render_origins_plain_md(conn)
         leaked = [r[0] for r in conn.execute("SELECT DISTINCT later_statement FROM v_rejected_claims") if r[0].rstrip(".") in plain_text]
         assert not leaked, f"Rejected claims belong in rejected.md, not in the story: {leaked}"
         catalog = (ROOT_DIR / "sources.md").read_text(encoding="utf-8").lower()
-        stale = [r["name"] for r in conn.execute("SELECT name, search_term FROM set_aside WHERE search_term IS NOT NULL") if r["search_term"].lower() in catalog]
+        stale = [r["name"] for r in conn.execute("SELECT name, search_term, together_with FROM set_aside WHERE search_term IS NOT NULL")
+                 if any(r["search_term"].lower() in line and (r["together_with"] or "").lower() in line for line in catalog.splitlines())]
         assert not stale, f"Set aside on purpose, but still listed in sources.md: {stale}"
+        uncatalogued = [r["id"] for r in conn.execute("SELECT id FROM sources ORDER BY num") if f"`{r['id'].lower()}`" not in catalog]
+        assert not uncatalogued, f"Sources with no entry in sources.md: {uncatalogued}"
         rejected_text = render.render_rejected_md(conn)
         origins_path = ROOT_DIR / "origins.md"
         plain_path = ROOT_DIR / "origins_plain.md"

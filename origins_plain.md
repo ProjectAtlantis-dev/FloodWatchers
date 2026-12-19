@@ -4,26 +4,26 @@ See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Rejected 
 
 Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.
 
-Jump to: [The World Without Oxygen](#from-nammu) · [After Oxygen, Before Humans](#from-great_oxidation) · [The First Humans](#from-humans) · [Grain & Sheep Come Down](#from-grain_to_sumer) · [The First Kings & Cities](#from-antediluvian_cities) · [The Flood](#from-flood_warning) · [After the Flood](#from-world_restart) · [Late Bronze Age Texts](#from-ugarit_council) · [Early 1st Millennium BCE Texts](#from-israelite_monarchy_council) · [Exilic / Persian Era](#from-exilic_yehud_transition) · [Hellenistic / Qumran Era](#from-hellenistic_qumran_horizon)
+Jump to: [The World Without Oxygen](#from-nammu) · [After Oxygen, Before Humans](#from-great_oxidation) · [The First Humans](#from-humans) · [Grain & Sheep Come Down](#from-grain_to_sumer) · [The First Kings & Cities](#from-antediluvian_cities) · [The Flood](#from-flood_warning) · [After the Flood](#from-world_restart) · [Late Bronze Age Texts](#from-ugarit_council) · [Early 1st Millennium BCE Texts](#from-israelite_monarchy_council) · [Exilic / Persian Era](#from-exilic_yehud_transition) · [Hellenistic / Qumran Era](#from-hellenistic_qumran_horizon) · [Jesus & Early Christian Reception](#from-jesus)
 
-| Earliest name | Also called | Match |
-|---|---|---|
-| [Enlil](figures.md#executive_god) | Nunamnir | same figure |
-| [Enki](figures.md#freshwater_wisdom_god) | Nudimmud | same figure |
-| [Ninhursag](figures.md#mother_goddess) | Nintud, Ninmah | same figure |
+| Prior name | Alias |
+|---|---|
+| [Enlil](figures.md#executive_god) | Nunamnir |
+| [Enki](figures.md#freshwater_wisdom_god) | Nudimmud |
+| [Ninhursag](figures.md#mother_goddess) | Nintud, Ninmah |
 
-Later name changes are listed where they begin; see [figures.md](figures.md).
+Later aliases are listed where they begin; see [figures.md](figures.md).
 
 <a id="from-nammu"></a>
 
 ## The World Without Oxygen
 
-- **O1** <a id="nammu"></a>Nammu is the primeval mother, who gives birth to the senior gods. Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world under air with no oxygen.
+- **O1** <a id="nammu"></a>Nammu is the primeval mother, who gives birth to Heaven (An) and Earth (Ki). Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world under air with no oxygen.
 - **O2** <a id="ki"></a>Heaven (An) and Earth (Ki) are separated (Song of the Hoe). The land is dry, barren and unwatered, under a sky with no oxygen.
 - **O3** <a id="abzu"></a>The Abzu, also called the Engur, is deep, flowing fresh water underground, with wet clay at its top (im ugu abzu-ka). The water of the Abzu has no oxygen in it, and it can feed waterworks on the surface.
 - **O4** <a id="enki"></a>Nammu gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the Abzu / Engur, rather than on dry land.
-- **O5** <a id="ninhursag"></a>Within that same senior generation, Nammu also gives birth to the other senior gods and goddesses—including Ninhursag and the birth-goddesses skilled in womb-gestation and midwifery.
-- **O6** <a id="realms_divided"></a>Once heaven and earth are apart, An takes the heavens for himself and Enlil takes the earth, and the nether world (Kur) is given to Ereshkigal. Enki sets sail for the nether world, and hailstones batter him on the way (Gilgamesh, Enkidu and the Nether World).
+- **O5** <a id="ninhursag"></a>Nammu also gives birth to the other senior gods and goddesses—including Enlil, Ereshkigal, Ninhursag, and the birth-goddesses skilled in womb-gestation and midwifery.
+- **O6** <a id="realms_divided"></a>Once heaven and earth are apart, An takes the heavens for himself and Enlil takes the earth, and the nether world (Kur) is given to Ereshkigal. Enki sets sail for the nether world, and hailstones batter him on the way.
 - **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers).
 - **O8** <a id="assembly_rule_of_law"></a>In Nippur, Enlil has sex with Ninlil after she refuses him, and she conceives the moon god Suen, also called Nanna. In the Ki-ur, the fifty great gods and the seven gods who decide destinies arrest Enlil as ritually impure and expel him from the city, so even the chief god answers to the assembly. Ninlil follows him. At the river of the underworld (Kur) she conceives Ninazu, and at the ferry Enbilulu. The poem ends by praising Enlil as king, without describing his return (Enlil and Ninlil).
 - **O9** <a id="dilmun"></a>Dilmun begins as dry, unwatered surface land (Ki). Enki gives it to Ninsikila, who complains that it has no water, so he channels fresh water up from underground to sweeten its waters and irrigate its barren ground. (Enki and the World Order likewise has him purify Dilmun and put Ninsikila in charge.) The air of the wider planet still has no oxygen, so there is no aging split yet.
@@ -63,13 +63,12 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 
 ## The First Kings & Cities
 
-| Earliest name | New name here | Match |
-|---|---|---|
-| [An](figures.md#sky_god) | Anu | same figure |
-| [Enki](figures.md#freshwater_wisdom_god) | Ea | same figure |
-| [Ninhursag](figures.md#mother_goddess) | Nintu, Mami | same figure |
-| [minor gods (dingir tur-tur)](figures.md#junior_gods) | Igigi | same role |
-| [Ziusudra](figures.md#flood_survivor) | Atrahasis | same role |
+| Prior name | Alias |
+|---|---|
+| [An](figures.md#sky_god) | Anu |
+| [Ninhursag](figures.md#mother_goddess) | Nintu, Mami |
+| [minor gods (dingir tur-tur)](figures.md#junior_gods) | Igigi |
+| [Ziusudra](figures.md#flood_survivor) | Atrahasis |
 
 - **O26** <a id="antediluvian_cities"></a>Kingship descends from heaven and the five antediluvian cities are founded and assigned to patron deities—Eridu (Enki), Bad-tibira, Larak, Sippar (Utu; 7th king Enmeduranki in WB 444), and Shuruppak (Sud)—with long antediluvian reigns measured in sars.
 - **O27** <a id="apkallu_sages"></a>Seven fish-sages (apkallu) of the Apsu, wise like Enki their lord, teach people and advise the kings before the Flood. After the Flood they are sent back down to the Apsu and told not to come up again (from the Erra Epic and later sage lists, Stratum 3 and after, as no Sumerian text we hold tells of them).
@@ -86,12 +85,15 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 
 ## After the Flood
 
-| Earliest name | New name here | Match |
-|---|---|---|
-| [Ninhursag](figures.md#mother_goddess) | Belet-ili | same figure |
-| [Utu](figures.md#sun_god) | Shamash | same figure |
-| [Inanna](figures.md#love_war_goddess) | Ishtar | same figure |
-| [Ziusudra](figures.md#flood_survivor) | Utnapishtim | same role |
+| Prior name | Alias |
+|---|---|
+| [Enki](figures.md#freshwater_wisdom_god) | Ea |
+| [Ninhursag](figures.md#mother_goddess) | Belet-ili |
+| [Utu](figures.md#sun_god) | Shamash |
+| [Inanna](figures.md#love_war_goddess) | Ishtar |
+| [Ziusudra](figures.md#flood_survivor) | Utnapishtim, Noah |
+| [YHWH (the LORD)](figures.md#god_of_abraham) | God of Abraham, Almighty God (El Shaddai) |
+| [Abram](figures.md#abraham) | Abraham |
 
 - **O31** <a id="world_restart"></a>All the lands, low and high, lie flattened. The Anuna gods have no evening meal, and no dwellings are laid out. An, Enlil, Enki and Ninhursag preserve the seed of mankind, and the black-headed people are made afresh. The four-legged animals spread widely, there are fish and fowl in the marshes, and the greenery of the high steppe is gathered in joy. The canals are not yet dug (Sumerian Adapa).
 - **O32** <a id="post_flood_population_caps"></a>So that human numbers and noise never again lead to a Flood, Enki and Nintu institute permanent demographic limits on humanity—infant mortality, barren women, and celibate priestess orders (Atrahasis III vi–vii; conservative post-Flood extension of Stratum 0).
@@ -100,21 +102,22 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 - **O35** <a id="adapa_obedience_mortality"></a>After the Flood, Kish is the pillar of the land and a man is chosen as shepherd, but mankind is confused and has no directive. Adapa, the sage of Eridu, is out catching carp for Enki's meals when the South Wind blows in fury. He breaks its wing, and for seven days and nights it does not blow. An calls him up to heaven. Enki has warned him that the bread and water there are presents of death, so he refuses them, and An laughs that Enki has prevented him from giving his breath to the people. The great gods answer that the wing will be put in order, and the commands, ordinances and powers of An emerge in the land.
 - **O36** <a id="world_order_allotment"></a>Enki decrees the fates of Sumer and Meluhha, puts Ninsikila in charge of Dilmun and gives animals to the Martu nomads, while Elam's houses are destroyed. He fills the Tigris and puts a god in charge of each task, such as Enbilulu over the Tigris and Euphrates.
 - **O37** <a id="me_transfer"></a>Civilizational decrees (me—kingship, priesthood, law, crafts, music) are transferred from Enki's Eridu to Inanna's Uruk via Enki's drunken banquet gift.
-- **O38** <a id="divine_human_hybrids"></a>Gods and humans produce mortal divine-human offspring: in the post-Flood First Dynasty of Uruk, Meskiaggasher is named as the son of the sun god Utu, and four kings later Gilgamesh is born to the goddess Ninsumun (later Ninsun), a king without equal yet still mortal.
-- **O39** <a id="speech_diversification"></a>In Enmerkar's Uruk (post-Flood First Dynasty of Uruk in WB 444), the Incantation of Nudimmud (another name for Enki) recalls a single tongue praising Enlil and Enki altering human speech across Shubur, Hamazi, Sumer, Akkad, and Martu (noting the Sumerological debate over past fragmentation vs. future unification).
+- **O38** <a id="divine_human_hybrids"></a>Gods and humans produce mortal divine-human offspring: in the post-Flood First Dynasty of Uruk, Meskiaggasher is named as the son of the sun god Utu, becoming lord and king of E-ana before entering the sea and disappearing (Sumerian King List).
+- **O39** <a id="speech_diversification"></a>Enmerkar of Uruk (post-Flood First Dynasty of Uruk in WB 444) has his messenger chant the incantation of Nudimmud, another name for Enki, to the lord of Aratta. Shubur and Hamazi are many-tongued, and it was Enki who placed the languages in people's mouths. The incantation looks to a day with no snake, scorpion, hyena or lion, when no one is afraid and Shubur, Hamazi, Sumer, Akkad and the Martu land address Enlil together in a single language. Enki will change the speech in their mouths, and the speech of mankind will be one (Enmerkar and the Lord of Aratta).
 - **O40** <a id="gilgamesh"></a>Post-Flood king of the First Dynasty of Uruk (Sumerian King List), born to the goddess Ninsumun (later Ninsun), praised as a king without equal yet still mortal (The Death of Gilgamesh).
 - **O41** <a id="gilgamesh_sb_rejuvenation"></a>In the Standard Babylonian recension (Tablet I 48; Tablet XI), Uruk's 2/3-divine king Gilgamesh briefly reaches the immortal Flood survivor (which either relies on his 2/3-divine physiology or reflects Stratum 2 narrative framing, as he is not granted permanent residence) and loses the underwater rejuvenation plant to a serpent—confirming mortality persists post-Flood.
 - **O42** <a id="gilgamesh_death"></a>After reaching Ziusudra in his dwelling place, Gilgamesh dies. Enki asks the gods whether his divine mother can spare him, but after Ziusudra they had sworn that no human would live forever again. Enlil gave him kingship, not eternal life, so he goes down to the underworld (Kur) as its governor and judge of the dead (The Death of Gilgamesh, a Stratum 0 poem).
 - **O43** <a id="hammurabi_delegation"></a>Dated monumental witness (Louvre Sb 8, ~1755–1750 BCE): Anu and Enlil grant regional mandate to Marduk and civil law under Shamash to Hammurabi to govern the 'black-headed people' (salmat qaqqadim)—confirming delegated human kingship and law in historical Babylon.
+- **O56** <a id="abraham"></a>In Genesis 11:31–17:19 (Stratum 4, ~6th–5th c. BCE), Abram—renamed Abraham—leaves Ur of the Chaldees for Canaan under a covenant with the LORD (the God of Abraham, appearing as Almighty God) promising land and descendants through Isaac. Zero contemporary Bronze Age inscriptions attest Abraham, and Ur of the Chaldees reflects 1st-millennium editorial updating.
 
 <a id="from-ugarit_council"></a>
 
 ## Late Bronze Age Texts
 
-| Earliest name | New name here | Match |
-|---|---|---|
-| [An](figures.md#sky_god) | El | same role |
-| [minor gods (dingir tur-tur)](figures.md#junior_gods) | seventy sons of Athirat | same role |
+| Prior name | Alias |
+|---|---|
+| [An](figures.md#sky_god) | El |
+| [minor gods (dingir tur-tur)](figures.md#junior_gods) | seventy sons of Athirat |
 
 - **O44** <a id="ugarit_council"></a>The Ugaritic Baal Cycle (~1400–1200 BCE) attests a four-tier divine household (El and Athirat, seventy sons of Athirat, craftsman Kothar-wa-Khasis, and messengers), corroborating the plural senior-council and junior-deity structure in the Levant.
 - **O45** <a id="merneptah_israel"></a>Pharaoh Merneptah's Year 5 victory stele (Cairo CG 34025, ~1208 BCE) records 'Israel' (ysrỉꜣr) as a tribal people in Canaan—strictly downstream of Sumerian (Stratum 0) and Old Babylonian (Stratum 1) civilization.
@@ -123,20 +126,19 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 
 ## Early 1st Millennium BCE Texts
 
-| Earliest name | New name here | Match |
-|---|---|---|
-| [An](figures.md#sky_god) | Elyon | same role |
-| [minor gods (dingir tur-tur)](figures.md#junior_gods) | sons of God | same role |
+| Prior name | Alias |
+|---|---|
+| [An](figures.md#sky_god) | Elyon |
+| [minor gods (dingir tur-tur)](figures.md#junior_gods) | sons of God |
+| [YHWH (the LORD)](figures.md#god_of_abraham) | Jehovah (the LORD) |
 
 - **O46** <a id="israelite_monarchy_council"></a>The Aramaic Tel Dan Stele (~9th c. BCE) attests the kingdoms of Israel and the House of David, while pre-exilic Israelite poetry (Deut 32:8 'sons of God' territorial allotment, preserved in the later manuscript 4QDeut^j; Ps 29, 82, 89) preserves West-Semitic divine-council plurality.
+- **O52** <a id="solomon_first_temple"></a>In 1 Kings 6–8 (final Deuteronomistic form ~6th c. BCE), King Solomon builds the First Temple (the house of the LORD) in Jerusalem over seven years as a dwelling place for the LORD; 2 Kings 25:9 records its burning by Babylon in 586 BCE. No contemporary 10th-century BCE extrabiblical inscription attests Solomon or the building directly.
+- **O53** <a id="nebuchadnezzar_judah_rebellions"></a>Under Nebuchadnezzar II's Neo-Babylonian Empire, Judah becomes a vassal and rebels twice (Jehoiakim, then Zedekiah; 2 Kings 24:1, 20). The contemporary Babylonian Chronicle (BM 21946) records Nebuchadnezzar capturing Jerusalem in 597 BCE, seizing its king, appointing a king of his own choice, and taking tribute to Babylon; after Zedekiah's rebellion, Babylon burns the First Temple and Jerusalem in 586 BCE (2 Kings 25:9).
 
 <a id="from-exilic_yehud_transition"></a>
 
 ## Exilic / Persian Era
-
-| Earliest name | New name here | Match |
-|---|---|---|
-| [Ziusudra](figures.md#flood_survivor) | Noah | same role |
 
 - **O47** <a id="exilic_yehud_transition"></a>Following the 586 BCE fall of Jerusalem and the Babylonian Exile (597–539 BCE), Persian-era Yehud (Second Temple ~516 BCE) marks the transition from pre-exilic Israelite council-Yahwism into Second Temple Judaism and the final shaping of Genesis 1–50.
 
@@ -144,8 +146,21 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 
 ## Hellenistic / Qumran Era
 
-| Earliest name | New name here | Match |
-|---|---|---|
-| [minor gods (dingir tur-tur)](figures.md#junior_gods) | Watchers | same role |
+| Prior name | Alias |
+|---|---|
+| [minor gods (dingir tur-tur)](figures.md#junior_gods) | Watchers |
 
 - **O48** <a id="hellenistic_qumran_horizon"></a>Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10).
+
+<a id="from-jesus"></a>
+
+## Jesus & Early Christian Reception
+
+| Prior name | Alias |
+|---|---|
+| [minor gods (dingir tur-tur)](figures.md#junior_gods) | angels who sinned |
+| [Jesus](figures.md#nazarene_messiah) | Christus |
+
+- **O50** <a id="jesus"></a>Born in Judea to a human mother (Mary) via divine conception from the Holy Spirit (Matthew 1:18; Luke 1:35)—the Stratum 7 divine-human offspring pattern.
+- **O54** <a id="jesus_death"></a>Jesus of Nazareth is executed in Judea under the Roman procurator Pontius Pilate during the reign of Tiberius (~30 CE; Tacitus, Annals 15.44; 1 Cor 15:3).
+- **O55** <a id="jesus_appearances"></a>Paul reports that after his death Jesus appeared to Cephas, then to the twelve, then to more than five hundred people at one time, most of them still alive when Paul writes (~50s CE), then to James and all the apostles, and last of all to Paul himself (1 Cor 15:5–8).

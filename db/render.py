@@ -127,41 +127,39 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
     return "\n".join(lines) + "\n"
 
 
-def name_changes_by_phase(conn: sqlite3.Connection) -> Dict[str, List[Tuple[str, str, str]]]:
-    """New names for already-known figures, keyed by the heading over the first step that rests on the name's source.
+def name_changes_by_phase(conn: sqlite3.Connection) -> Dict[str, List[Tuple[str, str]]]:
+    """Aliases for figures per stratum, keyed by the heading over the first step that rests on the alias's source.
 
-    Rows are (earliest name, new names, how they match). The story is told in the names of the earliest texts
-    (Stratum <= 0), so those are keyed under "". A source no step rests on must add no new name."""
+    Rows are (prior name, aliases). The prior name is always the earliest stratum's primary name.
+    Stratum <= 0 aliases are keyed under ""."""
     starts = {r["source_id"]: r["phase"] for r in conn.execute(
         """SELECT d.source_id, s.phase, MIN(s.place) FROM dependencies d JOIN v_story s ON s.node_id = d.node_id
            WHERE d.kind = 'needs' GROUP BY d.source_id""")}
-    match = {"same_role": "same role", "inference": "suspected match"}
-    changes: Dict[str, List[Tuple[str, str, str]]] = defaultdict(list)
+    changes: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
     for fig in conn.execute("SELECT id FROM figures ORDER BY rowid").fetchall():
         main, seen = None, set()
-        new: Dict[Tuple[str, str], List[str]] = defaultdict(list)
+        new: Dict[str, List[str]] = defaultdict(list)
         for r in conn.execute(
             """SELECT n.name, n.link, n.source_id, s.stratum FROM figure_names n JOIN sources s ON s.id = n.source_id
-               LEFT JOIN (SELECT d.source_id, MIN(v.place) AS place FROM dependencies d JOIN v_story v ON v.node_id = d.node_id
-                          WHERE d.kind = 'needs' GROUP BY d.source_id) f ON f.source_id = n.source_id
-               WHERE n.figure_id = ? ORDER BY MAX(s.stratum, 0) > 0, CASE WHEN s.stratum <= 0 THEN s.stratum END,
-                        CASE WHEN s.stratum > 0 THEN IFNULL(f.place, 1e9) END, n.link <> 'primary', n.rowid""",
+               WHERE n.figure_id = ? ORDER BY s.stratum, n.link <> 'primary', n.rowid""",
             (fig["id"],),
         ):
+            if r["stratum"] > 0 and r["source_id"] not in starts:
+                continue
             if r["name"].lower() in seen:
                 continue
             seen.add(r["name"].lower())
             if main is None:
                 main = r["name"]
             else:
-                new[("" if r["stratum"] <= 0 else starts[r["source_id"]], match.get(r["link"], "same figure"))].append(r["name"])
-        for (phase, how), names in new.items():
-            changes[phase].append((f"[{main}](figures.md#{fig['id']})", ", ".join(names), how))
+                new["" if r["stratum"] <= 0 else starts[r["source_id"]]].append(r["name"])
+        for phase, names in new.items():
+            changes[phase].append((f"[{main}](figures.md#{fig['id']})", ", ".join(names)))
     return changes
 
 
-def name_table(rows: List[Tuple[str, str, str]], new_heading: str) -> List[str]:
-    return [f"| Earliest name | {new_heading} | Match |", "|---|---|---|", *(f"| {' | '.join(row)} |" for row in rows)]
+def name_table(rows: List[Tuple[str, str]]) -> List[str]:
+    return ["| Prior name | Alias |", "|---|---|", *(f"| {' | '.join(row)} |" for row in rows)]
 
 
 def motif_trace(conn: sqlite3.Connection, source_id: str) -> Tuple[List[dict], List[Tuple[str, int]]]:
@@ -225,8 +223,8 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         f"Jump to: {toc}",
     ]
     if changes[""]:
-        lines.extend(["", *name_table(changes[""], "Also called"), "",
-                      "Later name changes are listed where they begin; see [figures.md](figures.md)."])
+        lines.extend(["", *name_table(changes[""]), "",
+                      "Later aliases are listed where they begin; see [figures.md](figures.md)."])
     current = None
     for nid in tree["topo_order"]:
         n = nodes_map[nid]
@@ -234,7 +232,7 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
             current = n["phase"]
             lines.extend(["", f'<a id="from-{nid}"></a>', "", f"## {current}", ""])
             if changes[current]:
-                lines.extend([*name_table(changes[current], "New name here"), ""])
+                lines.extend([*name_table(changes[current]), ""])
             if undecided[current]:
                 lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current], ""])
         lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}')

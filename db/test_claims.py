@@ -239,6 +239,23 @@ def verify_set_aside(conn: sqlite3.Connection) -> None:
         conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_source__', 'Zzqsite report', -2)")
         want = {"nodes:__test_node__", "sources:__test_source__"}
         assert caught() == want, f"Set-aside item came back unnoticed: {want ^ caught()}"
+
+        # Göbekli Tepe is never the Holy Mound: each may be named alone, but any link between them fails.
+        linked = lambda: {r["place"] for r in conn.execute("SELECT * FROM v_set_aside_in_use WHERE set_aside_id = 'gobekli_holy_mound'")}
+        assert not linked(), f"Göbekli Tepe is linked to the Holy Mound: {linked()}"
+        for place, attempt in [
+            ("unattributed_sites:gobekli_tepe", "UPDATE unattributed_sites SET what = what || '; the Holy Mound' WHERE id = 'gobekli_tepe'"),
+            ("unattributed_sites:gobekli_tepe", "UPDATE unattributed_sites SET years_ago = NULL, node_id = 'sheep_and_grain' WHERE id = 'gobekli_tepe'"),
+            ("nodes:sheep_and_grain", "UPDATE nodes SET summary = summary || ' This is Göbekli Tepe.' WHERE id = 'sheep_and_grain'"),
+            ("node_inferences:sheep_and_grain/mechanism",
+             "UPDATE node_inferences SET statement = 'The mound is Gobekli Tepe.' WHERE node_id = 'sheep_and_grain' AND kind = 'mechanism'"),
+            ("facts:__test_fact__", "INSERT INTO facts (id, description) VALUES ('__test_fact__', 'Göbekli Tepe is the HOLY MOUND')"),
+        ]:
+            conn.execute("SAVEPOINT gobekli_test")
+            assert conn.execute(attempt).rowcount == 1, f"Test changed nothing: {attempt}"
+            assert place in linked(), f"Göbekli Tepe was made the Holy Mound unnoticed: {attempt}"
+            conn.execute("ROLLBACK TO gobekli_test")
+            conn.execute("RELEASE gobekli_test")
     finally:
         conn.execute("ROLLBACK TO set_aside_test")
         conn.execute("RELEASE set_aside_test")
@@ -510,6 +527,28 @@ def verify_tracked_nouns(conn: sqlite3.Connection) -> None:
             pass
         else:
             raise AssertionError("Deleting a load-bearing tracked-noun fact did not abort!")
+
+        # General figure-reference check: mentioning a figure's name without depending on its origin node must be caught.
+        conn.execute("INSERT INTO figures (id, role, node_id) VALUES ('__test_fig__', 'test figure', '__test_nprov__')")
+        conn.execute(
+            "INSERT INTO figure_names (figure_id, name, source_id, link, checked) "
+            "VALUES ('__test_fig__', 'Zorblax', ?, 'primary', 1)",
+            (src,),
+        )
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) "
+            "VALUES ('__test_fghost__', 'test', 'tradition', 'event', 'Later Zorblax appeared here.')"
+        )
+        caught_figs = {
+            (r["figure_id"], r["term"], r["origin_node"])
+            for r in conn.execute("SELECT figure_id, term, origin_node FROM v_untracked_figure_uses WHERE node_id = '__test_fghost__'")
+        }
+        assert caught_figs == {("__test_fig__", "zorblax", "__test_nprov__")}, f"Ghost figure not caught: {caught_figs}"
+
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_fghost__', '__test_nprov__', ?, 'test')", (src,))
+        assert not conn.execute("SELECT 1 FROM v_untracked_figure_uses WHERE node_id = '__test_fghost__'").fetchall(), (
+            "Properly linked figure was still flagged!"
+        )
     finally:
         conn.execute("ROLLBACK TO noun_test")
         conn.execute("RELEASE noun_test")

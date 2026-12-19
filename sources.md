@@ -147,10 +147,10 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Role in model:** Enlil has the first human placed in the brick mould at *Uzumua*, and people break through the soil. Read together with the womb account in *Enki and Ninmah*: the human is planted in the womb. (`node_inferences` row `humans` / `joining`, shown by `./askDb inferences`; step [`humans`](origins_plain.md#humans).)
 
 - ***Enmerkar and the Lord of Aratta*** — `S11` `enmerkar`
-  - **Catalog & Witnesses:** ETCSL `1.8.2.3`, lines 136–155; `CBS 10435`, `CBS 10436`, `CBS 13644`, `CBS 14232`, `CBS 15110`.
+  - **Catalog & Witnesses:** ETCSL `1.8.2.3`, lines 134–155; `CBS 10435`, `CBS 10436`, `CBS 13644`, `CBS 14232`, `CBS 15110`.
   - **Dating:** Tradition ~2100–2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Primeval single tongue praising Enlil, followed by Enki altering human speech without a rebellious tower.
-  - **Audit note:** Follows Kramer's past-tense estrangement reading; modern Sumerologists (Vanstiphout, Alster, Mittermayer) debate whether lines 147–155 describe past speech fragmentation or future speech unification under Enlil.
+  - **Role in model:** Enki placed the many languages in people's mouths and will make them one, without a rebellious tower.
+  - **Audit note:** Follows the ETCSL translation, where the single language is still to come, not Kramer's past-tense estrangement reading; modern Sumerologists (Vanstiphout, Alster, Mittermayer) debate whether lines 147–155 describe past speech fragmentation or future speech unification under Enlil.
 
 - ***Sumerian King List*** — `S7` `sumerianKingList`
   - **Catalog & Witnesses:** ETCSL `2.1.1`; `WB 444` (Weld-Blundell Prism, Ashmolean Museum, ~1817–1800 BCE) and `WB 62` (Larsa tablet, Ashmolean Museum, ~2000 BCE).
@@ -272,7 +272,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~1350–1290 BCE (18th–19th Dynasties, New Kingdom Egypt).
   - **Role in model:** Cross-regional attestation of the divine beer-intoxication motif (Re flooding the fields with 7,000 jars of red-dyed barley beer so Sekhmet passes out and humanity is spared from plague-cull), consistent with Stratum 0 (*Enki and Ninmah*, *Inanna and Enki*).
 
-- **First Extrabiblical Attestation of Israelites (`Merneptah Stele`, ~1208 BCE)** — *Archaeological/epigraphic benchmark (`Cairo CG 34025`)*
+- **First Extrabiblical Attestation of Israelites (`Merneptah Stele`, ~1208 BCE)** — `S26` `merneptahStele` — *Archaeological/epigraphic benchmark (`Cairo CG 34025`)*
   - **Role in model:** Pharaoh Merneptah's Year 5 victory stele marks the earliest extrabiblical occurrence of **"Israel"** (*ysrỉꜣr*) with the hieroglyphic determinative for a *people/tribal group* in Canaan—establishing **Israelite** emergence strictly downstream of Sumerian (`Stratum 0`) and early East Semitic (`~2600–2400 BCE`) origins, yet still centuries prior to Iron Age monarchy (`Tel Dan`) and post-Exilic Judaism (`Stratum 4`).
 
 ---
@@ -334,8 +334,18 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** Torah composition/redaction ~6th–5th c. BCE.
   - **Role in model:** Post-Flood Nephilim / Anakim report (Num 13:33) and the Readings A/B resolution (`Nephilim`).
 
-- **Job** — *not in the database*
-  - **Catalog & Witnesses:** MT / LXX; Job 38:4–7.
+- **1–2 Kings (Deuteronomistic History)** — `S46` `kingsDtr`
+  - **Catalog & Witnesses:** MT / LXX; 1 Kings 6 & 8 (building of the Temple), 2 Kings 24–25 (rebellions and burning of Jerusalem).
+  - **Dating:** Final form ~6th c. BCE.
+  - **Role in model:** Solomon's First Temple, and Judah's rebellions against Babylon.
+
+- **Babylonian Chronicle of Nebuchadnezzar II** — `S47` `babylonianChronicle`
+  - **Catalog & Witnesses:** British Museum **BM 21946** (Grayson, *ABC* 5), reverse 11–13.
+  - **Dating:** Covers the years to 594 BCE; the capture of Jerusalem is dated to 597 BCE.
+  - **Role in model:** Babylonian record of the capture of Jerusalem and the replacement of its king.
+
+- **Job** — `S32` `job`
+  - **Catalog & Witnesses:** MT / LXX; Job 1:6; 38:4–7.
   - **Dating:** Exilic / Persian-era prose framing (~6th–5th c. BCE).
   - **Role in model:** *"Morning stars"* and *"sons of God"* present at the foundation of the earth (heavenly beings created before humans).
 
@@ -387,6 +397,26 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 ## Stratum 6 — 1st c. BCE – 2nd c. CE
 
 *Early Roman period texts attesting the reception of earlier Watcher and Enochic traditions alongside varied Roman-era Second Temple **messianic** expectations of a Davidic deliverer and new age.*
+
+- **Pauline Epistles (Romans & 1 Corinthians)** — `S39` `paulNT`
+  - **Catalog & Witnesses:** Greek New Testament (`P46`, Codex Sinaiticus, Codex Vaticanus); Rom 5:12; 1 Cor 15:3–8, 21.
+  - **Dating:** ~50–58 CE.
+  - **Role in model:** Death through Adam; the death and burial of Jesus; the list of witnesses who saw him afterwards, Paul included; the general resurrection.
+
+- **Matthew & Luke (Birth Narratives)** — `S40` `gospelMatthewLuke`
+  - **Catalog & Witnesses:** Greek New Testament (Codex Sinaiticus, Codex Vaticanus); Matt 1:18; Luke 1:35.
+  - **Dating:** ~80–90 CE.
+  - **Role in model:** Birth of Jesus to a human mother by the Holy Spirit.
+
+- **Revelation** — `S42` `revelationNT`
+  - **Catalog & Witnesses:** Greek New Testament (`P47`, Codex Sinaiticus, Codex Alexandrinus); Rev 12:9; 20:2.
+  - **Dating:** ~95 CE.
+  - **Role in model:** The serpent of Eden identified with Satan, cast down from heaven.
+
+- **Tacitus, *Annals*** — `S48` `tacitusAnnals`
+  - **Catalog & Witnesses:** Annals 15.44, preserved in the Second Medicean manuscript (Laurentian Plut. 68.2, 11th c.).
+  - **Dating:** ~116 CE.
+  - **Role in model:** Roman, non-Christian record of the execution of Christus under Pontius Pilate.
 
 - **New Testament (Jude & 2 Peter)** — `S41` `newTestament`
   - **Catalog & Witnesses:** Greek New Testament (`P72`, Codex Sinaiticus, Codex Vaticanus, etc.); **Jude 6** (angels who left their proper estate, bound in chains), **Jude 14** (*"Enoch, the seventh from Adam"*), and **2 Peter 2:4** (angels cast into *Tartarus*).
