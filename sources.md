@@ -139,7 +139,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Eridu Genesis*** *(Sumerian Flood Story)* — `S6` `eriduGenesis`
   - **Catalog & Witnesses:** ETCSL `1.7.4`; `CBS 10673` (Penn Museum, Nippur — bottom third of a 6-column tablet).
   - **Dating:** Tradition ~2000 BCE; OB MS ~1650–1600 BCE (ed. Jacobsen 1981).
-  - **Role in model:** Assembly decree of the Flood (An and Enlil); Enki's reed-wall warning to Ziusudra; 7-day storm; Ziusudra granted immortality and admitted to Dilmun (Segment E).
+  - **Role in model:** Assembly decree of the Flood (An and Enlil); Enki's reed-wall warning to Ziusudra; 7-day storm; Ziusudra granted immortality and admitted to Dilmun (Segment E). The text speaks of "the land" and does not say whether the Flood reached people elsewhere in the world.
 
 - ***The Song of the Hoe*** *(Creation of the Pickaxe)* — `S4` `songOfTheHoe`
   - **Catalog & Witnesses:** ETCSL `5.5.4`; principal witnesses include `CBS 8111`, `CBS 13122`, `CBS 13382`, `CBS 13864` (Penn Museum, Nippur) and `BM 80170` (British Museum).
@@ -156,6 +156,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Catalog & Witnesses:** ETCSL `2.1.1`; `WB 444` (Weld-Blundell Prism, Ashmolean Museum, ~1817–1800 BCE) and `WB 62` (Larsa tablet, Ashmolean Museum, ~2000 BCE).
   - **Dating:** Ur III / Isin–Larsa tradition (~2100–1800 BCE).
   - **Role in model:** Antediluvian longevity baseline (reigns measured in *sars* of 3,600 years; uneven post-Flood decline); `WB 444` places **Enmeduranki** of Sippar as the 7th antediluvian king (paralleled with Enoch; `WB 62` uses a longer 10-king variant).
+  - **Oldest copy, without the Flood:** A tablet from the reign of Shulgi (~2100–2050 BCE; CDLI [P283804](https://cdli.mpiwg-berlin.mpg.de/artifacts/283804), ed. Steinkeller 2003) opens with kingship coming down from heaven and goes straight to Kish and its first king. Its first lines survive, and they have no kings before the Flood and no Flood. Y. S. Chen (*The Primeval Flood Catastrophe*, 2013; known here only from reviews) argues that the Flood as the end of the first age was an innovation that began around Ur-Ninurta of Isin (~1900 BCE). So the Flood may be a later addition to Sumerian tradition. This is silence, not contradiction: no older text we know of denies a Flood, and the story keeps it.
 
 - ***Debate Between Sheep and Grain*** *(Lahar and Ashnan)* — `S5` `sheepAndGrain`
   - **Catalog & Witnesses:** ETCSL `5.3.2`, lines 1–42; `CBS 14005`, `CBS 14078`, `CBS 6983 + 11085 + 15303`.

@@ -13,7 +13,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [canals](#canals) | thing | canal, silt | [O16](origins_plain.md#terraforming_infra) | [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_plain.md#terraforming_infra) | [O35](origins_plain.md#adapa_obedience_mortality) |
 | [beer](#beer) | thing | beer | [O16](origins_plain.md#terraforming_infra) | — |
-| [grain](#grain) | thing | grain, barley, flax | [O25](origins_plain.md#sheep_and_grain) | [O33](origins_plain.md#post_flood_famine) |
+| [grain](#grain) | thing | grain, barley, flax | [O25](origins_plain.md#sheep_and_grain) | [O62](origins_plain.md#famine_cull), [O33](origins_plain.md#post_flood_famine) |
 | [agriculture](#agriculture) | thing | wool, plough, sheepfold | [O25](origins_plain.md#sheep_and_grain) | [O33](origins_plain.md#post_flood_famine) |
 | [kingship](#kingship) | institution | kingship | [O26](origins_plain.md#antediluvian_cities) | [O33](origins_plain.md#post_flood_famine), [O34](origins_plain.md#post_flood_kingship), [O37](origins_plain.md#me_transfer), [O42](origins_plain.md#gilgamesh_death), [O43](origins_plain.md#hammurabi_delegation) |
 | [eridu](#eridu) | place | Eridu | [O26](origins_plain.md#antediluvian_cities) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
@@ -138,7 +138,7 @@ Cereal crops and flax brought down from heaven for human cultivation.
 - **Terms:** grain, barley, flax
 - **Introduced at:** [O25](origins_plain.md#sheep_and_grain) — Civilization: Sheep & Grain Brought Down from the Holy Mound
 - **Tracked fact:** `domesticated_agriculture_clothing`
-- **Subsequent uses:** [O33](origins_plain.md#post_flood_famine)
+- **Subsequent uses:** [O62](origins_plain.md#famine_cull), [O33](origins_plain.md#post_flood_famine)
 
 <a id="agriculture"></a>
 

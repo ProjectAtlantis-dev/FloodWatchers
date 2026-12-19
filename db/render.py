@@ -249,10 +249,11 @@ def _build_ref_registry(
             alias_map.setdefault(nm.lower(), (url, intro))
             auto.append((nm, f"fig:{fid}", url, intro))
 
-    for r in conn.execute("SELECT id, introduced_by FROM nouns ORDER BY rowid"):
+    for r in conn.execute("SELECT id, introduced_by FROM nouns WHERE introduced_by NOT IN (SELECT node_id FROM v_fallen_steps) ORDER BY rowid"):
         alias_map.setdefault(r["id"].lower(), (f"nouns.md#{r['id']}", r["introduced_by"]))
     for r in conn.execute(
         "SELECT nt.term, nt.noun_id, nn.introduced_by FROM noun_terms nt JOIN nouns nn ON nn.id = nt.noun_id "
+        "WHERE nn.introduced_by NOT IN (SELECT node_id FROM v_fallen_steps) "
         "ORDER BY length(nt.term) DESC, nt.rowid"
     ):
         url = f"nouns.md#{r['noun_id']}"

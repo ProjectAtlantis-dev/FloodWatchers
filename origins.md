@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`35` nodes, `214` direct FK dependencies, `537` transitive links, `39` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`39` nodes, `218` direct FK dependencies, `679` transitive links, `43` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md
@@ -33,24 +33,28 @@ Walked directly from [solaris.db](solaris.db) (`35` nodes, `214` direct FK depen
    │                                      └─ O25 [tradition] Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
    │                                         └─ O26 [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
    │                                            ├─ O27 [tradition] Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri) (`apkallu_sages`)
-   │                                            └─ O28 [tradition] Human Overpopulation, Noise & the Failed Culls (`human_noise_culls`)
-   │                                               └─ O29 [tradition] Assembly Flood Decree & Enki's Wall-Warning to Ziusudra (`flood_warning`)
-   │                                                  └─ O30 [tradition] Seven-Day Flood & Ziusudra Settled in Dilmun (`the_flood`)
-   │                                                     ├─ O31 [tradition] The World Starts Again After the Flood (`world_restart`)
-   │                                                     │  └─ O33 [tradition] Post-Flood Famine & the Return of Farming (`post_flood_famine`)
-   │                                                     │     └─ O34 [tradition] Post-Flood Kingship Restored & Uneven Lifespan Decline (`post_flood_kingship`)
-   │                                                     │        ├─ O35 [tradition] Adapa Refuses An's Bread & Water by Obeying Enki (Sumerian Adapa, Old Babylonian copies) (`adapa_obedience_mortality`)
-   │                                                     │        ├─ O36 [tradition] Enki's Allotment of Lands, Rivers & Crafts (`world_order_allotment`)
-   │                                                     │        ├─ O37 [tradition] Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk (`me_transfer`)
-   │                                                     │        │  └─ O43 [history] Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE) (`hammurabi_delegation`)
-   │                                                     │        └─ O38 [tradition] Divine-Human Offspring (Meskiaggasher, Son of Utu) (`divine_human_hybrids`)
-   │                                                     │           └─ O40 [tradition] Gilgamesh (Post-Flood King of Uruk, Son of Ninsumun) (`gilgamesh`)
-   │                                                     │              └─ O42 [tradition] Death of Gilgamesh & His Judgeship in the Underworld (`gilgamesh_death`)
-   │                                                     │                    ↳ [also requires: Heaven, Earth & the Nether World Divided]
-   │                                                     └─ O32 [tradition] Permanent Post-Flood Reproductive & Mortality Caps (`post_flood_population_caps`)
+   │                                            └─ O28 [tradition] Human Overpopulation & Noise (`human_noise_culls`)
+   │                                               └─ O60 [tradition] The First Culling: Plague (`plague_cull`)
+   │                                                  └─ O61 [tradition] The Second Culling: Drought (`drought_cull`)
+   │                                                     └─ O62 [tradition] The Third Culling: Famine & Closed Wombs (`famine_cull`)
+   │                                                        └─ O63 [tradition] Why the Cullings Failed (`culls_fail`)
+   │                                                           └─ O29 [tradition] Assembly Flood Decree & Enki's Wall-Warning to Ziusudra (`flood_warning`)
+   │                                                              └─ O30 [tradition] Seven-Day Flood & Ziusudra Settled in Dilmun (`the_flood`)
+   │                                                                 ├─ O31 [tradition] The World Starts Again After the Flood (`world_restart`)
+   │                                                                 │  └─ O33 [tradition] Post-Flood Famine & the Return of Farming (`post_flood_famine`)
+   │                                                                 │     └─ O34 [tradition] Post-Flood Kingship Restored & Uneven Lifespan Decline (`post_flood_kingship`)
+   │                                                                 │        ├─ O35 [tradition] Adapa Refuses An's Bread & Water by Obeying Enki (Sumerian Adapa, Old Babylonian copies) (`adapa_obedience_mortality`)
+   │                                                                 │        ├─ O36 [tradition] Enki's Allotment of Lands, Rivers & Crafts (`world_order_allotment`)
+   │                                                                 │        ├─ O37 [tradition] Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk (`me_transfer`)
+   │                                                                 │        │  └─ O43 [history] Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE) (`hammurabi_delegation`)
+   │                                                                 │        └─ O38 [tradition] Divine-Human Offspring (Meskiaggasher, Son of Utu) (`divine_human_hybrids`)
+   │                                                                 │           └─ O40 [tradition] Gilgamesh (Post-Flood King of Uruk, Son of Ninsumun) (`gilgamesh`)
+   │                                                                 │              └─ O42 [tradition] Death of Gilgamesh & His Judgeship in the Underworld (`gilgamesh_death`)
+   │                                                                 │                    ↳ [also requires: Heaven, Earth & the Nether World Divided]
+   │                                                                 └─ O32 [tradition] Permanent Post-Flood Reproductive & Mortality Caps (`post_flood_population_caps`)
    └─ O5 [tradition] Ninhursag & Senior Birth-Goddesses (`ninhursag`)
 ```
 
 - **Roots:** `nammu`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `hammurabi_delegation`

@@ -476,6 +476,7 @@ JOIN noun_terms nt
   OR instr(p.words, ' ' || lower(nt.term) || 'es ') > 0
 JOIN nouns nn ON nn.id = nt.noun_id
 WHERE p.node_id <> nn.introduced_by
+  AND nn.introduced_by NOT IN (SELECT node_id FROM v_fallen_steps)  -- a noun leaves the story with its step
   AND NOT EXISTS (
     SELECT 1 FROM v_before b
     WHERE b.earlier_id = nn.introduced_by AND b.later_id = p.node_id

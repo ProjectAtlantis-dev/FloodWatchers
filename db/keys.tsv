@@ -206,3 +206,7 @@ O57	serpent_art
 O58	fox_art
 O59	apkallu_banished
 C100	apkalluTexts/flood_decree_authority
+O60	plague_cull
+O61	drought_cull
+O62	famine_cull
+O63	culls_fail
