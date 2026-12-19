@@ -137,4 +137,4 @@ Later name changes are listed where they begin; see [figures.md](figures.md).
 |---|---|---|
 | [minor gods (dingir tur-tur)](figures.md#junior_gods) | angels who sinned | same role |
 
-43. <a id="roman_watcher_reception"></a>Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5.
+43. <a id="roman_watcher_reception"></a>Early Roman-era and Christian writings (~50–120 CE) build directly on Stratum 4–5 Jewish traditions: Paul (Rom 5; 1 Cor 15) extends Genesis 3's Adam-mortality framing, Jude 6, 14 and 2 Peter 2:4–5 cite 1 Enoch's Watcher-binding and seventh-from-Adam lineage, Revelation 12/20 merges the Eden serpent with abyss-bound rebels, and Parables of Enoch (69:6) places a Watcher in Eden.

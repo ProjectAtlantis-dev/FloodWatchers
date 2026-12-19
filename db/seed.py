@@ -40,7 +40,7 @@ SOURCES = [
     ("enmerkar", "Enmerkar and the Lord of Aratta (Stratum 0)", 0),
     ("deathOfGilgamesh", "The Death of Gilgamesh (Stratum 0)", 0),
     ("atrahasis", "Atrahasis (Stratum 1, Old Babylonian)", 1),
-    ("gilgameshOB", "Old Babylonian Gilgamesh, Sippar tablet (Stratum 1, ~18th–17th c. BCE)", 1),
+    ("gilgameshOB", "Old Babylonian Gilgamesh, Pennsylvania & Sippar tablets (Stratum 1, ~18th–17th c. BCE)", 1),
     ("arkTablet", "Old Babylonian Ark Tablet, MS 3026 (Stratum 1, ~1900–1750 BCE)", 1),
     ("etanaOB", "Old Babylonian Etana Epic (Stratum 1)", 1),
     ("hammurabiCode", "Code of Hammurabi, Louvre Sb 8 (Stratum 1, ~1755 BCE)", 1),
@@ -51,12 +51,17 @@ SOURCES = [
     ("apkalluTexts", "Apkallu Texts: Erra Epic & Bit Meseri (Stratum 3, ~8th–7th c. BCE)", 3),
     ("dssDeut32_8", "Pre-Masoretic Deut 32:8 (4QDeut^j) & Monarchic Psalms / Tel Dan (Stratum 3, ~10th–7th c. BCE)", 3),
     ("genesis", "Genesis, Exilic / Persian Synthesis (Stratum 4, ~6th–5th c. BCE)", 4),
+    ("numbers", "Numbers, Pentateuchal Synthesis (Stratum 4, ~6th–5th c. BCE)", 4),
+    ("prophetsExilic", "Exilic / Early Post-Exilic Prophets: Ezekiel, Isaiah, Jeremiah (Stratum 4, ~6th c. BCE)", 4),
     ("dssEnoch", "Aramaic 1 Enoch / Book of Watchers, 4Q201-202 & 4Q204-206 (Stratum 5, ~3rd–2nd c. BCE)", 5),
     ("dssGiants", "Qumran Book of Giants, 4Q203 & 4Q530-533 (Stratum 5, ~2nd–1st c. BCE)", 5),
     ("dssJubilees", "Jubilees, 4Q216-224 (Stratum 5, ~160–150 BCE)", 5),
     ("daniel", "Daniel, MT/4QDan/LXX (Stratum 5, ~165 BCE)", 5),
     ("mtDeut32_8", "Masoretic Text Deut 32:8 Scribal Alteration (Stratum 5)", 5),
+    ("parablesEnoch", "Parables of Enoch / 1 Enoch 37–71 (Stratum 6, ~1st c. BCE–1st c. CE)", 6),
+    ("paulNT", "Pauline Epistles: Romans 5 & 1 Corinthians 15 (Stratum 6, ~50–58 CE)", 6),
     ("newTestament", "New Testament: Jude & 2 Peter (Stratum 6, ~60–120 CE)", 6),
+    ("revelationNT", "Book of Revelation: Rev 12 & 20 (Stratum 6, ~95 CE)", 6),
     ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -4)", -4),
     ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3)", -3),
     ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -2)", -2),
@@ -166,8 +171,8 @@ NODES = [
      "Following Alexander the Great's conquests (332–323 BCE), Hellenistic-era Judean and Qumran texts (1 Enoch, Book of Giants, Jubilees, Daniel) merge Mesopotamian Watcher/Apkallu traditions with Second Temple apocalypticism—preserving faithful Watchers (Dan 4) and territorial princes (Dan 10)."),
 
     # --- Phase 6: Early Roman Reception (~1st c. BCE – 2nd c. CE) ---
-    ("roman_watcher_reception", "Early Roman Reception of Watcher & Enochic Traditions (Jude & 2 Peter, ~60–120 CE)", 6, "history", "event",
-     "Early Roman-era writings (Jude 6, 14; 2 Peter 2:4) receive the Hellenistic 1 Enoch Watcher-binding and seventh-from-Adam lineage motifs—strictly downstream of Stratum 5."),
+    ("roman_watcher_reception", "Early Roman & Christian Reception (Paul, Jude, 2 Peter, Revelation, Parables of Enoch, ~50–120 CE)", 6, "history", "event",
+     "Early Roman-era and Christian writings (~50–120 CE) build directly on Stratum 4–5 Jewish traditions: Paul (Rom 5; 1 Cor 15) extends Genesis 3's Adam-mortality framing, Jude 6, 14 and 2 Peter 2:4–5 cite 1 Enoch's Watcher-binding and seventh-from-Adam lineage, Revelation 12/20 merges the Eden serpent with abyss-bound rebels, and Parables of Enoch (69:6) places a Watcher in Eden."),
 ]
 
 # An inference that answers one of the TOPICS must agree with the accepted text: (node, kind): (topic, answer).
@@ -252,9 +257,9 @@ DEPENDENCIES = [
     ("humans", "labor_breaking_point", "enkiAndNinmah", "The Watchers' tears and Nammu's plea directly prompt human creation."),
     ("humans", "great_oxidation", "geologicPreHuman", "Humans are specifically built to run on Earth's oxidizing atmosphere and bear surface work."),
     ("humans", "enki", "enkiAndNinmah", "Enki applies his generative engineering wisdom to design the human substitute."),
-    ("humans", "abzu", "enkiAndNinmah", "Enki & Ninmah lines 30–34: Nammu pinches off wet clay from above the subterranean Abzu (im ugu abzu-ka) while birth-goddesses shape it."),
+    ("humans", "abzu", "enkiAndNinmah", "Enki & Ninmah lines 24–37: Nammu kneads clay from the top of the Abzu (im ugu abzu-ka), the birth-goddesses nip it off, and Nammu brings the form into existence."),
     ("humans", "nammu", "enkiAndNinmah", "Nammu participates with Enki and the birth-goddesses in forming humanity."),
-    ("humans", "ninhursag", "enkiAndNinmah", "Ninhursag and seven of the senior birth-goddesses gestate Day-1 fertile humans."),
+    ("humans", "ninhursag", "enkiAndNinmah", "Ninmah (Ninhursag) assists and seven goddesses stand by while Nammu gives birth to the human (lines 24-37)."),
 
     # Stratum -2 Banquet Prototypes & Biological Homo Record
     ("impaired_prototypes", "humans", "enkiAndNinmah", "Enki & Ninmah: following human creation, Ninmah and Enki hold a banquet and mold six impaired people plus Umul."),
@@ -644,6 +649,7 @@ FIGURE_NAMES = [
     ("junior_gods", "Igigi", "atrahasis", "same_role", 0),
     ("junior_gods", "seventy sons of Athirat", "ugarit", "same_role", 0),
     ("junior_gods", "sons of God", "dssDeut32_8", "same_role", 0),
+    ("junior_gods", "sons of God", "genesis", "same_role", 0),
     ("junior_gods", "Watchers", "dssEnoch", "same_role", 0),
     ("junior_gods", "Watchers", "daniel", "same_role", 0),
     ("junior_gods", "angels who sinned", "newTestament", "same_role", 0),
@@ -693,6 +699,8 @@ TOPICS = [
     ("dilmun_patron_ruler", "Who is first given Dilmun?"),
     ("watcher_labor_crisis_nature", "What did the junior gods (Watchers) do about their labor?"),
     ("creation_perfection", "Were humans created flawless?"),
+    ("divine_beer_intoxication", "Do the gods ever get drunk on beer?"),
+    ("clothing_culture_trigger", "Does human clothing and civilization require moral sin?"),
     ("bread_origin", "Who created bread?"),
     ("beer_origin", "Who created beer?"),
     ("farming_and_weaving_origin", "Who created farming and weaving?"),
@@ -708,6 +716,14 @@ TOPICS = [
     ("gilgamesh_historical_era", "When did Gilgamesh live?"),
     ("sage_initial_commission", "Were the antediluvian instructors originally commissioned, or rogue rebels from the start?"),
     ("deut32_8_territorial_council", "Who were the nations divided among (Deut 32:8)?"),
+    ("origin_of_sin_jared_gap", "Did human sin begin in Eden, or only when the Watchers descended in Jared's days?"),
+    ("nephilim_post_flood", "Were Nephilim strictly wiped out before the Flood?"),
+    ("fertility_onset", "When could humans first have children?"),
+    ("childbirth_institutions", "When were the customs of childbirth and marriage set up?"),
+    ("hybrid_moral_valence", "Are divine-human hybrids heroic mortals, or cursed cannibal giants?"),
+    ("restoration_framing", "Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?"),
+    ("watcher_in_eden", "Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?"),
+    ("eden_serpent_identity", "Was the Eden serpent an earthly beast of the field, or Satan cast from heaven?"),
 ]
 
 SOURCE_CLAIMS = [
@@ -737,7 +753,7 @@ SOURCE_CLAIMS = [
     # Human creation: the two Stratum 0 texts are read as one account (clay planted in the womb, people sprouting like seed).
     # That reading is this model's inference; each statement below keeps to its own text.
     ("enkiAndNinmah", "human_creation_mechanism", "planted_in_the_womb", "humans", "text",
-     "Humans are formed from wet clay pinched off above the Abzu and womb-gestated by the birth-goddesses."),
+     "Humans are formed from wet clay from the top of the Abzu: the birth-goddesses nip it off, and Nammu gives birth to the human while they stand by."),
     ("songOfTheHoe", "human_creation_mechanism", "planted_in_the_womb", "humans", "text",
      "Enlil has the hoe place the first model of mankind in the brick mould at Uzumua, and people break through the soil (lines 18-27)."),
     ("atrahasis", "human_creation_mechanism", "slain_god_blood_clay", "humans", "text",
@@ -806,6 +822,8 @@ SOURCE_CLAIMS = [
      "Ea gives Adapa wisdom but not eternal life, and Adapa stays mortal while obeying him."),
     ("genesis", "human_mortality_origin", "fall_disobedience_only", "adapa_obedience_mortality", "text",
      "Genesis 2–3 attributes human mortality and toil solely to Eden disobedience."),
+    ("paulNT", "human_mortality_origin", "adam_sin_brought_death", "roman_watcher_reception", "text",
+     "Paul (Rom 5:12–21; 1 Cor 15:21–22) teaches that death entered the world through one man Adam's sin."),
 
     # Why the Flood was sent (the Sumerian reason is lost, so Atrahasis is the earliest)
     ("atrahasis", "flood_cause", "human_noise", "human_noise_culls", "text",
@@ -817,6 +835,8 @@ SOURCE_CLAIMS = [
 
     ("dssJubilees", "flood_cause", "watcher_corruption", "human_noise_culls", "text",
      "Jubilees 7:21-25 sends the Flood because the Watchers took human wives, and bloodshed and uncleanness followed."),
+    ("newTestament", "flood_cause", "moral_purge_ungodly", "roman_watcher_reception", "text",
+     "2 Peter 2:5 frames the Flood as God's moral judgment on 'the world of the ungodly', preserving Noah as a preacher of righteousness."),
 
     # One god or several behind the Flood and the rescue
     ("eriduGenesis", "flood_sender_and_rescuer", "different_gods", "flood_warning", "text",
@@ -878,6 +898,64 @@ SOURCE_CLAIMS = [
     ("mtDeut32_8", "deut32_8_territorial_council", "sons_of_israel", "israelite_monarchy_council", "text",
      "Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the sons of Israel'."),
 
+    # Divine beer intoxication (Stratum 0 vs Stratum 4)
+    ("enkiAndNinmah", "divine_beer_intoxication", "gods_drunk_on_beer", "impaired_prototypes", "text",
+     "Enki and Ninmah drink beer until their hearts are elated and then shape impaired humans at the feast (lines 52–61)."),
+    ("genesis", "divine_beer_intoxication", "sober_deity_drunken_noah", "impaired_prototypes", "text",
+     "Genesis removes divine intoxication entirely and shifts post-Flood drunkenness onto the human survivor Noah (Gen 9:20–21)."),
+
+    # Sinless clothing/culture vs sin-gated clothing (Stratum 1 vs Stratum 4)
+    ("gilgameshOB", "clothing_culture_trigger", "sinless_transition", "sheep_and_grain", "text",
+     "In Old Babylonian Gilgamesh (Pennsylvania Tablet), Enkidu moves from wildness to bread, beer, and clothing without any moral sin."),
+    ("genesis", "clothing_culture_trigger", "sin_gated_clothing", "sheep_and_grain", "text",
+     "Genesis 3:7, 21 ties awareness of nakedness and clothing directly to eating the forbidden fruit in Eden."),
+
+    # Origin of sin: Eden before Jared vs all sin from Azazel in Jared's days (Stratum 4 vs Stratum 5)
+    ("genesis", "origin_of_sin_jared_gap", "eden_before_jared", "exilic_yehud_transition", "text",
+     "Genesis 3–4 places human sin and violence in Eden and with Cain, generations before Jared."),
+    ("dssEnoch", "origin_of_sin_jared_gap", "all_sin_from_azazel_jared", "exilic_yehud_transition", "text",
+     "1 Enoch 6:6, 10:8 ascribes all sin to Azazel and the Watchers descending on Mount Hermon in the days of Jared."),
+
+    # Post-Flood Nephilim vs strictly pre-Flood Nephilim (Stratum 4 vs Stratum 5)
+    ("numbers", "nephilim_post_flood", "post_flood_nephilim", "exilic_yehud_transition", "text",
+     "Numbers 13:33 reports Nephilim (the Anakim) still living in Canaan after the Flood."),
+    ("dssEnoch", "nephilim_post_flood", "strictly_pre_flood", "exilic_yehud_transition", "text",
+     "1 Enoch 10 restricts the Nephilim/giants strictly to the pre-Flood era, wiped out before the Flood ends."),
+
+    # Earthly Davidic restoration vs Hellenistic apocalyptic Watcher war (Stratum 4 vs Stratum 5)
+    ("prophetsExilic", "restoration_framing", "earthly_davidic_restoration", "exilic_yehud_transition", "text",
+     "Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler without a cosmic Watcher war."),
+    ("dssEnoch", "restoration_framing", "apocalyptic_watcher_war", "exilic_yehud_transition", "text",
+     "Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict."),
+
+    # Fertility and childbirth customs at creation (Stratum 1; Jubilees 3 does not contradict it, see SET_ASIDE)
+    ("atrahasis", "fertility_onset", "fertile_at_creation", "humans", "text",
+     "The first humans are made as seven males and seven females, and rules for women giving birth are set at the same time."),
+    ("atrahasis", "childbirth_institutions", "set_at_creation", "humans", "text",
+     "While the first humans are being made, Mami sets the rules for people: a mud brick put down for seven days where a woman gives birth, and wives and husbands choosing each other."),
+
+    # Divine-human hybrid valence (Stratum 0 & 1 Gilgamesh vs Stratum 5 1 Enoch & Book of Giants)
+    ("deathOfGilgamesh", "hybrid_moral_valence", "heroic_mortal_hybrid", "gilgamesh_death", "text",
+     "Gilgamesh, son of the goddess Ninsumun, is praised as a king without equal, and still dies like other humans."),
+    ("gilgameshOB", "hybrid_moral_valence", "heroic_mortal_hybrid", "gilgamesh_death", "text",
+     "Old Babylonian Gilgamesh makes the goddess Ninsun's son a renowned king and hero who cannot escape death."),
+    ("dssEnoch", "hybrid_moral_valence", "cursed_cannibal_giants", "gilgamesh_death", "text",
+     "1 Enoch 7 makes the children of Watchers and women giants who devour mankind."),
+    ("dssGiants", "hybrid_moral_valence", "cursed_cannibal_giants", "gilgamesh_death", "text",
+     "The Qumran Book of Giants (4Q530) counts Gilgamesh himself among those giants."),
+
+    # Watchers in Jared's days vs Gadreel in Eden (Stratum 5 vs Stratum 6)
+    ("dssEnoch", "watcher_in_eden", "jared_descent_only", "hellenistic_qumran_horizon", "text",
+     "Aramaic 1 Enoch (4Q201; 1 Enoch 6:6) places the Watchers' descent strictly on Mount Hermon in the days of Jared, not in Eden."),
+    ("parablesEnoch", "watcher_in_eden", "gadreel_in_eden", "roman_watcher_reception", "text",
+     "Parables of Enoch (1 Enoch 69:6) claims the Watcher Gadreel misled Eve in Eden."),
+
+    # Eden serpent: earthly beast vs Satan cast from heaven (Stratum 4 vs Stratum 6)
+    ("genesis", "eden_serpent_identity", "crafty_earthly_beast", "exilic_yehud_transition", "text",
+     "Genesis 3:1 introduces the serpent strictly as 'more crafty than any other beast of the field that the LORD God had made'."),
+    ("revelationNT", "eden_serpent_identity", "satan_dragon_cast_from_heaven", "roman_watcher_reception", "text",
+     "Revelation 12:9 and 20:2 equate 'that ancient serpent' with the devil and Satan, cast down from heaven and bound in the abyss."),
+
     # Bread, beer, farming and weaving precede humans (Stratum 0: Watchers/gods had them first and taught humans)
     ("enkiAndNinmah", "bread_origin", "watchers", "impaired_prototypes", "text",
      "The gods already have bread at their feast right after humans are made, and Ninmah offers bread to Umul."),
@@ -922,6 +1000,10 @@ SET_ASIDE = [
     ("kalambo_pre_human", "Kalambo Falls as pre-human Watcher work (Stratum -3)", None,
      "It is dated after the first humans appear (~476,000 years ago), so it belongs in Stratum -2, and nothing in the story depends on "
      "who built it. The site itself stays in the story, where Watchers, humans or both could have built it.", "user", "2026-12-19"),
+    ("jubilees_post_fall_childbirth", "Jubilees 3 as putting fertility, childbirth and marriage after the Fall", None,
+     "Jubilees does not say this. Adam 'knew' Eve before they entered Eden (3:6), marriage is set there (3:7), and the childbirth law "
+     "is tied to their entry into Eden (3:8-14), before the serpent comes. Only their first child comes after they leave (3:34). "
+     "The claim was carried over from the older Lean model.", "model", "2026-12-19"),
 ]
 
 # Looked like a contradiction, but is not: (id, node, evidence, reason, decided by, date)
@@ -986,6 +1068,7 @@ SOURCE_MOTIFS = [
     ("genesis", "tigris_euphrates", "The river of Eden feeds the Tigris (Hiddekel) and Euphrates (2:10-14)", 1),
     ("gilgameshSB", "serpent_and_lost_life", "A serpent steals the plant that would renew Gilgamesh (XI)", 0),
     ("genesis", "serpent_and_lost_life", "The serpent persuades the couple to eat, and they are cut off from the tree of life (3:1-24)", 1),
+    ("revelationNT", "serpent_and_lost_life", "Identifies 'that ancient serpent' with the devil and Satan (Rev 12:9, 20:2)", 0),
     ("sumerianKingList", "kingship_from_the_gods", "Kingship descends from heaven, and again after the Flood", 1),
     ("etanaOB", "kingship_from_the_gods", "The Anunnaki give the scepter and crown to a human king", 0),
     ("hammurabiCode", "kingship_from_the_gods", "Anu and Bel (Enlil) call Hammurabi to rule (prologue)", 1),
@@ -1001,6 +1084,7 @@ SOURCE_MOTIFS = [
     ("dssEnoch", "sent_below", "The Watchers are bound in the valleys of the earth (10:12)", 1),
     ("dssJubilees", "sent_below", "The Watchers are bound in the depths of the earth (5:6-10)", 1),
     ("newTestament", "sent_below", "The angels who sinned are chained in Tartarus (2 Peter 2:4; Jude 6)", 0),
+    ("revelationNT", "sent_below", "The dragon / ancient serpent is cast down and bound in the abyss (Rev 12:9, 20:1-3)", 0),
     ("adapa", "food_of_life_missed", "Adapa refuses the bread and water of life on Ea's advice", 0),
     ("genesis", "food_of_life_missed", "The couple are sent away before they can eat from the tree of life and live forever (3:22-24)", 1),
 ]
@@ -1118,6 +1202,8 @@ PASSAGES = [
      "has made kingship your destiny, but not eternal life [...] You must have been told that this is what the cutting of your umbilical cord involved."),
     ("dg_oath", "deathOfGilgamesh", "A version from Me-Turan, Segment F", "23-37",
      "Then you made me swear by heaven and by earth, and ...... that no human will be allowed to live forever (?) any more. [...] could not he escape because of his mother?"),
+    ("dg_hero", "deathOfGilgamesh", "Another version from Nibru", "37-42",
+     "Gilgamec, the son of Ninsumun, ...... offshoot ......; no king who could match him has ever been born"),
     ("dg_governor", "deathOfGilgamesh", "A version from Me-Turan, Segment F", "38-41",
      "Let Gilgamec as a ghost, below among the dead, be the governor of the nether world."),
 
@@ -1129,6 +1215,8 @@ PASSAGES = [
      "Ilawela who had intelligence, [...] They slaughtered in their assembly. Nintu mixed clay With his flesh and blood."),
     ("at_wombs", "atrahasis", "Tablet I, column v (Standard Babylonian copy)", "p. 16",
      "She pinched off fourteen pieces (of clay), [...] Womb-goddesses, seven and seven. Seven created males, Seven created females"),
+    ("at_birth_rules", "atrahasis", "Tablet I, column v (Standard Babylonian copy)", "pp. 16-17",
+     "In the house of a woman who is giving birth The mud brick shall be put down for seven days. [...] In gardens and waysides A wife and her husband choose each other."),
     ("at_tenth_month", "atrahasis", "Tablet I, columns v-vi", "p. 17",
      "The womb-goddesses were assembled And Nintu was present. [...] When the tenth month came, She slipped in (?) a staff and opened the womb."),
     ("at_noise", "atrahasis", "Tablet I, column vii", "p. 18",
@@ -1147,6 +1235,7 @@ CLAIM_PASSAGES = [
     ("enkiAndNinmah", "beer_origin", ["nm_beer"]),
     ("enkiAndNinmah", "bread_origin", ["nm_bread", "nm_umul_bread"]),
     ("enkiAndNinmah", "creation_perfection", ["nm_first_impaired", "nm_umul"]),
+    ("enkiAndNinmah", "divine_beer_intoxication", ["nm_beer"]),
     ("enkiAndNinmah", "first_gods_parent", ["nm_substitute"]),
     ("enkiAndNinmah", "gods_before_humans", ["nm_toil", "nm_substitute"]),
     ("enkiAndNinmah", "human_creation_mechanism", ["nm_clay"]),
@@ -1171,6 +1260,9 @@ CLAIM_PASSAGES = [
     ("enkiWorldOrder", "dilmun_patron_ruler", ["wo_dilmun"]),
     ("enmerkar", "language_diversification_cause", ["em_speech"]),
     ("deathOfGilgamesh", "human_mortality_origin", ["dg_kingship"]),
+    ("deathOfGilgamesh", "hybrid_moral_valence", ["dg_hero", "dg_oath"]),
+    ("atrahasis", "childbirth_institutions", ["at_birth_rules"]),
+    ("atrahasis", "fertility_onset", ["at_wombs", "at_birth_rules"]),
     ("atrahasis", "flood_cause", ["at_noise", "at_drought", "at_famine"]),
     ("atrahasis", "human_creation_mechanism", ["at_slain"]),
     ("atrahasis", "human_purpose", ["at_load"]),
@@ -1210,7 +1302,7 @@ NODE_PASSAGES = [
     ("eight_deities", ["nh_births", "nh_ribs", "nh_offices"]),
     ("terraforming_infra", ["nm_toil"]),
     ("labor_breaking_point", ["nm_substitute"]),
-    ("humans", ["nm_clay", "nm_baskets", "at_wombs", "at_tenth_month", "sh_mould", "eg_made"]),
+    ("humans", ["nm_clay", "nm_baskets", "sh_mould", "eg_made"]),
     ("human_noise_culls", ["at_noise", "at_drought", "at_famine"]),
     ("post_flood_population_caps", ["at_limits"]),
     ("impaired_prototypes", ["nm_beer", "nm_first_impaired", "nm_umul", "nm_umul_bread"]),
@@ -1228,8 +1320,6 @@ NODE_PASSAGES = [
 
 # What our statement says that the passage does not. Fixing the statement means deleting its line here.
 CLAIM_GAPS = [
-    ("enkiAndNinmah", "human_creation_mechanism",
-     "In this translation Namma gives birth to the human; the birth-goddesses (a doubtful reading) nip off the clay and stand by. No womb-gestation by them is mentioned, though 6 lines here are broken."),
     ("songOfTheHoe", "human_creation_mechanism",
      "Filed under 'planted in the womb', but this poem has a brick mould and people breaking through the soil, with no womb."),
     ("songOfTheHoe", "human_makers", "Filed under 'the gods make humans together', but here Enlil acts alone; Ninmena then starts human reproduction."),
@@ -1239,7 +1329,7 @@ CLAIM_GAPS = [
 MOTIF_GAPS = [
 ]
 NODE_GAPS = [
-    ("humans", "The womb-goddesses bearing the humans is in Atrahasis; in Enki & Ninmah, as Oxford translates it, they nip off the clay and stand by while Namma gives birth. 'Like plants' is our comparison."),
+    ("humans", "'Like plants' is our comparison."),
 ]
 
 

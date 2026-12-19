@@ -46,7 +46,7 @@ Walked directly from [solaris.db](solaris.db) (`43` nodes, `91` direct FK depend
    │     │           │                                   │  │  │        └─ [history] Babylonian Exile & Persian Yehud Synthesis (Genesis 1–50, ~6th–5th c. BCE) (`exilic_yehud_transition`)
    │     │           │                                   │  │  │           └─ [history] Hellenistic / Qumran Apocalyptic Horizon (Post-Alexander, ~3rd–1st c. BCE) (`hellenistic_qumran_horizon`)
    │     │           │                                   │  │  │                 ↳ [also requires: Seven Antediluvian Apkallu Sages Banished to the Apsu (Erra & Bit Meseri)]
-   │     │           │                                   │  │  │              └─ [history] Early Roman Reception of Watcher & Enochic Traditions (Jude & 2 Peter, ~60–120 CE) (`roman_watcher_reception`)
+   │     │           │                                   │  │  │              └─ [history] Early Roman & Christian Reception (Paul, Jude, 2 Peter, Revelation, Parables of Enoch, ~50–120 CE) (`roman_watcher_reception`)
    │     │           │                                   │  │  └─ [tradition] Standard Babylonian Gilgamesh & Lost Rejuvenation Plant (K 3375) (`gilgamesh_sb_rejuvenation`)
    │     │           │                                   │  │     └─ [tradition] Death of Gilgamesh & His Judgeship in the Underworld (`gilgamesh_death`)
    │     │           │                                   │  ├─ [tradition] Enki's Allotment of Lands, Rivers & Crafts (`world_order_allotment`)

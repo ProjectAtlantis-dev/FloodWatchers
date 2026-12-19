@@ -107,7 +107,7 @@ The junior gods who do the labor.
 - **minor gods (dingir tur-tur)**: earliest name. Enki & Ninmah (0)
 - **Igigi**: same role in a retold story. Atrahasis (1)\*
 - **seventy sons of Athirat**: same role in a retold story. Ugaritic Baal Cycle (2)\*
-- **sons of God**: same role in a retold story. Pre-Masoretic Deut 32:8 (3)\*
+- **sons of God**: same role in a retold story. Pre-Masoretic Deut 32:8 (3)\*, Genesis (4)\*
 - **Watchers**: same role in a retold story. Aramaic 1 Enoch / Book of Watchers (5)\*, Daniel (5)\*
 - **angels who sinned**: same role in a retold story. New Testament: Jude & 2 Peter (6)\*
 
