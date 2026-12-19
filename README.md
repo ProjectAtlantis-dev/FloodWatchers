@@ -1,6 +1,41 @@
 # Human Origin Story
 
-A rule-checked reconstruction of the earliest human origins narrative, traced from the Hebrew Bible, Dead Sea Scrolls, and 1 Enoch back through Greek, Ugaritic, Babylonian, and Sumerian artifacts. The story, its sources and the rules that check them live in a SQLite database, `solaris.db`, built from [db/seed.py](db/seed.py) and [db/schema.sql](db/schema.sql).
+A rule-checked reconstruction of the earliest human origins narrative, traced from the New Testament, Dead Sea Scrolls, *1 Enoch*, and the Hebrew Bible back through Ugaritic, Babylonian, Egyptian, and Sumerian primary texts—and checked against the physical/geologic record.
+
+**How it works in one paragraph:** All facts, causal dependencies, textual claims, motifs, and quotes live in [db/seed.py](db/seed.py), and all logic lives in SQLite views and triggers in [db/schema.sql](db/schema.sql). Earlier primary texts defeat later contradictory rewrites (`v_rejected_claims`), undated myths are ordered by explicit dependencies (`dependencies`), and classifications like `is_human`, `is_hybrid`, `is_flood_lethal`, and `could_have_built` are derived declaratively from the database—never hardcoded.
+
+## Quick Start
+
+Only **Python 3** (with built-in `sqlite3`) is required—no external packages to install.
+
+```sh
+# 1. Build solaris.db from db/seed.py + db/schema.sql, run all rule tests, and regenerate the markdown docs
+./runDb
+
+# 2. Verify constraints, tests, and doc sync without modifying files
+./runDb --check
+
+# 3. Inspect the dependency tree
+./viewDb tree
+```
+
+### Query the Database (`./askDb`)
+
+```sh
+./askDb "is_hybrid(?Who)"              # who is a divine-human hybrid (gilgamesh, jesus)
+./askDb "is_human(enki)"               # check agent lineage
+./askDb "is_flood_lethal(watchers)"    # check Flood survivability
+./askDb "created_by(?Who, beer)"       # check accepted earliest creator
+./askDb "could_have_built(?Who, kalambo_falls)"
+./askDb "before(?Earlier, humans)"     # walk causal ordering
+./askDb who Ea                         # look up a figure across languages/strata
+./askDb rejected flood                 # search defeated later claims
+./askDb trace genesis                  # walk motifs back to their earliest sources
+./askDb text dssEnoch                  # view statements beside their source quotes
+./askDb                                # print all available queries
+```
+
+To edit the model, change [db/seed.py](db/seed.py) (not the generated `.md` files) and re-run `./runDb`.
 
 ## What the Rule Set Does
 
@@ -24,13 +59,14 @@ A stratum belongs to a source, not to a step: it says how early the text is, whi
 | -2 | Geologic / Physical & Prehistoric Record | Canyon Diablo `Pb-Pb` (4.54 Ga), Jack Hills zircon (4.374 Ga), early African *Homo* (2.8 Ma), Jebel Irhoud (315 ka), Out-of-Africa / aDNA benchmarks, Kalambo Falls (476 ka wood joinery), Blombos / Sulawesi / Chauvet art, Bruniquel Cave (176.5 ka), 22 pre-literate digging/hydraulic/earthwork projects (Ngwenya, Nazlet Khater `NK2`, Quintana Roo (`La Mina` / `Camilo Mina` / `Monkey Dust`), San Ramón 15, Göbekli Tepe cisterns, Mylouthkia, Jericho, Kuk Swamp, Keweenaw, Choga Mami, Eridu canals, Zaña Valley, Budj Bim, Jawa, Watson Brake, Liangzhu, Scorpion Macehead), Eridu/Uruk platforms, Stonehenge — Earth & humanity precede writing; sites with no known builder are open to Watchers and humans alike |
 | -1 | Old Kingdom Egypt (~2375–2184 BCE) | *Pyramid Texts* (Saqqara: Unas, Teti, Pepi I–II — `PT 217, 486, 527, 571, 600`) |
 | 0 | Sumerian (~2100–1900 BCE) | *Enki and Ninmah*, *Enki and Ninhursag*, *Eridu Genesis*, *Sumerian King List*, *Enmerkar*, *Sheep and Grain*, *Inanna and Enki*, *Enlil and Ninlil*, *The Death of Gilgamesh* |
-| 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh*, *Etana*, *Anzu*, *Code of Hammurabi* (`Sb 8`) |
-| 2 | Late Bronze Age (~1400–1100 BCE) | *Adapa* (`EA 356`), Ugaritic Baal Cycle (`KTU 1.4 VI 46`), Standard Babylonian *Gilgamesh* |
-| 3 | Early 1st Millennium BCE (~8th–7th c. BCE) | *Apkallu* texts (*Erra Epic*, *Bīt Mēseri*), Hesiod |
-| 4 | Biblical (~9th–5th c. BCE) | Genesis, Numbers, pre-Masoretic Deut 32:8 (`4QDeut^j`), Job, Psalms |
-| 5 | Hellenistic / Qumran (~3rd–1st c. BCE) | Aramaic *1 Enoch* (`4Q201–202`, `4Q204–212`), *Book of Giants*, *Jubilees*, Daniel, MT Deut 32:8 |
-| 6 | 1st c. BCE – 2nd c. CE | *Parables of Enoch*, New Testament (Jude, 2 Peter), Pseudo-Apollodorus |
-| 7–8 | Late Antiquity & Early Islam (4th–7th c. CE) | None in the project data. Augustine (*peccatum originale*, ~396–430 CE) and the Qur'an (54:13, ~610–632 CE) are used only as test fixtures in `db/test_claims.py`, to check that late contradictory claims are defeated |
+| 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh*, *Etana*, *The Rulers of Lagash*, *Code of Hammurabi* (`Sb 8`) |
+| 2 | Late Bronze Age (~1400–1100 BCE) | *Adapa* (`EA 356`), Ugaritic Baal Cycle (`KTU 1.4 VI 46`), Standard Babylonian *Gilgamesh*, Merneptah Stele |
+| 3 | Early 1st Millennium BCE (~10th–7th c. BCE) | *Apkallu* texts (*Erra Epic*, *Bīt Mēseri*), pre-Masoretic Deut 32:8 (`4QDeut^j`), Monarchic Psalms (Ps 82), Tel Dan Stele |
+| 4 | Exilic / Persian Hebrew Bible (~6th–5th c. BCE) | Genesis, Numbers, Exilic Prophets (Jeremiah, Ezekiel), Job |
+| 5 | Hellenistic / Qumran Second Temple (~3rd–1st c. BCE) | Aramaic *1 Enoch* (`4Q201–202`, `4Q204–206`), *Book of Giants* (`4Q203`, `4Q530–533`), *Jubilees* (`4Q216–224`), Daniel, MT Deut 32:8 |
+| 6 | Late Second Temple Jewish (~1st c. BCE–1st c. CE) | *Parables of Enoch* (*1 Enoch* 37–71) |
+| 7 | Jesus & Early Christian (~4 BCE–120 CE) | Matthew & Luke birth narratives, Paul (Rom 5; 1 Cor 15), Jude, 2 Peter, Revelation |
+| 8–9 | Late Antiquity & Early Islam (4th–7th c. CE) | None in the project data. Augustine (*peccatum originale*, ~396–430 CE, Stratum 8) and the Qur'an (54:13, ~610–632 CE, Stratum 9) are used only as test fixtures in [db/test_claims.py](db/test_claims.py) to verify that late contradictory claims are defeated |
 
 ## Repository Files
 
@@ -40,18 +76,8 @@ A stratum belongs to a source, not to a step: it says how early the text is, whi
 - [figures.md](figures.md) — Who's who: each figure under a fixed, role-based key, with the names it goes by in each source. Generated by `./runDb`; search it with `./askDb who <name>`.
 - [rejected.md](rejected.md) — Later claims defeated by earlier artifacts, indexed by question and by source. Generated from `solaris.db` by `./runDb`; search it with `./askDb rejected <word>`. It ends with the evidence set aside by decision and why (`./askDb dropped`). To walk a text's motifs back to their earliest sources, use `./askDb trace <text>`.
 
-## Scope
+## Scope & Verification
 
-This project formalizes *claims about* peer-reviewed primary editions (ETCSL, Lambert & Millard, George, Finkel, KTU, Amarna, and Qumran 4Q editions) rather than the raw ancient texts themselves. Dating and textual readings are explicit entries in `db/seed.py` (`NODE_DATES`, `SOURCE_CLAIMS`, `PASSAGES`): change one and `./runDb` rechecks the rules and rebuilds the conclusions.
+This project formalizes *claims about* peer-reviewed primary editions (ETCSL, Lambert & Millard, George, Finkel, KTU, Amarna, Qumran 4Q editions, R. H. Charles, and standard biblical editions) rather than the raw ancient texts themselves. Dating and textual readings are explicit entries in [db/seed.py](db/seed.py) (`NODE_DATES`, `SOURCE_CLAIMS`, `PASSAGES`): change one and `./runDb` rechecks the rules and rebuilds the conclusions.
 
-## Verification
-
-The story, rejections and names live in `db/seed.py`. A step from the old texts says only what they say; what the model adds is kept in `NODE_INFERENCES` and told in the story without a label (`./askDb inferences` lists which parts are ours). For the Sumerian poems and *Atrahasis*, each statement cites the lines it rests on (`PASSAGES`): `./askDb text sheep_and_grain` shows them side by side, and `./askDb unsupported` lists what we say that the texts do not. Only short quotes are stored, because the modern translations are copyrighted; full copies go in `texts/`, which git ignores, and the build checks the quotes against them when they are there. Edit that, not the generated files, then run:
-
-```sh
-# reseed solaris.db, run the tests, and rebuild origins.md, origins_plain.md, rejected.md and figures.md
-./runDb
-
-# run the same checks without changing the generated files
-./runDb --check
-```
+A step from the old texts says only what they say; what the model adds is kept in `NODE_INFERENCES` and told in the story without a label (`./askDb inferences` lists which parts are ours). Statements from loaded texts (Sumerian poems, *Atrahasis*, Strata 3–7 Hebrew/Qumran/NT texts) cite the passages they rest on (`PASSAGES`): `./askDb text sheep_and_grain` shows them side by side, and `./askDb unsupported` lists what we say that the texts do not. Only short quotes are stored, because modern translations are copyrighted; full copies go in `texts/` (git-ignored), and `./runDb` checks the quotes against them when present.

@@ -206,17 +206,6 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     starts: Dict[str, str] = {}
     for nid, n in nodes_map.items():
         starts.setdefault(n["phase"], nid)
-    contested = {r[0] for r in conn.execute("SELECT topic_id FROM v_rejected_claims UNION SELECT topic_id FROM v_peer_conflicts")}
-    needs: Dict[str, List[str]] = defaultdict(list)
-    for r in conn.execute(
-        """SELECT d.node_id, n.num AS step, n.id AS step_id, c.num AS claim, c.topic_id
-           FROM dependencies d LEFT JOIN nodes n ON n.id = d.depends_on_id LEFT JOIN source_claims c ON c.num = d.claim_num
-           WHERE d.kind = 'needs' ORDER BY c.num IS NOT NULL, n.num, c.num"""
-    ):
-        if r["step"]:
-            needs[r["node_id"]].append(f"[O{r['step']}](#{r['step_id']})")
-        else:
-            needs[r["node_id"]].append(f"[C{r['claim']}](rejected.md#{r['topic_id']})" if r["topic_id"] in contested else f"C{r['claim']}")
     changes = name_changes_by_phase(conn)
     undecided = undecided_by_phase(conn)
 
@@ -231,8 +220,7 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         "",
         "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
-        "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom. *Needs* lists the steps (O) and "
-        "claims (C) it rests on; `./askDb needs O35` shows the quotes.",
+        "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.",
         "",
         f"Jump to: {toc}",
     ]
@@ -249,8 +237,7 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
                 lines.extend([*name_table(changes[current], "New name here"), ""])
             if undecided[current]:
                 lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current], ""])
-        lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}'
-                     + (f"<br>*Needs {', '.join(needs[nid])}*" if needs[nid] else ""))
+        lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}')
     return "\n".join(lines) + "\n"
 
 
