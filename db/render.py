@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 import sqlite3
 from collections import defaultdict
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 
 def compute_walked_tree(conn: sqlite3.Connection) -> dict:
@@ -197,6 +197,116 @@ def undecided_by_phase(conn: sqlite3.Connection) -> Dict[str, List[str]]:
     return lines
 
 
+def _term_pattern(term: str, allow_plural: bool) -> re.Pattern:
+    """Whole-word regex; 1–2 letter terms (An, El, Ea) match case-sensitively to avoid English 'an'."""
+    suffix = "(?:es|s)?" if allow_plural else ""
+    flags = 0 if len(term) <= 2 else re.IGNORECASE
+    return re.compile(rf"\b({re.escape(term)}{suffix})\b", flags)
+
+
+def _build_ref_registry(
+    conn: sqlite3.Connection,
+    topo_order: List[str],
+    raw_bodies: Dict[str, str],
+) -> Tuple[Dict[str, Tuple[str, Optional[str]]], List[Tuple[str, str, str, Optional[str]]]]:
+    """Build (alias_map, auto_terms) from ALL figures/figure_names + nouns/noun_terms.
+
+    - alias_map[lower_name_or_id] = (target_url, introduced_by_node_id)
+    - auto_terms = [(term, ref_key, target_url, introduced_by_node_id)] sorted longest-first
+      for automatic soft-linking on subsequent steps.
+    """
+    alias_map: Dict[str, Tuple[str, Optional[str]]] = {}
+    auto: List[Tuple[str, str, str, Optional[str]]] = []
+
+    fig_names: Dict[str, List[str]] = defaultdict(list)
+    fig_nodes: Dict[str, Optional[str]] = {}
+    for r in conn.execute(
+        """SELECT f.id, f.node_id, fn.name FROM figures f
+           JOIN figure_names fn ON fn.figure_id = f.id JOIN sources s ON s.id = fn.source_id
+           ORDER BY f.rowid, s.stratum, fn.link <> 'primary', fn.rowid"""
+    ):
+        fig_nodes[r["id"]] = r["node_id"]
+        if r["name"] not in fig_names[r["id"]]:
+            fig_names[r["id"]].append(r["name"])
+
+    for fid, names in fig_names.items():
+        intro = fig_nodes[fid]
+        if intro is None:
+            for nid in topo_order:
+                body = raw_bodies[nid]
+                if any(_term_pattern(nm, False).search(body) for nm in names):
+                    intro = nid
+                    break
+        url = f"figures.md#{fid}"
+        alias_map.setdefault(fid.lower(), (url, intro))
+        if fig_nodes[fid]:
+            alias_map.setdefault(fig_nodes[fid].lower(), (url, intro))
+        for nm in names:
+            alias_map.setdefault(nm.lower(), (url, intro))
+            auto.append((nm, f"fig:{fid}", url, intro))
+
+    for r in conn.execute("SELECT id, introduced_by FROM nouns ORDER BY rowid"):
+        alias_map.setdefault(r["id"].lower(), (f"nouns.md#{r['id']}", r["introduced_by"]))
+    for r in conn.execute(
+        "SELECT nt.term, nt.noun_id, nn.introduced_by FROM noun_terms nt JOIN nouns nn ON nn.id = nt.noun_id "
+        "ORDER BY length(nt.term) DESC, nt.rowid"
+    ):
+        url = f"nouns.md#{r['noun_id']}"
+        alias_map.setdefault(r["term"].lower(), (url, r["introduced_by"]))
+        auto.append((r["term"], f"noun:{r['noun_id']}", url, r["introduced_by"]))
+
+    auto.sort(key=lambda x: -len(x[0]))
+    return alias_map, auto
+
+
+def _render_step_refs(
+    body: str,
+    nid: str,
+    alias_map: Dict[str, Tuple[str, Optional[str]]],
+) -> str:
+    """Resolve explicit {Alias} template variables against figure/noun aliases into soft links.
+
+    Only explicit {Alias} markers are converted to links, preventing false positives like 'An eagle'.
+    Missing templates on subsequent usages are caught by find_untemplated_refs().
+    """
+    def repl(m: re.Match) -> str:
+        raw = m.group(1)
+        key = raw.lower()
+        hit = alias_map.get(key) or (alias_map.get(key[:-1]) if key.endswith("s") else None) or (alias_map.get(key[:-2]) if key.endswith("es") else None)
+        if not hit:
+            raise ValueError(f"Unknown template alias '{{{raw}}}' in step '{nid}'")
+        url, _intro = hit
+        return f"[{raw}]({url})"
+
+    return re.sub(r"\{([^{}]+)\}", repl, body)
+
+
+def find_untemplated_refs(conn: sqlite3.Connection) -> List[Tuple[str, str, str]]:
+    """Return [(node_id, term, ref_key)] for EVERY bare (untemplated) use of a registered noun/figure
+    after its introducing step. Ignores English 'An <lowercase>' (e.g., 'An eagle') and single-quoted citations."""
+    tree = compute_walked_tree(conn)
+    nodes_map = tree["nodes"]
+    causes = {r["node_id"]: " " + r["statement"] for r in conn.execute(
+        "SELECT node_id, statement FROM node_inferences WHERE kind = 'mechanism'")}
+    raw_bodies = {nid: f'{nodes_map[nid]["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}' for nid in tree["topo_order"]}
+    _alias_map, auto = _build_ref_registry(conn, tree["topo_order"], raw_bodies)
+
+    missing: List[Tuple[str, str, str]] = []
+    for nid in tree["topo_order"]:
+        body = raw_bodies[nid]
+        stripped = re.sub(r"\{[^{}]+\}", " ", body)
+        # Disambiguate English indefinite article 'An <lowercase>' (e.g., 'An eagle') from the sky god An.
+        stripped = re.sub(r"\bAn(?=\s+[a-z])", " ", stripped)
+        seen_in_step: Set[str] = set()
+        for term, ref_key, _url, intro in auto:
+            if intro == nid or ref_key in seen_in_step:
+                continue
+            if _term_pattern(term, allow_plural=ref_key.startswith("noun:")).search(stripped):
+                missing.append((nid, term, ref_key))
+                seen_in_step.add(ref_key)
+    return missing
+
+
 def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     """The story only. Rejected claims belong in rejected.md; which parts are our own is listed by `./askDb inferences`."""
     tree = compute_walked_tree(conn)
@@ -210,13 +320,15 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     # Causes we infer are told as part of the story, unlabelled; notes on order and on joining texts are not.
     causes = {r["node_id"]: " " + r["statement"] for r in conn.execute(
         "SELECT node_id, statement FROM node_inferences WHERE kind = 'mechanism'")}
+    raw_bodies = {nid: f'{nodes_map[nid]["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}' for nid in tree["topo_order"]}
+    tpl, auto = _build_ref_registry(conn, tree["topo_order"], raw_bodies)
 
     headings = list(dict.fromkeys(n["phase"] for n in nodes_map.values()))
     toc = " · ".join(f"[{h}](#from-{starts[h]})" for h in headings)
     lines = [
         "# The Origin",
         "",
-        "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
+        "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
         "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.",
         "",
@@ -235,7 +347,9 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
                 lines.extend([*name_table(changes[current]), ""])
             if undecided[current]:
                 lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current], ""])
-        lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}')
+        body = f'{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}'
+        body = _render_step_refs(body, nid, tpl)
+        lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{body}')
     return "\n".join(lines) + "\n"
 
 
@@ -414,4 +528,66 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
         lines.extend(["", f'<a id="{fid}"></a>', "", f"## {fid}", "", f"{fig['role']}.", ""])
         for (name, link), e in fig["names"].items():
             lines.append(f"- **{name}**: {LINK_WORDS[link]}. {', '.join(e)}")
+    return "\n".join(lines) + "\n"
+
+
+def render_nouns_md(conn: sqlite3.Connection) -> str:
+    """Registry of story nouns (places, creatures, things, institutions, events), ordered by first appearance."""
+    tree = compute_walked_tree(conn)
+    nodes_map = tree["nodes"]
+    causes = {r["node_id"]: " " + r["statement"] for r in conn.execute(
+        "SELECT node_id, statement FROM node_inferences WHERE kind = 'mechanism'")}
+
+    noun_rows = conn.execute(
+        """SELECT nn.id, nn.label, nn.kind, nn.introduced_by, nn.fact_id, nn.description, n.num AS intro_num, s.place
+           FROM nouns nn JOIN nodes n ON n.id = nn.introduced_by JOIN v_story s ON s.node_id = nn.introduced_by
+           ORDER BY s.place, nn.rowid"""
+    ).fetchall()
+    terms_by_noun: Dict[str, List[str]] = defaultdict(list)
+    for r in conn.execute("SELECT noun_id, term FROM noun_terms ORDER BY rowid"):
+        terms_by_noun[r["noun_id"]].append(r["term"])
+
+    # Find every subsequent active step using each noun.
+    uses_by_noun: Dict[str, List[Tuple[int, str]]] = defaultdict(list)
+    for nid in tree["topo_order"]:
+        n = nodes_map[nid]
+        body = f'{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}'
+        for nn in noun_rows:
+            if nid == nn["introduced_by"]:
+                continue
+            if any(re.search(rf"(?i)\b{re.escape(t)}(?:es|s)?\b", body) for t in terms_by_noun[nn["id"]]):
+                uses_by_noun[nn["id"]].append((n["num"], nid))
+
+    lines = [
+        "# Story Nouns",
+        "",
+        "Registry of recurring places, creatures, things, and institutions in [origins_plain.md](origins_plain.md). "
+        "Each noun is introduced once and linked back here on subsequent usages; `v_early_noun_uses` prevents any step "
+        "from using a registered noun before its introducing step.",
+        "",
+        "| Key | Kind | Terms | Introduced at | Subsequent uses |",
+        "|---|---|---|---|---|",
+    ]
+    for nn in noun_rows:
+        nid = nn["id"]
+        terms = ", ".join(terms_by_noun[nid])
+        intro = f"[O{nn['intro_num']}](origins_plain.md#{nn['introduced_by']})"
+        uses = ", ".join(f"[O{num}](origins_plain.md#{uid})" for num, uid in uses_by_noun[nid]) or "—"
+        lines.append(f"| [{nid}](#{nid}) | {nn['kind']} | {terms} | {intro} | {uses} |")
+
+    for nn in noun_rows:
+        nid = nn["id"]
+        intro_node = nodes_map[nn["introduced_by"]]
+        lines.extend([
+            "", f'<a id="{nid}"></a>', "", f"## {nn['label']} (`{nid}`)", "",
+            nn["description"], "",
+            f"- **Kind:** {nn['kind']}",
+            f"- **Terms:** {', '.join(terms_by_noun[nid])}",
+            f"- **Introduced at:** [O{nn['intro_num']}](origins_plain.md#{nn['introduced_by']}) — {intro_node['name']}",
+        ])
+        if nn["fact_id"]:
+            lines.append(f"- **Tracked fact:** `{nn['fact_id']}`")
+        if uses_by_noun[nid]:
+            used = ", ".join(f"[O{num}](origins_plain.md#{uid})" for num, uid in uses_by_noun[nid])
+            lines.append(f"- **Subsequent uses:** {used}")
     return "\n".join(lines) + "\n"

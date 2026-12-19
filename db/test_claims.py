@@ -549,6 +549,17 @@ def verify_tracked_nouns(conn: sqlite3.Connection) -> None:
         assert not conn.execute("SELECT 1 FROM v_untracked_figure_uses WHERE node_id = '__test_fghost__'").fetchall(), (
             "Properly linked figure was still flagged!"
         )
+
+        # Template validation: bare subsequent noun/figure is caught, while English 'An eagle' is NOT misread as sky god An.
+        import render as _render
+        conn.execute(
+            "INSERT INTO nodes (id, name, layer, kind, summary) "
+            "VALUES ('__test_tpl__', 'test', 'tradition', 'event', 'An eagle flew over Dilmun.')"
+        )
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_tpl__', 'dilmun', ?, 'test')", (src,))
+        hits = {(term, ref) for nid, term, ref in _render.find_untemplated_refs(conn) if nid == "__test_tpl__"}
+        assert ("Dilmun", "noun:dilmun") in hits, f"Bare subsequent noun not caught by template validator: {hits}"
+        assert all(ref != "fig:sky_god" for _, ref in hits), f"English 'An eagle' was falsely flagged as god An: {hits}"
     finally:
         conn.execute("ROLLBACK TO noun_test")
         conn.execute("RELEASE noun_test")

@@ -62,8 +62,14 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
     ghost_nouns = conn.execute("SELECT node_id, term, fact_id FROM v_untracked_noun_uses").fetchall()
     assert not ghost_nouns, f"Nodes mention tracked nouns without providing or requiring them: {[tuple(r) for r in ghost_nouns]}"
 
+    early_nouns = conn.execute("SELECT node_id, term, noun_id, introduced_by FROM v_early_noun_uses").fetchall()
+    assert not early_nouns, f"Nodes mention registered nouns before they are introduced: {[tuple(r) for r in early_nouns]}"
+
     ghost_figures = conn.execute("SELECT node_id, figure_id, term, origin_node FROM v_untracked_figure_uses").fetchall()
     assert not ghost_figures, f"Nodes mention figures without depending on their origin node: {[tuple(r) for r in ghost_figures]}"
+
+    untemplated = render.find_untemplated_refs(conn)
+    assert not untemplated, f"Subsequent noun/figure uses missing {{Alias}} template: {untemplated}"
 
     uncited = [(r["kind"], r["ref"]) for r in conn.execute(
         "SELECT kind, ref FROM v_statements WHERE loaded AND passages = 0 AND gap IS NULL")]
@@ -249,6 +255,8 @@ def main() -> int:
         rejected_path = ROOT_DIR / "rejected.md"
         figures_text = render.render_figures_md(conn)
         figures_path = ROOT_DIR / "figures.md"
+        nouns_text = render.render_nouns_md(conn)
+        nouns_path = ROOT_DIR / "nouns.md"
 
         sources_path = ROOT_DIR / "sources.md"
         sources_text = number_sources_md(conn, sources_path.read_text(encoding="utf-8"))
@@ -264,24 +272,26 @@ def main() -> int:
                     (plain_path, plain_text),
                     (rejected_path, rejected_text),
                     (figures_path, figures_text),
+                    (nouns_path, nouns_text),
                     (sources_path, sources_text),
                 ]
                 if not p.exists() or p.read_text(encoding="utf-8") != txt
             ]
             if mismatches:
                 raise SystemExit(f"Out of sync with solaris.db: {', '.join(mismatches)}. Run ./runDb first.")
-            print("  origins.md, origins_plain.md, rejected.md, figures.md & sources.md: IN SYNC")
+            print("  origins.md, origins_plain.md, rejected.md, figures.md, nouns.md & sources.md: IN SYNC")
         elif args.write_origins:
             origins_path.write_text(origins_text, encoding="utf-8")
             plain_path.write_text(plain_text, encoding="utf-8")
             rejected_path.write_text(rejected_text, encoding="utf-8")
             figures_path.write_text(figures_text, encoding="utf-8")
+            nouns_path.write_text(nouns_text, encoding="utf-8")
             if sources_path.read_text(encoding="utf-8") != sources_text:
                 sources_path.write_text(sources_text, encoding="utf-8")
             added = keys.append_new(all_keys)
             if added:
                 print("  New permanent numbers: " + ", ".join(line.replace("\t", " ") for line in added))
-            print("  Rebuilt origins.md, origins_plain.md, rejected.md, and figures.md.")
+            print("  Rebuilt origins.md, origins_plain.md, rejected.md, figures.md, and nouns.md.")
     finally:
         conn.close()
     return 0

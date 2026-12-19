@@ -12,6 +12,7 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [executive_god](#executive_god) | Chief executive of the assembly | Enlil → Nunamnir |
 | [freshwater_wisdom_god](#freshwater_wisdom_god) | God of the fresh water below the earth, and of wisdom | Enki → Nudimmud → Ea |
 | [mother_goddess](#mother_goddess) | Mother and birth goddess | Ninhursag → Nintud → Ninmah → Nintu → Mami → Belet-ili |
+| [senior_gods](#senior_gods) | The senior / great gods of the divine assembly, distinct from the junior gods | Anuna → Anunna → Anunnaki |
 | [sun_god](#sun_god) | God of the sun | Utu → Shamash |
 | [love_war_goddess](#love_war_goddess) | Goddess of love and war, patron of Uruk | Inanna → Ishtar |
 | [junior_gods](#junior_gods) | The junior gods who do the labor | minor gods (dingir tur-tur) → Igigi → seventy sons of Athirat → sons of God → Watchers → angels who sinned |
@@ -82,6 +83,16 @@ Mother and birth goddess.
 - **Nintu**: another name for the same figure. Atrahasis (1)\*
 - **Mami**: another name for the same figure. Atrahasis (1)\*
 - **Belet-ili**: another name for the same figure. Standard Babylonian Epic of Gilgamesh (2)\*
+
+<a id="senior_gods"></a>
+
+## senior_gods
+
+The senior / great gods of the divine assembly, distinct from the junior gods.
+
+- **Anuna**: earliest name. Enki & Ninmah (0), Debate Between Sheep and Grain (0), Enki & Ninhursag (0), Sumerian Adapa (1)
+- **Anunna**: same figure, another language. Atrahasis (1)
+- **Anunnaki**: same figure, another language. Code of Hammurabi (1)\*
 
 <a id="sun_god"></a>
 

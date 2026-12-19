@@ -119,7 +119,6 @@ def main() -> int:
             return 0
 
         if pred == "fallen":
-            import render
             for num, name, why in render.fallen_steps(conn):
                 print(f"O{num} {name}\n  needs " + "\n  needs ".join(why))
             return 0

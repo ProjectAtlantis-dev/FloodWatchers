@@ -431,16 +431,61 @@ CREATE TABLE tracked_nouns (
   fact_id TEXT NOT NULL REFERENCES facts(id) ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
+-- Canonical registry of story nouns (places, creatures, things, institutions, events), rendered to nouns.md.
+-- Each noun records the step that first introduces it (`introduced_by`) and an optional `fact_id`.
+CREATE TABLE nouns (
+  id            TEXT PRIMARY KEY,
+  label         TEXT NOT NULL,
+  kind          TEXT NOT NULL CHECK (kind IN ('place', 'creature', 'thing', 'institution', 'event')),
+  introduced_by TEXT NOT NULL REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  fact_id       TEXT REFERENCES facts(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  description   TEXT NOT NULL
+);
+
+CREATE TABLE noun_terms (
+  term    TEXT PRIMARY KEY COLLATE NOCASE,
+  noun_id TEXT NOT NULL REFERENCES nouns(id) ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+-- Early-noun detector: flags any active step mentioning a registered noun BEFORE its `introduced_by` step.
+CREATE VIEW v_early_noun_uses AS
+WITH padded AS (
+  SELECT
+    n.id AS node_id,
+    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+      lower(n.summary || ' ' || COALESCE((SELECT group_concat(i.statement, ' ') FROM node_inferences i WHERE i.node_id = n.id AND i.kind = 'mechanism'), '')),
+      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' '), '{', ' '), '}', ' '), '|', ' ') || ' ' AS words
+  FROM nodes n
+  WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps)
+)
+SELECT p.node_id, nt.term, nn.id AS noun_id, nn.introduced_by
+FROM padded p
+JOIN noun_terms nt
+  ON instr(p.words, ' ' || lower(nt.term) || ' ') > 0
+  OR instr(p.words, ' ' || lower(nt.term) || 's ') > 0
+  OR instr(p.words, ' ' || lower(nt.term) || 'es ') > 0
+JOIN nouns nn ON nn.id = nt.noun_id
+WHERE p.node_id <> nn.introduced_by
+  AND NOT EXISTS (
+    SELECT 1 FROM v_before b
+    WHERE b.earlier_id = nn.introduced_by AND b.later_id = p.node_id
+  );
+
 -- Ghost-noun detector: flags any active node whose rendered text (summary + mechanism inferences)
--- mentions a tracked noun without providing or requiring its fact.
+-- OR any accepted textual claim attached to an active node mentions a tracked noun (singular or plural)
+-- without that node providing or requiring its fact.
 -- Must always be empty; otherwise a step is using an unmodeled noun that trg_requires_satisfied_* cannot check.
 CREATE VIEW v_untracked_noun_uses AS
 WITH padded AS (
   SELECT
     n.id AS node_id,
-    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
-      lower(n.summary || ' ' || COALESCE((SELECT group_concat(i.statement, ' ') FROM node_inferences i WHERE i.node_id = n.id AND i.kind = 'mechanism'), '')),
-      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' ') || ' ' AS words
+    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+      lower(
+        n.summary
+        || ' ' || COALESCE((SELECT group_concat(i.statement, ' ') FROM node_inferences i WHERE i.node_id = n.id AND i.kind = 'mechanism'), '')
+        || ' ' || COALESCE((SELECT group_concat(a.statement, ' ') FROM v_accepted_claims a WHERE a.node_id = n.id AND a.epistemic_status = 'text'), '')
+      ),
+      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' '), '{', ' '), '}', ' '), '|', ' ') || ' ' AS words
   FROM nodes n
   WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps)
 )
@@ -448,6 +493,8 @@ SELECT p.node_id, t.term, t.fact_id
 FROM padded p
 JOIN tracked_nouns t
   ON instr(p.words, ' ' || lower(t.term) || ' ') > 0
+  OR instr(p.words, ' ' || lower(t.term) || 's ') > 0
+  OR instr(p.words, ' ' || lower(t.term) || 'es ') > 0
 WHERE NOT EXISTS (SELECT 1 FROM node_provides np WHERE np.node_id = p.node_id AND np.fact_id = t.fact_id)
   AND NOT EXISTS (SELECT 1 FROM node_requires nr WHERE nr.node_id = p.node_id AND nr.fact_id = t.fact_id);
 
@@ -462,9 +509,9 @@ WITH padded AS (
   SELECT
     n.id AS node_id,
     n.layer,
-    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+    ' ' || replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
       lower(n.summary || ' ' || COALESCE((SELECT group_concat(i.statement, ' ') FROM node_inferences i WHERE i.node_id = n.id AND i.kind = 'mechanism'), '')),
-      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' ') || ' ' AS words
+      '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' '), '{', ' '), '}', ' '), '|', ' ') || ' ' AS words
   FROM nodes n
   WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps)
 ),

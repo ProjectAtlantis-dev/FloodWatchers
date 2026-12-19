@@ -129,7 +129,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Enki and Ninmah*** — `S2` `enkiAndNinmah`
   - **Catalog & Witnesses:** ETCSL `1.1.2`; `CBS 2168 + 2202 + 11327 + 12738 + 13386 + N 1889`, `CBS 2210`, `BM 12845` (principal Nippur / OB witnesses).
   - **Dating:** Tradition ~2100–1900 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Junior gods' canal-labor crisis; peaceful mediation via Nammu in the Apsu; Apsu-clay creation by Nammu, Ninmah, and the seven birth-goddesses (*Šassūrātu*); drunken banquet prototypes (six impaired humans + Umul).
+  - **Role in model:** Junior gods' canal-labor crisis; peaceful mediation via Nammu in the Apsu; Apsu-clay creation by Nammu, Ninmah, and the seven birth-goddesses (*Šassūrātu*). The feast with the six impaired humans and Umul is for comparison only; no story step tells it.
 
 - ***Enki and Ninhursag*** — `S3` `enkiAndNinhursag`
   - **Catalog & Witnesses:** ETCSL `1.1.1`; `CBS 4561` (Penn Museum, Nippur).
@@ -149,7 +149,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Enmerkar and the Lord of Aratta*** — `S11` `enmerkar`
   - **Catalog & Witnesses:** ETCSL `1.8.2.3`, lines 134–155; `CBS 10435`, `CBS 10436`, `CBS 13644`, `CBS 14232`, `CBS 15110`.
   - **Dating:** Tradition ~2100–2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Enki placed the many languages in people's mouths and will make them one, without a rebellious tower.
+  - **Role in model:** Enki placed the many languages in people's mouths and will make them one, without a rebellious tower. For comparison only; no story step tells it.
   - **Audit note:** Follows the ETCSL translation, where the single language is still to come, not Kramer's past-tense estrangement reading; modern Sumerologists (Vanstiphout, Alster, Mittermayer) debate whether lines 147–155 describe past speech fragmentation or future speech unification under Enlil.
 
 - ***Sumerian King List*** — `S7` `sumerianKingList`
@@ -186,12 +186,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Enlil and Ninlil*** — `S9` `enlilAndNinlil`
   - **Catalog & Witnesses:** ETCSL `1.2.1`, lines 53–62; `CBS 9205`, `CBS 8176 + 8315 + 13853`, `CBS 10309 + 10412`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** The Assembly of Fifty Great Gods arrests chief executive Enlil in Nippur for sexual impurity and banishes him to Kur (rule of law over the chief executive).
+  - **Role in model:** The Assembly of Fifty Great Gods arrests chief executive Enlil in Nippur for sexual impurity and banishes him to Kur (rule of law over the chief executive). For comparison only; no story step tells it.
 
 - ***Enki and the World Order*** — `S10` `enkiWorldOrder`
   - **Catalog & Witnesses:** ETCSL `1.1.3`; `CBS 4562`, `CBS 6888`, `CBS 6901`.
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Enki's allotment of lands, rivers, and crafts across Sumer, Akkad, Elam, Martu, Dilmun, Magan, and Meluhha.
+  - **Role in model:** Enki's allotment of lands, rivers, and crafts, told for Sumer, Meluhha and Dilmun.
 
 ---
 
@@ -265,7 +265,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Tablet XI (Flood Tablet):** `K 3375` (Kuyunjik Collection, British Museum; Nineveh MS, 7th c. BCE).
     - **Tablet I (Gilgamesh's 2/3-divine lineage, I 48):** Reconstructed from Nineveh, Assur, and Babylonian MSS (ed. A. R. George 2003).
   - **Dating:** Composition ~12th–10th c. BCE (Middle Babylonian); principal Nineveh MSS 7th c. BCE.
-  - **Role in model:** Gilgamesh's 2/3-divine, 1/3-human hybrid ratio (I 48); serpent stealing the rejuvenation plant (XI); Enki's dream/reed-wall defense and rebuke of Enlil (XI 180–198).
+  - **Role in model:** Gilgamesh's 2/3-divine, 1/3-human hybrid ratio (I 48); serpent stealing the rejuvenation plant (XI); Enki's dream/reed-wall defense and rebuke of Enlil (XI 180–198). For comparison only; no story step tells it.
 
 - ***Book of the Heavenly Cow*** *(Destruction of Mankind)* — *not in the database*
   - **Catalog & Witnesses:** New Kingdom Egyptian royal tombs of **Tutankhamun** (gilded shrine), **Seti I** (`KV 17`), **Ramesses II**, **Ramesses III**, and **Ramesses VI**.
@@ -337,12 +337,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - **1–2 Kings (Deuteronomistic History)** — `S46` `kingsDtr`
   - **Catalog & Witnesses:** MT / LXX; 1 Kings 6 & 8 (building of the Temple), 2 Kings 24–25 (rebellions and burning of Jerusalem).
   - **Dating:** Final form ~6th c. BCE.
-  - **Role in model:** Solomon's First Temple, and Judah's rebellions against Babylon.
+  - **Role in model:** Solomon's First Temple, and Judah's rebellions against Babylon. For comparison only; no story step tells it.
 
 - **Babylonian Chronicle of Nebuchadnezzar II** — `S47` `babylonianChronicle`
   - **Catalog & Witnesses:** British Museum **BM 21946** (Grayson, *ABC* 5), reverse 11–13.
   - **Dating:** Covers the years to 594 BCE; the capture of Jerusalem is dated to 597 BCE.
-  - **Role in model:** Babylonian record of the capture of Jerusalem and the replacement of its king.
+  - **Role in model:** Babylonian record of the capture of Jerusalem and the replacement of its king. For comparison only; no story step tells it.
 
 - **Job** — `S32` `job`
   - **Catalog & Witnesses:** MT / LXX; Job 1:6; 38:4–7.

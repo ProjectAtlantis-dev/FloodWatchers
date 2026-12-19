@@ -12,15 +12,24 @@ To search: `./askDb rejected flood` (any word, source or question).
 
 | Question | Step | Kept from | Rejected from |
 |---|---|---|---|
-| [Who judges a god who does wrong?](#judge_of_gods) | [O8](origins_plain.md#assembly_rule_of_law) | Enlil and Ninlil | Pre-Masoretic Deut 32:8, Aramaic 1 Enoch / Book of Watchers |
+| [Were humans created flawless?](#creation_perfection) | — | Enki & Ninmah | Genesis |
+| [Who were the nations divided among (Deut 32:8)?](#deut32_8_territorial_council) | — | Pre-Masoretic Deut 32:8 | Masoretic Text Deut 32:8 Scribal Alteration |
+| [Do the gods ever get drunk on beer?](#divine_beer_intoxication) | — | Enki & Ninmah | Genesis |
+| [Was the Eden serpent an earthly beast of the field, or Satan cast from heaven?](#eden_serpent_identity) | — | Genesis | Book of Revelation: Rev 12 & 20 |
+| [Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?](#god_of_abraham_council_status) | — | Pre-Masoretic Deut 32:8 | Genesis |
+| [Who judges a god who does wrong?](#judge_of_gods) | — | Enlil and Ninlil | Pre-Masoretic Deut 32:8, Aramaic 1 Enoch / Book of Watchers |
+| [Why are there many languages?](#language_diversification_cause) | — | Enmerkar and the Lord of Aratta | Genesis |
+| [Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood) | — | Numbers | Aramaic 1 Enoch / Book of Watchers |
+| [Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap) | — | Genesis | Aramaic 1 Enoch / Book of Watchers |
+| [Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?](#restoration_framing) | — | Exilic / Early Post-Exilic Prophets: Ezekiel | Aramaic 1 Enoch / Book of Watchers |
+| [What is Satan's role in the divine council?](#satan_role_in_council) | — | Book of Job | Book of Revelation: Rev 12 & 20 |
+| [Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?](#watcher_in_eden) | — | Aramaic 1 Enoch / Book of Watchers | Parables of Enoch / 1 Enoch 37–71 |
 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals) | [O12](origins_plain.md#great_oxidation) | Post-Oxidation Pre-Human Geologic & Paleolithic Record | Enki & Ninhursag |
 | [Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) | [O12](origins_plain.md#great_oxidation) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) | [O17](origins_plain.md#labor_breaking_point) | Enki & Ninmah | Atrahasis, Aramaic 1 Enoch / Book of Watchers, New Testament: Jude & 2 Peter |
 | [How were humans made?](#human_creation_mechanism) | [O18](origins_plain.md#humans) | Enki & Ninmah / The Song of the Hoe | Atrahasis |
 | [Who made humans?](#human_makers) | [O18](origins_plain.md#humans) | Enki & Ninmah / Eridu Genesis / Sumerian Flood Story / The Song of the Hoe | Genesis |
 | [Why were humans made?](#human_purpose) | [O18](origins_plain.md#humans) | Enki & Ninmah | Genesis |
-| [Were humans created flawless?](#creation_perfection) | [O19](origins_plain.md#impaired_prototypes) | Enki & Ninmah | Genesis |
-| [Do the gods ever get drunk on beer?](#divine_beer_intoxication) | [O19](origins_plain.md#impaired_prototypes) | Enki & Ninmah | Genesis |
 | [Does human clothing and civilization require moral sin?](#clothing_culture_trigger) | [O25](origins_plain.md#sheep_and_grain) | Old Babylonian Gilgamesh | Genesis |
 | [Were the antediluvian instructors originally commissioned, or rogue rebels from the start?](#sage_initial_commission) | [O27](origins_plain.md#apkallu_sages) | Apkallu Texts: Erra Epic & Bit Meseri | Aramaic 1 Enoch / Book of Watchers |
 | [Why was the Flood sent?](#flood_cause) | [O28](origins_plain.md#human_noise_culls) | Atrahasis | Genesis, Aramaic 1 Enoch / Book of Watchers, Jubilees, New Testament: Jude & 2 Peter |
@@ -29,19 +38,10 @@ To search: `./askDb rejected flood` (any word, source or question).
 | [Where does the Flood survivor live?](#flood_survivor_residence) | [O30](origins_plain.md#the_flood) | Eridu Genesis / Sumerian Flood Story | Standard Babylonian Epic of Gilgamesh |
 | [Were human births limited after the Flood?](#post_flood_births) | [O32](origins_plain.md#post_flood_population_caps) | Atrahasis | Genesis |
 | [Where did crafts and civilization come from?](#civic_crafts_origin) | [O37](origins_plain.md#me_transfer) | Inanna and Enki | Aramaic 1 Enoch / Book of Watchers |
-| [Why are there many languages?](#language_diversification_cause) | [O39](origins_plain.md#speech_diversification) | Enmerkar and the Lord of Aratta | Genesis |
-| [When did Gilgamesh live?](#gilgamesh_historical_era) | [O41](origins_plain.md#gilgamesh_sb_rejuvenation) | Sumerian King List | Qumran Book of Giants |
+| [When did Gilgamesh live?](#gilgamesh_historical_era) | [O40](origins_plain.md#gilgamesh) | Sumerian King List | Qumran Book of Giants |
 | [Why do humans die?](#human_mortality_origin) | [O42](origins_plain.md#gilgamesh_death) | The Death of Gilgamesh | Genesis, Pauline Epistles: Romans 5 & 1 Corinthians 15 |
 | [Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence) | [O42](origins_plain.md#gilgamesh_death) | The Death of Gilgamesh | Aramaic 1 Enoch / Book of Watchers, Qumran Book of Giants |
 | [Can any human after Ziusudra escape death and live forever?](#post_flood_human_immortality) | [O42](origins_plain.md#gilgamesh_death) | The Death of Gilgamesh | Pauline Epistles: Romans 5 & 1 Corinthians 15 |
-| [Who were the nations divided among (Deut 32:8)?](#deut32_8_territorial_council) | [O46](origins_plain.md#israelite_monarchy_council) | Pre-Masoretic Deut 32:8 | Masoretic Text Deut 32:8 Scribal Alteration |
-| [Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?](#god_of_abraham_council_status) | [O46](origins_plain.md#israelite_monarchy_council) | Pre-Masoretic Deut 32:8 | Genesis |
-| [Was the Eden serpent an earthly beast of the field, or Satan cast from heaven?](#eden_serpent_identity) | [O47](origins_plain.md#exilic_yehud_transition) | Genesis | Book of Revelation: Rev 12 & 20 |
-| [Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood) | [O47](origins_plain.md#exilic_yehud_transition) | Numbers | Aramaic 1 Enoch / Book of Watchers |
-| [Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap) | [O47](origins_plain.md#exilic_yehud_transition) | Genesis | Aramaic 1 Enoch / Book of Watchers |
-| [Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?](#restoration_framing) | [O47](origins_plain.md#exilic_yehud_transition) | Exilic / Early Post-Exilic Prophets: Ezekiel | Aramaic 1 Enoch / Book of Watchers |
-| [What is Satan's role in the divine council?](#satan_role_in_council) | [O47](origins_plain.md#exilic_yehud_transition) | Book of Job | Book of Revelation: Rev 12 & 20 |
-| [Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?](#watcher_in_eden) | [O48](origins_plain.md#hellenistic_qumran_horizon) | Aramaic 1 Enoch / Book of Watchers | Parables of Enoch / 1 Enoch 37–71 |
 
 ## Find by rejected source
 
@@ -51,8 +51,8 @@ To search: `./askDb rejected flood` (any word, source or question).
 | S16 | Atrahasis | Stratum 1 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[How were humans made?](#human_creation_mechanism) |
 | S25 | Standard Babylonian Epic of Gilgamesh | Stratum 2, ~12th–10th c. BCE | [Where does the Flood survivor live?](#flood_survivor_residence) |
 | S28 | Pre-Masoretic Deut 32:8 | Stratum 3, ~10th–7th c. BCE | [Who judges a god who does wrong?](#judge_of_gods) |
-| S29 | Genesis | Stratum 4, ~6th–5th c. BCE | [Who made humans?](#human_makers)<br>[Why were humans made?](#human_purpose)<br>[Were humans created flawless?](#creation_perfection)<br>[Do the gods ever get drunk on beer?](#divine_beer_intoxication)<br>[Does human clothing and civilization require moral sin?](#clothing_culture_trigger)<br>[Why was the Flood sent?](#flood_cause)<br>[Did the same god send the Flood and save the survivor?](#flood_sender_and_rescuer)<br>[What kind of boat survived the Flood?](#flood_vessel_construction)<br>[Were human births limited after the Flood?](#post_flood_births)<br>[Why are there many languages?](#language_diversification_cause)<br>[Why do humans die?](#human_mortality_origin)<br>[Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?](#god_of_abraham_council_status) |
-| S33 | Aramaic 1 Enoch / Book of Watchers | Stratum 5, ~3rd–2nd c. BCE | [Who judges a god who does wrong?](#judge_of_gods)<br>[What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[Were the antediluvian instructors originally commissioned, or rogue rebels from the start?](#sage_initial_commission)<br>[Why was the Flood sent?](#flood_cause)<br>[Where did crafts and civilization come from?](#civic_crafts_origin)<br>[Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence)<br>[Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood)<br>[Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap)<br>[Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?](#restoration_framing) |
+| S29 | Genesis | Stratum 4, ~6th–5th c. BCE | [Were humans created flawless?](#creation_perfection)<br>[Do the gods ever get drunk on beer?](#divine_beer_intoxication)<br>[Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?](#god_of_abraham_council_status)<br>[Why are there many languages?](#language_diversification_cause)<br>[Who made humans?](#human_makers)<br>[Why were humans made?](#human_purpose)<br>[Does human clothing and civilization require moral sin?](#clothing_culture_trigger)<br>[Why was the Flood sent?](#flood_cause)<br>[Did the same god send the Flood and save the survivor?](#flood_sender_and_rescuer)<br>[What kind of boat survived the Flood?](#flood_vessel_construction)<br>[Were human births limited after the Flood?](#post_flood_births)<br>[Why do humans die?](#human_mortality_origin) |
+| S33 | Aramaic 1 Enoch / Book of Watchers | Stratum 5, ~3rd–2nd c. BCE | [Who judges a god who does wrong?](#judge_of_gods)<br>[Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood)<br>[Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap)<br>[Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?](#restoration_framing)<br>[What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[Were the antediluvian instructors originally commissioned, or rogue rebels from the start?](#sage_initial_commission)<br>[Why was the Flood sent?](#flood_cause)<br>[Where did crafts and civilization come from?](#civic_crafts_origin)<br>[Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence) |
 | S35 | Jubilees | Stratum 5, ~160–150 BCE | [Why was the Flood sent?](#flood_cause) |
 | S37 | Masoretic Text Deut 32:8 Scribal Alteration | Stratum 5 | [Who were the nations divided among (Deut 32:8)?](#deut32_8_territorial_council) |
 | S34 | Qumran Book of Giants | Stratum 5, ~2nd–1st c. BCE | [When did Gilgamesh live?](#gilgamesh_historical_era)<br>[Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence) |
@@ -63,13 +63,90 @@ To search: `./askDb rejected flood` (any word, source or question).
 
 ## Details
 
+<a id="creation_perfection"></a>
+
+### Were humans created flawless?
+
+- **C29 Kept: Enki & Ninmah** (Stratum 0). Creation includes Ninmah's six impaired people, and Enki's Umul.
+- **C30 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 1:31 pronounces all human creation 'very good'.
+
+<a id="deut32_8_territorial_council"></a>
+
+### Who were the nations divided among (Deut 32:8)?
+
+- **C61 Kept: Pre-Masoretic Deut 32:8** (Stratum 3). Pre-Masoretic Deut 32:8 (preserved in 4QDeut^j and LXX): 'according to the number of the sons of God' (bene elohim).
+- **C62 Rejected: Masoretic Text Deut 32:8 Scribal Alteration** (Stratum 5; later source). Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the children of Israel'.
+
+<a id="divine_beer_intoxication"></a>
+
+### Do the gods ever get drunk on beer?
+
+- **C63 Kept: Enki & Ninmah** (Stratum 0). Enki and Ninmah drink beer until their hearts are elated and then shape impaired humans at the feast (lines 52–61).
+- **C64 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis removes divine intoxication entirely and shifts post-Flood drunkenness onto the human survivor Noah (Gen 9:20–21).
+
+<a id="eden_serpent_identity"></a>
+
+### Was the Eden serpent an earthly beast of the field, or Satan cast from heaven?
+
+- **C81 Kept: Genesis** (Stratum 4). Genesis 3:1 introduces the serpent strictly as 'more subtil than any beast of the field which the LORD God had made'.
+- **C82 Rejected: Book of Revelation: Rev 12 & 20** (Stratum 7, ~95 CE; later source). Revelation 12:9 and 20:2 equate 'the old serpent' with the devil and Satan, cast down from heaven and bound in the abyss.
+
+<a id="god_of_abraham_council_status"></a>
+
+### Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?
+
+- **C97 Kept: Pre-Masoretic Deut 32:8** (Stratum 3). Pre-Masoretic Deut 32:8–9 distinguishes the Most High (Elyon), who divides the nations among the sons of God, from YHWH (the LORD), whose allotted portion is Jacob/Israel.
+- **C98 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 14:22 and 17:1 identify the LORD (the God of Abraham) with 'the most high God, the possessor of heaven and earth' and 'the Almighty God'.
+
 <a id="judge_of_gods"></a>
 
 ### Who judges a god who does wrong?
 
-- **C20 Kept: Enlil and Ninlil** (Stratum 0, [step O8](origins_plain.md#assembly_rule_of_law)). The fifty great gods and the seven who decide destinies arrest Enlil and expel him from the city (lines 53-62).
+- **C20 Kept: Enlil and Ninlil** (Stratum 0). The fifty great gods and the seven who decide destinies arrest Enlil and expel him from the city (lines 53-62).
 - **C21 Rejected: Pre-Masoretic Deut 32:8** (Stratum 3, ~10th–7th c. BCE; later source). In Psalm 82 God alone judges the other gods in the council, and sentences them to die like men.
 - **C22 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). In 1 Enoch 10 the Lord alone sentences the Watchers, and sends Raphael and Michael to bind them.
+
+<a id="language_diversification_cause"></a>
+
+### Why are there many languages?
+
+- **C53 Kept: Enmerkar and the Lord of Aratta** (Stratum 0). Enki placed the many languages in people's mouths, and he will change them so that mankind's speech is one (Enmerkar 134–155).
+- **C54 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel.
+
+<a id="nephilim_post_flood"></a>
+
+### Were Nephilim strictly wiped out before the Flood?
+
+- **C69 Kept: Numbers** (Stratum 4). Numbers 13:33 reports Nephilim (the Anakim) still living in Canaan after the Flood.
+- **C70 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 10 restricts the Nephilim/giants strictly to the pre-Flood era, wiped out before the Flood ends.
+
+<a id="origin_of_sin_jared_gap"></a>
+
+### Did human sin begin in Eden, or only when the Watchers descended in Jared's days?
+
+- **C67 Kept: Genesis** (Stratum 4). Genesis 3–4 places human sin and violence in Eden and with Cain, generations before Jared.
+- **C68 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6:6, 10:8 ascribes all sin to Azazel and the Watchers descending on Mount Hermon in the days of Jared.
+
+<a id="restoration_framing"></a>
+
+### Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?
+
+- **C71 Kept: Exilic / Early Post-Exilic Prophets: Ezekiel** (Stratum 4). Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler without a cosmic Watcher war.
+- **C72 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict.
+
+<a id="satan_role_in_council"></a>
+
+### What is Satan's role in the divine council?
+
+- **C83 Kept: Book of Job** (Stratum 4). In Job 1:6 and 2:1, Satan appears among the sons of God in the divine council and acts under the LORD's authority.
+- **C84 Rejected: Book of Revelation: Rev 12 & 20** (Stratum 7, ~95 CE; later source). Revelation 12:9 portrays Satan as a rebel dragon thrown down from heaven with his angels.
+
+<a id="watcher_in_eden"></a>
+
+### Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?
+
+- **C79 Kept: Aramaic 1 Enoch / Book of Watchers** (Stratum 5). Aramaic 1 Enoch (4Q201; 1 Enoch 6:6) places the Watchers' descent strictly on Mount Hermon in the days of Jared, not in Eden.
+- **C80 Rejected: Parables of Enoch / 1 Enoch 37–71** (Stratum 6, ~1st c. BCE–1st c. CE; later source). Parables of Enoch (1 Enoch 69:6) claims the Watcher Gadreel misled Eve in Eden.
 
 <a id="early_goe_talking_mammals"></a>
 
@@ -121,20 +198,6 @@ The gods make humans together. *(Our reading of the kept texts together.)*
 
 - **C16 Kept: Enki & Ninmah** (Stratum 0, [step O18](origins_plain.md#humans)). Nammu asks Enki to make a substitute so that the gods can be freed from their toil (lines 12-23).
 - **C18 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 1:26-28 makes humans to fill the earth and rule it. In 2:15 the man tends the garden, but no gods are relieved of work.
-
-<a id="creation_perfection"></a>
-
-### Were humans created flawless?
-
-- **C29 Kept: Enki & Ninmah** (Stratum 0, [step O19](origins_plain.md#impaired_prototypes)). Creation includes Ninmah's six impaired people, and Enki's Umul.
-- **C30 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 1:31 pronounces all human creation 'very good'.
-
-<a id="divine_beer_intoxication"></a>
-
-### Do the gods ever get drunk on beer?
-
-- **C63 Kept: Enki & Ninmah** (Stratum 0, [step O19](origins_plain.md#impaired_prototypes)). Enki and Ninmah drink beer until their hearts are elated and then shape impaired humans at the feast (lines 52–61).
-- **C64 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis removes divine intoxication entirely and shifts post-Flood drunkenness onto the human survivor Noah (Gen 9:20–21).
 
 <a id="clothing_culture_trigger"></a>
 
@@ -195,18 +258,11 @@ The gods make humans together. *(Our reading of the kept texts together.)*
 - **C55 Kept: Inanna and Enki** (Stratum 0, [step O37](origins_plain.md#me_transfer)). Enki gives the civic decrees (me) and crafts to Inanna.
 - **C56 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 7–8 claims the angel Azazel (Asael in the Aramaic fragments) taught people weapons, jewelry, eye makeup (antimony/kohl), precious stones, and dyes, while other Watchers taught sorcery, root-cutting, and astrology—treating these arts as corrupting knowledge that helps bring on the Flood.
 
-<a id="language_diversification_cause"></a>
-
-### Why are there many languages?
-
-- **C53 Kept: Enmerkar and the Lord of Aratta** (Stratum 0, [step O39](origins_plain.md#speech_diversification)). Enki placed the many languages in people's mouths, and he will change them so that mankind's speech is one (Enmerkar 134–155).
-- **C54 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 11:1–9 attributes human language fragmentation to a rebellious tower at Babel.
-
 <a id="gilgamesh_historical_era"></a>
 
 ### When did Gilgamesh live?
 
-- **C57 Kept: Sumerian King List** (Stratum 0, [step O41](origins_plain.md#gilgamesh_sb_rejuvenation)). Sumerian King List (WB 444): Gilgamesh is a post-Flood king of the First Dynasty of Uruk.
+- **C57 Kept: Sumerian King List** (Stratum 0, [step O40](origins_plain.md#gilgamesh)). Sumerian King List (WB 444): Gilgamesh is a post-Flood king of the First Dynasty of Uruk.
 - **C58 Rejected: Qumran Book of Giants** (Stratum 5, ~2nd–1st c. BCE; later source). Qumran Book of Giants (4Q530) reframes Gilgamesh as an antediluvian Watchers' giant destroyed in the Flood era.
 
 <a id="human_mortality_origin"></a>
@@ -232,62 +288,6 @@ The gods make humans together. *(Our reading of the kept texts together.)*
 - **C85 Kept: The Death of Gilgamesh** (Stratum 0, [step O42](origins_plain.md#gilgamesh_death)). After Ziusudra, the gods swore by heaven and earth that no human will be allowed to live forever any more.
 - **C86 Rejected: Pauline Epistles: Romans 5 & 1 Corinthians 15** (Stratum 7, ~50–58 CE; later source). Paul (1 Cor 15:21) proclaims that through one man, Jesus, comes the resurrection of the dead.
 
-<a id="deut32_8_territorial_council"></a>
-
-### Who were the nations divided among (Deut 32:8)?
-
-- **C61 Kept: Pre-Masoretic Deut 32:8** (Stratum 3, [step O46](origins_plain.md#israelite_monarchy_council)). Pre-Masoretic Deut 32:8 (preserved in 4QDeut^j and LXX): 'according to the number of the sons of God' (bene elohim).
-- **C62 Rejected: Masoretic Text Deut 32:8 Scribal Alteration** (Stratum 5; later source). Masoretic Text Deut 32:8 alters the territorial allotment to 'according to the number of the children of Israel'.
-
-<a id="god_of_abraham_council_status"></a>
-
-### Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?
-
-- **C97 Kept: Pre-Masoretic Deut 32:8** (Stratum 3, [step O46](origins_plain.md#israelite_monarchy_council)). Pre-Masoretic Deut 32:8–9 distinguishes the Most High (Elyon), who divides the nations among the sons of God, from YHWH (the LORD), whose allotted portion is Jacob/Israel.
-- **C98 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 14:22 and 17:1 identify the LORD (the God of Abraham) with 'the most high God, the possessor of heaven and earth' and 'the Almighty God'.
-
-<a id="eden_serpent_identity"></a>
-
-### Was the Eden serpent an earthly beast of the field, or Satan cast from heaven?
-
-- **C81 Kept: Genesis** (Stratum 4, [step O47](origins_plain.md#exilic_yehud_transition)). Genesis 3:1 introduces the serpent strictly as 'more subtil than any beast of the field which the LORD God had made'.
-- **C82 Rejected: Book of Revelation: Rev 12 & 20** (Stratum 7, ~95 CE; later source). Revelation 12:9 and 20:2 equate 'the old serpent' with the devil and Satan, cast down from heaven and bound in the abyss.
-
-<a id="nephilim_post_flood"></a>
-
-### Were Nephilim strictly wiped out before the Flood?
-
-- **C69 Kept: Numbers** (Stratum 4, [step O47](origins_plain.md#exilic_yehud_transition)). Numbers 13:33 reports Nephilim (the Anakim) still living in Canaan after the Flood.
-- **C70 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 10 restricts the Nephilim/giants strictly to the pre-Flood era, wiped out before the Flood ends.
-
-<a id="origin_of_sin_jared_gap"></a>
-
-### Did human sin begin in Eden, or only when the Watchers descended in Jared's days?
-
-- **C67 Kept: Genesis** (Stratum 4, [step O47](origins_plain.md#exilic_yehud_transition)). Genesis 3–4 places human sin and violence in Eden and with Cain, generations before Jared.
-- **C68 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6:6, 10:8 ascribes all sin to Azazel and the Watchers descending on Mount Hermon in the days of Jared.
-
-<a id="restoration_framing"></a>
-
-### Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?
-
-- **C71 Kept: Exilic / Early Post-Exilic Prophets: Ezekiel** (Stratum 4, [step O47](origins_plain.md#exilic_yehud_transition)). Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler without a cosmic Watcher war.
-- **C72 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict.
-
-<a id="satan_role_in_council"></a>
-
-### What is Satan's role in the divine council?
-
-- **C83 Kept: Book of Job** (Stratum 4, [step O47](origins_plain.md#exilic_yehud_transition)). In Job 1:6 and 2:1, Satan appears among the sons of God in the divine council and acts under the LORD's authority.
-- **C84 Rejected: Book of Revelation: Rev 12 & 20** (Stratum 7, ~95 CE; later source). Revelation 12:9 portrays Satan as a rebel dragon thrown down from heaven with his angels.
-
-<a id="watcher_in_eden"></a>
-
-### Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?
-
-- **C79 Kept: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, [step O48](origins_plain.md#hellenistic_qumran_horizon)). Aramaic 1 Enoch (4Q201; 1 Enoch 6:6) places the Watchers' descent strictly on Mount Hermon in the days of Jared, not in Eden.
-- **C80 Rejected: Parables of Enoch / 1 Enoch 37–71** (Stratum 6, ~1st c. BCE–1st c. CE; later source). Parables of Enoch (1 Enoch 69:6) claims the Watcher Gadreel misled Eve in Eden.
-
 <a id="fallen"></a>
 
 ## Steps that fell
@@ -301,10 +301,23 @@ Left out of the story because they need a claim that was rejected, or need a ste
 
 Left out by decision, not defeated by an earlier source.
 
+- **O56 (Abraham's call from Ur to Canaan) as a story step** (project owner, 2026-12-19). Introduces a separate deity and covenant with no link to the Sumerian pantheon, Watchers, Dilmun, oxygen or the Flood. Its claims stay for comparison.
+- **O36: Elam's houses destroyed and animals given to the Martu** (project owner, 2026-12-19). Stray details that nothing else in the story uses. The rest of O36 stays.
+- **O6: Enki's voyage to the nether world and the hailstones** (project owner, 2026-12-19). A dead end: he never arrives and nothing later uses it. The sharing out of heaven, earth and the nether world stays in O6.
+- **O8 (Enlil, Ninlil and his expulsion from Nippur) as a story step** (project owner, 2026-12-19). A dead end: it only sets up a rule that the assembly judges gods, and that rule never matters later. The claims on who judges a god (judge_of_gods) stay for comparison.
+- **O39 (Enmerkar's incantation about languages) as a story step** (project owner, 2026-12-19). A dead end: it never connects to anything else. The claims on why there are many languages stay for comparison.
+- **O18: the brick mould (Song of the Hoe) and the four makers (Sumerian Flood Story), told beside the clay account** (project owner, 2026-12-19). Three accounts of making humans were set side by side in one step. O18 now tells only Enki and Ninmah. The claims from the other two poems stay for comparison.
 - **Standard Babylonian Gilgamesh XI as making Enlil alone decree the Flood** (Claude, 2026-12-19). The tablet does not say this. It opens with the great gods deciding on the Flood, naming Anu, Enlil, Ninurta and Ennugi. Only afterwards do Ea and the goddess blame Enlil for it. So it agrees with the Sumerian Flood Story, and C48 is no longer rejected.
+- **O41 (Standard Babylonian Gilgamesh and the lost plant) as a story step** (project owner, 2026-12-19). A later Babylonian version that split the older Death of Gilgamesh, told in O40 and O42. Those two now follow one another.
 - **Göbekli Tepe as the Holy Mound** (project owner, 2026-12-19). Göbekli Tepe is a mound and Sumerian. It is not the Holy Mound of Sheep and Grain.
+- **O24 (How Grain Came to Sumer as a separate story step)** (project owner, 2026-12-19). Dropped as a separate story step: the tablet breaks off before grain reaches humans, neither poem dates or mentions the other (independent Stratum 0 grain accounts), and O25 (Sheep and Grain) already covers bringing grain and sheep to humanity.
+- **O19 (the feast, the six impaired people and Umul) as a story step** (project owner, 2026-12-19). A dead end: nothing later in the story uses it. Its claims on frailty, bread and beer stay for comparison.
 - **Jubilees 3 as putting fertility, childbirth and marriage after the Fall** (Claude, 2026-12-19). Jubilees does not say this. Adam 'knew' Eve before they entered Eden (3:6), marriage is set there (3:7), and the childbirth law is tied to their entry into Eden (3:8-14), before the serpent comes. Only their first child comes after they leave (3:34). The claim was carried over from the model used before this database.
 - **Kalambo Falls as pre-human Watcher work** (project owner, 2026-12-19). It is dated after the first humans appear (~476,000 years ago), so it comes after them, and nothing in the story depends on who built it. The site itself stays in the story, where Watchers, humans or both could have built it.
+- **O21 (Kalambo Falls), O22 (Blombos/Sulawesi art), O23 (human dispersal), O58 (fox art), O57 (serpent art) as story steps** (project owner, 2026-12-19). Removed from the main narrative as redundant archaeological observation steps interrupting the human-creation to farming sequence (and if included, they would belong after O25 anyway). Kalambo Falls remains in UNATTRIBUTED_SITES (476 ka).
+- **O44 (Ugaritic Baal Cycle), O45 (Merneptah Stele), O46 (Israelite monarchy & divine council) and O48 (Hellenistic / Qumran horizon) as story steps** (project owner, 2026-12-19). Textual and archaeological corroborations of later eras rather than events in the story: the plural divine council is already established in O5–O7, Merneptah is a pure historical attestation of Israel, and O48 is literary history rather than a plot step. The claims that hung on them stay for comparison.
+- **O52 (Solomon's Temple), O53 (Nebuchadnezzar and Judah) and O47 (Exile and Persian Yehud) as story steps** (project owner, 2026-12-19). They do not connect to the Watchers, the divine council or the origin of the world, and they told the burning of the Temple in 586 BCE three times. The claims that hung on them stay for comparison.
+- **O10: the remark that Sumerian 'a' means both water and semen** (project owner, 2026-12-19). A point about the word, not an event in the story.
 
 ## Not contradictions
 
