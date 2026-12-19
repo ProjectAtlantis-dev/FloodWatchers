@@ -61,7 +61,8 @@ def show_tree(conn: sqlite3.Connection) -> None:
     print("\n=== Walked Hasse Tree ===")
     for line in render.format_walked_tree_lines(tree):
         print(line)
-    print(f"\nRoots (v_roots -> -4): {', '.join(tree['roots'])} | Hasse edges: {len(tree['hasse_edges'])} | Cycles: {len(tree['cycles'])}")
+    roots_str = ", ".join(f"{r} ({tree['nodes'][r]['stratum']})" for r in tree["roots"])
+    print(f"\nRoots (v_roots): {roots_str} | Hasse edges: {len(tree['hasse_edges'])} | Cycles: {len(tree['cycles'])}")
 
 
 def main() -> int:

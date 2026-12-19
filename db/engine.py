@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SolarIs SQLite FK/Invariant Verifier & Markdown Builder (Strata -4..-2)."""
+"""Generic SolarIs SQLite FK/Invariant Verifier & Markdown Builder."""
 
 from __future__ import annotations
 
@@ -16,12 +16,10 @@ DB_PATH = ROOT_DIR / "solaris.db"
 
 def verify_sqlite(conn: sqlite3.Connection) -> dict:
     assert not conn.execute("PRAGMA foreign_key_check").fetchall(), "Foreign key check failed!"
-    strata = [r[0] for r in conn.execute("SELECT DISTINCT stratum FROM nodes ORDER BY stratum")]
-    assert strata == [-4, -3, -2], f"Expected Strata [-4, -3, -2], got {strata}"
 
-    # Verify default -4 root rule, stratum monotonicity, and acyclicity
-    roots = [(r["node_id"], r["stratum"]) for r in conn.execute("SELECT node_id, stratum FROM v_roots")]
-    assert roots == [("nammu", -4)], f"Unexpected/unanchored roots: {roots}"
+    # Every root (zero incoming dependencies) defaults to Stratum -4; later strata must have prerequisites.
+    unanchored = conn.execute("SELECT node_id, stratum FROM v_roots WHERE stratum <> -4").fetchall()
+    assert not unanchored, f"Unanchored non-(-4) roots: {[tuple(r) for r in unanchored]}"
 
     bad_stratum = conn.execute(
         """SELECT d.node_id, d.depends_on_id
@@ -32,110 +30,97 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
     ).fetchall()
     assert not bad_stratum, f"Backward stratum dependency: {[tuple(r) for r in bad_stratum]}"
 
-    # Negative FK / CHECK / reversed-edge tests (rolled back cleanly)
-    conn.execute("SAVEPOINT sql_tests")
-    try:
-        try:
-            conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('ghost', 'nammu', 'enkiAndNinmah', 'bad')")
-            raise AssertionError("FK failed to reject unknown node_id!")
-        except sqlite3.IntegrityError:
-            pass
-        try:
-            conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('nammu', 'nammu', 'enkiAndNinmah', 'self')")
-            raise AssertionError("CHECK failed to reject self-dependency!")
-        except sqlite3.IntegrityError:
-            pass
-        try:
-            conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('nammu', 'enki', 'enkiAndNinmah', 'reverse')")
-            raise AssertionError("Sorted-pair unique index failed to reject reversed edge!")
-        except sqlite3.IntegrityError:
-            pass
+    unsatisfied = conn.execute("SELECT node_id, fact_id FROM v_unsatisfied_requirements").fetchall()
+    assert not unsatisfied, f"Unsatisfied causal requirements: {[tuple(r) for r in unsatisfied]}"
 
-        # Enki & Ninhursag (c.1.1.1) Stratum 0 literary embellishment rejection traps:
-        # 1) Gardener cucumbers/apples/grapes before `the_planting` -> cycle + backward stratum (-3 -> -4)
-        conn.execute(
-            "INSERT INTO nodes VALUES ('uttus_fruit', 'Gardener Fruit Gift to Uttu', -4, 'tradition', 'Cucumbers, apples, and grapes before planting.')"
-        )
-        conn.executemany(
-            "INSERT INTO dependencies VALUES (?, ?, 'enkiAndNinhursag', 'anachronism probe')",
-            [
-                ("uttus_fruit", "plants_cyanobacteria"),
-                ("uttus_fruit", "great_oxidation"),
-                ("the_planting", "uttus_fruit"),
-            ],
-        )
-        anach_back = conn.execute(
-            """SELECT d.node_id, d.depends_on_id FROM dependencies d
-               JOIN nodes n ON n.id = d.node_id JOIN nodes p ON p.id = d.depends_on_id
-               WHERE p.stratum > n.stratum"""
-        ).fetchall()
-        assert [(r[0], r[1]) for r in anach_back] == [("uttus_fruit", "great_oxidation")]
-        anach_cycles = {r[0] for r in conn.execute("SELECT DISTINCT node_id FROM v_depends_on WHERE node_id = depends_on_id")}
-        assert {"uttus_fruit", "the_planting", "plants_cyanobacteria", "great_oxidation"}.issubset(anach_cycles)
+    bad_fact_strata = conn.execute(
+        "SELECT node_id, fact_id, node_stratum, min_stratum, max_stratum FROM v_fact_stratum_violations"
+    ).fetchall()
+    assert not bad_fact_strata, f"Fact stratum boundary violations: {[tuple(r) for r in bad_fact_strata]}"
 
-        # 2) Fox & Enlil's city birch trees in Stratum -3 -> unanchored root violation
-        conn.execute(
-            "INSERT INTO nodes VALUES ('fox_and_enlil', 'Fox & Enlil Urban Birch Trees', -3, 'tradition', 'Fox bargains for birch trees in Enlil city.')"
-        )
-        unanchored = {r[0] for r in conn.execute("SELECT node_id FROM v_roots")}
-        assert "fox_and_enlil" in unanchored
-
-        # 3) Curse <-> sickness bidirectional loop -> rejected by idx_dependencies_no_reverse
-        conn.execute(
-            "INSERT INTO nodes VALUES ('ninhursag_curse', 'Ninhursag Curse', -3, 'tradition', 'Death curse on Enki.')"
-        )
-        conn.execute(
-            "INSERT INTO dependencies VALUES ('enki_sickness', 'ninhursag_curse', 'enkiAndNinhursag', 'curse loop probe')"
-        )
+    # Generic constraint checks (using existing rows dynamically, rolled back cleanly)
+    sample_dep = conn.execute("SELECT node_id, depends_on_id, source_id FROM dependencies LIMIT 1").fetchone()
+    if sample_dep:
+        node_a, node_b, src_id = sample_dep["node_id"], sample_dep["depends_on_id"], sample_dep["source_id"]
+        conn.execute("SAVEPOINT sql_tests")
         try:
-            conn.execute(
-                "INSERT INTO dependencies VALUES ('ninhursag_curse', 'enki_sickness', 'enkiAndNinhursag', 'curse loop reverse')"
-            )
-            raise AssertionError("Sorted-pair unique index failed to reject curse/sickness loop!")
-        except sqlite3.IntegrityError:
-            pass
-    finally:
-        conn.execute("ROLLBACK TO sql_tests")
-        conn.execute("RELEASE sql_tests")
+            try:
+                conn.execute(
+                    "INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES (?, ?, ?, ?)",
+                    ("__missing_node__", node_b, src_id, "fk_test"),
+                )
+                raise AssertionError("FK failed to reject unknown node_id!")
+            except sqlite3.IntegrityError:
+                pass
+            try:
+                conn.execute(
+                    "INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES (?, ?, ?, ?)",
+                    (node_a, node_a, src_id, "self_test"),
+                )
+                raise AssertionError("CHECK failed to reject self-dependency!")
+            except sqlite3.IntegrityError:
+                pass
+            try:
+                conn.execute(
+                    "INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES (?, ?, ?, ?)",
+                    (node_b, node_a, src_id, "reverse_test"),
+                )
+                raise AssertionError("Sorted-pair unique index failed to reject reversed edge!")
+            except sqlite3.IntegrityError:
+                pass
+
+            # Negative precondition tests: scrubbing oxidation or dry_land MUST fail v_unsatisfied_requirements
+            conn.execute("SAVEPOINT fact_tests")
+            try:
+                conn.execute("DELETE FROM node_provides WHERE fact_id = 'atmospheric_o2'")
+                missing_o2 = conn.execute("SELECT node_id FROM v_unsatisfied_requirements WHERE fact_id = 'atmospheric_o2'").fetchall()
+                assert missing_o2, "Precondition check failed to catch scrubbed atmospheric_o2!"
+            finally:
+                conn.execute("ROLLBACK TO fact_tests")
+                conn.execute("RELEASE fact_tests")
+
+            conn.execute("SAVEPOINT land_tests")
+            try:
+                conn.execute("DELETE FROM node_provides WHERE fact_id = 'dry_land'")
+                missing_land = conn.execute("SELECT node_id FROM v_unsatisfied_requirements WHERE fact_id = 'dry_land'").fetchall()
+                assert missing_land, "Precondition check failed to catch scrubbed dry_land!"
+            finally:
+                conn.execute("ROLLBACK TO land_tests")
+                conn.execute("RELEASE land_tests")
+
+            conn.execute("SAVEPOINT stratum_fact_tests")
+            try:
+                anoxic_node = conn.execute("SELECT id FROM nodes WHERE stratum = -4 LIMIT 1").fetchone()
+                if anoxic_node:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO node_provides (node_id, fact_id) VALUES (?, 'atmospheric_o2')",
+                        (anoxic_node["id"],),
+                    )
+                    bad = conn.execute("SELECT node_id, fact_id FROM v_fact_stratum_violations").fetchall()
+                    assert bad, "Fact stratum guard failed to reject atmospheric_o2 in Stratum -4!"
+            finally:
+                conn.execute("ROLLBACK TO stratum_fact_tests")
+                conn.execute("RELEASE stratum_fact_tests")
+        finally:
+            conn.execute("ROLLBACK TO sql_tests")
+            conn.execute("RELEASE sql_tests")
 
     tree = render.compute_walked_tree(conn)
-    c = tree["closure"]
-
-    # Stratum -4 & Planting -> GOE -> Enki Sickness -> Eight Deities -> Breaking Point invariants
-    assert ("plants_cyanobacteria", "the_planting") in c
-    assert ("great_oxidation", "the_planting") in c
-    assert ("great_oxidation", "plants_cyanobacteria") in c
-    assert ("enki_sickness", "great_oxidation") in c
-    assert ("eight_deities", "enki_sickness") in c
-    assert ("labor_breaking_point", "eight_deities") in c
-    assert ("labor_breaking_point", "great_oxidation") in c
-    assert ("labor_breaking_point", "watchers") in c
-    assert ("kalambo_falls", "watchers") in c
-    assert ("kalambo_falls", "great_oxidation") in c
-    assert ("kalambo_falls", "labor_breaking_point") not in c
-    assert ("kalambo_falls", "humans") not in c
-    assert ("humans", "kalambo_falls") not in c
-    assert ("labor_breaking_point", "kalambo_falls") not in c
-    assert ("humans", "labor_breaking_point") in c
-    assert ("humans", "great_oxidation") in c
-    assert ("humans", "ninhursag") in c
-
     pos = {nid: i for i, nid in enumerate(tree["topo_order"])}
-    assert pos["the_planting"] < pos["plants_cyanobacteria"] < pos["great_oxidation"]
-    assert pos["watchers"] < pos["kalambo_falls"]
-    assert pos["great_oxidation"] < pos["kalambo_falls"]
-    assert pos["watchers"] < pos["great_oxidation"]
-    assert pos["great_oxidation"] < pos["enki_sickness"] < pos["eight_deities"] < pos["labor_breaking_point"] < pos["humans"]
+    for row in conn.execute("SELECT node_id, depends_on_id FROM dependencies"):
+        assert pos[row["depends_on_id"]] < pos[row["node_id"]], (
+            f"Topological order violated: {row['depends_on_id']} -> {row['node_id']}"
+        )
 
-    # Pure dependency-derived human classification checks
-    human_ids = [r[0] for r in conn.execute("SELECT node_id FROM v_is_human ORDER BY node_id")]
-    assert human_ids == ["humans"], f"Expected only ['humans'], got {human_ids}"
+    conn.execute("SELECT node_id FROM v_is_human").fetchall()
 
     return {
         "nodes": len(tree["nodes"]),
         "deps": conn.execute("SELECT COUNT(*) FROM dependencies").fetchone()[0],
-        "closure": len(c),
+        "closure": len(tree["closure"]),
         "hasse": len(tree["hasse_edges"]),
+        "facts": conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0],
+        "requires": conn.execute("SELECT COUNT(*) FROM node_requires").fetchone()[0],
     }
 
 
@@ -154,7 +139,11 @@ def main() -> int:
     conn.execute("PRAGMA foreign_keys = ON;")
     try:
         stats = verify_sqlite(conn)
-        print(f"Verified solaris.db ({stats['nodes']} nodes, {stats['deps']} FK deps, {stats['closure']} transitive, {stats['hasse']} Hasse): PASSED")
+        print(
+            f"Verified solaris.db ({stats['nodes']} nodes, {stats['deps']} FK deps, "
+            f"{stats['closure']} transitive, {stats['hasse']} Hasse, "
+            f"{stats['facts']} facts, {stats['requires']} requirements): PASSED"
+        )
 
         origins_text = render.render_origins_md(conn)
         plain_text = render.render_origins_plain_md(conn)

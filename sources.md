@@ -155,7 +155,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Sumerian King List*** — `Source.sumerianKingList`
   - **Catalog & Witnesses:** ETCSL `2.1.1`; `WB 444` (Weld-Blundell Prism, Ashmolean Museum, ~1817–1800 BCE) and `WB 62` (Larsa tablet, Ashmolean Museum, ~2000 BCE).
   - **Dating:** Ur III / Isin–Larsa tradition (~2100–1800 BCE).
-  - **Role in model:** Antediluvian longevity baseline (reigns measured in *sars* of 3,600 years; monotonic post-Flood decay); `WB 62` places **Enmeduranki** of Sippar as the 7th antediluvian king (paralleled with Enoch).
+  - **Role in model:** Antediluvian longevity baseline (reigns measured in *sars* of 3,600 years; uneven post-Flood decline); `WB 444` places **Enmeduranki** of Sippar as the 7th antediluvian king (paralleled with Enoch; `WB 62` uses a longer 10-king variant).
 
 - ***Debate Between Sheep and Grain*** *(Lahar and Ashnan)* — `Source.sheepAndGrain`
   - **Catalog & Witnesses:** ETCSL `5.3.2`, lines 1–42; `CBS 14005`, `CBS 14078`, `CBS 6983 + 11085 + 15303`.
@@ -354,7 +354,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - **Berossus, *Babyloniaca*** — *Auxiliary reference* (`FloodWatchersOrig.lean` §11)
   - **Catalog & Witnesses:** Lost Greek work preserved in fragments via Alexander Polyhistor, Eusebius, and George Syncellus (*FGrH* 680).
   - **Dating:** ~290–278 BCE (early Seleucid Babylon).
-  - **Role in model:** Referenced alongside `WB 62` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition.
+  - **Role in model:** Referenced alongside `WB 444` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition.
 
 ---
 

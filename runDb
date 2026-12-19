@@ -10,5 +10,5 @@ if [[ "${1:-}" == "--check" ]]; then
 else
   echo "[1/2] Seeding SQLite FK tables, verifying SQL views, and rebuilding origins..."
   python3 "$SCRIPT_DIR/db/engine.py" --rebuild-db --write-origins
-  echo "[2/2] Stratum -4 verification & markdown rebuild complete."
+  echo "[2/2] Verification & markdown rebuild complete."
 fi

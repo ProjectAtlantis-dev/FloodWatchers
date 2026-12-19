@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query solaris.db (`depends_on`, `assumed_start_stratum`, `active`) directly from SQLite."""
+"""Query solaris.db (`depends_on`, `assumed_start_stratum`, `active`, `is_human`, `provides`, `requires`) directly from SQLite."""
 
 from __future__ import annotations
 
@@ -21,8 +21,10 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             'Usage:\n'
             '  ./askDb "depends_on(enki, ?What)"\n'
             '  ./askDb "assumed_start_stratum(?X, -4)"\n'
-            '  ./askDb "active(free_o2)"\n'
-            '  ./askDb "is_human(enki)"'
+            '  ./askDb "active(great_oxidation)"\n'
+            '  ./askDb "is_human(enki)"\n'
+            '  ./askDb "provides(?Node, atmospheric_o2)"\n'
+            '  ./askDb "requires(humans, ?Fact)"'
         )
     joined = " ".join(argv).strip()
     m = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\s*\((.*)\)\s*\.?", joined)
@@ -79,16 +81,16 @@ def main() -> int:
                 clauses.append("node_id = ?")
                 params.append(args[0])
             if not is_var(args[1]):
-                clauses.append("'-4' = ?")
+                clauses.append("stratum = ?")
                 params.append(args[1])
             where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-            rows = conn.execute(f"SELECT node_id FROM v_roots {where}", params).fetchall()
+            rows = conn.execute(f"SELECT node_id, stratum FROM v_roots {where}", params).fetchall()
             if not rows:
                 print(f"FALSE: assumed_start_stratum({', '.join(args)})")
                 return 0
             print(f"TRUE ({len(rows)} match(es)) for assumed_start_stratum({', '.join(args)}):")
             for r in rows:
-                print(f"  • assumed_start_stratum({r['node_id']}, -4)  [zero incoming dependencies]")
+                print(f"  • assumed_start_stratum({r['node_id']}, {r['stratum']})  [zero incoming dependencies]")
             return 0
 
         if pred == "active" and len(args) == 1:
@@ -120,7 +122,7 @@ def main() -> int:
                     return 0
                 print(f"TRUE ({len(rows)} match(es)) for is_human({args[0]}):")
                 for r in rows:
-                    print(f"  • is_human({r['node_id']})  [Stratum >= -2; depends_on great_oxidation & labor_breaking_point]")
+                    print(f"  • is_human({r['node_id']})  [Stratum >= -2; provides/inherits o2_adapted_humans]")
                 return 0
             target = args[0]
             node = conn.execute("SELECT id, stratum FROM nodes WHERE id = ?", (target,)).fetchone()
@@ -129,9 +131,35 @@ def main() -> int:
                 return 0
             match = conn.execute("SELECT 1 FROM v_is_human WHERE node_id = ?", (target,)).fetchone()
             if match:
-                print(f"TRUE: is_human({target})  [stratum {node['stratum']}; depends on great_oxidation & labor_breaking_point]")
+                print(f"TRUE: is_human({target})  [stratum {node['stratum']}; provides/inherits o2_adapted_humans]")
             else:
-                print(f"FALSE: is_human({target})  [stratum {node['stratum']}; lacks post-GOE labor-relief human lineage]")
+                print(f"FALSE: is_human({target})  [stratum {node['stratum']}; lacks o2_adapted_humans lineage]")
+            return 0
+
+        if pred in ("provides", "requires") and len(args) == 2:
+            table = "node_provides" if pred == "provides" else "node_requires"
+            clauses, params = [], []
+            if not is_var(args[0]):
+                clauses.append("t.node_id = ?")
+                params.append(args[0])
+            if not is_var(args[1]):
+                clauses.append("t.fact_id = ?")
+                params.append(args[1])
+            where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+            rows = conn.execute(
+                f"""SELECT t.node_id, t.fact_id, f.description
+                    FROM {table} t
+                    JOIN facts f ON f.id = t.fact_id
+                    {where}
+                    ORDER BY t.node_id, t.fact_id""",
+                params,
+            ).fetchall()
+            if not rows:
+                print(f"FALSE: {pred}({', '.join(args)})")
+                return 0
+            print(f"TRUE ({len(rows)} match(es)) for {pred}({', '.join(args)}):")
+            for r in rows:
+                print(f"  • {pred}({r['node_id']}, {r['fact_id']})  [{r['description']}]")
             return 0
 
         print(

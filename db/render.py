@@ -115,13 +115,13 @@ def format_walked_tree_lines(tree: dict) -> List[str]:
 def render_origins_md(conn: sqlite3.Connection) -> str:
     tree = compute_walked_tree(conn)
     n_deps = conn.execute("SELECT COUNT(*) FROM dependencies").fetchone()[0]
-    human_ids = [r[0] for r in conn.execute("SELECT node_id FROM v_is_human ORDER BY node_id")]
-    non_human_samples = [
-        f"`{s}`" for s in ("enki", "watchers", "kalambo_falls") if s in tree["nodes"] and s not in human_ids
-    ]
-    sample_note = f" ({', '.join(non_human_samples)} = `FALSE`)" if non_human_samples else ""
+    human_set = {r[0] for r in conn.execute("SELECT node_id FROM v_is_human")}
+    human_ids = [nid for nid in tree["topo_order"] if nid in human_set]
+    non_human_ids = [nid for nid in tree["topo_order"] if nid not in human_set]
     human_line = (
-        f"- **Human classification (`v_is_human`):** {', '.join(f'`{h}`' for h in human_ids)}{sample_note}"
+        "- **Human classification (`v_is_human`):** "
+        f"`TRUE`: {', '.join(f'`{h}`' for h in human_ids)} | "
+        f"`FALSE`: {', '.join(f'`{n}`' for n in non_human_ids)}"
         if conn.execute("SELECT COUNT(*) FROM nodes WHERE stratum >= -2").fetchone()[0] > 0
         else "- **UNDEFINED:** `is_human` (human strata not yet populated)"
     )
