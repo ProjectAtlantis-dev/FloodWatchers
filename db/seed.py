@@ -14,8 +14,8 @@ DB_PATH = ROOT_DIR / "solaris.db"
 
 # Headings of the story: (step each one starts at, heading). Splitting or renaming one never touches a step.
 PHASES = [
-    ("nammu", "The Underwater World Without Oxygen"),
-    ("ki", "Dry Land & Daylight"),
+    ("nammu", "The Ocean World"),
+    ("first_dry_land", "Dry Land & Daylight"),
     ("the_planting", "The Eight Plants"),
     ("great_oxidation", "Oxygen Reaches the Air"),
     ("fire", "Fire Becomes Possible"),
@@ -103,7 +103,9 @@ NODES = [
     # --- Pre-Oxidation Anoxic World, Terraforming Crew & Biosphere Seeding ---
     ("nammu", "Nammu (Primeval Liquid Ocean under Oxygen-Free Air)", "tradition", "environment",
      "Nammu is the primeval mother, the first ocean (her name is written with the sign for the deep water, engur)."),
-    ("ki", "Ki (Dry Anoxic Earth Separated from Sky An)", "tradition", "environment",
+    ("first_dry_land", "First Emergent Dry Land (~3.3–3.2 Ga)", "observation", "environment",
+     "Dry land first emerges above the primeval ocean (~3.3–3.2 Ga) under a sky with no oxygen, making it possible to separate sweet fresh water from the bitter salt sea."),
+    ("ki", "Enlil Parts Heaven & Earth and Brings Daylight (Song of the Hoe)", "tradition", "event",
      "{Enlil} separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth."),
     ("abzu", "Abzu / Engur (Anoxic Freshwater Subterranean Deep)", "tradition", "environment",
      "The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top."),
@@ -120,7 +122,7 @@ NODES = [
     ("the_planting", "The Planting in Watered Dilmun Ground", "tradition", "event",
      "{Enki} fathers Ninsar on {Ninhursag}, Ninkura on Ninsar, and Uttu on Ninkura. When {Enki} sleeps with Uttu, she cries out in pain; {Ninhursag} removes his seed from her thighs so she does not carry it to term, and grows eight plants that {Enki} does not know."),
     ("plants_cyanobacteria", "Oxygenic Photosynthesis Producing O2", "observation", "agent",
-     "Life on Earth begins in the oceans. Oxygen was always present, locked inside water (H₂O); photosynthesis splits water and releases free oxygen (O₂). {Ninhursag}'s plants begin this in the water, before the atmosphere oxidizes."),
+     "Biological life on Earth begins in the oceans. Oxygen was always present, locked inside water (H₂O); photosynthesis splits water and releases free oxygen (O₂). {Ninhursag}'s plants begin this in the water, before the atmosphere oxidizes."),
 
     # --- Great Oxidation Event -> Enki's Sickness -> Eight Deities -> Pause -> Canal Labor -> Breaking Point ---
     ("great_oxidation", "Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun)", "observation", "environment",
@@ -272,10 +274,10 @@ INFERENCE_ANSWERS = {
 NODE_INFERENCES = [
     ("nammu", "mechanism",
      "The primeval ocean covered the world in darkness, under air with no oxygen and no daylight.", None),
-    ("ki", "mechanism", "Dry land first emerges above the primeval ocean (~3.3–3.2 Ga, Singhbhum, Pilbara and Kaapvaal cratons) under a sky with no oxygen, and daylight reaches the surface.", None),
-    ("abzu", "mechanism", "The water of the Abzu is pitch-dark and has no oxygen in it, with no day or night, and it can feed waterworks on the surface.", None),
+    ("ki", "mechanism", "We read {Enlil} bringing daylight as bringing the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that {dry land} has emerged.", None),
+    ("abzu", "mechanism", "The water of the Abzu is pitch-dark and has no oxygen in it, with no day or night.", None),
     ("ninhursag", "mechanism", "The senior gods and goddesses are born underwater in the dark, oxygen-free primeval ocean.", None),
-    ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the rest of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet.", None),
+    ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the rest of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet. Ninsikila comes from the underwater, oxygen-free world: needing waterworks and fields to grow food only arises now that they are out of the water, and whatever she means by it is not human aerobic farming.", None),
     ("the_planting", "mechanism",
      "She plants the seed in the watered ground. Until now the anaerobic world has been stable; these plants introduce a new biological cycle, giving off free oxygen.", None),
     ("fire", "mechanism",
@@ -331,7 +333,7 @@ NODE_INFERENCES = [
      "Painted as deliberate ethnic markers for peoples west of Egypt, these reliefs show fair-haired, blue-eyed populations living across North Africa as well as the Aegean—far outside the Land of the black-headed people.", None),
     ("homer_fair_hair", "mechanism",
      "This is the earliest surviving literary witness to fair-haired humans. Coming from the same Aegean world as the Akrotiri frescoes, it confirms that the fair-haired wild line—descended from the workers who escaped and untouched by the Flood's targeting of the black-headed people—survived and grew into peoples of its own beyond Mesopotamia.", None),
-    ("watchers", "mechanism", "The gods shine, and their colour is the blue of lapis lazuli. Deep underwater they knew only darkness, with no day or night.", None),
+    ("watchers", "mechanism", "The gods shine, and their colour is the blue of lapis lazuli—matching the blue of the first anoxic sky they saw when they rose into daylight. Deep underwater they knew only darkness, with no day or night.", None),
     ("homo_record", "mechanism", "These wild humans come from the workers who escaped.", None),
     ("adapa_obedience_mortality", "mechanism", "The {fire} burns the oxygen of Earth off him before he goes in. The breath of An is not the air of Earth: it would have freed people from oxidation, but Adapa refused it, so they go on aging. An can still offer it, but {Enki} is the one who swore after the Flood that no human would live forever again, so he keeps his oath by warning Adapa off. Adapa's title of sage is the one the seven fish-sages had. They are gone, so a human now holds it, and through him order comes back to mankind.", None),
     ("me_transfer", "mechanism", "This gives Uruk a {kingship} of its own, after {Kish}.", None),
@@ -359,7 +361,9 @@ DEPENDENCIES = [
     ("atlantis", "great_oxidation", "geologicPreHuman", "Its people drown because they need oxygen.", "inference"),
     ("atlantis", "homo_record", "plato", "The mortal woman and the island's people come from the wild line outside the Land.", "inference"),
     # Primordial Baseline & Terraforming Setup
-    ("ki", "nammu", "songOfTheHoe", "Song of the Hoe lines 1–5 & Enki and Ninmah lines 1–4: Heaven (An) and Earth (Ki) are separated out of the primeval sea (Nammu), establishing dry, unwatered land.", "inference"),
+    ("first_dry_land", "nammu", "geologicPreOxidation", "Emergent continental crust (~3.3–3.2 Ga, Singhbhum/Pilbara/Kaapvaal cratons; Chowdhury et al., PNAS 2021) rises above the primeval ocean by buoyancy."),
+    ("ki", "first_dry_land", "songOfTheHoe", "Enlil can only bring the gods up into daylight onto Earth (Ki) once dry land has emerged above the ocean.", "inference"),
+    ("ki", "nammu", "songOfTheHoe", "Song of the Hoe lines 1–5 & Enki and Ninmah lines 1–4: Heaven (An) and Earth (Ki) are separated out of the primeval sea (Nammu).", "inference"),
     ("ki", "ninhursag", "songOfTheHoe", "Song of the Hoe lines 1–9: Enlil separates heaven from earth with the hoe, and daylight breaks forth.", "sh_daylight"),
     ("abzu", "nammu", "enkiAndNinmah", "Subterranean freshwater Abzu lies beneath Nammu's waters.", "inference"),
     ("enki", "nammu", "enkiAndNinmah", "Enki & Ninmah line 17: Nammu gives birth to her son Enki.", "nm_substitute"),
@@ -532,6 +536,7 @@ DEPENDENCIES = [
 
 # Start dates in years before present (BCE + 1950, or 1950 - CE). v_date_violations checks them against strata and dependencies.
 NODE_DATES = [
+    ("first_dry_land", 3_250_000_000),
     ("great_oxidation", 2_450_000_000),
     ("homo_record", 2_800_000),
     ("ur_shepherd_kings", 2090 + 1950),
@@ -589,6 +594,7 @@ FACTS = [
     ("primeval_ocean", "Primeval liquid ocean (Nammu) covering the world"),
     ("anoxic_atmosphere", "Oxygen-free pre-GOE atmosphere"),
     ("dry_land", "Dry, unwatered surface land (Ki) separated from Sky (An)"),
+    ("surface_daylight", "Daylight breaks forth as Enlil parts Heaven (An) and Earth (Ki), bringing the gods up from the dark depths"),
     ("subterranean_freshwater", "Subterranean anoxic freshwater deep (Abzu / Engur)"),
     ("abzu_clay", "Wet abyssal clay sitting above the subterranean Abzu (im ugu abzu-ka)"),
     ("enki_bio_engineering", "Enki's generative wisdom operating underwater from the Abzu"),
@@ -663,7 +669,8 @@ NODE_PROVIDES = [
     ("atlantis", "atlantis_sunk"),
     ("nammu", "primeval_ocean"),
     ("nammu", "anoxic_atmosphere"),
-    ("ki", "dry_land"),
+    ("first_dry_land", "dry_land"),
+    ("ki", "surface_daylight"),
     ("realms_divided", "nether_world"),
     ("abzu", "subterranean_freshwater"),
     ("abzu", "abzu_clay"),
@@ -742,6 +749,9 @@ NODE_REQUIRES = [
     ("eight_deities", "fire"),
     ("adapa_obedience_mortality", "fire"),
     ("me_transfer", "fire"),
+    ("first_dry_land", "primeval_ocean"),
+    ("first_dry_land", "anoxic_atmosphere"),
+    ("ki", "dry_land"),
     ("ki", "primeval_ocean"),
     ("ki", "anoxic_atmosphere"),
     ("realms_divided", "dry_land"),
@@ -1469,8 +1479,8 @@ NOUNS = [
     ("clay", "Abzu clay", "thing", "abzu", "abzu_clay",
      "Wet clay from the top of the Abzu (im ugu abzu-ka), used to form the first humans.",
      ["clay"]),
-    ("dry_land", "Dry land (Ki)", "place", "ki", "dry_land",
-     "First emergent continental land (~3.3–3.2 Ga) separated from Heaven (An) by Enlil.",
+    ("dry_land", "Dry land (Ki)", "place", "first_dry_land", "dry_land",
+     "First emergent continental land (~3.3–3.2 Ga) rising above the primeval ocean, making it possible to separate sweet fresh water from the bitter salt sea.",
      ["dry land"]),
     ("kur", "Nether world (Kur)", "place", "realms_divided", "nether_world",
      "The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.",
@@ -1602,6 +1612,8 @@ SET_ASIDE = [
      "Egyptologists debate whether the yellow hair outlined in red on Hetepheres II's relief (Giza G 7530-7540) represents natural blond hair or a dyed/gilded wig, so it is set aside as ambiguous evidence for fair hair.", "user", "2026-12-20"),
     ("gebelein_man_hair", "Gebelein Man A's reddish-blond hair (~3500 BCE)", None, None,
      "Post-mortem desert desiccation and natural pigment fading can turn dark hair reddish-blond in predynastic burials (BM EA 32751), so it is set aside as unreliable evidence for natural fair hair.", "user", "2026-12-20"),
+    ("atlantis_step", "O71 (Atlantis and Poseidon) as a story step", None, None,
+     "Set aside for now: Plato's Timaeus & Critias (~360 BCE) is much later than the Sumerian/Old Babylonian core, introduces Poseidon without tying him to the existing pantheon, and places divine-human kingship ahead of the Nephilim section (O38). Kept whole in the database with its passages and motifs for later review.", "user", "2026-12-20"),
 ]
 
 # Steps set aside by decision but kept whole in the database: (step, the SET_ASIDE row with the reason).
@@ -1610,6 +1622,7 @@ SET_ASIDE_STEPS = [
     ("jesus", "jesus_steps"),
     ("jesus_death", "jesus_steps"),
     ("jesus_appearances", "jesus_steps"),
+    ("atlantis", "atlantis_step"),
     ("assembly_rule_of_law", "enlil_ninlil_step"),
     ("impaired_prototypes", "impaired_people_step"),
     ("speech_diversification", "enmerkar_languages_step"),
@@ -2453,6 +2466,7 @@ AFTER = [
     ("human_noise_culls", "apkallu_sages", "inference", None, "The sages serve from the first king on; the noise builds up over the reigns that follow."),
     ("world_order_allotment", "adapa_obedience_mortality", "inference", None, "Adapa's story opens while Kish leads. No text orders it against Enki sharing out the offices."),
     ("ninhursag", "enki", "inference", None, "Both are Nammu's children. No text says who is older."),
+    ("first_dry_land", "ninhursag", "inference", None, "The senior gods are born in the dark primeval ocean before dry land emerges."),
     ("watchers", "realms_divided", "inference", None, "The senior gods hold their realms before the younger gods work under them."),
     ("dilmun", "ki", "inference", None, "Dilmun is a separate region, not part of the dry land. It comes after heaven and earth are parted."),
     ("dilmun", "watchers", "inference", None, "The younger gods are born first, then Enki waters Dilmun. No text orders the two."),

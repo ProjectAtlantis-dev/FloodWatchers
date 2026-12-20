@@ -6,7 +6,7 @@ Sumer (Record A) and Egypt (Record B) were the first to write down accounts of t
 
 Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.
 
-Jump to: [The Underwater World Without Oxygen](#from-nammu) · [Dry Land & Daylight](#from-ki) · [The Eight Plants](#from-the_planting) · [Oxygen Reaches the Air](#from-great_oxidation) · [Fire Becomes Possible](#from-fire) · [Enki Falls Sick](#from-enki_sickness) · [Dilmun Sealed, Before Humans](#from-eight_deities) · [The First Humans](#from-humans) · [Grain & Sheep Come Down](#from-sheep_and_grain) · [The Black-Headed People](#from-black_headed_people) · [The First Kings & Cities](#from-antediluvian_cities) · [Too Many Humans: The Cullings](#from-human_noise_culls) · [The Flood](#from-flood_warning) · [After the Flood](#from-world_restart) · [Atlantis Goes Under](#from-atlantis) · [Kingship Comes Back](#from-post_flood_famine) · [The Nephilim: Children of Gods and Humans](#from-divine_human_hybrids) · [The Kings of Ur: Shepherds of the Black-Headed People](#from-ur_shepherd_kings) · [Hammurabi's Babylon](#from-hammurabi_delegation) · [The Fair-Haired Line Outside the Land](#from-akrotiri_fair_hair)
+Jump to: [The Ocean World](#from-nammu) · [Dry Land & Daylight](#from-first_dry_land) · [The Eight Plants](#from-the_planting) · [Oxygen Reaches the Air](#from-great_oxidation) · [Fire Becomes Possible](#from-fire) · [Enki Falls Sick](#from-enki_sickness) · [Dilmun Sealed, Before Humans](#from-eight_deities) · [The First Humans](#from-humans) · [Grain & Sheep Come Down](#from-sheep_and_grain) · [The Black-Headed People](#from-black_headed_people) · [The First Kings & Cities](#from-antediluvian_cities) · [Too Many Humans: The Cullings](#from-human_noise_culls) · [The Flood](#from-flood_warning) · [After the Flood](#from-world_restart) · [Kingship Comes Back](#from-post_flood_famine) · [The Nephilim: Children of Gods and Humans](#from-divine_human_hybrids) · [The Kings of Ur: Shepherds of the Black-Headed People](#from-ur_shepherd_kings) · [Hammurabi's Babylon](#from-hammurabi_delegation) · [The Fair-Haired Line Outside the Land](#from-akrotiri_fair_hair)
 
 | Prior name | Alias |
 |---|---|
@@ -20,28 +20,29 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 <a id="from-nammu"></a>
 
-## The Underwater World Without Oxygen
+## The Ocean World
 
 - **O1** <a id="nammu"></a>Nammu is the primeval mother, the first ocean (her name is written with the sign for the deep water, engur). The primeval ocean covered the world in darkness, under air with no oxygen and no daylight.
-- **O3** <a id="abzu"></a>The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top. The water of the Abzu is pitch-dark and has no oxygen in it, with no day or night, and it can feed waterworks on the surface.
+- **O3** <a id="abzu"></a>The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top. The water of the Abzu is pitch-dark and has no oxygen in it, with no day or night.
 - **O4** <a id="enki"></a>[Nammu](figures.md#primeval_sea) gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the [Abzu](nouns.md#abzu) / Engur.
 - **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) also gives birth to the other senior gods and goddesses—including Enlil, Ereshkigal, Ninhursag, and the birth-goddesses skilled in womb-gestation and midwifery. The senior gods and goddesses are born underwater in the dark, oxygen-free primeval ocean.
 
-<a id="from-ki"></a>
+<a id="from-first_dry_land"></a>
 
 ## Dry Land & Daylight
 
-- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth. Dry land first emerges above the primeval ocean (~3.3–3.2 Ga, Singhbhum, Pilbara and Kaapvaal cratons) under a sky with no oxygen, and daylight reaches the surface.
+- **O72** <a id="first_dry_land"></a>Dry land first emerges above the primeval ocean (~3.3–3.2 Ga) under a sky with no oxygen, making it possible to separate sweet fresh water from the bitter salt sea.
+- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth. We read [Enlil](figures.md#executive_god) bringing daylight as bringing the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that [dry land](nouns.md#dry_land) has emerged.
 - **O6** <a id="realms_divided"></a>Once heaven and earth are apart, [An](figures.md#sky_god) takes the heavens for himself and [Enlil](figures.md#executive_god) takes the earth and lives there, and the nether world ([Kur](nouns.md#kur)) is given to [Ereshkigal](figures.md#underworld_queen).
-- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). The gods shine, and their colour is the blue of lapis lazuli. Deep underwater they knew only darkness, with no day or night.
-- **O9** <a id="dilmun"></a>Dilmun is a pure, virginal, pristine land—untouched, with no river quay, fields, or furrows, and with pools of salt water. At first no one there is sick or old. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who complains that it has no quay or fields, so he brings fresh water up from underground to turn its salt pools into fresh water and water the ground. Dilmun is a region of its own, separate from the rest of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet.
+- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). The gods shine, and their colour is the blue of lapis lazuli—matching the blue of the first anoxic sky they saw when they rose into daylight. Deep underwater they knew only darkness, with no day or night.
+- **O9** <a id="dilmun"></a>Dilmun is a pure, virginal, pristine land—untouched, with no river quay, fields, or furrows, and with pools of salt water. At first no one there is sick or old. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who complains that it has no quay or fields, so he brings fresh water up from underground to turn its salt pools into fresh water and water the ground. Dilmun is a region of its own, separate from the rest of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet. Ninsikila comes from the underwater, oxygen-free world: needing waterworks and fields to grow food only arises now that they are out of the water, and whatever she means by it is not human aerobic farming.
 
 <a id="from-the_planting"></a>
 
 ## The Eight Plants
 
 - **O10** <a id="the_planting"></a>[Enki](figures.md#freshwater_wisdom_god) fathers Ninsar on [Ninhursag](figures.md#mother_goddess), Ninkura on Ninsar, and Uttu on Ninkura. When [Enki](figures.md#freshwater_wisdom_god) sleeps with Uttu, she cries out in pain; [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs so she does not carry it to term, and grows eight plants that [Enki](figures.md#freshwater_wisdom_god) does not know. She plants the seed in the watered ground. Until now the anaerobic world has been stable; these plants introduce a new biological cycle, giving off free oxygen.
-- **O11** <a id="plants_cyanobacteria"></a>Life on Earth begins in the oceans. Oxygen was always present, locked inside water (H₂O); photosynthesis splits water and releases free oxygen (O₂). [Ninhursag](figures.md#mother_goddess)'s plants begin this in the water, before the atmosphere oxidizes.
+- **O11** <a id="plants_cyanobacteria"></a>Biological life on Earth begins in the oceans. Oxygen was always present, locked inside water (H₂O); photosynthesis splits water and releases free oxygen (O₂). [Ninhursag](figures.md#mother_goddess)'s plants begin this in the water, before the atmosphere oxidizes.
 
 <a id="from-great_oxidation"></a>
 
@@ -134,12 +135,6 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O31** <a id="world_restart"></a>All the lands, low and high, lie flattened. The [Anuna](figures.md#senior_gods) gods have no evening meal, and no dwellings are laid out. [An](figures.md#sky_god), [Enlil](figures.md#executive_god), [Enki](figures.md#freshwater_wisdom_god) and [Ninhursag](figures.md#mother_goddess) preserve the seed of mankind, and the black-headed people are made afresh. The four-legged animals spread widely, there are fish and fowl in the marshes, and the greenery of the high steppe is gathered in joy. The [canals](nouns.md#canals) are not yet dug. The lands laid flat are those of the black-headed people. The wild line lives beyond them.
 - **O32** <a id="post_flood_population_caps"></a>[Enlil](figures.md#executive_god) tells [Enki](figures.md#freshwater_wisdom_god) to summon [Nintu](figures.md#mother_goddess) and confer with her. So that human numbers and noise never again lead to a Flood, [Enki](figures.md#freshwater_wisdom_god) and [Nintu](figures.md#mother_goddess) institute permanent demographic limits on the people—infant mortality, barren women, and celibate priestess orders. This settles the quarrel: [Enlil](figures.md#executive_god) lets humans live, and [Enki](figures.md#freshwater_wisdom_god) accepts a limit on their births. The limits fall only on the black-headed people, whose noise kept [Enlil](figures.md#executive_god) awake. Oxidation ends each life, and the limits on births hold down their total. The wild line has no such limits and goes on growing outside the Land.
 - **O59** <a id="apkallu_banished"></a>Marduk, son of [Enki](figures.md#freshwater_wisdom_god), sends the craftsmen back down to the [Apsu](nouns.md#abzu) and orders them not to come up again. These craftsmen are the seven fish-sages. As [Enki](figures.md#freshwater_wisdom_god)'s son, Marduk gives orders to his father's household, and sending the teachers away is part of the settlement: the black-headed people may live, but with fewer births and without teachers from the gods.
-
-<a id="from-atlantis"></a>
-
-## Atlantis Goes Under
-
-- **O71** <a id="atlantis"></a>The sea god Poseidon receives the island of Atlantis as his share and has children with a mortal woman. He makes their firstborn king over the island. There are violent earthquakes and floods, and in a single day and night the island disappears in the depths of the sea. Atlantis was the place of the fish-sages among humans outside the Land, and it goes down when they are sent below. Its people drown because they need oxygen. The sages go on down to the [Apsu](nouns.md#abzu), where there is none.
 
 <a id="from-post_flood_famine"></a>
 
