@@ -335,7 +335,7 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         "",
         "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
-        "Sumer (Record A) and Egypt (Record B) were the first to write down accounts of the origin, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. This is the story as Sumer recorded it.",
+        "Sumer (Record A) and Egypt (Record B) were the first to write down accounts of the origin, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Record A tells of the Flood, so we take it as local, not worldwide. This is the story as Sumer recorded it.",
         "",
         "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.",
         "",

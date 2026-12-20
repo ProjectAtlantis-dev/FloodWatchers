@@ -6,7 +6,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 - **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `mtDeut32_8`, *Parables of Enoch* `parablesEnoch`, and Pseudo-Apollodorus, which is not in the database) and rejected sub-claims from otherwise retained texts are excluded here; those in `solaris.db` are logged in [rejected.md](rejected.md). Augustine and the Qur'an are test fixtures only (see Stratum 7–8 below).
 - **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
-- **Modeled vs. auxiliary sources:** Each entry gives its id in the `sources` table of `solaris.db`, or says *not in the database*; those entries rest on the publications and museum numbers they cite. Background texts the model does not use (*4QInstruction / 4Q417*, *Berossus*) are marked **Auxiliary reference**. "Step" links go to the story in [origins_plain.md](origins_plain.md), and `table.id` names a row in `solaris.db`.
+- **Modeled vs. auxiliary sources:** Each entry gives its id in the `sources` table of `solaris.db`, or says *not in the database*; those entries rest on the publications and museum numbers they cite. Background texts the model does not use (*4QInstruction / 4Q417*) are marked **Auxiliary reference**. "Step" links go to the story in [origins_plain.md](origins_plain.md), and `table.id` names a row in `solaris.db`.
 
 ---
 
@@ -18,6 +18,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Primary Specimens & Physical Thresholds:**
     - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): **~4,540,000,000 yrs BP** (Earth formation).
     - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral / liquid surface water inference).
+    - **First Emergent Continental Land** (Singhbhum Craton, India, alongside Pilbara & Kaapvaal cratons; Chowdhury et al., *PNAS* 2021): **~3,300,000,000–3,200,000,000 yrs BP** (first stable dry land rising above the primeval ocean, step [`ki`](origins_plain.md#ki)).
     - **Anoxic Volcanic Outgassing & Primeval Sea (`Nammu`):** Surface water forms under volcanic volatiles with zero substantial atmospheric free oxygen.
     - **Cyanobacteria in Water:** Oxygenic photosynthesis produces O₂ inside oceanic sinks prior to atmospheric oxidation.
   - **Boundary Out (`Great Oxidation Event`, ~2.45–2.32 Ga):** Cyanobacterial O₂ overwhelms sinks and oxidizes Earth's atmosphere, crossing cleanly from `Stratum -4` (anoxic) to `Stratum -3` (post-oxidation, pre-human).
@@ -365,6 +366,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** Covers the years to 594 BCE; the capture of Jerusalem is dated to 597 BCE.
   - **Role in model:** Babylonian record of the capture of Jerusalem and the replacement of its king. For comparison only; no story step tells it.
 
+- **Plato, *Timaeus* & *Critias*** — `S53` `plato`
+  - **Catalog & Witnesses:** *Timaeus* 21e–25d; *Critias* 108e–121c (unfinished); medieval Greek manuscript tradition. Read in Benjamin Jowett's translation.
+  - **Dating:** ~360 BCE.
+  - **Role in model:** The only source for Atlantis (step [`atlantis`](origins_plain.md#atlantis)). Plato says Solon heard the story from Egyptian priests at Sais, but no Egyptian text has it, and most scholars think he made it up. His date, 9,000 years before his own time, is not used. No text links Atlantis to the fish-sages; that is our reading.
+
 - **Job** — `S32` `job`
   - **Catalog & Witnesses:** MT / LXX; Job 1:6; 38:4–7.
   - **Dating:** Exilic / Persian-era prose framing (~6th–5th c. BCE).
@@ -382,6 +388,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Catalog & Witnesses:** Qumran Cave 4 Aramaic MSS **`4Q201–202`**, **`4Q204–212`** (*4QEn^a–g ar* & Astronomical Enoch; specifically the *Book of the Watchers* [1 Enoch 1–36] is preserved in `4Q201–202`, `4Q204–206`), supplemented by Greek (Codex Panopolitanus / Syncellus) and Ethiopic (Ge'ez) translations. *(Note: `4Q203` belongs to the Book of Giants, not 1 Enoch.)*
   - **Dating:** Composition ~3rd–2nd c. BCE; Qumran MSS ~2nd–1st c. BCE.
   - **Role in model:** Mount Hermon oath in the days of Jared (1 Enoch 6:6); Azazel & Semjaza teaching forbidden arts (7–8); bound Watchers (10); denied intercession (14–16); disembodied giant spirits (15:8–12).
+  - **Modern scholarship:** Amar Annus, "On the Origin of Watchers: A Comparative Study of the Antediluvian Wisdom in Mesopotamian and Jewish Traditions", *Journal for the Study of the Pseudepigrapha* 19.4 (2010), 277–320 ([record](https://orion-bibliography.huji.ac.il/node/50912), doi 10.1177/0951820710373978), argues that the Watchers and their giant children are the Mesopotamian *apkallu* (`apkalluTexts`) turned upside down. Known to us from its abstract and summaries, not read in full. In 1 Enoch itself the Watchers come down from heaven, not out of the sea.
 
 - ***Book of Giants* & Related Qumran Texts** — `S34` `dssGiants`
   - **Catalog & Witnesses:**
@@ -408,10 +415,10 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** ~2nd c. BCE.
   - **Role in model:** Distinction between the *"spiritual people"* (in the likeness of the Holy Ones, discerning good and evil) and the *"spirit of flesh."*
 
-- **Berossus, *Babyloniaca*** — *Auxiliary reference* (*not in the database*; see the catalog line below)
+- **Berossus, *Babyloniaca*** — `S54` `berossus`
   - **Catalog & Witnesses:** Lost Greek work preserved in fragments via Alexander Polyhistor, Eusebius, and George Syncellus (*FGrH* 680).
   - **Dating:** ~290–278 BCE (early Seleucid Babylon).
-  - **Role in model:** Referenced alongside `WB 444` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition.
+  - **Role in model:** Referenced alongside `WB 444` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition. Oannes, who has a fish's body, teaches by day and goes back to the sea each night (step [`apkallu_sages`](origins_plain.md#apkallu_sages)).
 
 ---
 

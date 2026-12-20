@@ -66,8 +66,8 @@ A stratum belongs to a source, not to a step: it says how early the text is, whi
 | 1 | Old Babylonian (~1900–1600 BCE) | *Atrahasis*, Old Babylonian Ark Tablet (`MS 3026`), Old Babylonian *Gilgamesh*, *Etana*, *The Rulers of Lagash*, *Code of Hammurabi* (`Sb 8`) |
 | 2 | Late Bronze Age (~1400–1100 BCE) | *Adapa* (`EA 356`), Ugaritic Baal Cycle (`KTU 1.4 VI 46`), Standard Babylonian *Gilgamesh*, Merneptah Stele |
 | 3 | Early 1st Millennium BCE (~10th–7th c. BCE) | *Apkallu* texts (*Erra Epic*, *Bīt Mēseri*), pre-Masoretic Deut 32:8 (`4QDeut^j`), Monarchic Psalms (Ps 82), Tel Dan Stele |
-| 4 | Exilic / Persian Hebrew Bible (~6th–5th c. BCE) | Genesis, Numbers, Exilic Prophets (Jeremiah, Ezekiel), Job |
-| 5 | Hellenistic / Qumran Second Temple (~3rd–1st c. BCE) | Aramaic *1 Enoch* (`4Q201–202`, `4Q204–206`), *Book of Giants* (`4Q203`, `4Q530–533`), *Jubilees* (`4Q216–224`), Daniel, MT Deut 32:8 |
+| 4 | Exilic / Persian Hebrew Bible (~6th–5th c. BCE) | Genesis, Numbers, Exilic Prophets (Jeremiah, Ezekiel), Job, Plato (*Timaeus* & *Critias*, ~360 BCE) |
+| 5 | Hellenistic / Qumran Second Temple (~3rd–1st c. BCE) | Aramaic *1 Enoch* (`4Q201–202`, `4Q204–206`), *Book of Giants* (`4Q203`, `4Q530–533`), *Jubilees* (`4Q216–224`), Berossus, Daniel, MT Deut 32:8 |
 | 6 | Late Second Temple Jewish (~1st c. BCE–1st c. CE) | *Parables of Enoch* (*1 Enoch* 37–71) |
 | 7 | Jesus & Early Christian (~4 BCE–120 CE) | Matthew & Luke birth narratives, Paul (Rom 5; 1 Cor 15), Jude, 2 Peter, Revelation |
 | 8–9 | Late Antiquity & Early Islam (4th–7th c. CE) | None in the project data. Augustine (*peccatum originale*, ~396–430 CE, Stratum 8) and the Qur'an (54:13, ~610–632 CE, Stratum 9) are used only as test fixtures in [db/test_claims.py](db/test_claims.py) to verify that late contradictory claims are defeated |

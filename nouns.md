@@ -4,7 +4,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished) |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished), [O71](origins_plain.md#atlantis) |
 | [clay](#clay) | thing | clay | [O3](origins_plain.md#abzu) | [O18](origins_plain.md#humans) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_plain.md#realms_divided) | [O42](origins_plain.md#gilgamesh_death) |
 | [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh) |
@@ -17,6 +17,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [kingship](#kingship) | institution | kingship | [O26](origins_plain.md#antediluvian_cities) | [O33](origins_plain.md#post_flood_famine), [O34](origins_plain.md#post_flood_kingship), [O37](origins_plain.md#me_transfer), [O42](origins_plain.md#gilgamesh_death), [O43](origins_plain.md#hammurabi_delegation) |
 | [eridu](#eridu) | place | Eridu | [O26](origins_plain.md#antediluvian_cities) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
 | [boat](#boat) | thing | boat, reed, bitumen | [O29](origins_plain.md#flood_warning) | — |
+| [atlantis](#atlantis) | place | Atlantis | [O71](origins_plain.md#atlantis) | — |
 | [kish](#kish) | place | Kish | [O34](origins_plain.md#post_flood_kingship) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
 | [sumer](#sumer) | place | Sumer | [O36](origins_plain.md#world_order_allotment) | — |
 | [uruk](#uruk) | place | Uruk | [O37](origins_plain.md#me_transfer) | [O38](origins_plain.md#divine_human_hybrids), [O40](origins_plain.md#gilgamesh) |
@@ -32,7 +33,7 @@ Deep subterranean anoxic freshwater beneath the earth, feeding surface waterwork
 - **Terms:** Abzu, Apsu
 - **Introduced at:** [O3](origins_plain.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished)
+- **Subsequent uses:** [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished), [O71](origins_plain.md#atlantis)
 
 <a id="clay"></a>
 
@@ -174,6 +175,17 @@ Round reed-and-bitumen vessel built by Ziusudra / Atrahasis to preserve humanity
 - **Terms:** boat, reed, bitumen
 - **Introduced at:** [O29](origins_plain.md#flood_warning) — Assembly Flood Decree & Enki's Wall-Warning to Ziusudra
 - **Tracked fact:** `boat`
+
+<a id="atlantis"></a>
+
+## Atlantis (`atlantis`)
+
+An island given to the sea god, ruled by his children with a mortal woman, and lost beneath the sea in a day and a night.
+
+- **Kind:** place
+- **Terms:** Atlantis
+- **Introduced at:** [O71](origins_plain.md#atlantis) — Atlantis Sinks into the Sea (Plato, Timaeus & Critias)
+- **Tracked fact:** `atlantis_sunk`
 
 <a id="kish"></a>
 

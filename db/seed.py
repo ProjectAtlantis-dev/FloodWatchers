@@ -27,6 +27,8 @@ PHASES = [
     ("human_noise_culls", "Too Many Humans: The Cullings"),
     ("flood_warning", "The Flood"),
     ("world_restart", "After the Flood"),
+    ("atlantis", "Atlantis Goes Under"),
+    ("post_flood_famine", "Kingship Comes Back"),
     ("divine_human_hybrids", "The Nephilim: Children of Gods and Humans"),
     ("ur_shepherd_kings", "The Kings of Ur: Shepherds of the Black-Headed People"),
     ("hammurabi_delegation", "Hammurabi's Babylon"),
@@ -77,6 +79,8 @@ SOURCES = [
     ("kingsDtr", "1–2 Kings: Deuteronomistic History (Stratum 4, ~6th c. BCE)", 4),
     ("babylonianChronicle", "Nebuchadnezzar / Jerusalem Chronicle, BM 21946 / ABC 5 (Stratum 4, 597 BCE)", 4),
     ("job", "Book of Job (Stratum 4, ~6th–4th c. BCE)", 4),
+    ("plato", "Plato: Timaeus & Critias (Stratum 4, ~360 BCE)", 4),
+    ("berossus", "Berossus: Babyloniaca (Stratum 5, ~280 BCE)", 5),
     ("dssEnoch", "Aramaic 1 Enoch / Book of Watchers, 4Q201-202 & 4Q204-206 (Stratum 5, ~3rd–2nd c. BCE)", 5),
     ("dssGiants", "Qumran Book of Giants, 4Q203 & 4Q530-533 (Stratum 5, ~2nd–1st c. BCE)", 5),
     ("dssJubilees", "Jubilees, 4Q216-224 (Stratum 5, ~160–150 BCE)", 5),
@@ -99,7 +103,7 @@ NODES = [
     ("nammu", "Nammu (Primeval Liquid Ocean under Oxygen-Free Air)", "tradition", "environment",
      "Nammu is the primeval mother, who gives birth to Heaven (An) and Earth (Ki)."),
     ("ki", "Ki (Dry Anoxic Earth Separated from Sky An)", "tradition", "environment",
-     "Heaven ({An}) and Earth (Ki) are separated."),
+     "{Enlil} separates Heaven ({An}) from Earth (Ki) with the hoe, and daylight breaks forth."),
     ("abzu", "Abzu / Engur (Anoxic Freshwater Subterranean Deep)", "tradition", "environment",
      "The Abzu, also called the Engur, is deep, flowing fresh water underground, with wet clay at its top."),
     ("enki", "Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu)", "tradition", "agent",
@@ -115,7 +119,7 @@ NODES = [
     ("the_planting", "The Planting in Watered Dilmun Ground", "tradition", "event",
      "{Enki} fathers Ninsar on {Ninhursag}, Ninkura on Ninsar, and Uttu on Ninkura. When {Enki} sleeps with Uttu, she cries out in pain; {Ninhursag} removes his seed from her thighs so she does not carry it to term, and grows eight plants that {Enki} does not know."),
     ("plants_cyanobacteria", "Oxygenic Photosynthesis Producing O2", "observation", "agent",
-     "Oxygen was always present on Earth, locked inside water (H₂O); photosynthesis splits water and releases free oxygen (O₂). {Ninhursag}'s plants begin this, before the atmosphere oxidizes."),
+     "Life on Earth begins in the oceans. Oxygen was always present, locked inside water (H₂O); photosynthesis splits water and releases free oxygen (O₂). {Ninhursag}'s plants begin this in the water, before the atmosphere oxidizes."),
 
     # --- Great Oxidation Event -> Enki's Sickness -> Eight Deities -> Pause -> Canal Labor -> Breaking Point ---
     ("great_oxidation", "Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun)", "observation", "environment",
@@ -193,9 +197,11 @@ NODES = [
 
     # --- Early 1st Millennium BCE (~10th–7th c. BCE, Iron Age & Pre-Genesis Israelite) ---
     ("apkallu_sages", "Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri)", "tradition", "event",
-     "Seven fish-sages (apkallu) of the {Apsu}, wise like {Ea} their lord, teach people and advise the kings before the Flood."),
+     "Seven fish-sages (apkallu) of the {Apsu}, wise like {Ea} their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night."),
     ("apkallu_banished", "Marduk Sends the Craftsmen Down to the Apsu after the Flood (Erra Epic)", "tradition", "event",
      "Marduk, son of {Enki}, sends the craftsmen back down to the {Apsu} and orders them not to come up again."),
+    ("atlantis", "Atlantis Sinks into the Sea (Plato, Timaeus & Critias)", "tradition", "event",
+     "The sea god Poseidon receives the island of Atlantis as his share and has children with a mortal woman. He makes their firstborn king over the island. There are violent earthquakes and floods, and in a single day and night the island disappears in the depths of the sea."),
     ("akrotiri_fair_hair", "Fair- and Red-Haired Youths in Akrotiri Frescoes (Thera, ~1600 BCE)", "history", "event",
      "Around 1650 to 1600 BCE, in the Aegean island settlement of Akrotiri on Thera (Xeste 3), wall paintings depict youths and young women with fair skin and naturalistic blond and red hair."),
     ("egyptian_libyan_fair_hair", "Fair-Haired, Blue-Eyed Libyans in New Kingdom Egyptian Art (~1300–1200 BCE)", "history", "event",
@@ -264,9 +270,9 @@ INFERENCE_ANSWERS = {
 # What this model adds beyond the texts: (node, kind, statement, fact that rests on it or None). Printed apart from the step.
 NODE_INFERENCES = [
     ("nammu", "mechanism",
-     "Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world under air with no oxygen.", None),
-    ("ki", "mechanism", "Dry land emerges above the primeval ocean under a sky with no oxygen.", None),
-    ("abzu", "mechanism", "The water of the Abzu has no oxygen in it, and it can feed waterworks on the surface.", None),
+     "Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world in darkness, under air with no oxygen and no daylight.", None),
+    ("ki", "mechanism", "Dry land first emerges above the primeval ocean (~3.3–3.2 Ga, Singhbhum, Pilbara and Kaapvaal cratons) under a sky with no oxygen, and daylight reaches the surface.", None),
+    ("abzu", "mechanism", "The water of the Abzu is pitch-dark and has no oxygen in it, with no day or night, and it can feed waterworks on the surface.", None),
     ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the dry land of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet.", None),
     ("the_planting", "mechanism",
      "She plants the seed in the watered ground. Until now the anaerobic world has been stable; these plants introduce a new biological cycle, giving off free oxygen.", None),
@@ -274,7 +280,7 @@ NODE_INFERENCES = [
      "Fire needs oxygen, so nothing could burn before now. It also uses up the oxygen around it, and that is why the gods see fire as cleansing.", None),
     ("enki_sickness", "mechanism",
      "The sickness is oxidation: by eating the plants grown from his own seed, {Enki} takes in the oxygen his own line helped to make—just as oxygen in the air now reaches {Dilmun} and poisons the anaerobic world that produced it. The plants go on splitting water inside him, and he is the god of water, so he carries the oxygen with him wherever he goes. Going home to the {Abzu} cannot save him; only {Ninhursag}'s life-giving eye could shield him, and she has turned it away.", None),
-    ("terraforming_infra", "mechanism", "This is the first time the {Watchers} do heavy work in Earth's oxidizing air.", None),
+    ("terraforming_infra", "mechanism", "Only now that dry land has emerged and {Enlil} holds the sunlit earth can he bring the {Watchers} up out of the dark ocean depths onto dry land. This is the first time the {Watchers} do heavy work in Earth's daylight and oxidizing air.", None),
     ("labor_breaking_point", "mechanism",
      "The oxidizing air is what wore the {Watchers} down, because they come from the world before oxygen.", None),
     ("eight_deities", "mechanism",
@@ -289,7 +295,9 @@ NODE_INFERENCES = [
     ("sheep_and_grain", "mechanism",
      "The naked people in the Land were the workers who stayed. People now have wool and farmed food.", None),
     ("apkallu_sages", "mechanism",
-     "Like {Ea} himself, the fish-sages belong to the underwater, oxygen-free {Apsu}, working with him there and emerging to instruct humans.", None),
+     "Like {Ea} himself, the fish-sages belong to the underwater, oxygen-free {Apsu}, working with him there and emerging to instruct humans. Oannes is the first of them, and he can stand the air only a day at a time.", None),
+    ("atlantis", "mechanism",
+     "Atlantis was the place of the fish-sages among humans outside the Land, and it goes down when they are sent below. Its people drown because they need oxygen. The sages go on down to the {Apsu}, where there is none.", None),
     ("apkallu_banished", "mechanism", "These craftsmen are the seven fish-sages. As {Enki}'s son, Marduk gives orders to his father's household, and sending the teachers away is part of the settlement: the black-headed people may live, but with fewer births and without teachers from the gods.", None),
     ("realms_divided", "placement",
      "The poem puts this in the most distant days, together with the parting of heaven and earth. It also looks back on the first bread "
@@ -321,16 +329,16 @@ NODE_INFERENCES = [
      "Painted as deliberate ethnic markers for peoples west of Egypt, these reliefs show fair-haired, blue-eyed populations living across North Africa as well as the Aegean—far outside the Land of the black-headed people.", None),
     ("homer_fair_hair", "mechanism",
      "This is the earliest surviving literary witness to fair-haired humans. Coming from the same Aegean world as the Akrotiri frescoes, it confirms that the fair-haired wild line—descended from the workers who escaped and untouched by the Flood's targeting of the black-headed people—survived and grew into peoples of its own beyond Mesopotamia.", None),
-    ("watchers", "mechanism", "The gods shine, and their colour is the blue of lapis lazuli.", None),
+    ("watchers", "mechanism", "The gods shine, and their colour is the blue of lapis lazuli. Deep underwater they know only darkness, with no day or night.", None),
     ("homo_record", "mechanism", "These wild humans come from the workers who escaped.", None),
     ("adapa_obedience_mortality", "mechanism", "The {fire} burns the oxygen of Earth off him before he goes in. The breath of An is not the air of Earth: it would have freed people from oxidation, but Adapa refused it, so they go on aging. An can still offer it, but {Enki} is the one who swore after the Flood that no human would live forever again, so he keeps his oath by warning Adapa off. Adapa's title of sage is the one the seven fish-sages had. They are gone, so a human now holds it, and through him order comes back to mankind.", None),
     ("me_transfer", "mechanism", "This gives Uruk a {kingship} of its own, after {Kish}.", None),
     ("the_flood", "mechanism",
-     "{Enki}'s defiant answer is what won {Enlil} over and saved {Ziusudra}. Eternal life frees {Ziusudra}, an oxygen-adapted human, from both needing oxygen and being aged by it, so he can live in sealed {Dilmun}. He is the only human ever given this. The decree was against all mankind, but the Flood falls mainly on the black-headed people, who live in the Land. They drown because they need oxygen; the gods and {Watchers}, who come from the world before oxygen, do not. The wild humans, including the fair-haired line, mostly survive because they live far away. The Flood was local: Egypt's old texts never tell of it. The wild humans never brought offerings, so the gods go hungry all the same.", None),
+     "{Enki}'s defiant answer is what won {Enlil} over and saved {Ziusudra}. Eternal life frees {Ziusudra}, an oxygen-adapted human, from both needing oxygen and being aged by it, so he can live in sealed {Dilmun}. He is the only human ever given this. The decree was against all mankind, but the Flood falls mainly on the black-headed people, who live in the Land. They drown because they need oxygen; the gods and {Watchers}, who come from the world before oxygen, do not. The wild humans, including the fair-haired line, mostly survive because they live far away. They never brought offerings, so the gods go hungry all the same.", None),
     ("me_transfer", "placement", "This comes after Enki shares out the offices, because Inanna complains there that she has none, and before the kings of Uruk, because kingship is among the me she brings to Uruk. The poem gives no date.", None),
     ("world_order_allotment", "placement", "This comes after the Flood, when these lands are known; the poem gives no date.", None),
     ("divine_human_hybrids", "mechanism",
-     "These children are the Nephilim, and royal blood begins with them: Meskiaggasher is the first king called a god's son, and later royal blood comes from this line. The Nephilim take some of the gods' shine, but they age and die like humans.", None),
+     "These children are the Nephilim, and in the Land royal blood begins with them: Meskiaggasher is its first king called a god's son, and later royal blood comes from this line. The Nephilim take some of the gods' shine, but they age and die like humans.", None),
     ("gilgamesh", "mechanism",
      "That dwelling place is {Dilmun}. They meet at its edge, because Gilgamesh has no eternal life and needs oxygen, so he cannot go in and stay.", None),
     ("gilgamesh_death", "mechanism",
@@ -345,8 +353,12 @@ NODE_INFERENCES = [
 # (step, step it needs, source, note, proof). Proof is the passage that shows it, or "inference" when the link is ours.
 # It may be left out only for a source whose text we do not hold.
 DEPENDENCIES = [
+    ("atlantis", "apkallu_banished", "plato", "The island sinks when the fish-sages are sent below. No text links the two; this is our reading.", "inference"),
+    ("atlantis", "great_oxidation", "geologicPreHuman", "Its people drown because they need oxygen.", "inference"),
+    ("atlantis", "homo_record", "plato", "The mortal woman and the island's people come from the wild line outside the Land.", "inference"),
     # Primordial Baseline & Terraforming Setup
     ("ki", "nammu", "songOfTheHoe", "Song of the Hoe lines 1–5 & Enki and Ninmah lines 1–4: Heaven (An) and Earth (Ki) are separated out of the primeval sea (Nammu), establishing dry, unwatered land.", "inference"),
+    ("ki", "ninhursag", "songOfTheHoe", "Song of the Hoe lines 1–9: Enlil separates heaven from earth with the hoe, and daylight breaks forth.", "sh_daylight"),
     ("abzu", "nammu", "enkiAndNinmah", "Subterranean freshwater Abzu lies beneath Nammu's waters.", "inference"),
     ("enki", "nammu", "enkiAndNinmah", "Enki & Ninmah line 17: Nammu gives birth to her son Enki.", "nm_substitute"),
     ("enki", "abzu", "enkiAndNinmah", "Enki dwells and operates underwater in the Abzu.", "nm_engur"),
@@ -380,6 +392,7 @@ DEPENDENCIES = [
     ("terraforming_infra", "terraforming_pause", "enkiAndNinmah", "The junior gods dig canals on land already fit for work. That this follows a long pause, after oxygen, is our reading.", "inference"),
     ("terraforming_infra", "watchers", "enkiAndNinmah", "Enki & Ninmah lines 9–13: senior gods oversee the work while the minor gods bear the canal toil.", "nm_toil"),
     ("terraforming_infra", "ki", "enkiAndNinmah", "Enki & Ninmah lines 11–13: junior gods dig canals and pile up silt in Harali on dry land.", "nm_toil"),
+    ("terraforming_infra", "realms_divided", "enkiAndNinmah", "Enlil holds the sunlit earth, so he and the senior gods bring the Watchers up out of the dark depths onto dry land to dig canals.", "inference"),
     ("terraforming_infra", "great_oxidation", "geologicPreHuman", "Watcher canal labor takes place in Earth's oxidizing post-GOE atmosphere.", "inference"),
     ("labor_breaking_point", "terraforming_infra", "enkiAndNinmah", "Crushing canal digging and silt-hauling in Harali drive the Watchers to complain and appeal.", "nm_toil"),
     ("labor_breaking_point", "great_oxidation", "geologicPreHuman", "Oxidative stress during canal digging occurs strictly after the Great Oxidation Event.", "inference"),
@@ -584,6 +597,7 @@ FACTS = [
     ("oxygenic_photosynthesis", "Oxygenic photosynthesis generating O2 inside water sinks"),
     ("atmospheric_o2", "Free atmospheric oxygen and aerobic terrestrial biosphere (post-GOE)"),
     ("fire", "Fire, which needs free oxygen and uses it up"),
+    ("atlantis_sunk", "Atlantis lost beneath the sea, its people drowned (Plato)"),
     ("timber", "Aerobic wood-bearing trees and timber enabled by atmospheric oxygen"),
     ("enki_oxidative_ailments", "Enki's eight ailments from the curse (oxidation), after he eats the eight plants"),
     ("specialist_deities", "Eight healing/specialist deities (Abu through Ensag) ordering outward terrestrial ecology"),
@@ -644,6 +658,7 @@ FACTS = [
 ]
 
 NODE_PROVIDES = [
+    ("atlantis", "atlantis_sunk"),
     ("nammu", "primeval_ocean"),
     ("nammu", "anoxic_atmosphere"),
     ("ki", "dry_land"),
@@ -717,6 +732,10 @@ NODE_PROVIDES = [
 ]
 
 NODE_REQUIRES = [
+    ("atlantis", "apkallu_returned_to_apsu"),
+    ("atlantis", "atmospheric_o2"),
+    ("atlantis", "o2_adapted_humans"),
+    ("atlantis", "subterranean_freshwater"),
     ("fire", "atmospheric_o2"),
     ("eight_deities", "fire"),
     ("adapa_obedience_mortality", "fire"),
@@ -886,6 +905,7 @@ NODE_REQUIRES = [
 
 # (stable key, role, node) -- keys describe the role and must never change; names live in FIGURE_NAMES.
 FIGURES = [
+    ("sea_god", "God of the sea, given the island of Atlantis as his share", None),
     ("first_alone_god", "The first god, alone before all others", None),
     ("primeval_sea", "The primeval sea, mother of the senior gods", "nammu"),
     ("sky_god", "God of the sky and head of the assembly", None),
@@ -919,6 +939,7 @@ FIGURES = [
 
 # (figure, name, source, link, checked) -- checked = 1 when the name was read in a translation (ETCSL; Mercer for the Pyramid Texts).
 FIGURE_NAMES = [
+    ("sea_god", "Poseidon", "plato", "primary", 1),
     ("first_alone_god", "Atum", "pyramidTexts", "primary", 1),
     ("primeval_sea", "Nammu", "enkiAndNinmah", "primary", 1),
     ("sky_god", "An", "eriduGenesis", "primary", 1),
@@ -1413,6 +1434,7 @@ ORIGIN_TOPICS = [
 # Concrete nouns/resources that cannot appear as "ghost nouns" in any node summary:
 # any step mentioning `term` must either provide or require `fact_id` (checked by v_untracked_noun_uses).
 TRACKED_NOUNS = [
+    ("Atlantis", "atlantis_sunk"),
     ("bread", "bread"),
     ("beer", "beer"),
     ("drunken", "beer"),
@@ -1432,6 +1454,9 @@ TRACKED_NOUNS = [
 # Canonical registry of story nouns: (id, label, kind, introduced_by, fact_id, description, terms).
 # Rendered to nouns.md; subsequent usages in origins_plain.md auto-link to nouns.md#<id>.
 NOUNS = [
+    ("atlantis", "Atlantis", "place", "atlantis", "atlantis_sunk",
+     "An island given to the sea god, ruled by his children with a mortal woman, and lost beneath the sea in a day and a night.",
+     ["Atlantis"]),
     ("fire", "Fire", "thing", "fire", "fire",
      "Possible only once there is oxygen in the air, and uses that oxygen up, so the gods see it as cleansing.",
      ["fire"]),
@@ -1622,6 +1647,7 @@ CLEARED_CONFLICTS = [
 
 
 MOTIFS = [
+    ("teachers_from_water", "Teachers come out of the water to bring civilization"),
     ("eastern_land", "A blessed land in the east"),
     ("water_from_ground", "Water rises from the ground and waters the land"),
     ("rib_and_life", "A female figure made from a rib, with a name tied to life or the rib"),
@@ -1642,6 +1668,11 @@ MOTIFS = [
 
 # Tag only what the source itself says. Never write that one source comes from another; v_motif_trace finds that.
 SOURCE_MOTIFS = [
+    ("apkalluTexts", "teachers_from_water", "Seven sages of the Apsu teach people before the Flood", 0),
+    ("berossus", "teachers_from_water", "Oannes, with the body of a fish, comes out of the sea, teaches people, and goes back to it each night", 1),
+    ("plato", "divine_human_offspring", "Poseidon has children with a mortal woman, and they rule Atlantis (Critias)", 1),
+    ("plato", "lands_given_to_gods", "Poseidon receives the island of Atlantis as his lot (Critias)", 1),
+    ("plato", "water_from_ground", "Poseidon brings up two springs of water from beneath the earth (Critias)", 1),
     ("eriduGenesis", "eastern_land", "Dilmun lies 'where the sun rises' (Segment E)", 1),
     ("genesis", "eastern_land", "God plants a garden 'eastward in Eden' (2:8)", 1),
     ("enkiAndNinhursag", "water_from_ground", "Fresh water runs out of the ground and waters Dilmun (lines 50-62)", 1),
@@ -1758,6 +1789,10 @@ SOURCE_TEXTS = [
      "gilgamesh/thompson_1928.txt", "2026-12-19"),
     ("hammurabiCode", "L. W. King, The Code of Hammurabi", "https://avalon.law.yale.edu/ancient/hamcode.asp",
      "hammurabi/king_avalon.txt", "2026-12-19"),
+    ("plato", "Benjamin Jowett, Timaeus and Critias", "https://www.gutenberg.org/ebooks/1572; https://www.gutenberg.org/ebooks/1571 (public domain)",
+     "plato/atlantis_jowett.txt", "2026-12-20"),
+    ("berossus", "G. Verbrugghe & J. Wickersham, from Eusebius's summary (Livius.org)", "https://www.livius.org/sources/content/berossus-on-the-creation/",
+     "berossus/livius_creation.txt", "2026-12-20"),
     ("babylonianChronicle", "Livius.org, adapted from A. K. Grayson (1975) & J.-J. Glassner (2004) (ABC 5 / BM 21946)",
      "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle",
      "chronicles/bm21946.txt", "2026-12-19"),
@@ -1779,6 +1814,14 @@ SOURCE_TEXTS = [
 
 # (id, source, segment, lines as numbered in the translation, quote). "[...]" is our cut; "......" is a gap in the tablet.
 PASSAGES = [
+    ("pl_sinks", "plato", "Timaeus", "25",
+     "there occurred violent earthquakes and floods; and in a single day and night of misfortune [...] the island of Atlantis in like manner disappeared in the depths of the sea."),
+    ("pl_lot", "plato", "Critias", "113",
+     "Poseidon, receiving for his lot the island of Atlantis, begat children by a mortal woman"),
+    ("pl_springs", "plato", "Critias", "113", "bringing up two springs of water from beneath the earth"),
+    ("pl_kings", "plato", "Critias", "114", "he gave to the first-born of the eldest pair his mother's dwelling [...] and made him king over the rest"),
+    ("be_oannes", "berossus", "Book 1", "",
+     "It had the whole body of a fish, [...] this monster spent its days with men, never eating anything, but teaching men the skills necessary for writing [...] At the end of the day, this monster Oannes went back to the sea and spent the night. It was amphibious"),
     ("nm_toil", "enkiAndNinmah", "", "1-11",
      "when the goddesses ...... became pregnant and gave birth [...] the senior gods oversaw the work, while the minor gods were bearing the toil. The gods were digging the canals and piling up the silt in Harali."),
     ("nm_substitute", "enkiAndNinmah", "", "12-23",
@@ -1818,6 +1861,7 @@ PASSAGES = [
      "Ab-u shall become king of the grasses, Ninsikila shall become lord of Magan [...] Ensag shall become lord of Dilmun."),
 
     ("sh_separate", "songOfTheHoe", "", "1-7", "hasten to separate heaven from earth, and hasten to separate earth from heaven"),
+    ("sh_daylight", "songOfTheHoe", "", "8-17", "He did this with the help of the hoe (al) -- and so daylight broke forth (aled)."),
     ("sh_mould", "songOfTheHoe", "", "18-27",
      "he had it place the first model of mankind in the brick mould. His Land started to break through the soil towards Enlil."),
 
@@ -2242,6 +2286,10 @@ CLAIM_PASSAGES = [
 
 # (source, motif, passages)
 MOTIF_PASSAGES = [
+    ("berossus", "teachers_from_water", ["be_oannes"]),
+    ("plato", "divine_human_offspring", ["pl_lot", "pl_kings"]),
+    ("plato", "lands_given_to_gods", ["pl_lot"]),
+    ("plato", "water_from_ground", ["pl_springs"]),
     ("enkiAndNinmah", "made_from_earth", ["nm_clay"]),
     ("enkiAndNinmah", "made_to_work", ["nm_substitute", "nm_baskets"]),
     ("enkiAndNinhursag", "eaten_plant_curse", ["nh_ate", "nh_curse"]),
@@ -2298,8 +2346,10 @@ MOTIF_PASSAGES = [
 
 # (step, passages)
 NODE_PASSAGES = [
+    ("atlantis", ["pl_lot", "pl_kings", "pl_sinks"]),
+    ("apkallu_sages", ["be_oannes"]),
     ("nammu", ["nm_substitute"]),
-    ("ki", ["sh_separate"]),
+    ("ki", ["sh_separate", "sh_daylight"]),
     ("abzu", ["nm_engur", "nm_clay", "nh_water"]),
     ("enki", ["nm_substitute", "nm_engur"]),
     ("ninhursag", ["nm_substitute", "nm_clay", "nm_sister"]),
@@ -2391,13 +2441,12 @@ CLAIMS_NEEDED = [
 # linked in one list or the other; the build fails if two steps could be swapped. 'source' needs a passage, 'date' needs both
 # steps dated, and 'inference' is our own placement.
 AFTER = [
+    ("post_flood_famine", "atlantis", "inference", None, "Atlantis sinks outside the Land when the sages go below; the famine in the Land comes in the years that follow."),
     ("enki_sickness", "fire", "inference", None, "Fire becomes possible as soon as oxygen reaches the air. No text orders it against Enki's sickness."),
     ("roman_watcher_reception", "jesus_appearances", "date", None, "About 30 CE, then about 50–120 CE."),
     ("human_noise_culls", "apkallu_sages", "inference", None, "The sages serve from the first king on; the noise builds up over the reigns that follow."),
     ("world_order_allotment", "adapa_obedience_mortality", "inference", None, "Adapa's story opens while Kish leads. No text orders it against Enki sharing out the offices."),
-    ("abzu", "ki", "inference", None, "Heaven and earth are parted first; the Abzu lies under the earth."),
     ("ninhursag", "enki", "inference", None, "Both are Nammu's children. No text says who is older."),
-    ("realms_divided", "ninhursag", "inference", None, "The senior gods are born before they share out the world."),
     ("watchers", "realms_divided", "inference", None, "The senior gods hold their realms before the younger gods work under them."),
     ("dilmun", "ki", "inference", None, "Dilmun is a separate region, not part of the dry land. It comes after heaven and earth are parted."),
     ("dilmun", "watchers", "inference", None, "The younger gods are born first, then Enki waters Dilmun. No text orders the two."),

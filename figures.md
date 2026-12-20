@@ -6,6 +6,7 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 
 | Key | Role | Parents | Names, earliest first |
 |---|---|---|---|
+| [sea_god](#sea_god) | God of the sea, given the island of Atlantis as his share | — | Poseidon |
 | [first_alone_god](#first_alone_god) | The first god, alone before all others | — | Atum |
 | [primeval_sea](#primeval_sea) | The primeval sea, mother of the senior gods | — | Nammu |
 | [sky_god](#sky_god) | God of the sky and head of the assembly | [Nammu](#primeval_sea) | An → Anu → El → Elyon |
@@ -35,6 +36,14 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [god_of_abraham](#god_of_abraham) | God of Abraham and patron deity of Israel, allotted Jacob/Israel in the divine council | — | YHWH (the LORD) → God of Abraham → Almighty God (El Shaddai) → Jehovah (the LORD) |
 | [abraham](#abraham) | Patriarch called from Ur to Canaan under covenant with the God of Abraham | — | Abram → Abraham |
 | [nazarene_messiah](#nazarene_messiah) | First-century Judean teacher and messianic figure of the New Testament | — | Jesus → Christus |
+
+<a id="sea_god"></a>
+
+## sea_god
+
+God of the sea, given the island of Atlantis as his share.
+
+- **Poseidon**: earliest name. Plato: Timaeus & Critias (4)
 
 <a id="first_alone_god"></a>
 
