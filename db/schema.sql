@@ -343,6 +343,16 @@ CREATE TABLE figure_names (
 );
 CREATE UNIQUE INDEX idx_figure_names_one_figure ON figure_names (source_id, name) WHERE link <> 'inference';
 
+-- Recorded parent-child lineages between figures, each backed by its source.
+CREATE TABLE figure_parents (
+  child_id  TEXT NOT NULL REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  parent_id TEXT NOT NULL REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  source_id TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE  ON DELETE RESTRICT,
+  note      TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (child_id, parent_id, source_id),
+  CHECK (child_id <> parent_id)
+);
+
 CREATE TABLE topics (
   id          TEXT PRIMARY KEY,
   description TEXT NOT NULL,

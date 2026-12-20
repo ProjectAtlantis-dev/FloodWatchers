@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`46` nodes, `246` direct FK dependencies, `904` transitive links, `53` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`47` nodes, `251` direct FK dependencies, `947` transitive links, `55` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md
@@ -21,9 +21,11 @@ Walked directly from [solaris.db](solaris.db) (`46` nodes, `246` direct FK depen
    │              ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
    │           └─ O11 [observation] Oxygenic Photosynthesis Producing O2 (`plants_cyanobacteria`)
    │              └─ O12 [observation] Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun) (`great_oxidation`)
+   │                 ├─ O70 [tradition] Fire (Possible Only Once There Is Oxygen) (`fire`)
    │                 └─ O13 [tradition] Enki Eats the Eight Plants & Is Cursed with Oxidation (`enki_sickness`)
    │                    └─ O14 [tradition] Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag (`eight_deities`)
-   │                       └─ O15 [inference] Long Terraforming Pause (Model Inference) (`terraforming_pause`)
+   │                          ↳ [also requires: Fire (Possible Only Once There Is Oxygen)]
+   │                       └─ O15 [inference] Long Biosphere Pause (Model Inference) (`terraforming_pause`)
    │                             ↳ [also requires: Junior Gods / dingir tur-tur (later Watchers)]
    │                          └─ O16 [tradition] Watcher Canal Labor & Silt Hauling (Harali) (`terraforming_infra`)
    │                                ↳ [also requires: Ki (Dry Anoxic Earth Separated from Sky An)]
@@ -67,4 +69,4 @@ Walked directly from [solaris.db](solaris.db) (`46` nodes, `246` direct FK depen
 
 - **Roots:** `nammu`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `black_headed_settle`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `nammu`, `ki`, `abzu`, `enki`, `ninhursag`, `realms_divided`, `watchers`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `great_oxidation`, `fire`, `enki_sickness`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `sheep_and_grain`, `black_headed_settle`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`

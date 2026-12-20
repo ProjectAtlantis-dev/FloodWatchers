@@ -8,7 +8,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [clay](#clay) | thing | clay | [O3](origins_plain.md#abzu) | [O18](origins_plain.md#humans) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_plain.md#realms_divided) | [O42](origins_plain.md#gilgamesh_death) |
 | [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh) |
-| [timber](#timber) | thing | timber, wood, tree, log | [O12](origins_plain.md#great_oxidation) | — |
+| [fire](#fire) | thing | fire | [O70](origins_plain.md#fire) | [O14](origins_plain.md#eight_deities), [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_plain.md#terraforming_infra) | [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_plain.md#terraforming_infra) | [O35](origins_plain.md#adapa_obedience_mortality) |
 | [beer](#beer) | thing | beer | [O16](origins_plain.md#terraforming_infra) | — |
@@ -70,16 +70,17 @@ A region of its own, separate from the dry land, with salt pools turned fresh fr
 - **Tracked fact:** `irrigated_soil`
 - **Subsequent uses:** [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh)
 
-<a id="timber"></a>
+<a id="fire"></a>
 
-## Timber & wood (`timber`)
+## Fire (`fire`)
 
-Aerobic woody flora and timber enabled after atmospheric oxidation.
+Possible only once there is oxygen in the air, and uses that oxygen up, so the gods see it as cleansing.
 
 - **Kind:** thing
-- **Terms:** timber, wood, tree, log
-- **Introduced at:** [O12](origins_plain.md#great_oxidation) — Great Oxidation Event (Oxidizing Atmosphere Exposes Surface & Dilmun)
-- **Tracked fact:** `timber`
+- **Terms:** fire
+- **Introduced at:** [O70](origins_plain.md#fire) — Fire (Possible Only Once There Is Oxygen)
+- **Tracked fact:** `fire`
+- **Subsequent uses:** [O14](origins_plain.md#eight_deities), [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer)
 
 <a id="canals"></a>
 

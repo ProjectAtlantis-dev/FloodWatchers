@@ -604,6 +604,27 @@ def verify_oxidation_rules(conn: sqlite3.Connection) -> None:
         conn.execute("RELEASE oxidation_test")
 
 
+def verify_fire_needs_oxygen(conn: sqlite3.Connection) -> None:
+    """Nothing burns before oxygen: fire needs the oxidized atmosphere, and no earlier step can have or mention fire."""
+    conn.execute("SAVEPOINT fire_test")
+    try:
+        for what, sql in (
+            ("cut loose from oxygen", "DELETE FROM dependencies WHERE node_id = 'fire' AND depends_on_id = 'great_oxidation'"),
+            ("required by a step before oxygen", "INSERT INTO node_requires VALUES ('dilmun', 'fire')"),
+        ):
+            try:
+                conn.execute(sql)
+            except sqlite3.IntegrityError:
+                continue
+            raise AssertionError(f"Fire was {what}, and nothing stopped it")
+        conn.execute("UPDATE nodes SET summary = summary || ' A fire burns there.' WHERE id = 'dilmun'")
+        caught = conn.execute("SELECT 1 FROM v_untracked_noun_uses WHERE node_id = 'dilmun' AND fact_id = 'fire'").fetchone()
+        assert caught, "A step before oxygen mentions fire, and nothing noticed"
+    finally:
+        conn.execute("ROLLBACK TO fire_test")
+        conn.execute("RELEASE fire_test")
+
+
 def verify_hybrid_rules(conn: sqlite3.Connection) -> None:
     """Divine-human hybrid status is derived declaratively from divine_human_offspring + human lineage."""
     conn.execute("SAVEPOINT hybrid_test")
@@ -700,6 +721,7 @@ def verify_all(conn: sqlite3.Connection) -> None:
     verify_created_by_rules(conn)
     verify_tracked_nouns(conn)
     verify_oxidation_rules(conn)
+    verify_fire_needs_oxygen(conn)
     verify_hybrid_rules(conn)
 
 

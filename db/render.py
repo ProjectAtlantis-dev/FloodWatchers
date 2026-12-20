@@ -335,6 +335,8 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         "",
         "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
+        "Sumer (Record A) and Egypt (Record B) were the first to write down accounts of the origin, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. This is the story as Sumer recorded it.",
+        "",
         "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.",
         "",
         f"Jump to: {toc}",
@@ -516,7 +518,7 @@ LINK_WORDS = {
 
 
 def render_figures_md(conn: sqlite3.Connection) -> str:
-    """Who's who: every figure by stable key, with the names it goes by in each source."""
+    """Who's who: every figure by stable key, with its lineage and the names it goes by in each source."""
     rows = conn.execute(
         """SELECT f.id, f.role, n.name, n.link, n.checked, s.label, s.stratum
            FROM figures f JOIN figure_names n ON n.figure_id = f.id JOIN sources s ON s.id = n.source_id
@@ -527,6 +529,17 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
         fig = figures.setdefault(r["id"], {"role": r["role"], "names": {}})
         entry = fig["names"].setdefault((r["name"], r["link"]), [])
         entry.append(f"{short_source(r['label'])} ({r['stratum']}){'' if r['checked'] else '*'}".replace("*", "\\*"))
+    primary_name = {fid: next(iter(fig["names"]))[0] for fid, fig in figures.items()}
+    parents_of: Dict[str, List[Tuple[str, str, str]]] = defaultdict(list)
+    children_of: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    for r in conn.execute(
+        """SELECT p.child_id, p.parent_id, p.note, s.label, s.stratum
+           FROM figure_parents p JOIN sources s ON s.id = p.source_id
+           ORDER BY p.rowid"""
+    ):
+        src = f"{short_source(r['label'])} ({r['stratum']})"
+        parents_of[r["child_id"]].append((r["parent_id"], src, r["note"]))
+        children_of[r["parent_id"]].append((r["child_id"], src))
     lines = [
         "# Who's Who",
         "",
@@ -535,14 +548,25 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
         "",
         "To search: `./askDb who Ea`. Numbers in brackets are strata. \\* = not yet checked against that source's translation.",
         "",
-        "| Key | Role | Names, earliest first |",
-        "|---|---|---|",
+        "| Key | Role | Parents | Names, earliest first |",
+        "|---|---|---|---|",
     ]
     for fid, fig in figures.items():
         names = " → ".join(dict.fromkeys(name for name, _ in fig["names"]))
-        lines.append(f"| [{fid}](#{fid}) | {fig['role']} | {names} |")
+        p_ids = list(dict.fromkeys(pid for pid, _, _ in parents_of[fid]))
+        p_str = ", ".join(f"[{primary_name[pid]}](#{pid})" for pid in p_ids) if p_ids else "—"
+        lines.append(f"| [{fid}](#{fid}) | {fig['role']} | {p_str} | {names} |")
     for fid, fig in figures.items():
         lines.extend(["", f'<a id="{fid}"></a>', "", f"## {fid}", "", f"{fig['role']}.", ""])
+        if parents_of[fid]:
+            p_links = ", ".join(
+                f"[{primary_name[pid]}](#{pid}) ({src})" for pid, src, _ in parents_of[fid]
+            )
+            lines.append(f"- **Parents:** {p_links}")
+        if children_of[fid]:
+            c_ids = list(dict.fromkeys(cid for cid, _ in children_of[fid]))
+            c_links = ", ".join(f"[{primary_name[cid]}](#{cid})" for cid in c_ids)
+            lines.append(f"- **Children:** {c_links}")
         for (name, link), e in fig["names"].items():
             lines.append(f"- **{name}**: {LINK_WORDS[link]}. {', '.join(e)}")
     return "\n".join(lines) + "\n"
