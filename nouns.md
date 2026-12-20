@@ -4,9 +4,9 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O74](origins_detailed.md#brackish_food_crisis), [O9](origins_detailed.md#dilmun), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O74](origins_detailed.md#brackish_food_crisis), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
 | [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
-| [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki), [O74](origins_detailed.md#brackish_food_crisis) |
+| [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
 | [dilmun](#dilmun) | place | Dilmun | [O9](origins_detailed.md#dilmun) | [O12](origins_detailed.md#great_oxidation), [O14](origins_detailed.md#eight_deities), [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
 | [fire](#fire) | thing | fire | [O70](origins_detailed.md#fire) | [O14](origins_detailed.md#eight_deities), [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
@@ -37,7 +37,7 @@ Deep subterranean anoxic freshwater beneath the earth, feeding surface waterwork
 - **Terms:** Abzu, Apsu
 - **Introduced at:** [O3](origins_detailed.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O74](origins_detailed.md#brackish_food_crisis), [O9](origins_detailed.md#dilmun), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
+- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O74](origins_detailed.md#brackish_food_crisis), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
 
 <a id="clay"></a>
 
@@ -61,7 +61,7 @@ First emergent continental land (~3.3–3.2 Ga) rising above the primeval ocean.
 - **Terms:** dry land
 - **Introduced at:** [O72](origins_detailed.md#first_dry_land) — First Emergent Dry Land (~3.3–3.2 Ga)
 - **Tracked fact:** `dry_land`
-- **Subsequent uses:** [O2](origins_detailed.md#ki), [O74](origins_detailed.md#brackish_food_crisis)
+- **Subsequent uses:** [O2](origins_detailed.md#ki)
 
 <a id="kur"></a>
 

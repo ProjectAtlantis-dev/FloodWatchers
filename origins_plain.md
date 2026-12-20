@@ -21,20 +21,20 @@ Later aliases are listed where they begin.
 - **O76** Earth forms hot, with no ocean yet (~4.54 Ga).
 - **O78** On a remote day gales blow and lightning flashes at the sanctuary of Nippur, and Heaven (An) and Earth (Ki) shout to each other.
 - **O77** As the world cools, water gathers into the first ocean (by ~4.37 Ga). Without it there is no underwater world and nowhere for the gods to be born.
-- **O1** Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world.
-- **O3** The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark, quiet, and oxygen-free, with no day or night.
+- **O1** Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world. It is brackish, like blood.
+- **O3** The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark and quiet, with no day or night.
 - **O4** Heaven (An) and Earth (Ki) bring forth Enki, the god of wisdom, who dwells deep in the Abzu. Heaven and earth are still joined.
-- **O5** Nammu gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater, in the dark, oxygen-free ocean.
+- **O5** Nammu gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater.
 
 ## 2. Dry Land and Daylight
 
-- **O72** The first dry land rises out of the ocean (~3.3–3.2 Ga). The whole world is still without oxygen: there is none in the air above, just as there is none in the water below.
-- **O2** Enlil hastens to separate Heaven (An) from Earth (Ki). He does it with the hoe, and daylight breaks forth. The sun was already shining, but its light could not get through while heaven and earth were joined. Now the gods can come up out of the dark ocean onto sunlit dry land.
-- **O6** With heaven and earth apart, the realms are shared out. An takes the heavens for himself, Enlil takes the earth and lives there, and Ereshkigal is given the nether world (Kur).
+- **O72** The first dry land rises out of the ocean (~3.3–3.2 Ga). The air above it has no oxygen either.
+- **O2** Enlil hastens to separate Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth. While the two were joined, they shut out the sun. Now the gods can come up out of the ocean onto dry land.
+- **O6** An takes the heavens for himself, Enlil takes the earth and lives there, and Ereshkigal is given the nether world (Kur).
 
 ## 3. The Surface Cohort: The Watchers
 
-- **O7** The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). Ninhursag, the older sister of Enlil, receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in open air that has no oxygen in it yet, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
+- **O7** The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). Ninhursag, the older sister of Enlil, receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in the open air, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
 
 ## 4. The Water Cohort: The Fish-Sages
 
@@ -43,12 +43,12 @@ Later aliases are listed where they begin.
 | Enki | Ea |
 | Abzu | Apsu |
 
-- **O75** Seven fish-sages (apkallu), the pure carps from the sea, are born in the river. They keep in order the plans of heaven and earth. They are the water cohort. They belong to Enki and are at home in the dark, oxygen-free water of the Abzu, not in the open air.
+- **O75** Seven fish-sages (apkallu) are born in the water. They keep the plans of heaven and earth in order. Nammu is presumably their mother. They belong to Enki and live in the Abzu.
 
-## 5. Brackish Water and Dilmun
+## 5. Dilmun and the Brackish Water
 
-- **O74** Brackish water is led everywhere, and the food and drink for Enlil, for Enki at the Abzu, and for other gods are made unhealthy, leaving them without food. Underwater the gods had no food problems, because Enki and the Abzu are freshwater, sealed beneath the salt ocean. Once they come up onto sunlit dry land, surrounded by salt sea, brackish water spoils their food and drink. This is the first time the gods face a food crisis.
-- **O9** Dilmun is a pure, virginal land, and its pools are salt water. At first no one there is sick or old. Enki gives it to Ninsikila, who asks what good it is to her as it stands, so he brings fresh water up from underground, which turns its salt pools fresh and waters the ground. Dilmun is a region of its own, separate from the rest of Earth. The air everywhere still has no oxygen, so nothing ages yet. Because Enki and the gods depend on fresh water, Dilmun's salt pools cannot feed them as they stand, as Ninsikila has noticed. Fresh water from the Abzu has to come first, before anything can be planted.
+- **O9** Dilmun is a pure, virginal land where no one is sick or old, and its pools are salt water. Enki gives it to Ninsikila, who asks what good it is to her as it stands. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Dilmun is a region of its own, separate from the rest of Earth. Nothing ages yet, because there is no oxygen. The gods need fresh water for their food, and Ninsikila has seen that salt pools cannot give it.
+- **O74** Someone spreads brackish water everywhere. It spoils the food and drink of Enlil, of Enki at the Abzu, and of other gods, and they are left without food. This is the first time the gods go hungry. Nammu's brackish water could give birth to gods, but it cannot feed them. For food and drink they need fresh water, and that comes only from the Abzu.
 
 ## 6. The Eight Plants
 

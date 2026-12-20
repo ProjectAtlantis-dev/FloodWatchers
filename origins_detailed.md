@@ -28,16 +28,16 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O77** <a id="first_ocean"></a>As the world cools, water gathers into the first ocean (by ~4.37 Ga). Without it there is no underwater world and nowhere for the gods to be born.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O76](#volcanic_outgassing)
-- **O1** <a id="nammu"></a>Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world.
+- **O1** <a id="nammu"></a>Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world. It is brackish, like blood.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23 · [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O77](#first_ocean)
-- **O3** <a id="abzu"></a>The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark, quiet, and oxygen-free, with no day or night.
+- **O3** <a id="abzu"></a>The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark and quiet, with no day or night.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37 · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 50-54
   - *Rests on:* [O1](#nammu)
 - **O4** <a id="enki"></a>Heaven ([An](figures.md#sky_god)) and Earth ([Ki](figures.md#earth_goddess)) bring forth Enki, the god of wisdom, who dwells deep in the [Abzu](nouns.md#abzu). Heaven and earth are still joined.
   - *From:* [IAS 114](https://hdl.handle.net/1887/20756) col. i 12'-13' · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
   - *Rests on:* [O78](#first_storm), [O1](#nammu), [O3](#abzu)
-- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater, in the dark, oxygen-free ocean.
+- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater.
   - *From:* [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm) lines 75-86 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37
   - *Rests on:* [O1](#nammu)
 
@@ -45,13 +45,13 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 **Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm)
 
-- **O72** <a id="first_dry_land"></a>The first dry land rises out of the ocean (~3.3–3.2 Ga). The whole world is still without oxygen: there is none in the air above, just as there is none in the water below.
+- **O72** <a id="first_dry_land"></a>The first dry land rises out of the ocean (~3.3–3.2 Ga). The air above it has no oxygen either.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu)
-- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) hastens to separate Heaven ([An](figures.md#sky_god)) from Earth ([Ki](figures.md#earth_goddess)). He does it with the hoe, and daylight breaks forth. The sun was already shining, but its light could not get through while heaven and earth were joined. Now the gods can come up out of the dark ocean onto sunlit [dry land](nouns.md#dry_land).
+- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) hastens to separate Heaven ([An](figures.md#sky_god)) from Earth ([Ki](figures.md#earth_goddess)) with the hoe, and daylight breaks forth. While the two were joined, they shut out the sun. Now the gods can come up out of the ocean onto [dry land](nouns.md#dry_land).
   - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 1-7; lines 8-17
   - *Rests on:* [O1](#nammu), [O5](#ninhursag), [O72](#first_dry_land)
-- **O6** <a id="realms_divided"></a>With heaven and earth apart, the realms are shared out. [An](figures.md#sky_god) takes the heavens for himself, [Enlil](figures.md#executive_god) takes the earth and lives there, and [Ereshkigal](figures.md#underworld_queen) is given the nether world ([Kur](nouns.md#kur)).
+- **O6** <a id="realms_divided"></a>[An](figures.md#sky_god) takes the heavens for himself, [Enlil](figures.md#executive_god) takes the earth and lives there, and [Ereshkigal](figures.md#underworld_queen) is given the nether world ([Kur](nouns.md#kur)).
   - *From:* [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm) Version A, from Nibru, Urim, and elsewhere, lines 1-26
   - *Rests on:* [O2](#ki)
 
@@ -59,7 +59,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 **Sources:** [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm)
 
-- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). [Ninhursag](figures.md#mother_goddess), the older sister of [Enlil](figures.md#executive_god), receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in open air that has no oxygen in it yet, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
+- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). [Ninhursag](figures.md#mother_goddess), the older sister of [Enlil](figures.md#executive_god), receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in the open air, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
   - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. II 1-10 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 368-380 · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) lines 35-53 · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm) lines 242-273; lines 536-556
   - *Rests on:* [O1](#nammu), [O4](#enki), [O5](#ninhursag)
 
@@ -72,20 +72,20 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 | [Enki](figures.md#freshwater_wisdom_god) | Ea |
 | [Abzu](nouns.md#abzu) | Apsu |
 
-- **O75** <a id="fish_sages"></a>Seven fish-sages (apkallu), the pure carps from the sea, are born in the river. They keep in order the plans of heaven and earth. They are the water cohort. They belong to [Enki](figures.md#freshwater_wisdom_god) and are at home in the dark, oxygen-free water of the [Abzu](nouns.md#abzu), not in the open air.
+- **O75** <a id="fish_sages"></a>Seven fish-sages (apkallu) are born in the water. They keep the plans of heaven and earth in order. [Nammu](figures.md#primeval_sea) is presumably their mother. They belong to [Enki](figures.md#freshwater_wisdom_god) and live in the [Abzu](nouns.md#abzu).
   - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
+  - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki)
+
+## 5. Dilmun and the Brackish Water
+
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf)
+
+- **O9** <a id="dilmun"></a>Dilmun is a pure, virginal land where no one is sick or old, and its pools are salt water. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who asks what good it is to her as it stands. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Dilmun is a region of its own, separate from the rest of Earth. Nothing ages yet, because there is no oxygen. The gods need fresh water for their food, and Ninsikila has seen that salt pools cannot give it.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
   - *Rests on:* [O3](#abzu), [O4](#enki)
-
-## 5. Brackish Water and Dilmun
-
-**Sources:** [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
-
-- **O74** <a id="brackish_food_crisis"></a>Brackish water is led everywhere, and the food and drink for [Enlil](figures.md#executive_god), for [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and for other gods are made unhealthy, leaving them without food. Underwater the gods had no food problems, because [Enki](figures.md#freshwater_wisdom_god) and the [Abzu](nouns.md#abzu) are freshwater, sealed beneath the salt ocean. Once they come up onto sunlit [dry land](nouns.md#dry_land), surrounded by salt sea, brackish water spoils their food and drink. This is the first time the gods face a food crisis.
+- **O74** <a id="brackish_food_crisis"></a>Someone spreads brackish water everywhere. It spoils the food and drink of [Enlil](figures.md#executive_god), of [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and of other gods, and they are left without food. This is the first time the gods go hungry. [Nammu](figures.md#primeval_sea)'s brackish water could give birth to gods, but it cannot feed them. For food and drink they need fresh water, and that comes only from the [Abzu](nouns.md#abzu).
   - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. IV 3-16; col. V 3-8
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O2](#ki)
-- **O9** <a id="dilmun"></a>Dilmun is a pure, virginal land, and its pools are salt water. At first no one there is sick or old. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who asks what good it is to her as it stands, so he brings fresh water up from underground, which turns its salt pools fresh and waters the ground. Dilmun is a region of its own, separate from the rest of Earth. The air everywhere still has no oxygen, so nothing ages yet. Because [Enki](figures.md#freshwater_wisdom_god) and the gods depend on fresh water, Dilmun's salt pools cannot feed them as they stand, as Ninsikila has noticed. Fresh water from the [Abzu](nouns.md#abzu) has to come first, before anything can be planted.
-  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
-  - *Rests on:* [O3](#abzu), [O4](#enki), [O74](#brackish_food_crisis)
 
 ## 6. The Eight Plants
 
@@ -96,7 +96,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O9](#dilmun)
 - **O11** <a id="plants_cyanobacteria"></a>Life on Earth begins in the oceans. Oxygen was always present, but locked inside water (H₂O). Photosynthesis splits the water and releases free oxygen (O₂). [Ninhursag](figures.md#mother_goddess)'s plants begin this in the water, before any oxygen reaches the air.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
-  - *Rests on:* [O1](#nammu), [O10](#the_planting)
+  - *Rests on:* [O1](#nammu), [O2](#ki), [O10](#the_planting)
 - **O13** <a id="enki_sickness"></a>[Enki](figures.md#freshwater_wisdom_god) does not know what the eight plants are and has not decreed their destinies, so he samples some of each to find out. Outraged, [Ninhursag](figures.md#mother_goddess) curses him, vowing never to look on him with her life-giving eye until his dying day. [Enki](figures.md#freshwater_wisdom_god) falls ill, with pain in eight parts of his body. He ate them out of hunger as well as curiosity, because the gods need food and these are the first plants there are. The sickness is oxidation. By eating the plants grown from his own seed, [Enki](figures.md#freshwater_wisdom_god) takes in the oxygen his own line helped to make, and it poisons him from the inside before any has reached the wider air. The plants go on splitting water inside him, and because he is the god of water, he carries the oxygen with him wherever he goes. Going home to the [Abzu](nouns.md#abzu) cannot save him. Only [Ninhursag](figures.md#mother_goddess)'s life-giving eye could shield him, and she has turned it away.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 198-201; lines 202-210; lines 220-227; lines 264-271
   - *Rests on:* [O4](#enki), [O11](#plants_cyanobacteria)
