@@ -83,22 +83,22 @@ Later aliases are listed where they begin.
 
 - **O96** At last the plants outside can be brewed, and Ninkasi makes the first beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
 
-## 12. Scaling Up Beer Production
+## 12. The Watchers' Toil
 
 - **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for beer. It is the first time they do heavy work in daylight and oxidizing air.
-- **O16** The gods have to provide their own food and drink. The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their corvée. The canals water the fields of the new plants, for food and for Ninkasi's beer.
-- **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, because they come from the world before it. Enki sleeps in water with no oxygen in it, untouched by what wears them down.
-- **O98** Nammu, the primeval mother, carries the gods' tears to her sleeping son. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
+- **O16** The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the fields of the new plants, for food and for Ninkasi's beer.
+- **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep engur (the Abzu), in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. Enki sleeps in water with no oxygen in it, untouched.
+- **O98** Nammu brings the gods' concerns to Enki. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
 
-## 13. Enki's People: The Basket Carriers
+## 13. Enki's Humans: The Basket Carriers
 
 - **O18** Enki draws on his own wisdom and the womb-craft of the birth-goddesses. He, Nammu, Ninhursag and seven of the birth-goddesses pinch off wet clay from above the Abzu and shape humans, who grow in the womb. Humans take over the work, which frees the Watchers from forced toil. Enki has them set to work as soon as they are made, carrying baskets. These first humans are the basket carriers. They are adapted to oxygen so they can work on Earth's surface, and like the other oxygen-breathing creatures they use it up, which balances the new plants. But the same air slowly poisons them from their first breath, when the cord is cut, and that makes them mortal. They are fertile from the start, with nothing to limit their births. The Watchers retire to sealed Dilmun. They can still walk the Earth, but outside Dilmun they start to oxidize as humans do. Humans are left outside.
 
-## 14. Enki's People: The Afflicted Ones
+## 14. Enki's Humans: The Afflicted Ones
 
 - **O19** At a feast Enki holds after the first humans are made, he and Ninmah (another name for Ninhursag) drink beer. Ninmah shapes six impaired people, among them a woman who cannot give birth and one with neither penis nor vagina, and Enki gives each a fate and daily bread, with posts such as servant and musician. Enki then makes Umul, who is too weak to take bread or feed himself. The gods can drink so freely because humans now bring in the harvest, so there is beer to spare. These are the afflicted ones, a second kind of human beside the basket carriers, made while the two gods were drunk. None of them are killed. Those who can have children have them with anyone, so their afflictions and frailty pass into humans at large.
 
-## 15. Enki's People: The Wild Ones
+## 15. Enki's Humans: The Wild Ones
 
 - **O20** Humans spread and branch out across the Earth: early Homo, parallel archaic lines, and early Homo sapiens (~300 ka, Jebel Irhoud). Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the basket carriers and the afflicted ones. No god made them. They are born of wild breeding among the basket carriers and the afflicted ones, and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
 
@@ -111,7 +111,7 @@ Later aliases are listed where they begin.
 
 - **O73** After filling the storerooms of the Land, Sheep and Grain drink sweet wine and beer in the dining hall and quarrel over the arable fields. Grain, calling herself Enlil's daughter, boasts that she sustains cities, princes and warriors and mocks Sheep's scattered pens on the high plain; Sheep counters that wool, royal garments and offerings come from her. Enki settles the dispute before Enlil: Sheep and Grain should be sisters, but Grain is the greater, Sheep must fall on her knees before Grain, and people must submit to the yoke of Grain. From now on settled farmers and wandering herders are divided. Whoever holds cattle or sheep must wait at the gate of whoever holds grain, so the settled Land with its storerooms ranks above the herders of the high plain and steppe.
 
-## 18. Enlil's People: The Black-Headed Ones
+## 18. Enlil's Humans: The Black-Headed Ones
 
 - **O64** An, Enlil, Enki and Ninhursag fashion the black-headed people. Enlil looks with favor at his black-headed people, and the Anuna gods come to him and ask for them. Enlil recruits them to provide for the gods, and they take hoes into their hands. Here humankind forks in two. The basket carriers, the afflicted ones, and the wild ones who came from them are Enki's side. All four gods made the black-headed people, but Enlil claims them as his own, the Favored Ones, made with his hoe and a brick mold. He favors them because they are a flock he can herd: orderly providers who will settle in the Land. The afflicted ones and the wild ones have no such favor. The wild ones have no post and no shepherd. Once the black-headed people hold the Land, the wild ones live out on the steppe, do as they please, and may raid the stores, which is the trouble Enlil tried to head off when he locked up the grain. Black hair is the mark of Enlil's people. Fair hair comes from the wild line. From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired wild line is seen again only by outsiders.
 - **O65** A god whose name is lost with the start of the tablet says that the people are to build many cities, lay bricks in pure places and set up places of divination. Once the rites are perfected and the earth is irrigated, he will give them well-being. So they settle in the Land, close to the gods. Theirs are the offerings the gods live on, and theirs is the noise that will keep Enlil awake.

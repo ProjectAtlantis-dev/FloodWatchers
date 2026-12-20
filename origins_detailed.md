@@ -185,24 +185,24 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
   - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O95](#watchers_multiply), [O15](#terraforming_pause)
 
-## 12. Scaling Up Beer Production
+## 12. The Watchers' Toil
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm)
 
 - **O97** <a id="watchers_brought_out"></a>[Enlil](figures.md#executive_god), who holds the sunlit earth, brings the [Watchers](figures.md#junior_gods) out of sealed [Dilmun](nouns.md#dilmun) to work the land for [beer](nouns.md#beer). It is the first time they do heavy work in daylight and oxidizing air.
   - *From:* our own reading
   - *Rests on:* [O6](#realms_divided), [O96](#ninkasi_beer)
-- **O16** <a id="terraforming_infra"></a>The gods have to provide their own food and drink. The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their corvée. The canals water the fields of the new plants, for food and for Ninkasi's [beer](nouns.md#beer).
+- **O16** <a id="terraforming_infra"></a>The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the fields of the new plants, for food and for Ninkasi's [beer](nouns.md#beer).
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm) lines 334-346
   - *Rests on:* [O2](#ki), [O6](#realms_divided), [O7](#watchers), [O12](#great_oxidation), [O15](#terraforming_pause), [O96](#ninkasi_beer), [O97](#watchers_brought_out)
-- **O17** <a id="labor_breaking_point"></a>Dredging the [canals](nouns.md#canals), the [Watchers](figures.md#junior_gods) begin to complain. They weep and blame [Enki](figures.md#freshwater_wisdom_god): "He is the cause of the lamenting!" [Enki](figures.md#freshwater_wisdom_god) lies asleep on his bed in the deep engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, because they come from the world before it. [Enki](figures.md#freshwater_wisdom_god) sleeps in water with no oxygen in it, untouched by what wears them down.
+- **O17** <a id="labor_breaking_point"></a>Dredging the [canals](nouns.md#canals), the [Watchers](figures.md#junior_gods) begin to complain. They weep and blame [Enki](figures.md#freshwater_wisdom_god): "He is the cause of the lamenting!" [Enki](figures.md#freshwater_wisdom_god) lies asleep on his bed in the deep engur (the [Abzu](nouns.md#abzu)), in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. [Enki](figures.md#freshwater_wisdom_god) sleeps in water with no oxygen in it, untouched.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11; lines 12-23
   - *Rests on:* [O7](#watchers), [O14](#eight_deities), [O12](#great_oxidation), [O16](#terraforming_infra)
-- **O98** <a id="nammu_appeal"></a>[Nammu](figures.md#primeval_sea), the primeval mother, carries the gods' tears to her sleeping son. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
+- **O98** <a id="nammu_appeal"></a>[Nammu](figures.md#primeval_sea) brings the gods' concerns to [Enki](figures.md#freshwater_wisdom_god). She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
   - *Rests on:* [O1](#nammu), [O17](#labor_breaking_point)
 
-## 13. Enki's People: The Basket Carriers
+## 13. Enki's Humans: The Basket Carriers
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -210,7 +210,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 24-37
   - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki), [O5](#ninhursag), [O12](#great_oxidation), [O17](#labor_breaking_point), [O98](#nammu_appeal)
 
-## 14. Enki's People: The Afflicted Ones
+## 14. Enki's Humans: The Afflicted Ones
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -218,7 +218,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 52-55; lines 56-61; lines 62-65; lines 79-82; lines 83-91; lines 92-101
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans)
 
-## 15. Enki's People: The Wild Ones
+## 15. Enki's Humans: The Wild Ones
 
 **Sources:** [Paleolithic & Human Fossil Record](sources.md)
 
@@ -245,7 +245,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 65-70; lines 83-91; lines 180-191
   - *Rests on:* [O4](#enki), [O25](#sheep_and_grain)
 
-## 18. Enlil's People: The Black-Headed Ones
+## 18. Enlil's Humans: The Black-Headed Ones
 
 **Sources:** [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm)
 
