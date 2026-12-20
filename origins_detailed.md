@@ -156,34 +156,34 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 ## 10. Dilmun Is Sealed
 
-**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
-- **O80** <a id="dilmun_sealing"></a>While the oxygen rises, the gods seal off a single region to wait in: [Dilmun](nouns.md#dilmun). The oxygen-giving plants are kept out, and the old oxygen-free plants grown for the [Watchers](figures.md#junior_gods) are brought inside, where no oxygen can rot them. Its ground and pools take up the oxygen left inside.
+- **O80** <a id="dilmun_sealing"></a>While the oxygen rises, the gods seal off a single region to wait in: [Dilmun](nouns.md#dilmun). The oxygen-giving plants are kept out. The [Watchers](figures.md#junior_gods) move inside, and the old oxygen-free plants grown for them come too, where no oxygen can rot them. Its ground and pools take up the oxygen left inside.
   - *From:* our own reading
   - *Rests on:* [O81](#ninti_rib), [O12](#great_oxidation)
+- **O9** <a id="dilmun"></a>[Dilmun](nouns.md#dilmun) is pure and virgin. Yet its pools are salt water, and the [Watchers](figures.md#junior_gods) go hungry. Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for them. So [Enki](figures.md#freshwater_wisdom_god) brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like [Nammu](figures.md#primeval_sea)'s brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
+  - *Rests on:* [O3](#abzu), [O4](#enki), [O79](#watchers_need_food), [O80](#dilmun_sealing)
 - **O93** <a id="ageless_split"></a>No one inside [Dilmun](nouns.md#dilmun) grows old. Outside, everyone does. Here the ageless and the aging part ways.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
   - *Rests on:* [O80](#dilmun_sealing)
-- **O94** <a id="gods_refuge"></a>The gods stay ageless by going where there is no oxygen, to sealed [Dilmun](nouns.md#dilmun) or the [Abzu](nouns.md#abzu). [Enlil](figures.md#executive_god), who lives in the open air, goes to [Dilmun](nouns.md#dilmun) at times to recover. They can still fall sick, as [Enki](figures.md#freshwater_wisdom_god) did.
+- **O94** <a id="gods_refuge"></a>Besides [Dilmun](nouns.md#dilmun), the gods have the [Abzu](nouns.md#abzu), deep in the water, where no oxygen reaches. [Enlil](figures.md#executive_god), who lives in the open air, goes to [Dilmun](nouns.md#dilmun) at times to recover. They can still fall sick, as [Enki](figures.md#freshwater_wisdom_god) did.
   - *From:* our own reading
   - *Rests on:* [O3](#abzu), [O93](#ageless_split)
-
-## 11. Dilmun Is Watered and the First Beer
-
-**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
-
-- **O15** <a id="terraforming_pause"></a>The gods leave Earth alone for a long time and let the oxygen rise, while the plants and the new oxygen-breathing life spread and mature on their own.
-  - *From:* our own reading
-  - *Rests on:* [O12](#great_oxidation), [O80](#dilmun_sealing)
-- **O9** <a id="dilmun"></a>Sealed [Dilmun](nouns.md#dilmun) is pure and virgin. Yet its pools are salt water, and the [Watchers](figures.md#junior_gods) go hungry. Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for them. So [Enki](figures.md#freshwater_wisdom_god) brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like [Nammu](figures.md#primeval_sea)'s brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
-  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
-  - *Rests on:* [O3](#abzu), [O4](#enki), [O79](#watchers_need_food), [O80](#dilmun_sealing)
-- **O95** <a id="watchers_multiply"></a>The [Watchers](figures.md#junior_gods) shelter inside sealed [Dilmun](nouns.md#dilmun), away from the oxygen, and live on the old plants. The senior gods go on bearing [Watchers](figures.md#junior_gods) there, and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
+- **O95** <a id="watchers_multiply"></a>The senior gods go on bearing [Watchers](figures.md#junior_gods) in [Dilmun](nouns.md#dilmun), and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
   - *From:* our own reading
   - *Rests on:* [O7](#watchers), [O9](#dilmun)
-- **O96** <a id="ninkasi_beer"></a>Among the new plants outside are some that can be brewed. Ninkasi makes [beer](nouns.md#beer) from them, and it satisfies the gods as nothing in [Dilmun](nouns.md#dilmun) does. [Dilmun](nouns.md#dilmun)'s old plants can keep the [Watchers](figures.md#junior_gods) alive, but they cannot make [beer](nouns.md#beer). So the senior gods want the outside fields worked, for drink as much as for food. Brewing [beer](nouns.md#beer) needs the oxygen world twice over: plants rich in starch or sugar, which come only late in it, and the yeast that ferments them. One of the eight plants was already a 'syrup-plant'. The same air that ages the gods makes their favorite drink, as Ninkasi's birth promised when the plants were spared.
+
+## 11. The First Beer
+
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
+
+- **O15** <a id="terraforming_pause"></a>The gods leave Earth alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
+  - *From:* our own reading
+  - *Rests on:* [O12](#great_oxidation), [O80](#dilmun_sealing)
+- **O96** <a id="ninkasi_beer"></a>At last the plants outside can be brewed, and Ninkasi makes the first [beer](nouns.md#beer). Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
-  - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O15](#terraforming_pause), [O95](#watchers_multiply)
+  - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O95](#watchers_multiply), [O15](#terraforming_pause)
 
 ## 12. Scaling Up Beer Production
 

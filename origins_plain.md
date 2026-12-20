@@ -72,16 +72,16 @@ Later aliases are listed where they begin.
 
 ## 10. Dilmun Is Sealed
 
-- **O80** While the oxygen rises, the gods seal off a single region to wait in: Dilmun. The oxygen-giving plants are kept out, and the old oxygen-free plants grown for the Watchers are brought inside, where no oxygen can rot them. Its ground and pools take up the oxygen left inside.
+- **O80** While the oxygen rises, the gods seal off a single region to wait in: Dilmun. The oxygen-giving plants are kept out. The Watchers move inside, and the old oxygen-free plants grown for them come too, where no oxygen can rot them. Its ground and pools take up the oxygen left inside.
+- **O9** Dilmun is pure and virgin. Yet its pools are salt water, and the Watchers go hungry. Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for them. So Enki brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like Nammu's brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
 - **O93** No one inside Dilmun grows old. Outside, everyone does. Here the ageless and the aging part ways.
-- **O94** The gods stay ageless by going where there is no oxygen, to sealed Dilmun or the Abzu. Enlil, who lives in the open air, goes to Dilmun at times to recover. They can still fall sick, as Enki did.
+- **O94** Besides Dilmun, the gods have the Abzu, deep in the water, where no oxygen reaches. Enlil, who lives in the open air, goes to Dilmun at times to recover. They can still fall sick, as Enki did.
+- **O95** The senior gods go on bearing Watchers in Dilmun, and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
 
-## 11. Dilmun Is Watered and the First Beer
+## 11. The First Beer
 
-- **O15** The gods leave Earth alone for a long time and let the oxygen rise, while the plants and the new oxygen-breathing life spread and mature on their own.
-- **O9** Sealed Dilmun is pure and virgin. Yet its pools are salt water, and the Watchers go hungry. Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for them. So Enki brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like Nammu's brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
-- **O95** The Watchers shelter inside sealed Dilmun, away from the oxygen, and live on the old plants. The senior gods go on bearing Watchers there, and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
-- **O96** Among the new plants outside are some that can be brewed. Ninkasi makes beer from them, and it satisfies the gods as nothing in Dilmun does. Dilmun's old plants can keep the Watchers alive, but they cannot make beer. So the senior gods want the outside fields worked, for drink as much as for food. Brewing beer needs the oxygen world twice over: plants rich in starch or sugar, which come only late in it, and the yeast that ferments them. One of the eight plants was already a 'syrup-plant'. The same air that ages the gods makes their favorite drink, as Ninkasi's birth promised when the plants were spared.
+- **O15** The gods leave Earth alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
+- **O96** At last the plants outside can be brewed, and Ninkasi makes the first beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
 
 ## 12. Scaling Up Beer Production
 

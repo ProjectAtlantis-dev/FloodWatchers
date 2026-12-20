@@ -9,7 +9,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
 | [beer](#beer) | thing | beer | [O101](origins_detailed.md#beer_promise) | [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
-| [dilmun](#dilmun) | place | Dilmun | [O80](origins_detailed.md#dilmun_sealing) | [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O9](origins_detailed.md#dilmun), [O95](origins_detailed.md#watchers_multiply), [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
+| [dilmun](#dilmun) | place | Dilmun | [O80](origins_detailed.md#dilmun_sealing) | [O9](origins_detailed.md#dilmun), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O95](origins_detailed.md#watchers_multiply), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O17](origins_detailed.md#labor_breaking_point), [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
 | [basket_carriers](#basket_carriers) | creature | basket carriers, basket carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people) |
@@ -96,7 +96,7 @@ A region of the land, sealed off from oxidizing air so that no one inside grows 
 - **Kind:** place
 - **Terms:** Dilmun
 - **Introduced at:** [O80](origins_detailed.md#dilmun_sealing) — Dilmun Is Sealed (Model Inference)
-- **Subsequent uses:** [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O9](origins_detailed.md#dilmun), [O95](origins_detailed.md#watchers_multiply), [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
+- **Subsequent uses:** [O9](origins_detailed.md#dilmun), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O95](origins_detailed.md#watchers_multiply), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
 
 <a id="canals"></a>
 
