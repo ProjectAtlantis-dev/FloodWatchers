@@ -70,17 +70,17 @@ Later aliases are listed where they begin.
 - **O92** Abu becomes king of the plants. Ninhursag's plants are spared, because they are her own creation and Abu is now their king. The plants hold a promise worth the danger.
 - **O12** Under Abu, the plants are let loose. They multiply and spread from the marshes into the sea, giving off more oxygen than the sea can absorb, and the rest escapes into the air (~2.45–2.32 Ga). All the land is now exposed to free oxygen. Oxygen-breathing life becomes possible, but the oxygen poisons the oxygen-free life that came before, and it rots food, including the plants grown for the Watchers.
 
-## 10. Dilmun Is Sealed
+## 10. Dilmun is Sealed and Terraforming Begins
 
 - **O80** While the oxygen rises, the gods seal off a single region to wait in: Dilmun. The oxygen-giving plants are kept out. The Watchers move inside, and the old oxygen-free plants grown for them come too, where no oxygen can rot them. Its ground and pools take up the oxygen left inside.
 - **O9** Dilmun is pure and virgin. Yet its pools are salt water, and the Watchers go hungry. Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for them. So Enki brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like Nammu's brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
 - **O93** No one inside Dilmun grows old. Outside, everyone does. Here the ageless and the aging part ways.
 - **O94** Besides Dilmun, the gods have the Abzu, deep in the water, where no oxygen reaches. Enlil, who lives in the open air, goes to Dilmun at times to recover. They can still fall sick, as Enki did.
 - **O95** The senior gods go on bearing Watchers in Dilmun, and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
+- **O15** The gods leave Earth alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
 
 ## 11. The First Beer
 
-- **O15** The gods leave Earth alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
 - **O96** At last the plants outside can be brewed, and Ninkasi makes the first beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
 
 ## 12. Scaling Up Beer Production

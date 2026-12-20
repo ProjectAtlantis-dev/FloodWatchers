@@ -154,7 +154,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) (no quote) · [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O11](#plants_cyanobacteria), [O92](#abu_plant_king)
 
-## 10. Dilmun Is Sealed
+## 10. Dilmun is Sealed and Terraforming Begins
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
@@ -173,14 +173,14 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O95** <a id="watchers_multiply"></a>The senior gods go on bearing [Watchers](figures.md#junior_gods) in [Dilmun](nouns.md#dilmun), and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
   - *From:* our own reading
   - *Rests on:* [O7](#watchers), [O9](#dilmun)
+- **O15** <a id="terraforming_pause"></a>The gods leave Earth alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
+  - *From:* our own reading
+  - *Rests on:* [O12](#great_oxidation), [O80](#dilmun_sealing)
 
 ## 11. The First Beer
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
-- **O15** <a id="terraforming_pause"></a>The gods leave Earth alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
-  - *From:* our own reading
-  - *Rests on:* [O12](#great_oxidation), [O80](#dilmun_sealing)
 - **O96** <a id="ninkasi_beer"></a>At last the plants outside can be brewed, and Ninkasi makes the first [beer](nouns.md#beer). Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
   - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O95](#watchers_multiply), [O15](#terraforming_pause)
