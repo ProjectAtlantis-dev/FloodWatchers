@@ -10,3 +10,4 @@ solaris.db
 solaris.db
 # Full copies of translations (copyrighted); only short quotes go in db/seed.py
 texts/
+origins_plain.pdf
