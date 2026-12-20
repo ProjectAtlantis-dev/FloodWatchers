@@ -15,16 +15,15 @@ The story runs mainly up to the Flood, because that is where the foundational co
 
 ## The Story in Brief
 
-1. **A world without oxygen.** Nammu, the first ocean, covers the Earth. Enki dwells in the Abzu, the fresh water beneath it. Enlil parts heaven from earth, and the gods come up into daylight. Their younger generation, later called the Watchers, is born on the surface; the seven fish-sages are born in the water.
-2. **Oxygen arrives.** Enki brings fresh water to Dilmun, and Ninhursag grows eight plants there. The plants give off oxygen, Enki eats them and falls ill, and oxygen escapes into the air (the Great Oxidation Event). Ninhursag heals him, and Dilmun is sealed off from the oxygen.
-3. **Humans are made.** The Watchers wear out digging canals in the new air, so Enki, Nammu and Ninhursag make humans from clay to take over. Humans can work in oxygen, but it slowly ages and kills them. Enki's people are the basket carriers, the afflicted ones and the wild ones.
-4. **The Land fills up.** Grain and sheep reach Sumer despite Enlil's lock on the grain. The black-headed people, Enlil's own, settle and build the first cities. Their noise keeps Enlil awake, and plague, drought and famine all fail to thin them out.
-5. **The Flood.** Enlil and the assembly send a Flood, which we take as local. Enki warns Ziusudra, who survives and is settled in Dilmun, the only human ever given eternal life. Afterwards births are limited and the fish-sages are sent back to the Apsu.
-6. **After the Flood, in short.** Kingship returns at Kish and passes to Uruk. The Nephilim, children of gods and humans, include Gilgamesh, who still dies. The story follows the shepherd kings of Ur and Hammurabi's Babylon, and ends with the fair-haired wild line living outside the Land.
+The gods are born in a dark ocean, in a world without oxygen. Then oxygen reaches the air, and with it come aging and death. Humans are made to work in that new world, and they multiply until the gods send a Flood.
 
-**The main idea is that aging is oxidation.** The gods come from the world before oxygen, and humans were made for the world after it. The oxygen thread is our reading, joined to the geologic record; the tablets do not mention oxygen. `./askDb inferences` lists what we add to the texts.
+**Read the full story in [origins_plain.md](origins_plain.md).**
 
-**How it works in one paragraph:** All facts, causal dependencies, textual claims, motifs, and quotes live in [db/seed.py](db/seed.py), and all logic lives in SQLite views and triggers in [db/schema.sql](db/schema.sql). Earlier texts defeat later ones that contradict them (`v_rejected_claims`), undated myths are ordered by explicit dependencies (`dependencies`), and classifications like `is_human`, `is_hybrid`, `is_flood_lethal`, and `could_have_built` are derived declaratively from the database—never hardcoded.
+The link between oxygen and aging is our reading, not something the tablets say. `./askDb inferences` lists everything we add to the texts.
+
+## How It Works
+
+All facts, causal dependencies, textual claims, motifs, and quotes live in [db/seed.py](db/seed.py), and all logic lives in SQLite views and triggers in [db/schema.sql](db/schema.sql). Earlier texts defeat later ones that contradict them (`v_rejected_claims`), undated myths are ordered by explicit dependencies (`dependencies`), and classifications like `is_human`, `is_hybrid`, `is_flood_lethal`, and `could_have_built` are derived declaratively from the database—never hardcoded.
 
 ## Quick Start
 
