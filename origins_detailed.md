@@ -76,28 +76,25 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki)
 
-## 5. Dilmun and the Brackish Water
+## 5. Dilmun
 
-**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf)
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
-- **O9** <a id="dilmun"></a>Dilmun is a pure, virginal land where no one is sick or old, and its pools are salt water. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who asks what good it is to her as it stands. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Dilmun is a region of its own, separate from the rest of Earth. Nothing ages yet, because there is no oxygen. The gods need fresh water for their food, and Ninsikila has seen that salt pools cannot give it.
+- **O9** <a id="dilmun"></a>Like all of Earth at this time, Dilmun is a pure, virginal land where no one is sick or old. However, its pools are salt water. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who asks what good it is to her as it stands. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh. [Nammu](figures.md#primeval_sea)'s brackish water could give birth to gods, but it cannot feed them. No one grows old, because there is still no oxygen.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
   - *Rests on:* [O3](#abzu), [O4](#enki)
-- **O74** <a id="brackish_food_crisis"></a>Someone spreads brackish water everywhere. It spoils the food and drink of [Enlil](figures.md#executive_god), of [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and of other gods, and they are left without food. This is the first time the gods go hungry. [Nammu](figures.md#primeval_sea)'s brackish water could give birth to gods, but it cannot feed them. For food and drink they need fresh water, and that comes only from the [Abzu](nouns.md#abzu).
-  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. IV 3-16; col. V 3-8
-  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O2](#ki)
 
 ## 6. The Eight Plants
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Pre-Oxidation Anoxic Geologic Record](sources.md)
 
-- **O10** <a id="the_planting"></a>[Enki](figures.md#freshwater_wisdom_god) fathers Ninsar on [Ninhursag](figures.md#mother_goddess), Ninkura on Ninsar, and Uttu on Ninkura. When [Enki](figures.md#freshwater_wisdom_god) sleeps with Uttu, she cries out in pain. [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs so she does not carry it to term, and from it she grows eight plants that [Enki](figures.md#freshwater_wisdom_god) does not know. They are the first things to grow in the freshly watered ground. Until now the oxygen-free world has been stable, but these plants start a new cycle of life, one that gives off free oxygen.
+- **O10** <a id="the_planting"></a>[Enki](figures.md#freshwater_wisdom_god) fathers Ninsar on [Ninhursag](figures.md#mother_goddess), then Ninkura on Ninsar, then Uttu on Ninkura. When he sleeps with Uttu, she cries out in pain. [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs, and from it she grows eight plants. They grow in the freshly watered ground of [Dilmun](nouns.md#dilmun), and they are the first plants there are.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 186-189; lines 190-197
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O9](#dilmun)
-- **O11** <a id="plants_cyanobacteria"></a>Life on Earth begins in the oceans. Oxygen was always present, but locked inside water (H₂O). Photosynthesis splits the water and releases free oxygen (O₂). [Ninhursag](figures.md#mother_goddess)'s plants begin this in the water, before any oxygen reaches the air.
+- **O11** <a id="plants_cyanobacteria"></a>The plants give off oxygen. Until now it has all been locked inside water (H₂O), but the plants use daylight to split the water and set the oxygen free (O₂). At first the water takes it up, and none reaches the air.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu), [O2](#ki), [O10](#the_planting)
-- **O13** <a id="enki_sickness"></a>[Enki](figures.md#freshwater_wisdom_god) does not know what the eight plants are and has not decreed their destinies, so he samples some of each to find out. Outraged, [Ninhursag](figures.md#mother_goddess) curses him, vowing never to look on him with her life-giving eye until his dying day. [Enki](figures.md#freshwater_wisdom_god) falls ill, with pain in eight parts of his body. He ate them out of hunger as well as curiosity, because the gods need food and these are the first plants there are. The sickness is oxidation. By eating the plants grown from his own seed, [Enki](figures.md#freshwater_wisdom_god) takes in the oxygen his own line helped to make, and it poisons him from the inside before any has reached the wider air. The plants go on splitting water inside him, and because he is the god of water, he carries the oxygen with him wherever he goes. Going home to the [Abzu](nouns.md#abzu) cannot save him. Only [Ninhursag](figures.md#mother_goddess)'s life-giving eye could shield him, and she has turned it away.
+- **O13** <a id="enki_sickness"></a>[Enki](figures.md#freshwater_wisdom_god) sees the eight plants and does not know what they are, so he eats some of each to find out. [Ninhursag](figures.md#mother_goddess) is outraged and curses him: until his dying day, she will never look on him with her life-giving eye. He falls ill, with pain in eight parts of his body. He ate them out of hunger as well as curiosity. The sickness is oxidation: the plants go on giving off oxygen inside him, and it poisons him from within. Going home to the [Abzu](nouns.md#abzu) cannot save him, because he carries the oxygen with him. Only [Ninhursag](figures.md#mother_goddess) can, and she has turned away.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 198-201; lines 202-210; lines 220-227; lines 264-271
   - *Rests on:* [O4](#enki), [O11](#plants_cyanobacteria)
 
@@ -190,11 +187,14 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 ## 16. The First Kings and Cities
 
-**Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
+**Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
 - **O26** <a id="antediluvian_cities"></a>Kingship descends from heaven, and five cities are founded before the Flood and assigned to patron gods: Eridu ([Enki](figures.md#freshwater_wisdom_god)), Bad-tibira, Larak, Sippar (the sun god [Utu](figures.md#sun_god)) and Shuruppak (Sud). Their kings have long reigns.
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment B, lines 6-18 · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) lines 1-39
   - *Rests on:* [O18](#humans), [O25](#sheep_and_grain), [O65](#black_headed_settle)
+- **O74** <a id="brackish_food_crisis"></a>Someone spreads brackish water everywhere. It spoils the food and drink of [Enlil](figures.md#executive_god), of [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and of other gods, and they are left without food. The gods live on [bread](nouns.md#bread) and [beer](nouns.md#beer), and brackish water ruins both. It also kills the crops in the fields.
+  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. IV 3-16; col. V 3-8
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O25](#sheep_and_grain), [O26](#antediluvian_cities)
 - **O27** <a id="apkallu_sages"></a>The seven fish-sages ([apkallu](figures.md#fish_sages)) of the [Apsu](nouns.md#abzu), wise like [Ea](figures.md#freshwater_wisdom_god) their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night. The fish-sages come up from the oxygen-free [Apsu](nouns.md#abzu) to teach. Oannes is the first of them. Born in the water, he can stand the air only a day at a time.
   - *From:* [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) Book 1 · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O75](#fish_sages), [O26](#antediluvian_cities)

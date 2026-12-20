@@ -45,16 +45,15 @@ Later aliases are listed where they begin.
 
 - **O75** Seven fish-sages (apkallu) are born in the water. They keep the plans of heaven and earth in order. Nammu is presumably their mother. They belong to Enki and live in the Abzu.
 
-## 5. Dilmun and the Brackish Water
+## 5. Dilmun
 
-- **O9** Dilmun is a pure, virginal land where no one is sick or old, and its pools are salt water. Enki gives it to Ninsikila, who asks what good it is to her as it stands. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Dilmun is a region of its own, separate from the rest of Earth. Nothing ages yet, because there is no oxygen. The gods need fresh water for their food, and Ninsikila has seen that salt pools cannot give it.
-- **O74** Someone spreads brackish water everywhere. It spoils the food and drink of Enlil, of Enki at the Abzu, and of other gods, and they are left without food. This is the first time the gods go hungry. Nammu's brackish water could give birth to gods, but it cannot feed them. For food and drink they need fresh water, and that comes only from the Abzu.
+- **O9** Like all of Earth at this time, Dilmun is a pure, virginal land where no one is sick or old. However, its pools are salt water. Enki gives it to Ninsikila, who asks what good it is to her as it stands. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Nammu's brackish water could give birth to gods, but it cannot feed them. No one grows old, because there is still no oxygen.
 
 ## 6. The Eight Plants
 
-- **O10** Enki fathers Ninsar on Ninhursag, Ninkura on Ninsar, and Uttu on Ninkura. When Enki sleeps with Uttu, she cries out in pain. Ninhursag removes his seed from her thighs so she does not carry it to term, and from it she grows eight plants that Enki does not know. They are the first things to grow in the freshly watered ground. Until now the oxygen-free world has been stable, but these plants start a new cycle of life, one that gives off free oxygen.
-- **O11** Life on Earth begins in the oceans. Oxygen was always present, but locked inside water (H₂O). Photosynthesis splits the water and releases free oxygen (O₂). Ninhursag's plants begin this in the water, before any oxygen reaches the air.
-- **O13** Enki does not know what the eight plants are and has not decreed their destinies, so he samples some of each to find out. Outraged, Ninhursag curses him, vowing never to look on him with her life-giving eye until his dying day. Enki falls ill, with pain in eight parts of his body. He ate them out of hunger as well as curiosity, because the gods need food and these are the first plants there are. The sickness is oxidation. By eating the plants grown from his own seed, Enki takes in the oxygen his own line helped to make, and it poisons him from the inside before any has reached the wider air. The plants go on splitting water inside him, and because he is the god of water, he carries the oxygen with him wherever he goes. Going home to the Abzu cannot save him. Only Ninhursag's life-giving eye could shield him, and she has turned it away.
+- **O10** Enki fathers Ninsar on Ninhursag, then Ninkura on Ninsar, then Uttu on Ninkura. When he sleeps with Uttu, she cries out in pain. Ninhursag removes his seed from her thighs, and from it she grows eight plants. They grow in the freshly watered ground of Dilmun, and they are the first plants there are.
+- **O11** The plants give off oxygen. Until now it has all been locked inside water (H₂O), but the plants use daylight to split the water and set the oxygen free (O₂). At first the water takes it up, and none reaches the air.
+- **O13** Enki sees the eight plants and does not know what they are, so he eats some of each to find out. Ninhursag is outraged and curses him: until his dying day, she will never look on him with her life-giving eye. He falls ill, with pain in eight parts of his body. He ate them out of hunger as well as curiosity. The sickness is oxidation: the plants go on giving off oxygen inside him, and it poisons him from within. Going home to the Abzu cannot save him, because he carries the oxygen with him. Only Ninhursag can, and she has turned away.
 
 ## 7. Oxygen Reaches the Air
 
@@ -100,6 +99,7 @@ Later aliases are listed where they begin.
 ## 16. The First Kings and Cities
 
 - **O26** Kingship descends from heaven, and five cities are founded before the Flood and assigned to patron gods: Eridu (Enki), Bad-tibira, Larak, Sippar (the sun god Utu) and Shuruppak (Sud). Their kings have long reigns.
+- **O74** Someone spreads brackish water everywhere. It spoils the food and drink of Enlil, of Enki at the Abzu, and of other gods, and they are left without food. The gods live on bread and beer, and brackish water ruins both. It also kills the crops in the fields.
 - **O27** The seven fish-sages (apkallu) of the Apsu, wise like Ea their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night. The fish-sages come up from the oxygen-free Apsu to teach. Oannes is the first of them. Born in the water, he can stand the air only a day at a time.
 
 ## 17. Too Many People

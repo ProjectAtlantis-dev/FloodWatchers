@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`56` nodes, `287` direct FK dependencies, `1321` transitive links, `68` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`56` nodes, `285` direct FK dependencies, `1341` transitive links, `67` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md, origins_plain.md and origins_detailed.md
@@ -19,7 +19,7 @@ Walked directly from [solaris.db](solaris.db) (`56` nodes, `287` direct FK depen
          │     ├─ O7 [tradition] Junior Gods / dingir tur-tur (later Watchers) (`watchers`)
          │     │     ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
          │     ├─ O75 [tradition] The Seven Fish-Sages, Born in the Water (Bit Meseri) (`fish_sages`)
-         │     └─ O9 [tradition] Dilmun (Separate Pre-GOE Region, Freshened from the Abzu) (`dilmun`)
+         │     └─ O9 [tradition] Dilmun (Salt Pools Freshened from the Abzu) (`dilmun`)
          │        └─ O10 [tradition] The Planting in Watered Dilmun Ground (`the_planting`)
          │              ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
          │           └─ O11 [observation] Oxygenic Photosynthesis Producing O2 (`plants_cyanobacteria`)
@@ -44,6 +44,7 @@ Walked directly from [solaris.db](solaris.db) (`56` nodes, `287` direct FK depen
          │                                            └─ O65 [tradition] The Black-Headed People Are Told to Build Cities (`black_headed_settle`)
          │                                               └─ O26 [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
          │                                                     ↳ [also requires: Civilization: Sheep & Grain Brought Down from the Holy Mound]
+         │                                                  ├─ O74 [tradition] Brackish Water Spoils the Gods' Food (Barton Cylinder) (`brackish_food_crisis`)
          │                                                  ├─ O27 [tradition] Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri) (`apkallu_sages`)
          │                                                  │     ↳ [also requires: The Seven Fish-Sages, Born in the Water (Bit Meseri)]
          │                                                  └─ O28 [tradition] Human Overpopulation & Noise (`human_noise_culls`)
@@ -75,11 +76,9 @@ Walked directly from [solaris.db](solaris.db) (`56` nodes, `287` direct FK depen
          └─ O72 [observation] First Emergent Dry Land (~3.3–3.2 Ga) (`first_dry_land`)
             └─ O2 [tradition] Enlil Parts Heaven & Earth and Brings Daylight (Song of the Hoe) (`ki`)
                   ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
-               ├─ O6 [tradition] Heaven, Earth & the Nether World Divided (`realms_divided`)
-               └─ O74 [tradition] Brackish Water Spoils the Gods' Food (Barton Cylinder) (`brackish_food_crisis`)
-                     ↳ [also requires: Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu)]
+               └─ O6 [tradition] Heaven, Earth & the Nether World Divided (`realms_divided`)
 ```
 
 - **Roots:** `volcanic_outgassing`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `impaired_prototypes`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `volcanic_outgassing`, `first_storm`, `first_ocean`, `nammu`, `abzu`, `enki`, `ninhursag`, `first_dry_land`, `ki`, `realms_divided`, `watchers`, `fish_sages`, `dilmun`, `brackish_food_crisis`, `the_planting`, `plants_cyanobacteria`, `enki_sickness`, `great_oxidation`, `fire`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `grain_to_sumer`, `sheep_and_grain`, `shepherd_vs_farmer`, `black_headed_settle`, `antediluvian_cities`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `impaired_prototypes`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `volcanic_outgassing`, `first_storm`, `first_ocean`, `nammu`, `abzu`, `enki`, `ninhursag`, `first_dry_land`, `ki`, `realms_divided`, `watchers`, `fish_sages`, `dilmun`, `the_planting`, `plants_cyanobacteria`, `enki_sickness`, `great_oxidation`, `fire`, `eight_deities`, `terraforming_pause`, `terraforming_infra`, `labor_breaking_point`, `grain_to_sumer`, `sheep_and_grain`, `shepherd_vs_farmer`, `black_headed_settle`, `antediluvian_cities`, `brackish_food_crisis`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`
