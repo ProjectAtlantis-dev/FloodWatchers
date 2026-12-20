@@ -19,12 +19,12 @@ To search: `./askDb rejected flood` (any word, source or question).
 | [Why are there many languages?](#language_diversification_cause) | — | Enmerkar and the Lord of Aratta | Genesis |
 | [Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood) | — | Numbers | Aramaic 1 Enoch / Book of Watchers |
 | [Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap) | — | Genesis | Aramaic 1 Enoch / Book of Watchers |
-| [Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay) | — | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
 | [What is Satan's role in the divine council?](#satan_role_in_council) | — | Book of Job | Book of Revelation: Rev 12 & 20 |
 | [Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?](#watcher_in_eden) | — | Aramaic 1 Enoch / Book of Watchers | Parables of Enoch / 1 Enoch 37–71 |
 | [Whose son is Enki?](#enki_parents) | [O4](origins_detailed.md#enki) | IAS 114 | Enki & Ninmah |
 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals) | [O12](origins_detailed.md#great_oxidation) | Post-Oxidation Pre-Human Geologic & Paleolithic Record | Enki & Ninhursag |
 | [Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) | [O12](origins_detailed.md#great_oxidation) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
+| [Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay) | [O9](origins_detailed.md#dilmun) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) | [O17](origins_detailed.md#labor_breaking_point) | Enki & Ninmah | Atrahasis, Aramaic 1 Enoch / Book of Watchers, New Testament: Jude & 2 Peter |
 | [Who made humans?](#human_makers) | [O18](origins_detailed.md#humans) | Enki & Ninmah / Eridu Genesis / Sumerian Flood Story / The Song of the Hoe | Genesis |
 | [Why were humans made?](#human_purpose) | [O18](origins_detailed.md#humans) | Enki & Ninmah | Genesis |
@@ -47,7 +47,7 @@ To search: `./askDb rejected flood` (any word, source or question).
 
 | No. | Source | Date | Rejected on |
 |---|---|---|---|
-| S3 | Enki & Ninhursag | Stratum 0 | [Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay)<br>[Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals)<br>[Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) |
+| S3 | Enki & Ninhursag | Stratum 0 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals)<br>[Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora)<br>[Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay) |
 | S2 | Enki & Ninmah | Stratum 0 | [Whose son is Enki?](#enki_parents) |
 | S16 | Atrahasis | Stratum 1 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) |
 | S25 | Standard Babylonian Epic of Gilgamesh | Stratum 2, ~12th–10th c. BCE | [Where does the Flood survivor live?](#flood_survivor_residence) |
@@ -115,13 +115,6 @@ To search: `./askDb rejected flood` (any word, source or question).
 - **C67 Kept: Genesis** (Stratum 4). Genesis 3–4 places human sin and violence in Eden and with Cain, generations before Jared.
 - **C68 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6:6, 10:8 ascribes all sin to Azazel and the Watchers descending on Mount Hermon in the days of Jared.
 
-<a id="pre_goe_dilmun_quay"></a>
-
-### Did primeval Dilmun have a river quay for trade?
-
-- **C104 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -5). No cities, ships, or river quays exist prior to the Great Oxidation Event; the quay is a Bronze Age Bahrain/Dilmun trading-port rewrite.
-- **C105 Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Ninsikila complains that Dilmun is 'a city that has no river quay' (lines 33-39), reflecting historical Bronze Age Dilmun (Bahrain) as a maritime trading hub.
-
 <a id="satan_role_in_council"></a>
 
 ### What is Satan's role in the divine council?
@@ -156,6 +149,13 @@ To search: `./askDb rejected flood` (any word, source or question).
 
 - **C1 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -5, [step O12](origins_detailed.md#great_oxidation)). No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event.
 - **C2 Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Garden fruit (cucumbers, apples, grapes) and a plant called the 'tree' plant appear. Placing them before oxygen is our reading.
+
+<a id="pre_goe_dilmun_quay"></a>
+
+### Did primeval Dilmun have a river quay for trade?
+
+- **C104 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -5, [step O9](origins_detailed.md#dilmun)). No cities, ships, or river quays exist prior to the Great Oxidation Event; the quay is a Bronze Age Bahrain/Dilmun trading-port rewrite.
+- **C105 Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Ninsikila complains that Dilmun is 'a city that has no river quay' (lines 33-39), reflecting historical Bronze Age Dilmun (Bahrain) as a maritime trading hub.
 
 <a id="watcher_labor_crisis_nature"></a>
 
@@ -338,8 +338,6 @@ Left out by decision, not defeated by an earlier source.
 - **O71 (Atlantis and Poseidon) as a story step** (project owner, 2026-12-20). Set aside for now: Plato's Timaeus & Critias (~360 BCE) is much later than the Sumerian/Old Babylonian core, introduces Poseidon without tying him to the existing pantheon, and places divine-human kingship ahead of the Nephilim section (O38). Kept whole in the database with its passages and motifs for later review.
   - **O71** The sea god Poseidon receives the island of Atlantis as his share and has children with a mortal woman. He makes their firstborn king over the island. There are violent earthquakes and floods, and in a single day and night the island disappears in the depths of the sea.
 - **O11: cyanobacteria as a second source of the oxygen** (project owner, 2026-12-20). The story carries without them: Ninhursag's plants split the water, and Enki's sickness and cure rest on those plants. The physical record of cyanobacteria stays in sources.md.
-- **O9 (Enki waters Dilmun for Ninsikila) as a story step** (project owner, 2026-12-20). Jacobsen reads Enki and Ninhursag as two stories: Dilmun's watering, and Enki with Ninhursag. The watering ends in grain fields and a trading port, details already set aside as a later repair, and in the second story Enki fathers the daughters in the marshes, not in Dilmun. The plants grown for the Watchers (O79) take over the food problem.
-  - **O9** All the land is pure and virgin, and no one on it is sick or old. In one region, Dilmun, the pools are salt water. Enki gives it to Ninsikila, who asks what good it is to her when nothing grows on it. So he brings fresh water up from underground, which waters the ground and turns the salt pools fresh.
 - **Gebelein Man A's reddish-blond hair (~3500 BCE)** (project owner, 2026-12-20). Post-mortem desert desiccation and natural pigment fading can turn dark hair reddish-blond in predynastic burials (BM EA 32751), so it is set aside as unreliable evidence for natural fair hair.
 - **The Gutians taking the kingship of Sumer, as a story step between O42 and O66** (project owner, 2026-12-20). No clear relevance to the story. The Sumerian King List (lines 308-340) says the kingship went from Uruk to the army of Gutium, where 21 kings ruled until it returned to Uruk and then passed to Ur. The proposal read them as the wild line ruling the black-headed people, which the text does not say. It was never given a step number.
 - **Queen Hetepheres II's yellow hair in the Tomb of Meresankh III (~2500 BCE)** (project owner, 2026-12-20). Egyptologists debate whether the yellow hair outlined in red on Hetepheres II's relief (Giza G 7530-7540) represents natural blond hair or a dyed/gilded wig, so it is set aside as ambiguous evidence for fair hair.

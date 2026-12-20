@@ -4,14 +4,14 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O80](origins_detailed.md#dilmun_sealing), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O94](origins_detailed.md#gods_refuge), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
 | [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
 | [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
-| [dilmun](#dilmun) | place | Dilmun | [O89](origins_detailed.md#healing_offices) | [O80](origins_detailed.md#dilmun_sealing), [O15](origins_detailed.md#terraforming_pause), [O90](origins_detailed.md#dilmun_famine), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
+| [dilmun](#dilmun) | place | Dilmun | [O89](origins_detailed.md#healing_offices) | [O80](origins_detailed.md#dilmun_sealing), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O9](origins_detailed.md#dilmun), [O95](origins_detailed.md#watchers_multiply), [O90](origins_detailed.md#dilmun_famine), [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
+| [beer](#beer) | thing | beer | [O96](origins_detailed.md#ninkasi_beer) | [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
-| [beer](#beer) | thing | beer | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
 | [basket_carriers](#basket_carriers) | creature | basket carriers, basket carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people) |
 | [afflicted_ones](#afflicted_ones) | creature | afflicted ones, Umul | [O19](origins_detailed.md#impaired_prototypes) | [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps) |
 | [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
@@ -37,7 +37,7 @@ Deep subterranean anoxic freshwater beneath the earth, feeding surface waterwork
 - **Terms:** Abzu, Apsu
 - **Introduced at:** [O3](origins_detailed.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O80](origins_detailed.md#dilmun_sealing), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
+- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O94](origins_detailed.md#gods_refuge), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
 
 <a id="clay"></a>
 
@@ -84,7 +84,19 @@ A region of the land, sealed off from oxidizing air so that no one inside grows 
 - **Kind:** place
 - **Terms:** Dilmun
 - **Introduced at:** [O89](origins_detailed.md#healing_offices) — Ensag, Lord of Dilmun
-- **Subsequent uses:** [O80](origins_detailed.md#dilmun_sealing), [O15](origins_detailed.md#terraforming_pause), [O90](origins_detailed.md#dilmun_famine), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
+- **Subsequent uses:** [O80](origins_detailed.md#dilmun_sealing), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O9](origins_detailed.md#dilmun), [O95](origins_detailed.md#watchers_multiply), [O90](origins_detailed.md#dilmun_famine), [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
+
+<a id="beer"></a>
+
+## Beer (`beer`)
+
+Fermented grain drink drunk by the gods, as at Enki's banquet.
+
+- **Kind:** thing
+- **Terms:** beer
+- **Introduced at:** [O96](origins_detailed.md#ninkasi_beer) — Ninkasi Brews Beer from the New Plants (Model Inference)
+- **Tracked fact:** `beer`
+- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis)
 
 <a id="canals"></a>
 
@@ -109,18 +121,6 @@ Baked grain food already present among the gods before farming is handed down to
 - **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
 - **Tracked fact:** `bread`
 - **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality)
-
-<a id="beer"></a>
-
-## Beer (`beer`)
-
-Fermented grain drink drunk by the gods, as at Enki's banquet.
-
-- **Kind:** thing
-- **Terms:** beer
-- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
-- **Tracked fact:** `beer`
-- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis)
 
 <a id="basket_carriers"></a>
 
