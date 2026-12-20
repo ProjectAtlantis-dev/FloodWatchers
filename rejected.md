@@ -344,6 +344,12 @@ Left out by decision, not defeated by an earlier source.
 - **The Instructions of Shuruppak as an early witness to Ziusudra and the Flood** (Claude, 2026-12-20). The Early Dynastic version from Abu Salabikh has no Ziusudra, no Flood and no gods: Shuruppak advises an unnamed son. Ziusudra and his grandfather Ubar-Tutu, which tie it to the Flood, were added in the Old Babylonian version (Sallaberger 2018). The early version is practical advice and tells nothing of origins.
 - **Ukg 15 (AO 4153, ~2400 BCE), where long ago the sun 'did not get up early' and the moon did not appear** (project owner, 2026-12-20). Not relevant: it does not contradict O1. The text says the sun did not rise, not that there was no sun, so it changes nothing in the story. Read in Lisman 2013, ch. 2.1.2.
 - **O12: oxygen enabling trees and wood, and the noun entry for timber** (project owner, 2026-12-20). A leftover from Kalambo Falls (O21), which is no longer a story step. Nothing else in the story uses wood. The timber fact stays in the database because O21 needs it.
+- **O90 (famine in sealed Dilmun) as a story step** (project owner, 2026-12-21). The oldest texts put the food shortage soon after the seven are born, ended by Enki's water from the engur (Ezinan's Seven Children; Barton Cylinder), which O9 already tells. A second famine that drives the Watchers out is only our reading, and beer (O96) now gives the senior gods their reason to work the outside fields.
+  - **O90** Model inference: Inside Dilmun there are more Watchers than the old plants can feed, and famine sets in. Outside, the new plants have grown into a far richer living world, but it is full of oxygen. The Watchers can stay inside, ageless and hungry, or go out, where there is food but they will age.
+- **O89 (Ensag becomes lord of Dilmun) as a story step of its own** (project owner, 2026-12-21). Ensag is a minor figure, and a step of his own read like a new topic after Dilmun was already sealed. His office is told as a clause of the sealing (O80).
+  - **O89** Ensag, one of the eight healing gods, becomes lord of Dilmun and keeps it closed.
+- **O99 (the gods let the oxygen rise) as a story step** (project owner, 2026-12-21). It restated what O92 and O12 already tell: the plants are spared for their promise, and under Abu they are let loose.
+  - **O99** Model inference: The gods do not try to stop the oxygen. They let it rise, and they will wait out the change where the oxygen cannot reach them.
 
 ## Not contradictions
 

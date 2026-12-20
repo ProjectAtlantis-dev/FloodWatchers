@@ -100,7 +100,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O11** <a id="plants_cyanobacteria"></a>They are the first plants to give off oxygen. Until now it has been locked in water (H₂O) and rock, but the plants use daylight to split water and set the oxygen free (O₂). At first it is used up in the sea, by dissolved iron and volcanic gases, and none reaches the air.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu), [O2](#ki), [O10](#the_planting)
-- **O13** <a id="enki_sickness"></a>[Enki](figures.md#freshwater_wisdom_god) sees the eight plants from the marsh. He has not decided their fate, and he asks what each one is. His minister Isimud names each plant and cuts it or pulls it up, and [Enki](figures.md#freshwater_wisdom_god) eats it, until he has eaten all eight. So [Enki](figures.md#freshwater_wisdom_god) decides their fate himself. That was not his to do. The plants are [Ninhursag](figures.md#mother_goddess)'s, because she grew them.
+- **O13** <a id="enki_sickness"></a>[Enki](figures.md#freshwater_wisdom_god) sees the eight plants from the marsh. He has not decided their fate, and he asks what each one is. His minister Isimud names each plant and cuts it or pulls it up, and [Enki](figures.md#freshwater_wisdom_god) eats it, until he has eaten all eight. So [Enki](figures.md#freshwater_wisdom_god) decides their fate himself. That was not his to do. The plants are [Ninhursag](figures.md#mother_goddess)'s, because she grew them. The fate he decrees is what the plants are for: one day they will give the gods drink.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 198-201; lines 202-210; lines 211-219
   - *Rests on:* [O4](#enki), [O11](#plants_cyanobacteria)
 - **O86** <a id="ninhursag_curse"></a>[Ninhursag](figures.md#mother_goddess) curses him: until his dying day, she will never look on him with her life-giving eye.
@@ -113,47 +113,54 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 264-271
   - *Rests on:* [O13](#enki_sickness), [O82](#ninhursag_knows)
 
-## 7. Oxygen-Producing Plants Proliferate
-
-**Sources:** [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) · [Pre-Oxidation Anoxic Geologic Record](sources.md)
-
-- **O12** <a id="great_oxidation"></a>Nobody tends the eight plants, and they do not stay put. They multiply on their own and spread from the marshes into the sea, giving off more oxygen than the sea can absorb, and the rest escapes into the air (~2.45–2.32 Ga). All the land is now exposed to free oxygen. Oxygen-breathing life becomes possible, but the oxygen poisons the oxygen-free life that came before, and it rots food, including the plants grown for the [Watchers](figures.md#junior_gods). The eight plants have made a crisis of their own.
-  - *From:* [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) (no quote) · [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
-  - *Rests on:* [O11](#plants_cyanobacteria)
-
-## 8. Enki Is Healed
+## 7. Enki Is Healed
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
 - **O87** <a id="anuna_in_dust"></a>The [Anuna](figures.md#senior_gods), the assembled gods, sit down in the dust, and [Enlil](figures.md#executive_god) wants [Ninhursag](figures.md#mother_goddess) brought back.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 220-227
   - *Rests on:* [O82](#ninhursag_knows), [O83](#enki_falls_ill)
-- **O88** <a id="ninhursag_returns"></a>[Ninhursag](figures.md#mother_goddess) meant her curse for [Enki](figures.md#freshwater_wisdom_god) alone, but the oxygen from her plants is in the air now and reaches every god. And [Enki](figures.md#freshwater_wisdom_god) is the god of fresh water: if he dies, the plants grown for the [Watchers](figures.md#junior_gods) fail and they go hungry, though the other gods can go back to the sea. So she comes back.
+- **O88** <a id="ninhursag_returns"></a>[Ninhursag](figures.md#mother_goddess) meant her curse for [Enki](figures.md#freshwater_wisdom_god) alone, but [Enki](figures.md#freshwater_wisdom_god) is the god of fresh water: if he dies, the plants grown for the [Watchers](figures.md#junior_gods) fail and they go hungry, though the other gods can go back to the sea. So she comes back.
   - *From:* our own reading
-  - *Rests on:* [O12](#great_oxidation), [O87](#anuna_in_dust)
+  - *Rests on:* [O87](#anuna_in_dust)
 - **O14** <a id="eight_deities"></a>[Ninhursag](figures.md#mother_goddess) hurries to the temple and sits [Enki](figures.md#freshwater_wisdom_god) beside her. Eight times she asks him, "My brother, what part of you hurts you?" He names the top of his head, his hair, his nose, his mouth, his throat, his arm, his ribs and his sides, and for each one she gives birth to a healing god, from Abu to Ensag. She heals him by drawing his water off into eight parts, and the eight parts become living gods.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 247-253; lines 254-263; lines 264-271
   - *Rests on:* [O5](#ninhursag), [O13](#enki_sickness), [O83](#enki_falls_ill), [O88](#ninhursag_returns)
 - **O91** <a id="offices_given"></a>Each of the eight is given an office. Ninkasi, born from [Enki](figures.md#freshwater_wisdom_god)'s mouth, is to be the one who satisfies desire, and Ninti becomes lady of the month.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
   - *Rests on:* [O14](#eight_deities)
-- **O81** <a id="ninti_rib"></a>[Ninti](figures.md#rib_life_goddess) comes from [Enki](figures.md#freshwater_wisdom_god)'s hurting ribs (ti means both rib and life). The rib is the bond that holds his water together. When [Ninhursag](figures.md#mother_goddess) breaks it, the oxygen that was poisoning him comes out. That was his sickness: oxidation from the plants he ate. The oxygen was already inside him, so going home to the [Abzu](nouns.md#abzu) could not have helped. So the gods learn what the eight plants are doing: breaking the same bond in water everywhere and setting oxygen loose. Oxygen is now a far bigger danger than anything before it, and somewhere must be sealed off from it.
+- **O81** <a id="ninti_rib"></a>[Ninti](figures.md#rib_life_goddess) comes from [Enki](figures.md#freshwater_wisdom_god)'s hurting ribs (ti means both rib and life). The rib is the bond that holds his water together. When [Ninhursag](figures.md#mother_goddess) breaks it, the oxygen that was poisoning him comes out. That was his sickness: oxidation from the plants he ate. The oxygen was already inside him, so going home to the [Abzu](nouns.md#abzu) could not have helped.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 264-271
   - *Rests on:* [O14](#eight_deities)
 
-## 9. Dilmun Is Sealed
+## 8. The Beer Oxygen Dilemma
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
-- **O92** <a id="abu_plant_king"></a>[Abu](figures.md#plant_king) becomes king of the plants. [Ninhursag](figures.md#mother_goddess)'s plants are spared, because they are her own creation and [Abu](figures.md#plant_king) is now their king.
-  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
-  - *Rests on:* [O91](#offices_given)
-- **O89** <a id="healing_offices"></a>[Ensag](figures.md#dilmun_later_lord) becomes lord of Dilmun, a region of the land.
-  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
-  - *Rests on:* [O91](#offices_given)
-- **O80** <a id="dilmun_sealing"></a>The oxygen cannot be taken back out of the air, so the gods seal off a single region instead: [Dilmun](nouns.md#dilmun). The toxic plants are kept out, and the old oxygen-free plants grown for the [Watchers](figures.md#junior_gods) are brought inside, where no oxygen can rot them. Its ground and pools take up the oxygen left inside, and [Ensag](figures.md#dilmun_later_lord) keeps it closed.
+- **O100** <a id="oxygen_dilemma"></a>Now the gods know what the eight plants do: they break the bond in water everywhere and set oxygen loose. It is the greatest danger the gods have faced.
+  - *From:* our own reading
+- **O101** <a id="beer_promise"></a>But only an oxygen world can give them [beer](nouns.md#beer). That is the fate [Enki](figures.md#freshwater_wisdom_god) decreed when he ate the plants, and why Ninkasi came from his mouth.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
-  - *Rests on:* [O12](#great_oxidation), [O81](#ninti_rib), [O89](#healing_offices)
+  - *Rests on:* [O13](#enki_sickness), [O91](#offices_given), [O100](#oxygen_dilemma)
+
+## 9. The Oxygenation Plan
+
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) · [Pre-Oxidation Anoxic Geologic Record](sources.md)
+
+- **O92** <a id="abu_plant_king"></a>[Abu](figures.md#plant_king) becomes king of the plants. [Ninhursag](figures.md#mother_goddess)'s plants are spared, because they are her own creation and [Abu](figures.md#plant_king) is now their king. The plants hold a promise worth the danger.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
+  - *Rests on:* [O91](#offices_given)
+- **O12** <a id="great_oxidation"></a>Under [Abu](figures.md#plant_king), the plants are let loose. They multiply and spread from the marshes into the sea, giving off more oxygen than the sea can absorb, and the rest escapes into the air (~2.45–2.32 Ga). All the land is now exposed to free oxygen. Oxygen-breathing life becomes possible, but the oxygen poisons the oxygen-free life that came before, and it rots food, including the plants grown for the [Watchers](figures.md#junior_gods).
+  - *From:* [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) (no quote) · [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+  - *Rests on:* [O11](#plants_cyanobacteria), [O92](#abu_plant_king)
+
+## 10. Dilmun Is Sealed
+
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
+
+- **O80** <a id="dilmun_sealing"></a>While the oxygen rises, the gods seal off a single region to wait in: [Dilmun](nouns.md#dilmun). The oxygen-giving plants are kept out, and the old oxygen-free plants grown for the [Watchers](figures.md#junior_gods) are brought inside, where no oxygen can rot them. Its ground and pools take up the oxygen left inside.
+  - *From:* our own reading
+  - *Rests on:* [O81](#ninti_rib), [O12](#great_oxidation)
 - **O93** <a id="ageless_split"></a>No one inside [Dilmun](nouns.md#dilmun) grows old. Outside, everyone does. Here the ageless and the aging part ways.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
   - *Rests on:* [O80](#dilmun_sealing)
@@ -161,46 +168,49 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* our own reading
   - *Rests on:* [O3](#abzu), [O93](#ageless_split)
 
-## 10. Famine in Dilmun
+## 11. Dilmun Is Watered and the First Beer
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
-- **O15** <a id="terraforming_pause"></a>Earth is then left alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own.
+- **O15** <a id="terraforming_pause"></a>The gods leave Earth alone for a long time and let the oxygen rise, while the plants and the new oxygen-breathing life spread and mature on their own.
   - *From:* our own reading
   - *Rests on:* [O12](#great_oxidation), [O80](#dilmun_sealing)
-- **O9** <a id="dilmun"></a>Sealed [Dilmun](nouns.md#dilmun) is pure and virgin. Yet its pools are salt water, and Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for the [Watchers](figures.md#junior_gods). So [Enki](figures.md#freshwater_wisdom_god) brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like [Nammu](figures.md#primeval_sea)'s brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
+- **O9** <a id="dilmun"></a>Sealed [Dilmun](nouns.md#dilmun) is pure and virgin. Yet its pools are salt water, and the [Watchers](figures.md#junior_gods) go hungry. Ninsikila, one of the eight healing gods, asks what good such a place is when it cannot grow enough food for them. So [Enki](figures.md#freshwater_wisdom_god) brings fresh water up from underground, which waters the ground and turns the salt pools fresh. Salt water, like [Nammu](figures.md#primeval_sea)'s brackish sea, holds the old plants back. Fresh water lets them grow more, though still slowly.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
   - *Rests on:* [O3](#abzu), [O4](#enki), [O79](#watchers_need_food), [O80](#dilmun_sealing)
-- **O95** <a id="watchers_multiply"></a>The [Watchers](figures.md#junior_gods) shelter inside sealed [Dilmun](nouns.md#dilmun), away from the oxygen, and live on the old plants. But [Dilmun](nouns.md#dilmun) is one small region, and the senior gods go on bearing [Watchers](figures.md#junior_gods) there. None of them die, so their numbers keep growing.
+- **O95** <a id="watchers_multiply"></a>The [Watchers](figures.md#junior_gods) shelter inside sealed [Dilmun](nouns.md#dilmun), away from the oxygen, and live on the old plants. The senior gods go on bearing [Watchers](figures.md#junior_gods) there, and none of them die, so their numbers keep growing: more hands for work, and more gods to want what the land can give.
   - *From:* our own reading
   - *Rests on:* [O7](#watchers), [O9](#dilmun)
-- **O90** <a id="dilmun_famine"></a>Inside [Dilmun](nouns.md#dilmun) there are more [Watchers](figures.md#junior_gods) than the old plants can feed, and famine sets in. Outside, the new plants have grown into a far richer living world, but it is full of oxygen. The [Watchers](figures.md#junior_gods) can stay inside, ageless and hungry, or go out, where there is food but they will age.
-  - *From:* our own reading
-  - *Rests on:* [O79](#watchers_need_food), [O15](#terraforming_pause), [O95](#watchers_multiply)
-- **O96** <a id="ninkasi_beer"></a>Among the new plants outside are some that can be brewed. Ninkasi makes [beer](nouns.md#beer) from them, and it satisfies the gods as nothing in [Dilmun](nouns.md#dilmun) does. [Dilmun](nouns.md#dilmun)'s old plants can keep the [Watchers](figures.md#junior_gods) alive, but they cannot make [beer](nouns.md#beer). So the senior gods want the outside fields worked, for drink as much as for food. Brewing needs plants rich in starch or sugar, and those come only late in the oxygen world. One of the eight plants was already a 'syrup-plant'.
+- **O96** <a id="ninkasi_beer"></a>Among the new plants outside are some that can be brewed. Ninkasi makes [beer](nouns.md#beer) from them, and it satisfies the gods as nothing in [Dilmun](nouns.md#dilmun) does. [Dilmun](nouns.md#dilmun)'s old plants can keep the [Watchers](figures.md#junior_gods) alive, but they cannot make [beer](nouns.md#beer). So the senior gods want the outside fields worked, for drink as much as for food. Brewing [beer](nouns.md#beer) needs the oxygen world twice over: plants rich in starch or sugar, which come only late in it, and the yeast that ferments them. One of the eight plants was already a 'syrup-plant'. The same air that ages the gods makes their favorite drink, as Ninkasi's birth promised when the plants were spared.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
-  - *Rests on:* [O91](#offices_given), [O90](#dilmun_famine)
+  - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O15](#terraforming_pause), [O95](#watchers_multiply)
 
-## 11. The Watchers Dig Canals
+## 12. Scaling Up Beer Production
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm)
 
-- **O16** <a id="terraforming_infra"></a>The gods have to provide their own food and drink. The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt in the land of Harali. [Enlil](figures.md#executive_god), who holds the sunlit earth, brings them out of sealed, oxygen-free [Dilmun](nouns.md#dilmun) to work. This is the first time they do heavy work in daylight and oxidizing air.
+- **O97** <a id="watchers_brought_out"></a>[Enlil](figures.md#executive_god), who holds the sunlit earth, brings the [Watchers](figures.md#junior_gods) out of sealed [Dilmun](nouns.md#dilmun) to work the land for [beer](nouns.md#beer). It is the first time they do heavy work in daylight and oxidizing air.
+  - *From:* our own reading
+  - *Rests on:* [O6](#realms_divided), [O96](#ninkasi_beer)
+- **O16** <a id="terraforming_infra"></a>The gods have to provide their own food and drink. The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt in the land of Harali. They carry the hoe and the basket: this is their corvée. The canals water the fields of the new plants, for food and for Ninkasi's [beer](nouns.md#beer).
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm) lines 334-346
-  - *Rests on:* [O2](#ki), [O6](#realms_divided), [O7](#watchers), [O12](#great_oxidation), [O15](#terraforming_pause), [O90](#dilmun_famine), [O96](#ninkasi_beer)
-- **O17** <a id="labor_breaking_point"></a>This toil pushes the [Watchers](figures.md#junior_gods) to breaking point, and they appeal in tears through [Nammu](figures.md#primeval_sea) to [Enki](figures.md#freshwater_wisdom_god) for someone to take their place. What wears them down is the oxygen in the air, because they come from the world before it.
+  - *Rests on:* [O2](#ki), [O6](#realms_divided), [O7](#watchers), [O12](#great_oxidation), [O15](#terraforming_pause), [O96](#ninkasi_beer), [O97](#watchers_brought_out)
+- **O17** <a id="labor_breaking_point"></a>Dredging the [canals](nouns.md#canals), the [Watchers](figures.md#junior_gods) begin to complain. They weep and blame [Enki](figures.md#freshwater_wisdom_god): "He is the cause of the lamenting!" [Enki](figures.md#freshwater_wisdom_god) lies asleep on his bed in the deep engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, because they come from the world before it. [Enki](figures.md#freshwater_wisdom_god) sleeps in water with no oxygen in it, untouched by what wears them down.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11; lines 12-23
+  - *Rests on:* [O7](#watchers), [O14](#eight_deities), [O12](#great_oxidation), [O16](#terraforming_infra)
+- **O98** <a id="nammu_appeal"></a>[Nammu](figures.md#primeval_sea), the primeval mother, carries the gods' tears to her sleeping son. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
-  - *Rests on:* [O7](#watchers), [O12](#great_oxidation), [O14](#eight_deities), [O16](#terraforming_infra)
+  - *Rests on:* [O1](#nammu), [O17](#labor_breaking_point)
 
-## 12. Enki's People: The Basket Carriers
+## 13. Enki's People: The Basket Carriers
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
 - **O18** <a id="humans"></a>[Enki](figures.md#freshwater_wisdom_god) draws on his own wisdom and the womb-craft of the birth-goddesses. He, [Nammu](figures.md#primeval_sea), [Ninhursag](figures.md#mother_goddess) and seven of the birth-goddesses pinch off wet [clay](nouns.md#clay) from above the [Abzu](nouns.md#abzu) and shape humans, who grow in the womb. Humans take over the work, which frees the [Watchers](figures.md#junior_gods) from forced toil. [Enki](figures.md#freshwater_wisdom_god) has them set to work as soon as they are made, carrying baskets. These first humans are the basket carriers. They are adapted to oxygen so they can work on Earth's surface, and like the other oxygen-breathing creatures they use it up, which balances the new plants. But the same air slowly poisons them from their first breath, when the cord is cut, and that makes them mortal. They are fertile from the start, with nothing to limit their births. The [Watchers](figures.md#junior_gods) retire to sealed [Dilmun](nouns.md#dilmun). They can still walk the Earth, but outside [Dilmun](nouns.md#dilmun) they start to oxidize as humans do. Humans are left outside.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 24-37
-  - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki), [O5](#ninhursag), [O12](#great_oxidation), [O17](#labor_breaking_point)
+  - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki), [O5](#ninhursag), [O12](#great_oxidation), [O17](#labor_breaking_point), [O98](#nammu_appeal)
 
-## 13. Enki's People: The Afflicted Ones
+## 14. Enki's People: The Afflicted Ones
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -208,7 +218,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 52-55; lines 56-61; lines 62-65; lines 79-82; lines 83-91; lines 92-101
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans)
 
-## 14. Enki's People: The Wild Ones
+## 15. Enki's People: The Wild Ones
 
 **Sources:** [Paleolithic & Human Fossil Record](sources.md)
 
@@ -216,7 +226,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Paleolithic & Human Fossil Record](sources.md) (no quote)
   - *Rests on:* [O18](#humans), [O19](#impaired_prototypes)
 
-## 15. The Fight Over Grain
+## 16. The Fight Over Grain
 
 **Sources:** [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) · [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
 
@@ -227,7 +237,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 12-25; lines 26-36; lines 37-42; lines 43-53; lines 54-64
   - *Rests on:* [O4](#enki), [O2](#ki), [O20](#homo_record), [O24](#grain_to_sumer)
 
-## 16. The Farmer and the Shepherd
+## 17. The Farmer and the Shepherd
 
 **Sources:** [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
 
@@ -235,7 +245,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 65-70; lines 83-91; lines 180-191
   - *Rests on:* [O4](#enki), [O25](#sheep_and_grain)
 
-## 17. Enlil's People: The Black-Headed Ones
+## 18. Enlil's People: The Black-Headed Ones
 
 **Sources:** [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm)
 
@@ -246,7 +256,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 1-10
   - *Rests on:* [O64](#black_headed_people)
 
-## 18. The First Kings and Cities
+## 19. The First Kings and Cities
 
 **Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
@@ -260,7 +270,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) Book 1 · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O75](#fish_sages), [O26](#antediluvian_cities)
 
-## 19. Too Many People
+## 20. Too Many People
 
 **Sources:** [Atrahasis](sources.md)
 
@@ -288,7 +298,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Atrahasis](sources.md) Tablet II, columns v-vi, pp. 27-28
   - *Rests on:* [O62](#famine_cull)
 
-## 20. The Flood
+## 21. The Flood
 
 **Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) · [Atrahasis](sources.md) · [Old Babylonian Ark Tablet](sources.md)
 
@@ -297,9 +307,9 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *Rests on:* [O4](#enki), [O26](#antediluvian_cities), [O63](#culls_fail)
 - **O30** <a id="the_flood"></a>For seven days and seven nights a storm sweeps the Flood over the land. With no one left to bring offerings, the gods go hungry and thirsty. [Ziusudra](figures.md#flood_survivor) survives, bows to [Utu](figures.md#sun_god) and offers sacrifices. [Enlil](figures.md#executive_god) is furious that anyone lived, and [Enki](figures.md#freshwater_wisdom_god) tells the great gods that he did it in defiance of them. [An](figures.md#sky_god) and [Enlil](figures.md#executive_god) then grant [Ziusudra](figures.md#flood_survivor) eternal life, like a god, and settle him in [Dilmun](nouns.md#dilmun). Then the gods make [Enki](figures.md#freshwater_wisdom_god) swear that no human will live forever again. It was [Enki](figures.md#freshwater_wisdom_god)'s defiant answer that won [Enlil](figures.md#executive_god) over: by saving [Ziusudra](figures.md#flood_survivor), he had saved the only one left to feed the gods. [Ziusudra](figures.md#flood_survivor) is an oxygen-adapted human, but eternal life frees him both from needing oxygen and from being aged by it, so he can live in sealed [Dilmun](nouns.md#dilmun). He is the only human ever given this. The decree was against all mankind, but the Flood falls mainly on the [Favored Ones](nouns.md#favored_ones), who live in the Land. They drown because they need oxygen. The gods and [Watchers](figures.md#junior_gods), who come from the world before oxygen, do not. The [wild humans](nouns.md#wild_ones), including the fair-haired line, mostly survive because they live far away. They never brought offerings, so the gods go hungry all the same.
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment D, lines 1-11; Segment E, lines 3-11 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 23-37 · [Atrahasis](sources.md) Tablet III, column vi, p. 34; Tablet III, column iii, p. 32
-  - *Rests on:* [O89](#healing_offices), [O29](#flood_warning)
+  - *Rests on:* [O80](#dilmun_sealing), [O29](#flood_warning)
 
-## 21. After the Flood
+## 22. After the Flood
 
 **Sources:** [Sumerian Adapa](https://cdli.earth/P480325) · [Atrahasis](sources.md) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
@@ -313,7 +323,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O27](#apkallu_sages), [O30](#the_flood)
 
-## 22. Kingship Returns
+## 23. Kingship Returns
 
 **Sources:** [The Rulers of Lagash](https://etcsl.orinst.ox.ac.uk/section2/tr212.htm) · [Sumerian Adapa](https://cdli.earth/P480325) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Old Babylonian Etana Epic](sources.md) · [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
@@ -340,7 +350,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) Segment C, lines 27-30; Segment D, lines 10-13; Segment D, lines 18-21
   - *Rests on:* [O4](#enki), [O34](#post_flood_kingship), [O70](#fire)
 
-## 23. The Nephilim
+## 24. The Nephilim
 
 **Sources:** [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm)
 
@@ -354,7 +364,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Nibru, Segment E, lines 12-27; A version from Me-Turan, Segment F, lines 23-37; A version from Me-Turan, Segment F, lines 38-41
   - *Rests on:* [O4](#enki), [O6](#realms_divided), [O30](#the_flood), [O40](#gilgamesh)
 
-## 24. The Shepherd Kings of Ur
+## 25. The Shepherd Kings of Ur
 
 **Sources:** [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280)
 
@@ -362,7 +372,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280) Shulgi, RIME 3/2.1.2.54, lines 10; Shulgi, RIME 3/2.1.2.54, lines 21; Shu-Sin, RIME 3/2.1.4.3, lines 195; Shu-Sin, RIME 3/2.1.4.3, lines 240
   - *Rests on:* [O64](#black_headed_people), [O31](#world_restart), [O34](#post_flood_kingship)
 
-## 25. Hammurabi's Babylon
+## 26. Hammurabi's Babylon
 
 **Sources:** [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp)
 
@@ -375,7 +385,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp) Epilogue, opening; Prologue, opening
   - *Rests on:* [O34](#post_flood_kingship), [O37](#me_transfer), [O66](#ur_shepherd_kings)
 
-## 26. The Fair-Haired Line
+## 27. The Fair-Haired Line
 
 **Sources:** [Akrotiri Wall Paintings](sources.md) · [New Kingdom Egyptian Tomb Art of Libyans](sources.md) · [Homer: Iliad & Odyssey](sources.md)
 
