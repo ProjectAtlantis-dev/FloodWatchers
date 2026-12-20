@@ -94,7 +94,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O85** <a id="uttu_price"></a>[Ninhursag](figures.md#mother_goddess) warns [Uttu](figures.md#weaving_goddess) that [Enki](figures.md#freshwater_wisdom_god) watches from the marsh and will set eyes on her. [Uttu](figures.md#weaving_goddess) asks him for cucumbers, apples and grapes. [Enki](figures.md#freshwater_wisdom_god) brings water to a gardener's plot, and the gardener gives him the fruit. [Enki](figures.md#freshwater_wisdom_god) comes to [Uttu](figures.md#weaving_goddess)'s door as a gardener, gives her the fruit, and she lets him in. The gardener's crops are the plants grown for the [Watchers](figures.md#junior_gods).
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 127-146; lines 167-177; lines 147-151
   - *Rests on:* [O79](#watchers_need_food), [O84](#enki_marsh_line)
-- **O10** <a id="the_planting"></a>When [Enki](figures.md#freshwater_wisdom_god) sleeps with [Uttu](figures.md#weaving_goddess), she cries out in pain. [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs, and from it she grows eight plants. Unlike the plants grown for the [Watchers](figures.md#junior_gods), these eight are new.
+- **O10** <a id="the_planting"></a>When [Enki](figures.md#freshwater_wisdom_god) sleeps with [Uttu](figures.md#weaving_goddess), she cries out in pain. [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs so she does not carry it to term, and from it she grows eight plants. Unlike the plants grown for the [Watchers](figures.md#junior_gods), these eight are new.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 186-189; lines 190-197
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O85](#uttu_price)
 - **O11** <a id="plants_cyanobacteria"></a>They are the first plants to give off oxygen. Until now it has been locked in water (H₂O) and rock, but the plants use daylight to split water and set the oxygen free (O₂). At first it is used up in the sea, by dissolved iron and volcanic gases, and none reaches the air.
@@ -134,10 +134,10 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O14** <a id="eight_deities"></a>[Ninhursag](figures.md#mother_goddess) hurries to the temple and sits [Enki](figures.md#freshwater_wisdom_god) beside her. Eight times she asks him, "My brother, what part of you hurts you?" He names the top of his head, his hair, his nose, his mouth, his throat, his arm, his ribs and his sides, and for each one she gives birth to a healing god, from Abu to Ensag. She heals him by drawing his water off into eight parts, and the eight parts become living gods.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 247-253; lines 254-263; lines 264-271
   - *Rests on:* [O5](#ninhursag), [O13](#enki_sickness), [O83](#enki_falls_ill), [O88](#ninhursag_returns)
-- **O89** <a id="healing_offices"></a>Each of the eight is given an office. Among them, [Abu](figures.md#plant_king) becomes king of the plants, Ninti becomes lady of the month, and [Ensag](figures.md#dilmun_later_lord) becomes lord of Dilmun, a region of the land. Her plants are spared, because they are her own creation and [Abu](figures.md#plant_king) is now their king.
+- **O91** <a id="offices_given"></a>Each of the eight is given an office. Ninti becomes lady of the month.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
   - *Rests on:* [O14](#eight_deities)
-- **O81** <a id="ninti_rib"></a>[Ninti](figures.md#rib_life_goddess) comes from [Enki](figures.md#freshwater_wisdom_god)'s hurting ribs (ti means both rib and life). The rib is the bond that holds his water together. When [Ninhursag](figures.md#mother_goddess) breaks it, the oxygen that was poisoning him comes out. That was his sickness: oxidation from the plants he ate. The oxygen was already inside him, so going home to the [Abzu](nouns.md#abzu) could not have helped. So the gods learn what the eight plants are doing: breaking the same bond in water everywhere and setting oxygen loose. Oxygen is now a far bigger danger than anything before it, and [Dilmun](nouns.md#dilmun) must be sealed off.
+- **O81** <a id="ninti_rib"></a>[Ninti](figures.md#rib_life_goddess) comes from [Enki](figures.md#freshwater_wisdom_god)'s hurting ribs (ti means both rib and life). The rib is the bond that holds his water together. When [Ninhursag](figures.md#mother_goddess) breaks it, the oxygen that was poisoning him comes out. That was his sickness: oxidation from the plants he ate. The oxygen was already inside him, so going home to the [Abzu](nouns.md#abzu) could not have helped. So the gods learn what the eight plants are doing: breaking the same bond in water everywhere and setting oxygen loose. Oxygen is now a far bigger danger than anything before it, and somewhere must be sealed off from it.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 264-271
   - *Rests on:* [O14](#eight_deities)
 
@@ -145,9 +145,15 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
+- **O92** <a id="abu_plant_king"></a>[Abu](figures.md#plant_king) becomes king of the plants. [Ninhursag](figures.md#mother_goddess)'s plants are spared, because they are her own creation and [Abu](figures.md#plant_king) is now their king.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
+  - *Rests on:* [O91](#offices_given)
+- **O89** <a id="healing_offices"></a>[Ensag](figures.md#dilmun_later_lord) becomes lord of Dilmun, a region of the land.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 272-280
+  - *Rests on:* [O91](#offices_given)
 - **O80** <a id="dilmun_sealing"></a>The oxygen cannot be taken back out of the air, so the gods seal off a single region instead: [Dilmun](nouns.md#dilmun). The toxic plants are kept out, and the old oxygen-free plants grown for the [Watchers](figures.md#junior_gods) are brought inside, where no oxygen can rot them. Its ground and pools take up the oxygen left inside, and [Ensag](figures.md#dilmun_later_lord) keeps it closed, so that no one inside grows old. Outside, everyone does. Here the ageless and the aging part ways. The gods stay ageless by going where there is no oxygen, to sealed [Dilmun](nouns.md#dilmun) or the [Abzu](nouns.md#abzu), and [Enlil](figures.md#executive_god), who lives in the open air, goes to [Dilmun](nouns.md#dilmun) at times to recover. They can still fall sick, as [Enki](figures.md#freshwater_wisdom_god) did.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
-  - *Rests on:* [O12](#great_oxidation), [O89](#healing_offices), [O81](#ninti_rib)
+  - *Rests on:* [O12](#great_oxidation), [O81](#ninti_rib), [O89](#healing_offices)
 - **O15** <a id="terraforming_pause"></a>Earth is then left alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own. The [Watchers](figures.md#junior_gods) shelter inside sealed [Dilmun](nouns.md#dilmun), away from the oxygen, and live on the old plants. The senior gods go on bearing [Watchers](figures.md#junior_gods) there, and no one in [Dilmun](nouns.md#dilmun) ages or dies, so their numbers keep growing. Plants that give off no oxygen grow slowly and yield little, and [Dilmun](nouns.md#dilmun) is one small region.
   - *From:* our own reading
   - *Rests on:* [O7](#watchers), [O12](#great_oxidation), [O80](#dilmun_sealing)
