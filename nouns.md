@@ -8,8 +8,8 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
 | [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
-| [dilmun](#dilmun) | place | Dilmun | [O9](origins_detailed.md#dilmun) | [O10](origins_detailed.md#the_planting), [O12](origins_detailed.md#great_oxidation), [O14](origins_detailed.md#eight_deities), [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
-| [fire](#fire) | thing | fire | [O70](origins_detailed.md#fire) | [O14](origins_detailed.md#eight_deities), [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
+| [dilmun](#dilmun) | place | Dilmun | [O14](origins_detailed.md#eight_deities) | [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
+| [fire](#fire) | thing | fire | [O70](origins_detailed.md#fire) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
 | [beer](#beer) | thing | beer | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
@@ -18,7 +18,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
 | [grain](#grain) | thing | grain, barley, flax | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O64](origins_detailed.md#black_headed_people), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
 | [sumer](#sumer) | place | Sumer | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O36](origins_detailed.md#world_order_allotment) |
-| [agriculture](#agriculture) | thing | wool, plough, sheepfold | [O25](origins_detailed.md#sheep_and_grain) | [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine) |
+| [agriculture](#agriculture) | thing | wool, plow, plough, sheepfold | [O25](origins_detailed.md#sheep_and_grain) | [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine) |
 | [favored_ones](#favored_ones) | creature | Favored Ones, black-headed people | [O64](origins_detailed.md#black_headed_people) | [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
 | [kingship](#kingship) | institution | kingship | [O26](origins_detailed.md#antediluvian_cities) | [O33](origins_detailed.md#post_flood_famine), [O34](origins_detailed.md#post_flood_kingship), [O37](origins_detailed.md#me_transfer), [O42](origins_detailed.md#gilgamesh_death) |
 | [eridu](#eridu) | place | Eridu | [O26](origins_detailed.md#antediluvian_cities) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
@@ -79,13 +79,13 @@ The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.
 
 ## Dilmun (`dilmun`)
 
-An area of the dry land, with salt pools turned fresh from the Abzu; at first no one there is sick or old, and it is later sealed off from oxidizing air so that no one inside grows old.
+A region of the land, sealed off from oxidizing air so that no one inside grows old.
 
 - **Kind:** place
 - **Terms:** Dilmun
-- **Introduced at:** [O9](origins_detailed.md#dilmun) — Dilmun (Salt Pools Freshened from the Abzu)
-- **Tracked fact:** `irrigated_soil`
-- **Subsequent uses:** [O10](origins_detailed.md#the_planting), [O12](origins_detailed.md#great_oxidation), [O14](origins_detailed.md#eight_deities), [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
+- **Introduced at:** [O14](origins_detailed.md#eight_deities) — Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag
+- **Tracked fact:** `dilmun_sealed`
+- **Subsequent uses:** [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
 
 <a id="fire"></a>
 
@@ -97,7 +97,7 @@ Possible only once there is oxygen in the air, and uses that oxygen up, so the g
 - **Terms:** fire
 - **Introduced at:** [O70](origins_detailed.md#fire) — Fire (Possible Only Once There Is Oxygen)
 - **Tracked fact:** `fire`
-- **Subsequent uses:** [O14](origins_detailed.md#eight_deities), [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
+- **Subsequent uses:** [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
 
 <a id="canals"></a>
 
@@ -196,12 +196,12 @@ Southern Mesopotamia ('the Land') where grain, sheep, and early Sumerian cities 
 
 <a id="agriculture"></a>
 
-## Wool, sheepfold & plough (`agriculture`)
+## Wool, sheepfold & plow (`agriculture`)
 
-Domesticated herding, wool clothing, and plough agriculture given to humanity.
+Domesticated herding, wool clothing, and plow agriculture given to humanity.
 
 - **Kind:** thing
-- **Terms:** wool, plough, sheepfold
+- **Terms:** wool, plow, plough, sheepfold
 - **Introduced at:** [O25](origins_detailed.md#sheep_and_grain) — Civilization: Sheep & Grain Brought Down from the Holy Mound
 - **Tracked fact:** `domesticated_agriculture_clothing`
 - **Subsequent uses:** [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine)

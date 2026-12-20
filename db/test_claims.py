@@ -590,7 +590,7 @@ def verify_tracked_nouns(conn: sqlite3.Connection) -> None:
             "INSERT INTO nodes (id, name, layer, kind, summary) "
             "VALUES ('__test_tpl__', 'test', 'tradition', 'event', 'An eagle flew over Dilmun.')"
         )
-        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_tpl__', 'dilmun', ?, 'test')", (src,))
+        conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_tpl__', 'eight_deities', ?, 'test')", (src,))
         hits = {(term, ref) for nid, term, ref in _render.find_untemplated_refs(conn) if nid == "__test_tpl__"}
         assert ("Dilmun", "noun:dilmun") in hits, f"Bare subsequent noun not caught by template validator: {hits}"
         assert all(ref != "fig:sky_god" for _, ref in hits), f"English 'An eagle' was falsely flagged as god An: {hits}"
@@ -644,15 +644,15 @@ def verify_fire_needs_oxygen(conn: sqlite3.Connection) -> None:
     try:
         for what, sql in (
             ("cut loose from oxygen", "DELETE FROM dependencies WHERE node_id = 'fire' AND depends_on_id = 'great_oxidation'"),
-            ("required by a step before oxygen", "INSERT INTO node_requires VALUES ('dilmun', 'fire')"),
+            ("required by a step before oxygen", "INSERT INTO node_requires VALUES ('the_planting', 'fire')"),
         ):
             try:
                 conn.execute(sql)
             except sqlite3.IntegrityError:
                 continue
             raise AssertionError(f"Fire was {what}, and nothing stopped it")
-        conn.execute("UPDATE nodes SET summary = summary || ' A fire burns there.' WHERE id = 'dilmun'")
-        caught = conn.execute("SELECT 1 FROM v_untracked_noun_uses WHERE node_id = 'dilmun' AND fact_id = 'fire'").fetchone()
+        conn.execute("UPDATE nodes SET summary = summary || ' A fire burns there.' WHERE id = 'the_planting'")
+        caught = conn.execute("SELECT 1 FROM v_untracked_noun_uses WHERE node_id = 'the_planting' AND fact_id = 'fire'").fetchone()
         assert caught, "A step before oxygen mentions fire, and nothing noticed"
     finally:
         conn.execute("ROLLBACK TO fire_test")
