@@ -106,7 +106,7 @@ Surface canals and piled silt dug by the junior Watchers in Harali and later mai
 
 - **Kind:** thing
 - **Terms:** canal, silt
-- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
+- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling
 - **Tracked fact:** `surface_earthworks`
 - **Subsequent uses:** [O17](origins_detailed.md#labor_breaking_point), [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine)
 
@@ -118,7 +118,7 @@ Baked grain food already present among the gods before farming is handed down to
 
 - **Kind:** thing
 - **Terms:** bread
-- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
+- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling
 - **Tracked fact:** `bread`
 - **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality)
 

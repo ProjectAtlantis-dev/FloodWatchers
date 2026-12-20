@@ -86,7 +86,7 @@ Later aliases are listed where they begin.
 ## 12. Scaling Up Beer Production
 
 - **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for beer. It is the first time they do heavy work in daylight and oxidizing air.
-- **O16** The gods have to provide their own food and drink. The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt in the land of Harali. They carry the hoe and the basket: this is their corvée. The canals water the fields of the new plants, for food and for Ninkasi's beer.
+- **O16** The gods have to provide their own food and drink. The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their corvée. The canals water the fields of the new plants, for food and for Ninkasi's beer.
 - **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, because they come from the world before it. Enki sleeps in water with no oxygen in it, untouched by what wears them down.
 - **O98** Nammu, the primeval mother, carries the gods' tears to her sleeping son. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
 

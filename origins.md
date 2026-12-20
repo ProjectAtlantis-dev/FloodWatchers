@@ -45,7 +45,7 @@ Walked directly from [solaris.db](solaris.db) (`76` nodes, `342` direct FK depen
          │     │                                   │        │  │           ↳ [also requires: The Promise of Beer (Model Inference), Long Biosphere Pause (Model Inference)]
          │     │                                   │        │  │        └─ O97 [inference] Enlil Brings the Watchers Out of Dilmun (Model Inference) (`watchers_brought_out`)
          │     │                                   │        │  │              ↳ [also requires: Heaven, Earth & the Nether World Divided]
-         │     │                                   │        │  │           └─ O16 [tradition] Watcher Canal Labor & Silt Hauling (Harali) (`terraforming_infra`)
+         │     │                                   │        │  │           └─ O16 [tradition] Watcher Canal Labor & Silt Hauling (`terraforming_infra`)
          │     │                                   │        │  │              └─ O17 [tradition] Oxidative Canal Labor Breaking Point & Appeal via Nammu (`labor_breaking_point`)
          │     │                                   │        │  │                 └─ O98 [tradition] Nammu Carries the Gods' Tears to Enki (`nammu_appeal`)
          │     │                                   │        │  │                    └─ O18 [tradition] First Humans (Oxygen-Adapted Clay Workers Planted in the Womb) (`humans`)
