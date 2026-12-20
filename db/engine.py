@@ -52,6 +52,12 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
            (SELECT 1 FROM v_defeats d WHERE d.later_source_id = h.source_id AND d.topic_id = h.topic_id)""")]
     assert not idle, f"Held undecided, but no earlier claim defeats it: {idle}"
 
+    idle = [tuple(r) for r in conn.execute(
+        """SELECT source_id, topic_id FROM compatible_claims k WHERE NOT EXISTS
+           (SELECT 1 FROM v_defeats d WHERE d.later_source_id = k.source_id AND d.topic_id = k.topic_id)
+           OR EXISTS (SELECT 1 FROM held_claims h WHERE h.source_id = k.source_id AND h.topic_id = k.topic_id)""")]
+    assert not idle, f"Cleared as compatible, but not defeated, or also held undecided: {idle}"
+
     misdated = conn.execute("SELECT node_id, conflicts_with, problem FROM v_date_violations").fetchall()
     assert not misdated, f"Dates contradict the order: {[tuple(r) for r in misdated]}"
 
@@ -253,6 +259,8 @@ def main() -> int:
         plain_text = render.render_origins_plain_md(conn)
         detailed_text = render.render_origins_detailed_md(conn)
         story = plain_text.partition("\n\nThis is the story")[2]
+        numbers = [int(x) for x in re.findall(r"(?m)^## (\d+)\. ", plain_text)]
+        assert numbers == list(range(1, plain_text.count("\n## ") + 1)), f"Section numbers are not 1, 2, 3 in page order: {numbers}"
         assert story and "](" not in story and "<a " not in story, "The plain story still has links in it"
         leaked = [r[0] for r in conn.execute("SELECT DISTINCT later_statement FROM v_rejected_claims") if r[0].rstrip(".") in plain_text or r[0].rstrip(".") in detailed_text]
         assert not leaked, f"Rejected claims belong in rejected.md, not in the story: {leaked}"

@@ -4,7 +4,7 @@ See also: [Plain Version](origins_plain.md) · [Dependency Tree](origins.md) · 
 
 This is the story of the origin as Sumer recorded it. Sumer and Egypt were the first to write such accounts down, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Sumer tells of the Flood, so we take it as local, not worldwide.
 
-Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.
+Each step keeps its O number for good. Those numbers are names, not positions: read from top to bottom. The section numbers only count the sections in order, so they can change.
 
 | Prior name | Alias |
 |---|---|
@@ -16,45 +16,54 @@ Each step keeps its O number for good. The numbers are names, not positions: rea
 
 Later aliases are listed where they begin; see [figures.md](figures.md) and [nouns.md](nouns.md).
 
-## The Ocean World
+## 1. The Ocean World
 
-**Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm)
+**Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [IAS 114](https://hdl.handle.net/1887/20756) · [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm)
 
-- **O1** <a id="nammu"></a>Nammu is the primeval mother, the first ocean (her name is written with the sign for the deep water, engur). She covers the whole world, under air with no oxygen. The sun shines from the beginning, but its light does not reach her depths, which are dark.
-  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
-- **O3** <a id="abzu"></a>The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top. The water of the Abzu is pitch-dark, quiet, and has no oxygen in it, with no day or night.
+- **O76** <a id="volcanic_outgassing"></a>Earth forms hot, with no ocean yet (~4.54 Ga).
+  - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+- **O78** <a id="first_storm"></a>On a remote day gales blow and lightning flashes at the sanctuary of Nippur, and Heaven (An) and Earth (Ki) shout to each other.
+  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. I 1-14
+  - *Rests on:* [O76](#volcanic_outgassing)
+- **O77** <a id="first_ocean"></a>As the world cools, water gathers into the first ocean (by ~4.37 Ga). Without it there is no underwater world and nowhere for the gods to be born.
+  - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+  - *Rests on:* [O76](#volcanic_outgassing)
+- **O1** <a id="nammu"></a>Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23 · [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+  - *Rests on:* [O77](#first_ocean)
+- **O3** <a id="abzu"></a>The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark, quiet, and oxygen-free, with no day or night.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37 · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 50-54
   - *Rests on:* [O1](#nammu)
-- **O4** <a id="enki"></a>[Nammu](figures.md#primeval_sea) gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the [Abzu](nouns.md#abzu) / Engur.
-  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
-  - *Rests on:* [O1](#nammu), [O3](#abzu)
-- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) also gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses, who are skilled in womb-gestation and midwifery. They are all born underwater, in the dark, oxygen-free ocean.
-  - *From:* [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm) lines 75-86 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37; lines 102-111
+- **O4** <a id="enki"></a>Heaven ([An](figures.md#sky_god)) and Earth ([Ki](figures.md#earth_goddess)) bring forth Enki, the god of wisdom, who dwells deep in the [Abzu](nouns.md#abzu). Heaven and earth are still joined.
+  - *From:* [IAS 114](https://hdl.handle.net/1887/20756) col. i 12'-13' · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
+  - *Rests on:* [O78](#first_storm), [O1](#nammu), [O3](#abzu)
+- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater, in the dark, oxygen-free ocean.
+  - *From:* [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm) lines 75-86 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37
   - *Rests on:* [O1](#nammu)
 
-## Dry Land and Daylight
+## 2. Dry Land and Daylight
 
 **Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm)
 
 - **O72** <a id="first_dry_land"></a>Dry land first emerges above the primeval ocean (~3.3–3.2 Ga) under a sky with no oxygen. The sun has always drawn fresh water out of the salt sea by evaporation, leaving the salt behind, but the rain fell straight back into the sea. Now the land catches it, and fresh water can gather on the surface.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu)
-- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth. This brings the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that [dry land](nouns.md#dry_land) has emerged. The sun was already there, but its light reached nothing below until [Enlil](figures.md#executive_god) opened the way.
+- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) separates Heaven ([An](figures.md#sky_god)) from Earth ([Ki](figures.md#earth_goddess)) with the hoe, and daylight breaks forth. This brings the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that [dry land](nouns.md#dry_land) has emerged. The sun was already there, but its light reached nothing below until [Enlil](figures.md#executive_god) opened the way.
   - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 1-7; lines 8-17
   - *Rests on:* [O1](#nammu), [O5](#ninhursag), [O72](#first_dry_land)
 - **O6** <a id="realms_divided"></a>Once heaven and earth are apart, [An](figures.md#sky_god) takes the heavens for himself and [Enlil](figures.md#executive_god) takes the earth and lives there, and the nether world ([Kur](nouns.md#kur)) is given to [Ereshkigal](figures.md#underworld_queen).
   - *From:* [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm) Version A, from Nibru, Urim, and elsewhere, lines 1-26
   - *Rests on:* [O2](#ki)
 
-## The Surface Cohort: The Watchers
+## 3. The Surface Cohort: The Watchers
 
 **Sources:** [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm)
 
-- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). At Nippur, as gales blow and lightning flashes and Heaven and Earth shout to each other, [Ninhursag](figures.md#mother_goddess), the older sister of [Enlil](figures.md#executive_god), receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in open air that has no oxygen in it yet, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
-  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. I 7-14; col. II 1-10 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 368-380 · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) lines 35-53 · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm) lines 242-273; lines 536-556
+- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). [Ninhursag](figures.md#mother_goddess), the older sister of [Enlil](figures.md#executive_god), receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in open air that has no oxygen in it yet, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
+  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. II 1-10 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 368-380 · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) lines 35-53 · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm) lines 242-273; lines 536-556
   - *Rests on:* [O1](#nammu), [O4](#enki), [O5](#ninhursag)
 
-## The Water Cohort: The Fish-Sages
+## 4. The Water Cohort: The Fish-Sages
 
 **Sources:** [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
@@ -67,7 +76,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O4](#enki)
 
-## Brackish Water and Dilmun
+## 5. Brackish Water and Dilmun
 
 **Sources:** [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
@@ -78,7 +87,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
   - *Rests on:* [O3](#abzu), [O4](#enki), [O74](#brackish_food_crisis)
 
-## The Eight Plants
+## 6. The Eight Plants
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Pre-Oxidation Anoxic Geologic Record](sources.md)
 
@@ -92,7 +101,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 198-201; lines 202-210; lines 220-227; lines 264-271
   - *Rests on:* [O4](#enki), [O11](#plants_cyanobacteria)
 
-## Oxygen Reaches the Air
+## 7. Oxygen Reaches the Air
 
 **Sources:** [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) · [Pre-Oxidation Anoxic Geologic Record](sources.md) · [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm)
 
@@ -103,7 +112,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) Segment D, lines 18-21
   - *Rests on:* [O4](#enki), [O12](#great_oxidation)
 
-## Dilmun Is Sealed
+## 8. Dilmun Is Sealed
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
@@ -114,7 +123,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* our own reading
   - *Rests on:* [O7](#watchers), [O12](#great_oxidation), [O14](#eight_deities)
 
-## The Watchers Dig Canals
+## 9. The Watchers Dig Canals
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm)
 
@@ -125,7 +134,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
   - *Rests on:* [O7](#watchers), [O12](#great_oxidation), [O14](#eight_deities), [O16](#terraforming_infra)
 
-## Enki's People: The Basket Carriers
+## 10. Enki's People: The Basket Carriers
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -133,7 +142,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 24-37
   - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki), [O5](#ninhursag), [O12](#great_oxidation), [O17](#labor_breaking_point)
 
-## Enki's People: The Afflicted Ones
+## 11. Enki's People: The Afflicted Ones
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -141,7 +150,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 52-55; lines 56-61; lines 62-65; lines 79-82; lines 83-91; lines 92-101
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans)
 
-## Enki's People: The Wild Ones
+## 12. Enki's People: The Wild Ones
 
 **Sources:** [Paleolithic & Human Fossil Record](sources.md)
 
@@ -149,7 +158,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Paleolithic & Human Fossil Record](sources.md) (no quote)
   - *Rests on:* [O18](#humans), [O19](#impaired_prototypes)
 
-## The Fight Over Grain
+## 13. The Fight Over Grain
 
 **Sources:** [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) · [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
 
@@ -160,7 +169,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 12-25; lines 26-36; lines 37-42; lines 43-53; lines 54-64
   - *Rests on:* [O4](#enki), [O2](#ki), [O20](#homo_record), [O24](#grain_to_sumer)
 
-## The Farmer and the Shepherd
+## 14. The Farmer and the Shepherd
 
 **Sources:** [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
 
@@ -168,7 +177,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 65-70; lines 83-91; lines 180-191
   - *Rests on:* [O4](#enki), [O25](#sheep_and_grain)
 
-## Enlil's People: The Black-Headed Ones
+## 15. Enlil's People: The Black-Headed Ones
 
 **Sources:** [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm)
 
@@ -179,7 +188,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 1-10
   - *Rests on:* [O64](#black_headed_people)
 
-## The First Kings and Cities
+## 16. The First Kings and Cities
 
 **Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
@@ -190,7 +199,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) Book 1 · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O75](#fish_sages), [O26](#antediluvian_cities)
 
-## Too Many People
+## 17. Too Many People
 
 **Sources:** [Atrahasis](sources.md)
 
@@ -218,7 +227,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Atrahasis](sources.md) Tablet II, columns v-vi, pp. 27-28
   - *Rests on:* [O62](#famine_cull)
 
-## The Flood
+## 18. The Flood
 
 **Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) · [Atrahasis](sources.md) · [Old Babylonian Ark Tablet](sources.md)
 
@@ -229,7 +238,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment D, lines 1-11; Segment E, lines 3-11 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 23-37 · [Atrahasis](sources.md) Tablet III, column vi, p. 34; Tablet III, column iii, p. 32
   - *Rests on:* [O14](#eight_deities), [O29](#flood_warning)
 
-## After the Flood
+## 19. After the Flood
 
 **Sources:** [Sumerian Adapa](https://cdli.earth/P480325) · [Atrahasis](sources.md) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
@@ -243,7 +252,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O27](#apkallu_sages), [O30](#the_flood)
 
-## Kingship Returns
+## 20. Kingship Returns
 
 **Sources:** [The Rulers of Lagash](https://etcsl.orinst.ox.ac.uk/section2/tr212.htm) · [Sumerian Adapa](https://cdli.earth/P480325) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Old Babylonian Etana Epic](sources.md) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm)
 
@@ -267,7 +276,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) Segment C, lines 27-30; Segment D, lines 10-13; Segment D, lines 18-21
   - *Rests on:* [O4](#enki), [O34](#post_flood_kingship)
 
-## The Nephilim
+## 21. The Nephilim
 
 **Sources:** [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm)
 
@@ -281,7 +290,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Nibru, Segment E, lines 12-27; A version from Me-Turan, Segment F, lines 23-37; A version from Me-Turan, Segment F, lines 38-41
   - *Rests on:* [O4](#enki), [O6](#realms_divided), [O30](#the_flood), [O40](#gilgamesh)
 
-## The Shepherd Kings of Ur
+## 22. The Shepherd Kings of Ur
 
 **Sources:** [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280)
 
@@ -289,7 +298,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280) Shulgi, RIME 3/2.1.2.54, lines 10; Shulgi, RIME 3/2.1.2.54, lines 21; Shu-Sin, RIME 3/2.1.4.3, lines 195; Shu-Sin, RIME 3/2.1.4.3, lines 240
   - *Rests on:* [O64](#black_headed_people), [O31](#world_restart), [O34](#post_flood_kingship)
 
-## Hammurabi's Babylon
+## 23. Hammurabi's Babylon
 
 **Sources:** [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp)
 
@@ -302,7 +311,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp) Epilogue, opening; Prologue, opening
   - *Rests on:* [O34](#post_flood_kingship), [O37](#me_transfer), [O66](#ur_shepherd_kings)
 
-## The Fair-Haired Line
+## 24. The Fair-Haired Line
 
 **Sources:** [Akrotiri Wall Paintings](sources.md) · [New Kingdom Egyptian Tomb Art of Libyans](sources.md) · [Homer: Iliad & Odyssey](sources.md)
 

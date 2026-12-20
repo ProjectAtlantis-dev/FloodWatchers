@@ -60,7 +60,7 @@ def verify_late_rewrites_are_defeated(conn: sqlite3.Connection) -> None:
 #   defeats: (loser, winner, resolution_type)
 RULE_CASES = [
     ("physical evidence overrules a Stratum 0 text",
-     [("rock", -3, "q", "no"), ("sumer", 0, "q", "yes")],
+     [("rock", -4, "q", "no"), ("sumer", 0, "q", "yes")],
      {("sumer", "rock", "physical_defeat")}, set()),
     ("two Stratum 0 texts that disagree stay undecided",
      [("sumer_a", 0, "q", "clay"), ("sumer_b", 0, "q", "sprout")],
@@ -97,6 +97,15 @@ RULE_CASES = [
     ("equally old later texts both lose, and are not undecided, when an earlier text settles it",
      [("sumer", 0, "q", "x"), ("genesis", 4, "q", "y"), ("numbers", 4, "q", "z")],
      {("genesis", "sumer", "witness_defeat"), ("numbers", "sumer", "witness_defeat")}, set()),
+    ("Early Dynastic Sumer (Stratum -2) defeats a Stratum 0 text, as a witness",
+     [("early", -2, "q", "x"), ("sumer", 0, "q", "y")],
+     {("sumer", "early", "witness_defeat")}, set()),
+    ("physical evidence overrules an Early Dynastic text",
+     [("rock", -4, "q", "no"), ("early", -2, "q", "yes")],
+     {("early", "rock", "physical_defeat")}, set()),
+    ("Egypt and Early Dynastic Sumer stay undecided when they disagree, and a later text loses to the earlier Sumerian one",
+     [("early", -2, "q", "x"), ("egypt", -1, "q", "y"), ("sumer", 0, "q", "z")],
+     {("sumer", "early", "witness_defeat")}, {frozenset({"early", "egypt"})}),
     ("Egypt (Stratum -1) and Sumer (Stratum 0) stay undecided when they disagree",
      [("egypt", -1, "q", "x"), ("sumer", 0, "q", "y")],
      set(), {frozenset({"egypt", "sumer"})}),
@@ -107,7 +116,7 @@ RULE_CASES = [
      [("sumer", 0, "q1", "x"), ("genesis", 4, "q2", "y")],
      set(), set()),
     ("two physical observations from different geologic strata do not defeat each other",
-     [("anoxic", -4, "q", "no", "observation"), ("post_goe", -3, "q", "yes", "observation")],
+     [("anoxic", -5, "q", "no", "observation"), ("post_goe", -4, "q", "yes", "observation")],
      set(), set()),
 ]
 
@@ -161,6 +170,8 @@ def verify_held_claims(conn: sqlite3.Connection) -> None:
         assert column(lost) == {"__test_late__"}, f"Holding one claim changed the wrong rejections: {column(lost)}"
         stands = column("SELECT source_id FROM v_accepted_claims WHERE topic_id = '__test_held__'")
         assert stands == {"__test_old__"}, f"A held claim was accepted, or displaced the earliest one: {stands}"
+        conn.execute("INSERT INTO compatible_claims VALUES ('__test_late__', '__test_held__', 'test', 'model', '2026-01-01')")
+        assert column(lost) == set(), f"A claim cleared as compatible is still rejected: {column(lost)}"
     finally:
         conn.execute("ROLLBACK TO held_test")
         conn.execute("RELEASE held_test")
@@ -226,7 +237,7 @@ def verify_motif_trace(conn: sqlite3.Connection) -> None:
         for motif in ("__test_rib__", "__test_lone__"):
             conn.execute("INSERT INTO motifs (id, description) VALUES (?, 'test')", (motif,))
         for source, stratum, motif in [
-            ("sumer_a", 0, "__test_rib__"), ("egypt", -1, "__test_rib__"), ("babylon", 2, "__test_rib__"),
+            ("sumer_a", 0, "__test_rib__"), ("egypt", -1, "__test_rib__"), ("early", -2, "__test_rib__"), ("babylon", 2, "__test_rib__"),
             ("genesis", 4, "__test_rib__"), ("exile", 4, "__test_rib__"), ("enoch", 5, "__test_lone__"),
         ]:
             conn.execute("INSERT INTO sources (id, label, stratum) VALUES (?, 'test', ?)", (f"__test_{source}__", stratum))
@@ -237,9 +248,9 @@ def verify_motif_trace(conn: sqlite3.Connection) -> None:
             (r["start_source_id"].strip("_")[5:], r["source_id"].strip("_")[5:], r["depth"])
             for r in conn.execute("SELECT * FROM v_motif_trace WHERE substr(motif_id, 1, 7) = '__test_'")
         }
-        want = {("babylon", "sumer_a", 1), ("babylon", "egypt", 1)}
+        want = {("babylon", "sumer_a", 1), ("babylon", "egypt", 1), ("babylon", "early", 2), ("sumer_a", "early", 1), ("egypt", "early", 1)}
         for late in ("genesis", "exile"):
-            want |= {(late, "babylon", 1), (late, "sumer_a", 2), (late, "egypt", 2)}
+            want |= {(late, "babylon", 1), (late, "sumer_a", 2), (late, "egypt", 2), (late, "early", 3)}
         assert walk == want, f"Wrong motif walk: {walk ^ want}"
     finally:
         conn.execute("ROLLBACK TO motif_test")
@@ -259,7 +270,7 @@ def verify_set_aside(conn: sqlite3.Connection) -> None:
         conn.execute(
             "INSERT INTO nodes (id, name, layer, kind, summary) VALUES ('__test_node__', 'test', 'inference', 'event', 'Work at ZZQSite.')"
         )
-        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_source__', 'Zzqsite report', -2)")
+        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_source__', 'Zzqsite report', -3)")
         want = {"nodes:__test_node__", "sources:__test_source__"}
         assert caught() == want, f"Set-aside item came back unnoticed: {want ^ caught()}"
 

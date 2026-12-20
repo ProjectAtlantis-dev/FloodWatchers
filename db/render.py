@@ -336,7 +336,7 @@ def step_sources(conn: sqlite3.Connection, node: sqlite3.Row) -> Dict[str, List[
     if not out and node["layer"] in ("observation", "history"):
         for r in conn.execute(
             """SELECT DISTINCT d.source_id FROM dependencies d JOIN sources s ON s.id = d.source_id
-               WHERE d.node_id = ? AND d.kind = 'needs' AND (? = 'history' OR s.stratum <= -2) ORDER BY 1""", (node["id"], node["layer"])
+               WHERE d.node_id = ? AND d.kind = 'needs' AND (? = 'history' OR s.stratum <= -3) ORDER BY 1""", (node["id"], node["layer"])
         ):
             out[r["source_id"]] = []
     return out
@@ -381,19 +381,20 @@ def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
         "",
         "This is the story of the origin as Sumer recorded it. Sumer and Egypt were the first to write such accounts down, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Sumer tells of the Flood, so we take it as local, not worldwide.",
         "",
-        "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.",
+        "Each step keeps its O number for good. Those numbers are names, not positions: read from top to bottom. The section numbers only count the sections in order, so they can change.",
     ]
     if changes[""]:
         lines.extend(["", *name_table(changes[""]), "",
                       "Later aliases are listed where they begin" + ("; see [figures.md](figures.md) and [nouns.md](nouns.md)." if detailed else ".")])
     sources = {nid: step_sources(conn, n) for nid, n in nodes_map.items()}
     place = {nid: i for i, nid in enumerate(tree["topo_order"])}
+    section = {r["label"]: r["section"] for r in conn.execute("SELECT label, section FROM phases")}
     current = None
     for nid in tree["topo_order"]:
         n = nodes_map[nid]
         if n["phase"] != current:
             current = n["phase"]
-            lines.extend(["", f"## {current}", ""])
+            lines.extend(["", f"## {section[current]}. {current}", ""])
             if detailed:
                 came_from = dict.fromkeys(s for x in tree["topo_order"] if nodes_map[x]["phase"] == current for s in sources[x])
                 lines.extend(["**Sources:** " + (" · ".join(source_link(conn, s) for s in came_from) or "our own reading"), ""])
@@ -503,8 +504,9 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
         "[origins_plain.md](origins_plain.md).",
         "",
         "When two sources answer the same question differently, the earlier one is kept and the later one is rejected. "
-        "Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt "
-        "(Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text. A later claim can also be held undecided by decision: "
+        "Physical evidence also overrules a text. Early Dynastic Sumerian texts (Stratum -2) are older than the Stratum 0 ones and overrule them. "
+        "Equally old texts that disagree stay undecided, and so do Egypt and Sumer, which grew up side by side. "
+        "Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A later claim can also be held undecided by decision: "
         "the earlier one still stands in the story, but the later one is not counted as rejected.",
         "",
         "O numbers are steps, C numbers are claims and S numbers are sources. They are permanent: a claim keeps its number even if it "
@@ -574,12 +576,16 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
             lines.append(f"- **{r['name']}** ({who[r['decided_by']]}, {r['decided_on']}). {r['reason']}")
             lines.extend(f"  - **O{num}** {text}" for num, text in set_aside_steps(conn, r["id"]))
     cleared = conn.execute("SELECT * FROM cleared_conflicts ORDER BY decided_on, id").fetchall()
-    if cleared:
+    compatible = conn.execute(
+        """SELECT k.*, c.num, c.statement, s.label FROM compatible_claims k JOIN source_claims c USING (source_id, topic_id)
+           JOIN sources s ON s.id = k.source_id ORDER BY c.num""").fetchall()
+    if cleared or compatible:
         lines.extend(["", "## Not contradictions", "", "Evidence that seemed to contradict the story, but does not.", ""])
         lines.extend(
             f'- <a id="{r["id"]}"></a>**{r["evidence"]}** ([step O{step_num[r["node_id"]]}]({"origins_detailed.md#" + r["node_id"] if r["node_id"] in pos else "#fallen"}), {r["decided_on"]}). {r["reason"]}'
             for r in cleared
         )
+        lines.extend(f'- **C{r["num"]} {short_source(r["label"])}** ({r["decided_on"]}). {r["statement"]} {r["reason"]}' for r in compatible)
     return "\n".join(lines) + "\n"
 
 

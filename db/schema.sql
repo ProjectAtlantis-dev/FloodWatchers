@@ -7,7 +7,7 @@ CREATE TABLE sources (
   id      TEXT    PRIMARY KEY,
   num     INTEGER UNIQUE,
   label   TEXT    NOT NULL,
-  stratum INTEGER NOT NULL CHECK (stratum BETWEEN -4 AND 9)
+  stratum INTEGER NOT NULL CHECK (stratum BETWEEN -5 AND 9)
 );
 
 -- A step of the story. Its number is only a name: where it falls comes only from its links to other steps (v_before).
@@ -23,7 +23,8 @@ CREATE TABLE nodes (
 -- A heading in the story, tied to the step it starts at. It runs until the next heading's step.
 CREATE TABLE phases (
   first_node_id TEXT PRIMARY KEY REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
-  label         TEXT NOT NULL UNIQUE
+  label         TEXT NOT NULL UNIQUE,
+  section       INTEGER UNIQUE  -- its number on the page, stamped in reading order at every build; not permanent. NULL: not in the story
 );
 
 -- What each step rests on, one row per dependency; a step may have many. This table alone puts the story in order.
@@ -248,7 +249,7 @@ WHERE (
     JOIN v_roots r ON r.node_id = d.depends_on_id
     WHERE d.node_id = n.id
       AND NOT EXISTS (
-        SELECT 1 FROM node_provides p WHERE p.node_id = r.node_id AND p.fact_id = 'primeval_ocean'
+        SELECT 1 FROM node_provides p WHERE p.node_id = r.node_id AND p.fact_id IN ('primeval_ocean', 'storm_rain')
       )
   );
 
@@ -371,8 +372,9 @@ CREATE TABLE source_claims (
   PRIMARY KEY (source_id, topic_id)
 );
 
--- Age tier of each claim. Strata -4..-2 are the physical record. Strata -1 (Egypt) and 0 (Sumer) are both
--- baseline texts and share tier 0, because age only decides between texts from Stratum 1 onward.
+-- Age tier of each claim. Strata -5..-3 are the physical record. Early Dynastic Sumer (-2) is older than Stratum 0 Sumer
+-- and defeats it. Egypt (-1) grew up beside Sumer, so neither is a rewrite of the other: it shares tier 0, and it stays
+-- undecided against Early Dynastic Sumer too.
 CREATE TRIGGER trg_sources_num_permanent
 BEFORE UPDATE OF num ON sources
 FOR EACH ROW
@@ -564,7 +566,7 @@ WHERE p.node_id <> ft.origin_node
 CREATE VIEW v_defeats AS
 SELECT
   c_later.topic_id,
-  CASE WHEN c_early.tier < 0 THEN 'physical_defeat' ELSE 'witness_defeat' END AS resolution_type,
+  CASE WHEN c_early.stratum <= -3 THEN 'physical_defeat' ELSE 'witness_defeat' END AS resolution_type,
   c_later.source_id   AS later_source_id,
   c_later.label       AS later_label,
   c_later.stratum     AS later_stratum,
@@ -580,7 +582,8 @@ FROM v_claim_tiers c_later
 JOIN v_topic_min_tier m ON m.topic_id = c_later.topic_id
 JOIN v_claim_tiers c_early ON c_early.topic_id = c_later.topic_id AND c_early.tier = m.min_tier
 WHERE c_early.tier < c_later.tier
-  AND c_later.tier >= 0
+  AND c_later.stratum >= -2
+  AND NOT (c_early.stratum = -2 AND c_later.stratum = -1)  -- Early Dynastic Sumer and Egypt: side by side
   AND c_early.epistemic_status <> 'inference'
   AND c_early.answer <> c_later.answer;
 
@@ -595,9 +598,21 @@ CREATE TABLE held_claims (
   FOREIGN KEY (source_id, topic_id) REFERENCES source_claims(source_id, topic_id) ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
+-- Later claims the age rule would reject although both can be true: the other text only leaves something out, and omission
+-- is not a conflict. They are neither rejected nor undecided. Each row must be one the age rule would reject.
+CREATE TABLE compatible_claims (
+  source_id  TEXT NOT NULL, topic_id TEXT NOT NULL,
+  reason     TEXT NOT NULL,
+  decided_by TEXT NOT NULL CHECK (decided_by IN ('user', 'model')),
+  decided_on TEXT NOT NULL CHECK (decided_on GLOB '????-??-??'),
+  PRIMARY KEY (source_id, topic_id),
+  FOREIGN KEY (source_id, topic_id) REFERENCES source_claims(source_id, topic_id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
 CREATE VIEW v_rejected_claims AS
 SELECT d.* FROM v_defeats d
-WHERE NOT EXISTS (SELECT 1 FROM held_claims h WHERE h.source_id = d.later_source_id AND h.topic_id = d.topic_id);
+WHERE NOT EXISTS (SELECT 1 FROM held_claims h WHERE h.source_id = d.later_source_id AND h.topic_id = d.topic_id)
+  AND NOT EXISTS (SELECT 1 FROM compatible_claims k WHERE k.source_id = d.later_source_id AND k.topic_id = d.topic_id);
 
 -- Our own inferences that contradict the accepted texts. Must be empty: an inference may add to a text, never overrule it.
 CREATE VIEW v_inference_conflicts AS
@@ -621,8 +636,9 @@ SELECT
   c2.statement AS statement_b
 FROM v_claim_tiers c1
 JOIN v_topic_min_tier m ON m.topic_id = c1.topic_id AND c1.tier = m.min_tier
-JOIN v_claim_tiers c2 ON c2.topic_id = c1.topic_id AND c2.tier = c1.tier AND c1.source_id < c2.source_id
-WHERE c1.tier >= 0
+JOIN v_claim_tiers c2 ON c2.topic_id = c1.topic_id AND (
+    (c2.tier = c1.tier AND c1.source_id < c2.source_id) OR (c1.stratum = -2 AND c2.stratum = -1))
+WHERE c1.stratum >= -2
   AND c1.epistemic_status <> 'inference'
   AND c2.epistemic_status <> 'inference'
   AND c1.answer <> c2.answer;

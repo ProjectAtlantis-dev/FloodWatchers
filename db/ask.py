@@ -43,6 +43,7 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb text sheep_and_grain      # a step, or a source such as sheepAndGrain, beside the lines it rests on\n'
             '  ./askDb unsupported               # what our statements say that their texts do not\n'
             '  ./askDb needs O35                 # everything a step rests on, with the quote that shows it\n'
+            '  ./askDb section 7                 # the steps under one numbered heading of the story\n'
             '  ./askDb fallen                    # steps left out because a claim they need was rejected\n'
             '  ./askDb "rejected(?Topic, ?LaterSource)"\n'
             '  ./askDb "claims(?Topic, ?Source)"\n'
@@ -406,6 +407,19 @@ def main() -> int:
                 print()
             return 0
 
+        if pred == "section":
+            found = conn.execute("SELECT section, label FROM phases WHERE section = ?", (args[0] if args else None,)).fetchone()
+            if not found:
+                for r in conn.execute("SELECT section, label FROM phases WHERE section IS NOT NULL ORDER BY section"):
+                    print(f"{r['section']}. {r['label']}")
+                return 0 if not args else 1
+            print(f"{found['section']}. {found['label']}")
+            for r in conn.execute(
+                """SELECT n.num, n.id, n.name FROM nodes n JOIN v_story s ON s.node_id = n.id
+                   WHERE s.phase = ? AND n.id NOT IN (SELECT node_id FROM v_fallen_steps) ORDER BY s.place""", (found["label"],)):
+                print(f"  O{r['num']} {r['id']}  {r['name']}")
+            return 0
+
         if pred == "unsupported":
             for r in conn.execute("SELECT * FROM v_unsupported"):
                 print(f"{r['kind']} {r['ref']}\n  We say: {r['statement']}\n  But:    {r['reason']}")
@@ -425,6 +439,10 @@ def main() -> int:
         if pred == "cleared":
             for r in conn.execute("SELECT * FROM cleared_conflicts ORDER BY decided_on, id"):
                 print(f"{r['evidence']}  vs  {r['node_id']}  [decided by {r['decided_by']}, {r['decided_on']}]\n  {r['reason']}")
+            for r in conn.execute(
+                """SELECT k.*, c.num, c.statement, s.label FROM compatible_claims k JOIN source_claims c USING (source_id, topic_id)
+                   JOIN sources s ON s.id = k.source_id ORDER BY c.num"""):
+                print(f"C{r['num']} {r['label']}  [{r['topic_id']}; decided by {r['decided_by']}, {r['decided_on']}]\n  {r['statement']}\n  {r['reason']}")
             return 0
 
         if pred == "undecided":

@@ -14,7 +14,7 @@ DB_PATH = ROOT_DIR / "solaris.db"
 
 # Headings of the story: (step each one starts at, heading). Splitting or renaming one never touches a step.
 PHASES = [
-    ("nammu", "The Ocean World"),
+    ("volcanic_outgassing", "The Ocean World"),
     ("first_dry_land", "Dry Land and Daylight"),
     ("watchers", "The Surface Cohort: The Watchers"),
     ("fish_sages", "The Water Cohort: The Fish-Sages"),
@@ -49,9 +49,10 @@ PHASES = [
 
 SOURCES = [
     ("pyramidTexts", "Pyramid Texts (Stratum -1, Old Kingdom Egypt, ~2375–2184 BCE)", -1),
-    ("bartonCylinder", "Barton Cylinder, CBS 8383 (Stratum -1, Early Dynastic Sumer, ~2400 BCE)", -1),
-    ("ezinanChildren", "Ezinan's Seven Children, Abu Salabikh (Stratum -1, Early Dynastic Sumer, ~2600–2500 BCE)", -1),
-    ("keshHymn", "Kesh Temple Hymn (Stratum -1, Early Dynastic Sumer, ~2600–2500 BCE)", -1),
+    ("bartonCylinder", "Barton Cylinder, CBS 8383 (Stratum -2, Early Dynastic Sumer, ~2400 BCE)", -2),
+    ("ezinanChildren", "Ezinan's Seven Children, Abu Salabikh (Stratum -2, Early Dynastic Sumer, ~2600–2500 BCE)", -2),
+    ("ias114", "IAS 114, Abu Salabikh (Stratum -2, Early Dynastic Sumer, ~2500 BCE)", -2),
+    ("keshHymn", "Kesh Temple Hymn (Stratum -2, Early Dynastic Sumer, ~2600–2500 BCE)", -2),
     ("enkiAndNinmah", "Enki & Ninmah (Stratum 0)", 0),
     ("enkiAndNinhursag", "Enki & Ninhursag (Stratum 0)", 0),
     ("songOfTheHoe", "The Song of the Hoe (Stratum 0)", 0),
@@ -101,32 +102,38 @@ SOURCES = [
     ("tacitusAnnals", "Tacitus, Annals 15.44 (Stratum 7, ~116 CE)", 7),
     ("newTestament", "New Testament: Jude & 2 Peter (Stratum 7, ~60–120 CE)", 7),
     ("revelationNT", "Book of Revelation: Rev 12 & 20 (Stratum 7, ~95 CE)", 7),
-    ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -4)", -4),
-    ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -3)", -3),
-    ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -2)", -2),
+    ("geologicPreOxidation", "Pre-Oxidation Anoxic Geologic Record (Obs -5)", -5),
+    ("geologicPreHuman", "Post-Oxidation Pre-Human Geologic & Paleolithic Record (Obs -4)", -4),
+    ("geologicHumanEra", "Paleolithic & Human Fossil Record (Obs -3)", -3),
     ("merneptahStele", "Merneptah Stele, Cairo CG 34025 (Stratum 2, ~1208 BCE)", 2),
 ]
 
 NODES = [
     # --- Pre-Oxidation Anoxic World, Terraforming Crew & Biosphere Seeding ---
-    ("nammu", "Nammu (Primeval Liquid Ocean under Oxygen-Free Air)", "tradition", "environment",
-     "Nammu is the primeval mother, the first ocean (her name is written with the sign for the deep water, engur)."),
+    ("first_storm", "Heaven & Earth Shout in the Storm (Barton Cylinder)", "tradition", "event",
+     "On a remote day gales blow and lightning flashes at the sanctuary of Nippur, and Heaven (An) and Earth (Ki) shout to each other."),
+    ("volcanic_outgassing", "No Ocean Yet (~4.54 Ga)", "observation", "environment",
+     "Earth forms hot, with no ocean yet (~4.54 Ga)."),
+    ("first_ocean", "The First Ocean (by ~4.37 Ga)", "observation", "environment",
+     "As the world cools, water gathers into the first ocean (by ~4.37 Ga)."),
+    ("nammu", "Nammu (Primeval Liquid Ocean)", "tradition", "environment",
+     "Nammu is the first ocean, the primeval mother."),
     ("first_dry_land", "First Emergent Dry Land (~3.3–3.2 Ga)", "observation", "environment",
      "Dry land first emerges above the primeval ocean (~3.3–3.2 Ga) under a sky with no oxygen. The sun has always drawn fresh water out of the salt sea by evaporation, leaving the salt behind, but the rain fell straight back into the sea. Now the land catches it, and fresh water can gather on the surface."),
     ("brackish_food_crisis", "Brackish Water Spoils the Gods' Food (Barton Cylinder)", "tradition", "event",
      "Brackish water is led everywhere, and the food and drink for {Enlil}, for {Enki} at the {Abzu}, and for other gods are made unhealthy, leaving them without food."),
     ("ki", "Enlil Parts Heaven & Earth and Brings Daylight (Song of the Hoe)", "tradition", "event",
-     "{Enlil} separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth."),
+     "{Enlil} separates Heaven ({An}) from Earth ({Ki}) with the hoe, and daylight breaks forth."),
     ("abzu", "Abzu / Engur (Anoxic Freshwater Subterranean Deep)", "tradition", "environment",
-     "The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top."),
+     "The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top."),
     ("enki", "Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu)", "tradition", "agent",
-     "{Nammu} gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the {Abzu} / Engur."),
+     "Heaven ({An}) and Earth ({Ki}) bring forth Enki, the god of wisdom, who dwells deep in the {Abzu}."),
     ("ninhursag", "Ninhursag & Senior Birth-Goddesses", "tradition", "agent",
-     "{Nammu} also gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses, who are skilled in womb-gestation and midwifery."),
+     "{Nammu} gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses."),
     ("realms_divided", "Heaven, Earth & the Nether World Divided", "tradition", "event",
      "Once heaven and earth are apart, {An} takes the heavens for himself and {Enlil} takes the earth and lives there, and the nether world ({Kur}) is given to {Ereshkigal}."),
     ("watchers", "Junior Gods / dingir tur-tur (later Watchers)", "tradition", "agent",
-     "The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). At Nippur, as gales blow and lightning flashes and Heaven and Earth shout to each other, {Ninhursag}, the older sister of {Enlil}, receives the seed for seven children at once."),
+     "The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). {Ninhursag}, the older sister of {Enlil}, receives the seed for seven children at once."),
     ("fish_sages", "The Seven Fish-Sages, Born in the River (Bit Meseri)", "tradition", "agent",
      "Seven fish-sages (apkallu), the pure carps from the sea, are born in the river. They keep in order the plans of heaven and earth."),
     ("dilmun", "Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)", "tradition", "environment",
@@ -286,11 +293,15 @@ INFERENCE_ANSWERS = {
 
 # What this model adds beyond the texts: (node, kind, statement, fact that rests on it or None). Printed apart from the step.
 NODE_INFERENCES = [
+    ("first_ocean", "mechanism",
+     "Without it there is no underwater world and nowhere for the gods to be born.", None),
     ("nammu", "mechanism",
-     "She covers the whole world, under air with no oxygen. The sun shines from the beginning, but its light does not reach her depths, which are dark.", None),
+     "Her dark, oxygen-free water covers the world.", None),
     ("ki", "mechanism", "This brings the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that {dry land} has emerged. The sun was already there, but its light reached nothing below until {Enlil} opened the way.", None),
-    ("abzu", "mechanism", "The water of the Abzu is pitch-dark, quiet, and has no oxygen in it, with no day or night.", None),
-    ("ninhursag", "mechanism", "They are all born underwater, in the dark, oxygen-free ocean.", None),
+    ("abzu", "mechanism", "It is pitch-dark, quiet, and oxygen-free, with no day or night.", None),
+    ("enki", "mechanism", "Heaven and earth are still joined.", None),
+    ("enki", "joining", "IAS 114 (~2500 BCE) makes An and Ki the parents of Enki; the later Enki and Ninmah makes him the son of Nammu, so the older text is kept. Nammu stays the primeval mother of the other senior gods. The early texts begin with An and Ki already there and do not say where they came from.", None),
+    ("ninhursag", "mechanism", "They are born underwater, in the dark, oxygen-free ocean.", None),
     ("brackish_food_crisis", "mechanism", "Underwater the gods had no food problems, because {Enki} and the {Abzu} are freshwater, sealed beneath the salt ocean. Once they come up onto sunlit {dry land}, surrounded by salt sea, brackish water spoils their food and drink. This is the first time the gods face a food crisis.", None),
     ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the rest of Earth. The air everywhere still has no oxygen, so nothing ages yet. Because {Enki} and the gods depend on fresh water, Dilmun's salt pools cannot feed them as they stand, as Ninsikila has noticed. Fresh water from the {Abzu} has to come first, before anything can be planted.", None),
     ("the_planting", "mechanism",
@@ -391,15 +402,19 @@ DEPENDENCIES = [
     ("atlantis", "great_oxidation", "geologicPreHuman", "Its people drown because they need oxygen.", "inference"),
     ("atlantis", "homo_record", "plato", "The mortal woman and the island's people come from the wild line outside the Land.", "inference"),
     # Primordial Baseline & Terraforming Setup
+    ("first_storm", "volcanic_outgassing", "bartonCylinder", "The primordial storm blows over Earth before the first ocean gathers.", "inference"),
+    ("first_ocean", "volcanic_outgassing", "geologicPreOxidation", "The first ocean is the steam from the volcanoes, condensed as the crust cools. The Jack Hills zircons (~4.37 Ga) date it: oxygen isotopes in crystals of this kind show contact with liquid water."),
+    ("nammu", "first_ocean", "geologicPreOxidation", "Nammu is the first ocean, so there is no Nammu until liquid water has gathered."),
     ("first_dry_land", "nammu", "geologicPreOxidation", "Emergent continental crust (~3.3–3.2 Ga, Singhbhum/Pilbara/Kaapvaal cratons; Chowdhury et al., PNAS 2021) rises above the primeval ocean by buoyancy."),
     ("ki", "first_dry_land", "songOfTheHoe", "Enlil can only bring the gods up into daylight onto Earth (Ki) once dry land has emerged above the ocean.", "inference"),
     ("brackish_food_crisis", "ki", "bartonCylinder", "The brackish-water food crisis happens on sunlit dry land after heaven and earth are parted.", "inference"),
     ("brackish_food_crisis", "enki", "bartonCylinder", "Barton Cylinder col. IV 3-16: Enki's food and drink at the Abzu are made unhealthy.", "bc_food"),
     ("brackish_food_crisis", "ninhursag", "bartonCylinder", "Barton Cylinder col. IV 3-16: Enlil's food and drink are made unhealthy by the brackish water.", "bc_food"),
-    ("ki", "nammu", "songOfTheHoe", "Song of the Hoe lines 1–5 & Enki and Ninmah lines 1–4: Heaven (An) and Earth (Ki) are separated out of the primeval sea (Nammu).", "inference"),
+    ("ki", "nammu", "songOfTheHoe", "Song of the Hoe lines 1–5: Heaven (An) and Earth (Ki) are separated. That the primeval sea (Nammu) is already there is our reading.", "inference"),
     ("ki", "ninhursag", "songOfTheHoe", "Song of the Hoe lines 1–9: Enlil separates heaven from earth with the hoe, and daylight breaks forth.", "sh_daylight"),
     ("abzu", "nammu", "enkiAndNinmah", "Subterranean freshwater Abzu lies beneath Nammu's waters.", "inference"),
-    ("enki", "nammu", "enkiAndNinmah", "Enki & Ninmah line 17: Nammu gives birth to her son Enki.", "nm_substitute"),
+    ("enki", "first_storm", "ias114", "Heaven (An) and Earth (Ki), first seen shouting in the storm, bring forth Enki.", "ia_enki"),
+    ("enki", "nammu", "enkiAndNinmah", "Nammu, the first ocean, is there before Heaven and Earth bring forth Enki.", "inference"),
     ("enki", "abzu", "enkiAndNinmah", "Enki dwells and operates underwater in the Abzu.", "nm_engur"),
     ("ninhursag", "nammu", "enkiAndNinmah", "Nammu gives birth to the senior gods including Ninhursag and the birth-goddesses.", "nm_substitute"),
     ("realms_divided", "ki", "gilgameshNetherWorld", "Gilgamesh, Enkidu and the Nether World lines 1-26: heaven and earth are separated, then shared out.", "gn_realms"),
@@ -579,6 +594,8 @@ DEPENDENCIES = [
 
 # Start dates in years before present (BCE + 1950, or 1950 - CE). v_date_violations checks them against strata and dependencies.
 NODE_DATES = [
+    ("volcanic_outgassing", 4_540_000_000),
+    ("first_ocean", 4_374_000_000),
     ("first_dry_land", 3_250_000_000),
     ("great_oxidation", 2_450_000_000),
     ("homo_record", 2_800_000),
@@ -634,6 +651,8 @@ UNATTRIBUTED_SITES = [
 WORKFORCE_FACTS = ["watcher_workforce", "o2_adapted_humans"]
 
 FACTS = [
+    ("storm_rain", "Steam from volcanoes filling the sky with storm clouds and rain (~4.54 Ga)"),
+    ("volcanic_water", "Earth's first liquid water, condensed from volcanic steam (by ~4.37 Ga)"),
     ("primeval_ocean", "Primeval liquid ocean (Nammu) covering the world"),
     ("anoxic_atmosphere", "Oxygen-free pre-GOE atmosphere"),
     ("dry_land", "Dry, unwatered surface land (Ki) separated from Sky (An)"),
@@ -715,6 +734,8 @@ FACTS = [
 
 NODE_PROVIDES = [
     ("atlantis", "atlantis_sunk"),
+    ("volcanic_outgassing", "storm_rain"),
+    ("first_ocean", "volcanic_water"),
     ("nammu", "primeval_ocean"),
     ("nammu", "anoxic_atmosphere"),
     ("first_dry_land", "dry_land"),
@@ -803,6 +824,8 @@ NODE_REQUIRES = [
     ("eight_deities", "fire"),
     ("adapa_obedience_mortality", "fire"),
     ("me_transfer", "fire"),
+    ("first_ocean", "storm_rain"),
+    ("nammu", "volcanic_water"),
     ("first_dry_land", "primeval_ocean"),
     ("first_dry_land", "anoxic_atmosphere"),
     ("ki", "dry_land"),
@@ -1010,8 +1033,9 @@ NODE_REQUIRES = [
 FIGURES = [
     ("sea_god", "God of the sea, given the island of Atlantis as his share", None),
     ("first_alone_god", "The first god, alone before all others", None),
-    ("primeval_sea", "The primeval sea, mother of the senior gods", "nammu"),
+    ("primeval_sea", "The primeval sea, mother of the senior gods (her name is written with the cuneiform sign for deep water, engur; attested from ED III onward, e.g. Fara SF 1 viii:10, Lisman 2013 §3.2.8.3)", "nammu"),
     ("sky_god", "God of the sky and head of the assembly", None),
+    ("earth_goddess", "The earth, who with An brings forth Enki", None),
     ("executive_god", "Chief executive of the assembly", None),
     ("freshwater_wisdom_god", "God of the fresh water below the earth, and of wisdom", "enki"),
     ("mother_goddess", "Mother and birth goddess", "ninhursag"),
@@ -1045,6 +1069,8 @@ FIGURE_NAMES = [
     ("sea_god", "Poseidon", "plato", "primary", 1),
     ("first_alone_god", "Atum", "pyramidTexts", "primary", 1),
     ("primeval_sea", "Nammu", "enkiAndNinmah", "primary", 1),
+    ("sky_god", "An", "ias114", "primary", 1),
+    ("earth_goddess", "Ki", "ias114", "primary", 1),
     ("sky_god", "An", "eriduGenesis", "primary", 1),
     ("sky_god", "An", "enkiAndNinmah", "primary", 1),
     ("sky_god", "Anu", "atrahasis", "translation", 0),
@@ -1154,8 +1180,8 @@ FIGURE_NAMES = [
 
 # (child_figure, parent_figure, source, note) -- recorded divine and hybrid lineages.
 FIGURE_PARENTS = [
-    ("sky_god", "primeval_sea", "enkiAndNinmah", "Nammu gives birth to Heaven (An) and Earth (Ki)"),
-    ("freshwater_wisdom_god", "primeval_sea", "enkiAndNinmah", "Nammu gives birth to her son Enki (line 17)"),
+    ("freshwater_wisdom_god", "sky_god", "ias114", "An and Ki (heaven and earth) bring forth Enki (column i, lines 12-13)"),
+    ("freshwater_wisdom_god", "earth_goddess", "ias114", "An and Ki (heaven and earth) bring forth Enki (column i, lines 12-13)"),
     ("executive_god", "primeval_sea", "enkiAndNinmah", "Nammu gives birth to the senior gods"),
     ("mother_goddess", "primeval_sea", "enkiAndNinmah", "Nammu gives birth to the senior gods"),
     ("underworld_queen", "primeval_sea", "enkiAndNinmah", "Nammu gives birth to the senior gods"),
@@ -1202,6 +1228,8 @@ TOPICS = [
     ("pre_goe_dilmun_quay", "Did primeval Dilmun have a river quay for trade?"),
     ("pre_goe_aerobic_flora", "Were there fruit and trees before oxygen?"),
     ("early_goe_talking_mammals", "Was there a talking fox when oxygen first appeared?"),
+    ("water_at_the_start", "Was there an ocean when Earth formed?"),
+    ("enki_parents", "Whose son is Enki?"),
     ("first_gods_parent", "Where did the first gods come from?"),
     ("gods_before_humans", "Did humans exist from the beginning?"),
     ("human_creation_mechanism", "How were humans made?"),
@@ -1280,6 +1308,15 @@ SOURCE_CLAIMS = [
      "Atum brings forth Shu and Tefnut by himself, and the Great Ennead of Heliopolis are his children (PT 600, sections 1652-1655)."),
     ("enkiAndNinmah", "first_gods_parent", "atum_then_nammu", "nammu", "text",
      "Nammu is the primeval mother who gave birth to the senior gods (lines 12-23)."),
+
+    ("geologicPreOxidation", "water_at_the_start", "no_ocean_yet", "volcanic_outgassing", "observation",
+     "Earth forms hot (~4.54 Ga), with no liquid water on its surface. The water reaches the surface as volcanic steam and falls as rain once the crust cools."),
+
+    # Enki's parents (Stratum -2 vs Stratum 0)
+    ("ias114", "enki_parents", "an_and_ki", "enki", "text",
+     "The mighty An and the luxuriant earth (Ki) bring forth Enki (column i, lines 12-13)."),
+    ("enkiAndNinmah", "enki_parents", "nammu", "enki", "text",
+     "Enki is the son of Nammu (lines 12-23)."),
 
     # A world before humans (Egypt and Sumer agree)
     ("pyramidTexts", "gods_before_humans", "humans_come_later", "humans", "text",
@@ -1433,7 +1470,7 @@ SOURCE_CLAIMS = [
     ("apkalluTexts", "sage_initial_commission", "commissioned_by_enki", "apkallu_sages", "text",
      "In the Erra Epic and Bit Meseri, the seven antediluvian apkallu sages were originally commissioned by Ea (Enki) to instruct humanity before being banished back to the Apsu."),
     ("dssEnoch", "sage_initial_commission", "rogue_rebels_ab_initio", "apkallu_sages", "text",
-     "1 Enoch 6–8 erases any prior divine commission, presenting the Watchers as rogue rebels from the start."),
+     "1 Enoch 6–8 opens with the Watchers rebelling, and does not mention an earlier commission."),
 
     # Deut 32:8 territorial council (Stratum 3 vs Stratum 5)
     ("dssDeut32_8", "deut32_8_territorial_council", "sons_of_god", "israelite_monarchy_council", "text",
@@ -1455,7 +1492,7 @@ SOURCE_CLAIMS = [
     ("enkiAndNinmah", "divine_beer_intoxication", "gods_drunk_on_beer", "impaired_prototypes", "text",
      "Enki and Ninmah drink beer until their hearts are elated and then shape impaired humans at the feast (lines 52–61)."),
     ("genesis", "divine_beer_intoxication", "sober_deity_drunken_noah", "impaired_prototypes", "text",
-     "Genesis removes divine intoxication entirely and shifts post-Flood drunkenness onto the human survivor Noah (Gen 9:20–21)."),
+     "Genesis does not mention gods drinking. Noah, the Flood survivor, gets drunk on wine (Gen 9:20–21)."),
 
     # Sinless clothing/culture vs sin-gated clothing (Stratum 1 vs Stratum 4)
     ("gilgameshOB", "clothing_culture_trigger", "sinless_transition", "sheep_and_grain", "text",
@@ -1477,7 +1514,7 @@ SOURCE_CLAIMS = [
 
     # Earthly Davidic restoration vs Hellenistic apocalyptic Watcher war (Stratum 4 vs Stratum 5)
     ("prophetsExilic", "restoration_framing", "earthly_davidic_restoration", "exilic_yehud_transition", "text",
-     "Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler without a cosmic Watcher war."),
+     "Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler."),
     ("dssEnoch", "restoration_framing", "apocalyptic_watcher_war", "exilic_yehud_transition", "text",
      "Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict."),
 
@@ -1750,6 +1787,8 @@ SET_ASIDE = [
      "Post-mortem desert desiccation and natural pigment fading can turn dark hair reddish-blond in predynastic burials (BM EA 32751), so it is set aside as unreliable evidence for natural fair hair.", "user", "2026-12-20"),
     ("atlantis_step", "O71 (Atlantis and Poseidon) as a story step", None, None,
      "Set aside for now: Plato's Timaeus & Critias (~360 BCE) is much later than the Sumerian/Old Babylonian core, introduces Poseidon without tying him to the existing pantheon, and places divine-human kingship ahead of the Nephilim section (O38). Kept whole in the database with its passages and motifs for later review.", "user", "2026-12-20"),
+    ("ukg_15_no_sunrise", "Ukg 15 (AO 4153, ~2400 BCE), where long ago the sun 'did not get up early' and the moon did not appear", None, None,
+     "Not relevant: it does not contradict O1. The text says the sun did not rise, not that there was no sun, so it changes nothing in the story. Read in Lisman 2013, ch. 2.1.2.", "user", "2026-12-20"),
 ]
 
 # Steps set aside by decision but kept whole in the database: (step, the SET_ASIDE row with the reason).
@@ -1803,6 +1842,18 @@ CLEARED_CONFLICTS = [
 HELD_CLAIMS = [
     ("paulNT", "post_flood_human_immortality",
      "People were remade after the Flood so that they could later be released from death by oxidation (O31), and Jesus may be the one who releases them. Nothing promises that the release happens, so this stays open until proven otherwise. The oath still holds for people as they are: 'flesh and blood cannot inherit', and 'this corruptible must put on incorruption' (1 Cor 15:50, 53).", "user", "2026-12-20"),
+]
+
+# Later claims the age rule would reject, but both can be true: (source, question, reason, decided by, date).
+COMPATIBLE_CLAIMS = [
+    ("atrahasis", "human_creation_mechanism",
+     "Enki and Ninmah tells of clay and does not mention a slain god. It does not say there was none.", "user", "2026-12-20"),
+    ("dssEnoch", "sage_initial_commission",
+     "Leaving out the commission does not deny it, and a rebellion can follow one.", "user", "2026-12-20"),
+    ("genesis", "divine_beer_intoxication",
+     "Noah drinking does not mean the gods never did.", "user", "2026-12-20"),
+    ("dssEnoch", "restoration_framing",
+     "The prophets do not mention a war with the Watchers, and do not rule one out.", "user", "2026-12-20"),
 ]
 
 MOTIFS = [
@@ -1919,6 +1970,8 @@ SOURCE_TEXTS = [
     ("ezinanChildren", "M. Krebernik & J. J. W. Lisman, Ezinan's Seven Children, Altorientalische Forschungen 51 (2024)", "https://doi.org/10.1515/aofo-2024-0019 (CC BY 4.0)",
      "abu_salabikh/ezinan_2024.txt", "2026-12-20"),
     ("keshHymn", ETCSL, "https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm", "etcsl/tr4802.htm", "2026-12-20"),
+    ("ias114", "J. J. W. Lisman, At the Beginning... Cosmogony, Theogony and Anthropogeny in Sumerian Texts (Leiden, 2013)", "https://hdl.handle.net/1887/20756",
+     "abu_salabikh/lisman_2013.txt", "2026-12-20"),
     ("bartonCylinder", "J. J. W. Lisman, The Barton Cylinder: A Lament for Keš?, JEOL 46 (2016-2017)", "https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf",
      "barton/lisman_2017.txt", "2026-12-20"),
     ("adapaSumerian", "A. Annus, A. Cavigneaux & B. Özdemir, CDLI Literary 002295 composite (P480325)", "https://cdli.earth/P480325",
@@ -1984,8 +2037,9 @@ PASSAGES = [
     ("ez_hungry", "ezinanChildren", "", "12-20",
      "Oxen did not (have anything to) eat. [...] Sheep did not (have anything to) eat. [...] It was (only) chaff/litter? [...] (which in) the granaries"),
     ("ke_births", "keshHymn", "", "75-86", "Nintud the great mother assists at births there."),
-    ("bc_gales", "bartonCylinder", "", "col. I 7-14",
-     "Then gales were blowing, [...] there were flashes of lightning. [...] at the sanctuary of Nippur, [...] An-heaven is shouting (l. 13) with Ki-earth;"),
+    ("ia_enki", "ias114", "", "col. i 12'-13'", "Enki has been brought [...] forth [...] by the mighty An and the [...] luxuriant earth."),
+    ("bc_gales", "bartonCylinder", "", "col. I 1-14",
+     "On that remote day, until that remote day, [...] Then gales were blowing, [...] there were flashes of lightning. [...] at the sanctuary of Nippur, [...] An-heaven is shouting (l. 13) with Ki-earth;"),
     ("bc_sister", "bartonCylinder", "", "col. II 1-10", "the older sister of Enlil, [...] he has had intercourse; [...] the seed for a set of septuplets"),
     ("bc_food", "bartonCylinder", "", "col. IV 3-16",
      "Farinaceous food and beer for Enlil [...] he caused these to be unhealthy. [...] For Inanna at Zabala [...] he caused these to be unhealthy. [...] For Enki at the abzu [...] he caused these to be unhealthy."),
@@ -2384,6 +2438,8 @@ CLAIM_PASSAGES = [
     ("keshHymn", "goddess_of_birth", ["ke_births"]),
     ("ezinanChildren", "land_before_grain", ["ez_hungry"]),
     ("grainToSumer", "land_before_grain", ["gs_grass"]),
+    ("ias114", "enki_parents", ["ia_enki"]),
+    ("enkiAndNinmah", "enki_parents", ["nm_substitute"]),
     ("bartonCylinder", "gods_food_failure", ["bc_food", "bc_brackish"]),
     ("enkiAndNinmah", "beer_origin", ["nm_beer"]),
     ("enkiAndNinmah", "bread_origin", ["nm_bread", "nm_umul_bread"]),
@@ -2551,9 +2607,10 @@ NODE_PASSAGES = [
     ("nammu", ["nm_substitute"]),
     ("ki", ["sh_separate", "sh_daylight"]),
     ("abzu", ["nm_engur", "nm_clay", "nh_water"]),
-    ("enki", ["nm_substitute", "nm_engur"]),
-    ("ninhursag", ["nm_substitute", "nm_clay", "nm_sister", "ke_births"]),
-    ("watchers", ["nm_toil", "bc_gales", "bc_sister", "wo_utu_beard", "en_radiant", "em_nanna", "em_ickur"]),
+    ("enki", ["ia_enki", "nm_engur"]),
+    ("ninhursag", ["nm_substitute", "nm_clay", "ke_births"]),
+    ("first_storm", ["bc_gales"]),
+    ("watchers", ["nm_toil", "bc_sister", "wo_utu_beard", "en_radiant", "em_nanna", "em_ickur"]),
     ("brackish_food_crisis", ["bc_food", "bc_brackish"]),
     ("dilmun", ["nh_pure", "nh_no_age", "nh_city", "nh_no_quay", "nh_water", "nh_pools", "wo_dilmun"]),
     ("the_planting", ["nh_semen", "nh_uttu_pain", "nh_plants"]),
@@ -2606,6 +2663,8 @@ NODE_PASSAGES = [
 # and so does every step that needs it (v_fallen_steps).
 CLAIMS_NEEDED = [
     ("nammu", ["enkiAndNinmah/first_gods_parent"]),
+    ("volcanic_outgassing", ["geologicPreOxidation/water_at_the_start"]),
+    ("enki", ["ias114/enki_parents"]),
     ("brackish_food_crisis", ["bartonCylinder/gods_food_failure"]),
     ("dilmun", ["enkiAndNinhursag/dilmun_patron_ruler", "enkiWorldOrder/dilmun_patron_ruler"]),
     ("great_oxidation", ["geologicPreOxidation/pre_goe_aerobic_flora"]),
@@ -2650,7 +2709,8 @@ AFTER = [
     ("roman_watcher_reception", "jesus_appearances", "date", None, "About 30 CE, then about 50–120 CE."),
     ("human_noise_culls", "apkallu_sages", "inference", None, "The sages serve from the first king on; the noise builds up over the reigns that follow."),
     ("world_order_allotment", "adapa_obedience_mortality", "inference", None, "Adapa's story opens while Kish leads. No text orders it against Enki sharing out the offices."),
-    ("ninhursag", "enki", "inference", None, "Both are Nammu's children. No text says who is older."),
+    ("first_ocean", "first_storm", "inference", None, "The storm opens the Sumerian record before the ocean gathers; no text orders it against the geology."),
+    ("ninhursag", "enki", "inference", None, "No text orders their births."),
     ("first_dry_land", "ninhursag", "inference", None, "The senior gods are born in the dark primeval ocean before dry land emerges."),
     ("watchers", "realms_divided", "inference", None, "The senior gods hold their realms before the younger gods work under them."),
     ("fish_sages", "watchers", "inference", None, "Told side by side as the two cohorts. No text says which came first."),
@@ -2798,6 +2858,7 @@ def seed_db(db_path: Path = DB_PATH) -> None:
                 "INSERT INTO set_aside (id, name, search_term, together_with, reason, decided_by, decided_on) VALUES (?, ?, ?, ?, ?, ?, ?)", SET_ASIDE
             )
             conn.executemany("INSERT INTO held_claims (source_id, topic_id, reason, decided_by, decided_on) VALUES (?, ?, ?, ?, ?)", HELD_CLAIMS)
+            conn.executemany("INSERT INTO compatible_claims (source_id, topic_id, reason, decided_by, decided_on) VALUES (?, ?, ?, ?, ?)", COMPATIBLE_CLAIMS)
             conn.executemany("INSERT INTO set_aside_steps (node_id, set_aside_id) VALUES (?, ?)", SET_ASIDE_STEPS)
             conn.executemany(
                 "INSERT INTO cleared_conflicts (id, node_id, evidence, reason, decided_by, decided_on) VALUES (?, ?, ?, ?, ?, ?)",
@@ -2832,6 +2893,10 @@ def seed_db(db_path: Path = DB_PATH) -> None:
             conn.executemany("INSERT INTO claim_gaps (source_id, topic_id, gap) VALUES (?, ?, ?)", CLAIM_GAPS)
             conn.executemany("INSERT INTO motif_gaps (source_id, motif_id, gap) VALUES (?, ?, ?)", MOTIF_GAPS)
             conn.executemany("INSERT INTO node_gaps (node_id, gap) VALUES (?, ?)", NODE_GAPS)
+            headings = conn.execute(
+                """SELECT phase, MIN(place) FROM v_story WHERE phase IS NOT NULL
+                   AND node_id NOT IN (SELECT node_id FROM v_fallen_steps) GROUP BY phase ORDER BY 2""").fetchall()
+            conn.executemany("UPDATE phases SET section = ? WHERE label = ?", [(i, h[0]) for i, h in enumerate(headings, 1)])
     finally:
         conn.close()
 

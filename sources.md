@@ -5,45 +5,45 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 ## Scope & Methodological Notes
 
 - **Assertions only:** Purely rejected witnesses (such as MT Deut 32:8 `mtDeut32_8`, *Parables of Enoch* `parablesEnoch`, and Pseudo-Apollodorus, which is not in the database) and rejected sub-claims from otherwise retained texts are excluded here; those in `solaris.db` are logged in [rejected.md](rejected.md). Augustine and the Qur'an are test fixtures only (see Stratum 7–8 below).
-- **Composition date vs. manuscript date:** Textual strata (`-1` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
+- **Composition date vs. manuscript date:** Textual strata (`-2` through `6`) are ordered by **composition / textual-era date**, not by the physical age of the surviving copy. Most Stratum 0 Sumerian compositions survive on Old Babylonian (19th–17th c. BCE) Nippur school tablets, and several Stratum 2 compositions survive primarily on 7th c. BCE Neo-Assyrian copies. Both dates are listed where they differ.
 - **Modeled vs. auxiliary sources:** Each entry gives its id in the `sources` table of `solaris.db`, or says *not in the database*; those entries rest on the publications and museum numbers they cite. Background texts the model does not use (*4QInstruction / 4Q417*) are marked **Auxiliary reference**. "Step" links go to the story in [origins_plain.md](origins_plain.md), and `table.id` names a row in `solaris.db`.
 
 ---
 
-## Stratum -4 — Pre-Oxidation Anoxic Geologic Record (~4.54–2.45 Ga)
+## Stratum -5 — Pre-Oxidation Anoxic Geologic Record (~4.54–2.45 Ga)
 
 *Deep physical floor prior to the **Great Oxidation Event** stratum boundary (`~2.45–2.32 Ga`). Covers planetary accretion, volcanic outgassing, liquid surface waters (the primeval sea / **Nammu**) under an anoxic atmosphere with no substantial free oxygen, and early oceanic oxygenic cyanobacteria before O₂ accumulates in the air.*
 
 - **Planetary Formation, Crustal Water & Anoxic Baselines** — `S43` `geologicPreOxidation`
   - **Primary Specimens & Physical Thresholds:**
     - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): **~4,540,000,000 yrs BP** (Earth formation).
-    - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral / liquid surface water inference).
+    - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral). Heavy oxygen isotopes in Jack Hills zircons show that their parent rock had reacted with liquid water, so this is the evidence for surface water by ~4.4–4.3 Ga (step [`first_ocean`](origins_detailed.md#first_ocean)).
     - **First Emergent Continental Land** (Singhbhum Craton, India, alongside Pilbara & Kaapvaal cratons; Chowdhury et al., *PNAS* 2021): **~3,300,000,000–3,200,000,000 yrs BP** (first stable dry land rising above the primeval ocean, step [`ki`](origins_detailed.md#ki)).
-    - **Anoxic Volcanic Outgassing & Primeval Sea (`Nammu`):** Surface water forms under volcanic volatiles with zero substantial atmospheric free oxygen.
+    - **Anoxic Volcanic Outgassing & Primeval Sea (`Nammu`):** Earth forms hot, with no liquid water on its surface (step [`volcanic_outgassing`](origins_detailed.md#volcanic_outgassing)). Volcanoes release steam from its interior, which fills the sky with thick cloud; as the crust cools it falls as rain and gathers into the first ocean. There is no substantial free oxygen in the air. The thick cloud and long rains are the standard picture of a cooling, steam-filled sky, not something the rocks record directly.
     - **Cyanobacteria in Water:** Oxygenic photosynthesis produces O₂ inside oceanic sinks prior to atmospheric oxidation.
-  - **Boundary Out (`Great Oxidation Event`, ~2.45–2.32 Ga):** Cyanobacterial O₂ overwhelms sinks and oxidizes Earth's atmosphere, crossing cleanly from `Stratum -4` (anoxic) to `Stratum -3` (post-oxidation, pre-human).
+  - **Boundary Out (`Great Oxidation Event`, ~2.45–2.32 Ga):** Cyanobacterial O₂ overwhelms sinks and oxidizes Earth's atmosphere, crossing cleanly from `Stratum -5` (anoxic) to `Stratum -4` (post-oxidation, pre-human).
 
 ---
 
-## Stratum -3 — Post-Oxidation, Pre-Human Geologic & Ecological Era (~2.45 Ga – Pre-Human)
+## Stratum -4 — Post-Oxidation, Pre-Human Geologic & Ecological Era (~2.45 Ga – Pre-Human)
 
-*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending with human creation, step [`humans`](origins_detailed.md#humans), the boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (step [`enki_sickness`](origins_detailed.md#enki_sickness), step [`labor_breaking_point`](origins_detailed.md#labor_breaking_point)), and aerobic terrestrial vegetation.*
+*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending with human creation, step [`humans`](origins_detailed.md#humans), the boundary into `Stratum -3`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (step [`enki_sickness`](origins_detailed.md#enki_sickness), step [`labor_breaking_point`](origins_detailed.md#labor_breaking_point)), and aerobic terrestrial vegetation.*
 
 - **Great Oxidation Threshold** — `S44` `geologicPreHuman`
   - **Primary Threshold:**
     - **Great Oxidation Event Boundary** (~2.45–2.32 Ga): Atmospheric oxygen accumulation poisoning old anaerobic regimes, triggering non-aerobic Watcher/Dilmun oxidative distress (step [`enki_sickness`](origins_detailed.md#enki_sickness), step [`labor_breaking_point`](origins_detailed.md#labor_breaking_point)), and enabling complex aerobic land flora/fauna.
-  - **Boundary Out (`Human Creation`, step [`humans`](origins_detailed.md#humans)):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -3` (post-oxidation pre-human) into `Stratum -2` (human biological & archaeological record).
+  - **Boundary Out (`Human Creation`, step [`humans`](origins_detailed.md#humans)):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -4` (post-oxidation pre-human) into `Stratum -3` (human biological & archaeological record).
 
 ---
 
-## Stratum -2 — Post-Human Geologic & Archaeological Record (Pre-Textual Floor)
+## Stratum -3 — Post-Human Geologic & Archaeological Record (Pre-Textual Floor)
 
-*Post-creation biological, archaeological, and ancient DNA record (source `geologicHumanEra`, Stratum `-2`), strictly downstream of both the Great Oxidation Event and human creation, and preceding written strata (`Stratum -1` onward). Earth and human lineages precede writing (`node_dates`); who built the undocumented sites is left open (`v_possible_builders`).*
+*Post-creation biological, archaeological, and ancient DNA record (source `geologicHumanEra`, Stratum `-3`), strictly downstream of both the Great Oxidation Event and human creation, and preceding written strata (`Stratum -2` onward). Earth and human lineages precede writing (`node_dates`); who built the undocumented sites is left open (`v_possible_builders`).*
 
 - **Radiometric Hominin Benchmarks** — `S45` `geologicHumanEra`
   - **Primary Specimens & Measurements:**
     - **Jebel Irhoud `Irhoud 1–11`** (Morocco, TL/ESR, Hublin et al. / Richter et al., *Nature* 2017): **~315,000 yrs BP** (earliest known anatomically modern *Homo sapiens*).
-  - **Role in model:** Establishes that Earth precedes humans (`node_dates`: `great_oxidation` before `homo_record`) across the Stratum `-4` $\rightarrow$ `-3` $\rightarrow$ `-2` oxidation and creation boundaries (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (topic `gods_before_humans`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200; *not in the database*).
+  - **Role in model:** Establishes that Earth precedes humans (`node_dates`: `great_oxidation` before `homo_record`) across the Stratum `-5` $\rightarrow$ `-4` $\rightarrow$ `-3` oxidation and creation boundaries (`315,000 < 4,374,000,000 < 4,540,000,000`), consistent with Stratum `-1` (`PT 571`) and Stratum `0` (topic `gods_before_humans`); establishes the taphonomic zero-expected-fossil bound for small populations (50–200; *not in the database*).
 - **Pre-Literate Global Infrastructure, Hydraulic & Temple-Provisioning Archaeology** — `S45` `geologicHumanEra`
   - **Who built them (`v_possible_builders` in `solaris.db`):** Earthworks, mines, wells, dams and canals prove *that* something was built, not *who* built it. Of the 22 sites below marked "direct human evidence" or "builder unknown", **2** are tied directly to humans. The other **20** (including all **5** American sites older than 3000 BCE) and Kalambo Falls have no direct evidence of a builder. They are open to every workforce that existed by then, and since all 21 are later than the first humans, that means Watchers, humans or both. No builder is assumed. The open sites are rows of `unattributed_sites`.
   - **Primary Sites & Archives (22 Pre-Literate Sites, Kalambo Falls & Temple Archives):**
@@ -74,7 +74,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
     - **Uruk IV–III Proto-Cuneiform Accounting Tablets** (`ATU` / `MSVO` archives, ~3200–3000 BCE): administrative ration and offering records tracking barley, beer, sheep, and corvée labor around the temple.
     - **Liangzhu Hydraulic System** (Yangtze Delta, China, ~3100 BCE): Earliest state-scale hydraulic dam, levee, and urban canal complex (builder unknown: `unattributed_sites.liangzhu`, perpetual alluvial dredging).
     - **Scorpion Macehead** (Hierakonpolis, Egypt, ~3100 BCE, Ashmolean Museum): Predynastic royal relief depicting a human king holding a hoe opening an irrigation canal (**direct human evidence**).
-  - **Role in model:** The 22 sites all begin before Stratum `-1` Egypt and Stratum `0` Sumer. The 20 with no known builder, plus Kalambo Falls, are in `solaris.db` as data and stay out of the story. The Eridu and Uruk finds support early temple-provisioning institutions and say nothing about the gods themselves (the Eridu canals are `unattributed_sites.eridu_canals`; the temple finds are *not in the database*, see the site and tablet entries above).
+  - **Role in model:** The 22 sites all begin before Stratum `-2` (Early Dynastic Sumer), the first written one. The 20 with no known builder, plus Kalambo Falls, are in `solaris.db` as data and stay out of the story. The Eridu and Uruk finds support early temple-provisioning institutions and say nothing about the gods themselves (the Eridu canals are `unattributed_sites.eridu_canals`; the temple finds are *not in the database*, see the site and tablet entries above).
 - **Prehistoric Pigment & Early Bronze Iconography Horizon** — `S45` `geologicHumanEra`
   - **Primary Specimens & Artifacts:**
     - **Blombos Cave** (South Africa, ~73,000 BP / ~71,000 BCE; Henshilwood et al., *Nature* 2018): Earliest consensus abstract drawing (red ochre cross-hatched lines on silcrete, strictly predating the ~60,000 BP Out-of-Africa expansion).
@@ -112,20 +112,21 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ---
 
-## Stratum -1 — Old Kingdom Egypt & Early Dynastic Sumer (~2600–2184 BCE)
+## Stratum -2 — Early Dynastic Sumer (~2600–2400 BCE)
 
-*Old Kingdom royal funerary inscriptions carved in limestone at Saqqara, and Early Dynastic Sumerian texts from Abu Salabikh and Nippur. All precede the Stratum 0 Sumerian literary tablets (~2100–1900 BCE).*
-
-- ***Pyramid Texts*** — `S1` `pyramidTexts`
-  - **Catalog & Witnesses:** Saqqara royal pyramids of **Unas** (~2375–2345 BCE), **Teti**, **Pepi I** (~2332–2283 BCE), **Merenre**, and **Pepi II** (~2278–2184 BCE); specifically **`PT 217`** (Unas), **`PT 486`** (§1040a–d, Pepi I), **`PT 527`** (§1248a–d, Pepi I), **`PT 571`** (§1466b–d, Pepi I), and **`PT 600`** (§1652a–1655b, Pepi II).
-  - **Dating:** ~2375–2184 BCE (5th–6th Dynasties, Old Kingdom Egypt).
-  - **Role in model:** Primordial abyssal waters (`Nun`), pre-human cosmos (sky & earth preceding humans in `PT 571`), plural divine council (Great Ennead in `PT 600`, `PT 217`), creation without divine slaughter (`PT 527`, `PT 600`), and baseline mortality with rare exemption (`PT 571`, `PT 217`).
+*Sumerian texts from Abu Salabikh and Nippur, centuries older than the Stratum 0 literary tablets (~2100–1900 BCE). They overrule later texts, Sumerian ones included.*
 
 - ***Barton Cylinder*** — `S55` `bartonCylinder`
   - **Catalog & Witness:** clay cylinder `CBS 8383` (CDLI `P222183`), found at Nippur, probably near Ninurta's temple. Parts of 20 columns survive; no duplicate is known. The shorter `IAS 174` from Abu Salabikh, about 200 years older, shares only its opening.
   - **Edition used:** J. J. W. Lisman, *JEOL* 46 (2016–2017), pp. 145 ff.; earlier edition Alster & Westenholz, *Acta Sumerologica* 16 (1994).
   - **Dating:** late Early Dynastic or early Sargonic (~2400 BCE).
   - **Role in model:** oldest witness for the gods going without food, blamed on brackish water (`gods_food_failure`, step [`brackish_food_crisis`](origins_detailed.md#brackish_food_crisis)), and for Ninhursag leaving and being brought back (motif `goddess_leaves_and_returns`). The text is badly broken, and who spoiled the water is lost.
+
+- ***IAS 114*** — `S58` `ias114`
+  - **Catalog & Witness:** clay tablet from Abu Salabikh, written in the UD-GAL-NUN spelling. Its opening lines are lost.
+  - **Edition used:** J. J. W. Lisman, *At the Beginning...* (Leiden dissertation, 2013), ch. 2.1.1a.
+  - **Dating:** Early Dynastic IIIa (~2500 BCE).
+  - **Role in model:** oldest witness for Enki's parents, An and Ki (`enki_parents`, step [`enki`](origins_detailed.md#enki)). It also has Enki and Ninki, an ancestor pair distinct from the god Enki, bring forth Enlil.
 
 - ***Ezinan's Seven Children*** — `S56` `ezinanChildren`
   - **Catalog & Witnesses:** about 15 fragmentary tablets from Abu Salabikh (`IAS 283–296`, `231`), from at least 4 copies; none known from elsewhere.
@@ -149,6 +150,17 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Edition used:** J. Matuszak, "Of Captive Storm Gods and Cunning Foxes: New Insights into Early Sumerian Mythology, with an Edition of Ni 12501," *Iraq* 86 (Cambridge University Press, 2025).
   - **Dating:** Early Dynastic IIIb (~2540–2350 BCE, c. 2400 BCE).
   - **Role in model:** none at present. Earliest known mythological tablet featuring Enlil convening the divine assembly, the storm god Iškur held captive in the netherworld (*Kur*) causing rivers and crops to fail, and a cunning talking fox volunteering to rescue him—an Early Dynastic parallel to the talking-fox motif later seen in *Enki and Ninhursag* (`early_goe_talking_mammals`).
+
+---
+
+## Stratum -1 — Old Kingdom Egypt (~2375–2184 BCE)
+
+*Royal funerary inscriptions carved in limestone at Saqqara. Egypt grew up beside Sumer, so neither overrules the other.*
+
+- ***Pyramid Texts*** — `S1` `pyramidTexts`
+  - **Catalog & Witnesses:** Saqqara royal pyramids of **Unas** (~2375–2345 BCE), **Teti**, **Pepi I** (~2332–2283 BCE), **Merenre**, and **Pepi II** (~2278–2184 BCE); specifically **`PT 217`** (Unas), **`PT 486`** (§1040a–d, Pepi I), **`PT 527`** (§1248a–d, Pepi I), **`PT 571`** (§1466b–d, Pepi I), and **`PT 600`** (§1652a–1655b, Pepi II).
+  - **Dating:** ~2375–2184 BCE (5th–6th Dynasties, Old Kingdom Egypt).
+  - **Role in model:** Primordial abyssal waters (`Nun`), pre-human cosmos (sky & earth preceding humans in `PT 571`), plural divine council (Great Ennead in `PT 600`, `PT 217`), creation without divine slaughter (`PT 527`, `PT 600`), and baseline mortality with rare exemption (`PT 571`, `PT 217`).
 
 ---
 

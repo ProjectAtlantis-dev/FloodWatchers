@@ -8,10 +8,11 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 |---|---|---|---|
 | [sea_god](#sea_god) | God of the sea, given the island of Atlantis as his share | — | Poseidon |
 | [first_alone_god](#first_alone_god) | The first god, alone before all others | — | Atum |
-| [primeval_sea](#primeval_sea) | The primeval sea, mother of the senior gods | — | Nammu |
-| [sky_god](#sky_god) | God of the sky and head of the assembly | [Nammu](#primeval_sea) | An → Anu → El → Elyon |
+| [primeval_sea](#primeval_sea) | The primeval sea, mother of the senior gods (her name is written with the cuneiform sign for deep water, engur; attested from ED III onward, e.g. Fara SF 1 viii:10, Lisman 2013 §3.2.8.3) | — | Nammu |
+| [sky_god](#sky_god) | God of the sky and head of the assembly | — | An → Anu → El → Elyon |
+| [earth_goddess](#earth_goddess) | The earth, who with An brings forth Enki | — | Ki |
 | [executive_god](#executive_god) | Chief executive of the assembly | [Nammu](#primeval_sea) | Enlil → Nunamnir |
-| [freshwater_wisdom_god](#freshwater_wisdom_god) | God of the fresh water below the earth, and of wisdom | [Nammu](#primeval_sea) | Enki → Nudimmud → Ea |
+| [freshwater_wisdom_god](#freshwater_wisdom_god) | God of the fresh water below the earth, and of wisdom | [An](#sky_god), [Ki](#earth_goddess) | Enki → Nudimmud → Ea |
 | [mother_goddess](#mother_goddess) | Mother and birth goddess | [Nammu](#primeval_sea) | Ninhursag → Nintud → Ninmah → Nintu → Mami → Belet-ili |
 | [underworld_queen](#underworld_queen) | Queen of the nether world (Kur), born of Nammu | [Nammu](#primeval_sea) | Ereshkigal |
 | [senior_gods](#senior_gods) | The senior / great gods of the divine assembly, distinct from the junior gods | [Nammu](#primeval_sea) | Anuna → Anunna → Anunnaki |
@@ -57,9 +58,9 @@ The first god, alone before all others.
 
 ## primeval_sea
 
-The primeval sea, mother of the senior gods.
+The primeval sea, mother of the senior gods (her name is written with the cuneiform sign for deep water, engur; attested from ED III onward, e.g. Fara SF 1 viii:10, Lisman 2013 §3.2.8.3).
 
-- **Children:** [An](#sky_god), [Enki](#freshwater_wisdom_god), [Enlil](#executive_god), [Ninhursag](#mother_goddess), [Ereshkigal](#underworld_queen), [Anuna](#senior_gods)
+- **Children:** [Enlil](#executive_god), [Ninhursag](#mother_goddess), [Ereshkigal](#underworld_queen), [Anuna](#senior_gods)
 - **Nammu**: earliest name. Enki & Ninmah (0)
 
 <a id="sky_god"></a>
@@ -68,11 +69,20 @@ The primeval sea, mother of the senior gods.
 
 God of the sky and head of the assembly.
 
-- **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
-- **An**: earliest name. Eridu Genesis / Sumerian Flood Story (0), Enki & Ninmah (0)
+- **Children:** [Enki](#freshwater_wisdom_god)
+- **An**: earliest name. IAS 114 (-2), Eridu Genesis / Sumerian Flood Story (0), Enki & Ninmah (0)
 - **Anu**: same figure, another language. Atrahasis (1)\*, Code of Hammurabi (1)\*, Myth of Adapa (2), Standard Babylonian Epic of Gilgamesh (2)\*
 - **El**: same role in a retold story. Ugaritic Baal Cycle (2)\*
 - **Elyon**: same role in a retold story. Pre-Masoretic Deut 32:8 (3)
+
+<a id="earth_goddess"></a>
+
+## earth_goddess
+
+The earth, who with An brings forth Enki.
+
+- **Children:** [Enki](#freshwater_wisdom_god)
+- **Ki**: earliest name. IAS 114 (-2)
 
 <a id="executive_god"></a>
 
@@ -82,7 +92,7 @@ Chief executive of the assembly.
 
 - **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
 - **Children:** [Nanna](#moon_god), [Enbilulu](#canal_inspector_god)
-- **Enlil**: earliest name. Barton Cylinder (-1), Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
+- **Enlil**: earliest name. Barton Cylinder (-2), Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
 - **Nunamnir**: another name for the same figure. Enlil and Ninlil (0)
 
 <a id="freshwater_wisdom_god"></a>
@@ -91,9 +101,9 @@ Chief executive of the assembly.
 
 God of the fresh water below the earth, and of wisdom.
 
-- **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
+- **Parents:** [An](#sky_god) (IAS 114 (-2)), [Ki](#earth_goddess) (IAS 114 (-2))
 - **Children:** [Ninsikila](#dilmun_first_ruler), [Ninsar](#plant_mother_ninsar), [Ninkura](#mountain_mother_ninkura), [Uttu](#weaving_goddess), [Marduk](#babylon_patron_god)
-- **Enki**: earliest name. Barton Cylinder (-1), Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), The Death of Gilgamesh (0), Atrahasis (1)\*
+- **Enki**: earliest name. Barton Cylinder (-2), Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), The Death of Gilgamesh (0), Atrahasis (1)\*
 - **Nudimmud**: another name for the same figure. Enki & Ninmah (0), Eridu Genesis / Sumerian Flood Story (0), Enmerkar and the Lord of Aratta (0)
 - **Ea**: same figure, another language. Myth of Adapa (2), Standard Babylonian Epic of Gilgamesh (2)\*, Apkallu Texts: Erra Epic & Bit Meseri (3)\*
 
@@ -105,8 +115,8 @@ Mother and birth goddess.
 
 - **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
 - **Children:** [Ninsikila](#dilmun_first_ruler), [Ninsar](#plant_mother_ninsar), [Abu](#plant_king), [Ninti](#rib_life_goddess), [Ensag](#dilmun_later_lord)
-- **Ninhursag**: earliest name. Barton Cylinder (-1), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Ninurta's Exploits / Lugal-e (0)
-- **Nintud**: another name for the same figure. Kesh Temple Hymn (-1), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0)
+- **Ninhursag**: earliest name. Barton Cylinder (-2), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Ninurta's Exploits / Lugal-e (0)
+- **Nintud**: another name for the same figure. Kesh Temple Hymn (-2), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0)
 - **Ninmah**: another name for the same figure. Enki & Ninmah (0), Ninurta's Exploits / Lugal-e (0)
 - **Nintu**: another name for the same figure. Atrahasis (1)\*
 - **Mami**: another name for the same figure. Atrahasis (1)\*

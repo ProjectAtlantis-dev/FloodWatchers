@@ -240,3 +240,10 @@ C108	ezinanChildren/land_before_grain
 C109	grainToSumer/land_before_grain
 O74	brackish_food_crisis
 O75	fish_sages
+S58	ias114
+C110	ias114/enki_parents
+C111	enkiAndNinmah/enki_parents
+O76	volcanic_outgassing
+O77	first_ocean
+O78	first_storm
+C112	geologicPreOxidation/water_at_the_start

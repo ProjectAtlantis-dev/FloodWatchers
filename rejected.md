@@ -1,8 +1,8 @@
 # Rejected Claims
 
-40 rejected claims and 1 undecided question, in the order they come up in [origins_plain.md](origins_plain.md).
+37 rejected claims and 1 undecided question, in the order they come up in [origins_plain.md](origins_plain.md).
 
-When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt (Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text. A later claim can also be held undecided by decision: the earlier one still stands in the story, but the later one is not counted as rejected.
+When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Early Dynastic Sumerian texts (Stratum -2) are older than the Stratum 0 ones and overrule them. Equally old texts that disagree stay undecided, and so do Egypt and Sumer, which grew up side by side. Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A later claim can also be held undecided by decision: the earlier one still stands in the story, but the later one is not counted as rejected.
 
 O numbers are steps, C numbers are claims and S numbers are sources. They are permanent: a claim keeps its number even if it stops being kept or rejected.
 
@@ -19,21 +19,18 @@ To search: `./askDb rejected flood` (any word, source or question).
 | [Why are there many languages?](#language_diversification_cause) | — | Enmerkar and the Lord of Aratta | Genesis |
 | [Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood) | — | Numbers | Aramaic 1 Enoch / Book of Watchers |
 | [Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap) | — | Genesis | Aramaic 1 Enoch / Book of Watchers |
-| [Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?](#restoration_framing) | — | Exilic / Early Post-Exilic Prophets: Ezekiel | Aramaic 1 Enoch / Book of Watchers |
 | [What is Satan's role in the divine council?](#satan_role_in_council) | — | Book of Job | Book of Revelation: Rev 12 & 20 |
 | [Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?](#watcher_in_eden) | — | Aramaic 1 Enoch / Book of Watchers | Parables of Enoch / 1 Enoch 37–71 |
+| [Whose son is Enki?](#enki_parents) | [O4](origins_detailed.md#enki) | IAS 114 | Enki & Ninmah |
 | [Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay) | [O9](origins_detailed.md#dilmun) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals) | [O12](origins_detailed.md#great_oxidation) | Post-Oxidation Pre-Human Geologic & Paleolithic Record | Enki & Ninhursag |
 | [Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) | [O12](origins_detailed.md#great_oxidation) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) | [O17](origins_detailed.md#labor_breaking_point) | Enki & Ninmah | Atrahasis, Aramaic 1 Enoch / Book of Watchers, New Testament: Jude & 2 Peter |
-| [How were humans made?](#human_creation_mechanism) | [O18](origins_detailed.md#humans) | Enki & Ninmah / The Song of the Hoe | Atrahasis |
 | [Who made humans?](#human_makers) | [O18](origins_detailed.md#humans) | Enki & Ninmah / Eridu Genesis / Sumerian Flood Story / The Song of the Hoe | Genesis |
 | [Why were humans made?](#human_purpose) | [O18](origins_detailed.md#humans) | Enki & Ninmah | Genesis |
 | [Were humans created flawless?](#creation_perfection) | [O19](origins_detailed.md#impaired_prototypes) | Enki & Ninmah | Genesis |
-| [Do the gods ever get drunk on beer?](#divine_beer_intoxication) | [O19](origins_detailed.md#impaired_prototypes) | Enki & Ninmah | Genesis |
 | [Does human clothing and civilization require moral sin?](#clothing_culture_trigger) | [O25](origins_detailed.md#sheep_and_grain) | Old Babylonian Gilgamesh | Genesis |
 | [In the primordial farmer-vs.-herder rivalry, which offering or way of life is favored?](#farmer_vs_herder_verdict) | [O73](origins_detailed.md#shepherd_vs_farmer) | Debate Between Sheep and Grain | Genesis |
-| [Were the antediluvian instructors originally commissioned, or rogue rebels from the start?](#sage_initial_commission) | [O27](origins_detailed.md#apkallu_sages) | Apkallu Texts: Erra Epic & Bit Meseri | Aramaic 1 Enoch / Book of Watchers |
 | [Why was the Flood sent?](#flood_cause) | [O28](origins_detailed.md#human_noise_culls) | Atrahasis | Genesis, Aramaic 1 Enoch / Book of Watchers, Jubilees, New Testament: Jude & 2 Peter |
 | [Who decreed the Flood?](#flood_decree_authority) | [O29](origins_detailed.md#flood_warning) | Eridu Genesis / Sumerian Flood Story | Apkallu Texts: Erra Epic & Bit Meseri |
 | [Did the same god send the Flood and save the survivor?](#flood_sender_and_rescuer) | [O29](origins_detailed.md#flood_warning) | Eridu Genesis / Sumerian Flood Story | Genesis |
@@ -51,12 +48,13 @@ To search: `./askDb rejected flood` (any word, source or question).
 | No. | Source | Date | Rejected on |
 |---|---|---|---|
 | S3 | Enki & Ninhursag | Stratum 0 | [Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay)<br>[Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals)<br>[Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) |
-| S16 | Atrahasis | Stratum 1 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[How were humans made?](#human_creation_mechanism) |
+| S2 | Enki & Ninmah | Stratum 0 | [Whose son is Enki?](#enki_parents) |
+| S16 | Atrahasis | Stratum 1 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) |
 | S25 | Standard Babylonian Epic of Gilgamesh | Stratum 2, ~12th–10th c. BCE | [Where does the Flood survivor live?](#flood_survivor_residence) |
 | S27 | Apkallu Texts: Erra Epic & Bit Meseri | Stratum 3, ~8th–7th c. BCE | [Who decreed the Flood?](#flood_decree_authority) |
 | S28 | Pre-Masoretic Deut 32:8 | Stratum 3, ~10th–7th c. BCE | [Who judges a god who does wrong?](#judge_of_gods) |
-| S29 | Genesis | Stratum 4, ~6th–5th c. BCE | [Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?](#god_of_abraham_council_status)<br>[Why are there many languages?](#language_diversification_cause)<br>[Who made humans?](#human_makers)<br>[Why were humans made?](#human_purpose)<br>[Were humans created flawless?](#creation_perfection)<br>[Do the gods ever get drunk on beer?](#divine_beer_intoxication)<br>[Does human clothing and civilization require moral sin?](#clothing_culture_trigger)<br>[In the primordial farmer-vs.-herder rivalry, which offering or way of life is favored?](#farmer_vs_herder_verdict)<br>[Why was the Flood sent?](#flood_cause)<br>[Did the same god send the Flood and save the survivor?](#flood_sender_and_rescuer)<br>[What kind of boat survived the Flood?](#flood_vessel_construction)<br>[Were human births limited after the Flood?](#post_flood_births)<br>[Why do humans die?](#human_mortality_origin) |
-| S33 | Aramaic 1 Enoch / Book of Watchers | Stratum 5, ~3rd–2nd c. BCE | [Who judges a god who does wrong?](#judge_of_gods)<br>[Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood)<br>[Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap)<br>[Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?](#restoration_framing)<br>[What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[Were the antediluvian instructors originally commissioned, or rogue rebels from the start?](#sage_initial_commission)<br>[Why was the Flood sent?](#flood_cause)<br>[Where did crafts and civilization come from?](#civic_crafts_origin)<br>[Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence) |
+| S29 | Genesis | Stratum 4, ~6th–5th c. BCE | [Is the God of Abraham the sole Most High creator, or a deity allotted Israel within the divine council?](#god_of_abraham_council_status)<br>[Why are there many languages?](#language_diversification_cause)<br>[Who made humans?](#human_makers)<br>[Why were humans made?](#human_purpose)<br>[Were humans created flawless?](#creation_perfection)<br>[Does human clothing and civilization require moral sin?](#clothing_culture_trigger)<br>[In the primordial farmer-vs.-herder rivalry, which offering or way of life is favored?](#farmer_vs_herder_verdict)<br>[Why was the Flood sent?](#flood_cause)<br>[Did the same god send the Flood and save the survivor?](#flood_sender_and_rescuer)<br>[What kind of boat survived the Flood?](#flood_vessel_construction)<br>[Were human births limited after the Flood?](#post_flood_births)<br>[Why do humans die?](#human_mortality_origin) |
+| S33 | Aramaic 1 Enoch / Book of Watchers | Stratum 5, ~3rd–2nd c. BCE | [Who judges a god who does wrong?](#judge_of_gods)<br>[Were Nephilim strictly wiped out before the Flood?](#nephilim_post_flood)<br>[Did human sin begin in Eden, or only when the Watchers descended in Jared's days?](#origin_of_sin_jared_gap)<br>[What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature)<br>[Why was the Flood sent?](#flood_cause)<br>[Where did crafts and civilization come from?](#civic_crafts_origin)<br>[Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence) |
 | S35 | Jubilees | Stratum 5, ~160–150 BCE | [Why was the Flood sent?](#flood_cause) |
 | S37 | Masoretic Text Deut 32:8 Scribal Alteration | Stratum 5 | [Who were the nations divided among (Deut 32:8)?](#deut32_8_territorial_council) |
 | S34 | Qumran Book of Giants | Stratum 5, ~2nd–1st c. BCE | [When did Gilgamesh live?](#gilgamesh_historical_era)<br>[Are divine-human hybrids heroic mortals, or cursed cannibal giants?](#hybrid_moral_valence) |
@@ -117,13 +115,6 @@ To search: `./askDb rejected flood` (any word, source or question).
 - **C67 Kept: Genesis** (Stratum 4). Genesis 3–4 places human sin and violence in Eden and with Cain, generations before Jared.
 - **C68 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6:6, 10:8 ascribes all sin to Azazel and the Watchers descending on Mount Hermon in the days of Jared.
 
-<a id="restoration_framing"></a>
-
-### Is Israel's restoration an earthly Davidic rule, or a cosmic Watcher-war apocalypse?
-
-- **C71 Kept: Exilic / Early Post-Exilic Prophets: Ezekiel** (Stratum 4). Exilic prophecy (Jer 23, Ezek 34/37) frames Israel's restoration around an earthly righteous Davidic ruler without a cosmic Watcher war.
-- **C72 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict.
-
 <a id="satan_role_in_council"></a>
 
 ### What is Satan's role in the divine council?
@@ -138,25 +129,32 @@ To search: `./askDb rejected flood` (any word, source or question).
 - **C79 Kept: Aramaic 1 Enoch / Book of Watchers** (Stratum 5). Aramaic 1 Enoch (4Q201; 1 Enoch 6:6) places the Watchers' descent strictly on Mount Hermon in the days of Jared, not in Eden.
 - **C80 Rejected: Parables of Enoch / 1 Enoch 37–71** (Stratum 6, ~1st c. BCE–1st c. CE; later source). Parables of Enoch (1 Enoch 69:6) claims the Watcher Gadreel misled Eve in Eden.
 
+<a id="enki_parents"></a>
+
+### Whose son is Enki?
+
+- **C110 Kept: IAS 114** (Stratum -2, [step O4](origins_detailed.md#enki)). The mighty An and the luxuriant earth (Ki) bring forth Enki (column i, lines 12-13).
+- **C111 Rejected: Enki & Ninmah** (Stratum 0; later source). Enki is the son of Nammu (lines 12-23).
+
 <a id="pre_goe_dilmun_quay"></a>
 
 ### Did primeval Dilmun have a river quay for trade?
 
-- **C104 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -4, [step O9](origins_detailed.md#dilmun)). No cities, ships, or river quays exist prior to the Great Oxidation Event; the quay is a Bronze Age Bahrain/Dilmun trading-port rewrite.
+- **C104 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -5, [step O9](origins_detailed.md#dilmun)). No cities, ships, or river quays exist prior to the Great Oxidation Event; the quay is a Bronze Age Bahrain/Dilmun trading-port rewrite.
 - **C105 Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Ninsikila complains that Dilmun is 'a city that has no river quay' (lines 33-39), reflecting historical Bronze Age Dilmun (Bahrain) as a maritime trading hub.
 
 <a id="early_goe_talking_mammals"></a>
 
 ### Was there a talking fox when oxygen first appeared?
 
-- **C3 Kept: Post-Oxidation Pre-Human Geologic & Paleolithic Record** (Stratum -3, [step O12](origins_detailed.md#great_oxidation)). Complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary.
+- **C3 Kept: Post-Oxidation Pre-Human Geologic & Paleolithic Record** (Stratum -4, [step O12](origins_detailed.md#great_oxidation)). Complex aerobic terrestrial mammals (and speech-capable foxes) do not exist at the early Great Oxidation boundary.
 - **C4 Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). A talking fox offers to bring Ninhursag back to Enki. Placing this when oxygen first appeared is our reading.
 
 <a id="pre_goe_aerobic_flora"></a>
 
 ### Were there fruit and trees before oxygen?
 
-- **C1 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -4, [step O12](origins_detailed.md#great_oxidation)). No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event.
+- **C1 Kept: Pre-Oxidation Anoxic Geologic Record** (Stratum -5, [step O12](origins_detailed.md#great_oxidation)). No aerobic flowering fruit or woody trees exist prior to the Great Oxidation Event.
 - **C2 Rejected: Enki & Ninhursag** (Stratum 0; physical evidence). Garden fruit (cucumbers, apples, grapes) and a plant called the 'tree' plant appear. Placing them before oxygen is our reading.
 
 <a id="watcher_labor_crisis_nature"></a>
@@ -167,16 +165,6 @@ To search: `./askDb rejected flood` (any word, source or question).
 - **C26 Rejected: Atrahasis** (Stratum 1; later source). Junior gods burn their tools and surround Enlil's house at night, ready to fight (Atrahasis I 41–77).
 - **C27 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6–10 reframes the Watchers as rebellious heavenly angels who swear an oath on Mount Hermon and are bound underground.
 - **C28 Rejected: New Testament: Jude & 2 Peter** (Stratum 7, ~60–120 CE; later source). Jude 6 and 2 Peter 2:4 adopt the rebellious-angels-bound-in-Tartarus framing from Stratum 5 1 Enoch.
-
-<a id="human_creation_mechanism"></a>
-
-### How were humans made?
-
-The human is planted in the womb, as a seed is planted in the ground. *(Our reading of the kept texts together.)*
-
-- **C9 Kept: Enki & Ninmah** (Stratum 0, [step O18](origins_detailed.md#humans)). Humans are formed from wet clay from the top of the Abzu: the birth-goddesses nip it off, and Nammu gives birth to the human while they stand by.
-- **C10 Kept: The Song of the Hoe** (Stratum 0, [step O18](origins_detailed.md#humans)). Enlil has the hoe place the first model of mankind in the brick mould at Uzumua, and people break through the soil (lines 18-27).
-- **C11 Rejected: Atrahasis** (Stratum 1; later source). Humans are formed by slaughtering the god We-ila (also read Ilawela or Geshtu-e) and mixing his flesh and blood with clay (Atrahasis I 208–230).
 
 <a id="human_makers"></a>
 
@@ -203,13 +191,6 @@ The gods make humans together. *(Our reading of the kept texts together.)*
 - **C29 Kept: Enki & Ninmah** (Stratum 0, [step O19](origins_detailed.md#impaired_prototypes)). Creation includes Ninmah's six impaired people, and Enki's Umul.
 - **C30 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 1:31 pronounces all human creation 'very good'.
 
-<a id="divine_beer_intoxication"></a>
-
-### Do the gods ever get drunk on beer?
-
-- **C63 Kept: Enki & Ninmah** (Stratum 0, [step O19](origins_detailed.md#impaired_prototypes)). Enki and Ninmah drink beer until their hearts are elated and then shape impaired humans at the feast (lines 52–61).
-- **C64 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis removes divine intoxication entirely and shifts post-Flood drunkenness onto the human survivor Noah (Gen 9:20–21).
-
 <a id="clothing_culture_trigger"></a>
 
 ### Does human clothing and civilization require moral sin?
@@ -223,13 +204,6 @@ The gods make humans together. *(Our reading of the kept texts together.)*
 
 - **C102 Kept: Debate Between Sheep and Grain** (Stratum 0, [step O73](origins_detailed.md#shepherd_vs_farmer)). Enki rules before Enlil that Grain is greater than Sheep, Sheep must fall on her knees before Grain, and people must submit to the yoke of Grain (lines 180–191).
 - **C103 Rejected: Genesis** (Stratum 4, ~6th–5th c. BCE; later source). Genesis 4:2–5 reverses the verdict: the LORD has respect for Abel the shepherd's flock offering and not for Cain the farmer's grain offering.
-
-<a id="sage_initial_commission"></a>
-
-### Were the antediluvian instructors originally commissioned, or rogue rebels from the start?
-
-- **C59 Kept: Apkallu Texts: Erra Epic & Bit Meseri** (Stratum 3, [step O27](origins_detailed.md#apkallu_sages)). In the Erra Epic and Bit Meseri, the seven antediluvian apkallu sages were originally commissioned by Ea (Enki) to instruct humanity before being banished back to the Apsu.
-- **C60 Rejected: Aramaic 1 Enoch / Book of Watchers** (Stratum 5, ~3rd–2nd c. BCE; later source). 1 Enoch 6–8 erases any prior divine commission, presenting the Watchers as rogue rebels from the start.
 
 <a id="flood_cause"></a>
 
@@ -368,6 +342,7 @@ Left out by decision, not defeated by an earlier source.
 - **The Gutians taking the kingship of Sumer, as a story step between O42 and O66** (project owner, 2026-12-20). No clear relevance to the story. The Sumerian King List (lines 308-340) says the kingship went from Uruk to the army of Gutium, where 21 kings ruled until it returned to Uruk and then passed to Ur. The proposal read them as the wild line ruling the black-headed people, which the text does not say. It was never given a step number.
 - **Queen Hetepheres II's yellow hair in the Tomb of Meresankh III (~2500 BCE)** (project owner, 2026-12-20). Egyptologists debate whether the yellow hair outlined in red on Hetepheres II's relief (Giza G 7530-7540) represents natural blond hair or a dyed/gilded wig, so it is set aside as ambiguous evidence for fair hair.
 - **The Instructions of Shuruppak as an early witness to Ziusudra and the Flood** (Claude, 2026-12-20). The Early Dynastic version from Abu Salabikh has no Ziusudra, no Flood and no gods: Shuruppak advises an unnamed son. Ziusudra and his grandfather Ubar-Tutu, which tie it to the Flood, were added in the Old Babylonian version (Sallaberger 2018). The early version is practical advice and tells nothing of origins.
+- **Ukg 15 (AO 4153, ~2400 BCE), where long ago the sun 'did not get up early' and the moon did not appear** (project owner, 2026-12-20). Not relevant: it does not contradict O1. The text says the sun did not rise, not that there was no sun, so it changes nothing in the story. Read in Lisman 2013, ch. 2.1.2.
 - **O12: oxygen enabling trees and wood, and the noun entry for timber** (project owner, 2026-12-20). A leftover from Kalambo Falls (O21), which is no longer a story step. Nothing else in the story uses wood. The timber fact stays in the database because O21 needs it.
 
 ## Not contradictions
@@ -377,3 +352,7 @@ Evidence that seemed to contradict the story, but does not.
 - <a id="atum_and_nammu"></a>**Egypt's Atum as the first god, alone (Pyramid Texts)** ([step O1](origins_detailed.md#nammu), 2026-12-19). The Egyptian and Sumerian accounts arose at the same time, so neither is a later rewrite of the other, including on whether the water or Atum came first. Atum could have made Nammu, who then bears the senior gods. The texts name different children, and neither says where Nammu came from. This is our reading; no text says Atum made her.
 - <a id="needles_and_tame_sheep"></a>**Bone sewing needles (~45,000 years old) and the first tame sheep (~11,000-8,000 BCE)** ([step O25](origins_detailed.md#sheep_and_grain), 2026-12-19). Sheep and Grain gives no dates, so finds with dates cannot contradict when people got clothes and sheep. It also describes wool weaving and farming in the Land, not whether Ice Age hunters ever sewed hides.
 - <a id="watchers_own_food_before_humans"></a>**Bread and beer at the gods' feast right after human creation (Enki and Ninmah)** ([step O25](origins_detailed.md#sheep_and_grain), 2026-12-19). The gods and Watchers existed long before humans and were already making food of their own; they were not starving until humans learned to farm. Sheep and Grain says early humans in the Land did not yet know bread or clothing until the gods gave them Sheep and Grain, which does not contradict the gods already having bread at their own feast.
+- **C11 Atrahasis** (2026-12-20). Humans are formed by slaughtering the god We-ila (also read Ilawela or Geshtu-e) and mixing his flesh and blood with clay (Atrahasis I 208–230). Enki and Ninmah tells of clay and does not mention a slain god. It does not say there was none.
+- **C60 Aramaic 1 Enoch / Book of Watchers** (2026-12-20). 1 Enoch 6–8 opens with the Watchers rebelling, and does not mention an earlier commission. Leaving out the commission does not deny it, and a rebellion can follow one.
+- **C64 Genesis** (2026-12-20). Genesis does not mention gods drinking. Noah, the Flood survivor, gets drunk on wine (Gen 9:20–21). Noah drinking does not mean the gods never did.
+- **C72 Aramaic 1 Enoch / Book of Watchers** (2026-12-20). Post-Alexander 1 Enoch shifts deliverance into a cosmic apocalypse of imprisoned Watchers and demonic conflict. The prophets do not mention a war with the Watchers, and do not rule one out.
