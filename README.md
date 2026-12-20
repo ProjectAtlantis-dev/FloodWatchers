@@ -13,14 +13,6 @@ The story runs mainly up to the Flood, because that is where the foundational co
 
 **The main product is [origins_plain.md](origins_plain.md): the story itself, in plain English.** Start there. Everything else in this repository exists to build it, check it or show where it comes from.
 
-## The Story in Brief
-
-The gods are born in a dark ocean, in a world without oxygen. Then oxygen reaches the air, and with it come aging and death. Humans are made to work in that new world, and they multiply until the gods send a Flood.
-
-**Read the full story in [origins_plain.md](origins_plain.md).**
-
-The link between oxygen and aging is our reading, not something the tablets say. `./askDb inferences` lists everything we add to the texts.
-
 ## How It Works
 
 All facts, causal dependencies, textual claims, motifs, and quotes live in [db/seed.py](db/seed.py), and all logic lives in SQLite views and triggers in [db/schema.sql](db/schema.sql). Earlier texts defeat later ones that contradict them (`v_rejected_claims`), undated myths are ordered by explicit dependencies (`dependencies`), and classifications like `is_human`, `is_hybrid`, `is_flood_lethal`, and `could_have_built` are derived declaratively from the database—never hardcoded.
