@@ -4,12 +4,11 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O80](origins_detailed.md#dilmun_sealing), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
 | [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
 | [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
-| [dilmun](#dilmun) | place | Dilmun | [O14](origins_detailed.md#eight_deities) | [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
-| [fire](#fire) | thing | fire | [O70](origins_detailed.md#fire) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
+| [dilmun](#dilmun) | place | Dilmun | [O89](origins_detailed.md#healing_offices) | [O81](origins_detailed.md#ninti_rib), [O80](origins_detailed.md#dilmun_sealing), [O15](origins_detailed.md#terraforming_pause), [O90](origins_detailed.md#dilmun_famine), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
 | [beer](#beer) | thing | beer | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
@@ -24,6 +23,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [eridu](#eridu) | place | Eridu | [O26](origins_detailed.md#antediluvian_cities) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
 | [boat](#boat) | thing | boat, reed, bitumen | [O29](origins_detailed.md#flood_warning) | — |
 | [kish](#kish) | place | Kish | [O34](origins_detailed.md#post_flood_kingship) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
+| [fire](#fire) | thing | fire | [O70](origins_detailed.md#fire) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
 | [uruk](#uruk) | place | Uruk | [O37](origins_detailed.md#me_transfer) | [O38](origins_detailed.md#divine_human_hybrids), [O40](origins_detailed.md#gilgamesh) |
 | [babylon](#babylon) | place | Babylon | [O43](origins_detailed.md#hammurabi_delegation) | — |
 
@@ -37,7 +37,7 @@ Deep subterranean anoxic freshwater beneath the earth, feeding surface waterwork
 - **Terms:** Abzu, Apsu
 - **Introduced at:** [O3](origins_detailed.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
+- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O80](origins_detailed.md#dilmun_sealing), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
 
 <a id="clay"></a>
 
@@ -83,21 +83,8 @@ A region of the land, sealed off from oxidizing air so that no one inside grows 
 
 - **Kind:** place
 - **Terms:** Dilmun
-- **Introduced at:** [O14](origins_detailed.md#eight_deities) — Eight Specialist Healing Deities Born & Dilmun Sealed Under Ensag
-- **Tracked fact:** `dilmun_sealed`
-- **Subsequent uses:** [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
-
-<a id="fire"></a>
-
-## Fire (`fire`)
-
-Possible only once there is oxygen in the air, and uses that oxygen up, so the gods see it as cleansing.
-
-- **Kind:** thing
-- **Terms:** fire
-- **Introduced at:** [O70](origins_detailed.md#fire) — Fire (Possible Only Once There Is Oxygen)
-- **Tracked fact:** `fire`
-- **Subsequent uses:** [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
+- **Introduced at:** [O89](origins_detailed.md#healing_offices) — Offices for the Eight Healing Gods
+- **Subsequent uses:** [O81](origins_detailed.md#ninti_rib), [O80](origins_detailed.md#dilmun_sealing), [O15](origins_detailed.md#terraforming_pause), [O90](origins_detailed.md#dilmun_famine), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
 
 <a id="canals"></a>
 
@@ -261,6 +248,18 @@ First seat of post-Flood kingship lowered from heaven.
 - **Kind:** place
 - **Terms:** Kish
 - **Introduced at:** [O34](origins_detailed.md#post_flood_kingship) — Post-Flood Kingship Restored & Uneven Lifespan Decline
+- **Subsequent uses:** [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
+
+<a id="fire"></a>
+
+## Fire (`fire`)
+
+Possible only once there is oxygen in the air, and uses that oxygen up, so the gods see it as cleansing.
+
+- **Kind:** thing
+- **Terms:** fire
+- **Introduced at:** [O70](origins_detailed.md#fire) — Fire (Possible Only Once There Is Oxygen)
+- **Tracked fact:** `fire`
 - **Subsequent uses:** [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
 
 <a id="uruk"></a>
