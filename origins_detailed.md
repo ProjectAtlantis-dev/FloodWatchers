@@ -16,7 +16,7 @@ Each step keeps its O number for good. Those numbers are names, not positions: r
 
 Later aliases are listed where they begin; see [figures.md](figures.md) and [nouns.md](nouns.md).
 
-## 1. The Ocean World
+## 1. A World Without Oxygen
 
 **Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [IAS 114](https://hdl.handle.net/1887/20756) · [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm)
 
@@ -45,13 +45,13 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 **Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm)
 
-- **O72** <a id="first_dry_land"></a>Dry land first emerges above the primeval ocean (~3.3–3.2 Ga) under a sky with no oxygen. The sun has always drawn fresh water out of the salt sea by evaporation, leaving the salt behind, but the rain fell straight back into the sea. Now the land catches it, and fresh water can gather on the surface.
+- **O72** <a id="first_dry_land"></a>The first dry land rises out of the ocean (~3.3–3.2 Ga). The whole world is still without oxygen: there is none in the air above, just as there is none in the water below.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu)
-- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) separates Heaven ([An](figures.md#sky_god)) from Earth ([Ki](figures.md#earth_goddess)) with the hoe, and daylight breaks forth. This brings the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that [dry land](nouns.md#dry_land) has emerged. The sun was already there, but its light reached nothing below until [Enlil](figures.md#executive_god) opened the way.
+- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) hastens to separate Heaven ([An](figures.md#sky_god)) from Earth ([Ki](figures.md#earth_goddess)). He does it with the hoe, and daylight breaks forth. The sun was already shining, but its light could not get through while heaven and earth were joined. Now the gods can come up out of the dark ocean onto sunlit [dry land](nouns.md#dry_land).
   - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 1-7; lines 8-17
   - *Rests on:* [O1](#nammu), [O5](#ninhursag), [O72](#first_dry_land)
-- **O6** <a id="realms_divided"></a>Once heaven and earth are apart, [An](figures.md#sky_god) takes the heavens for himself and [Enlil](figures.md#executive_god) takes the earth and lives there, and the nether world ([Kur](nouns.md#kur)) is given to [Ereshkigal](figures.md#underworld_queen).
+- **O6** <a id="realms_divided"></a>With heaven and earth apart, the realms are shared out. [An](figures.md#sky_god) takes the heavens for himself, [Enlil](figures.md#executive_god) takes the earth and lives there, and [Ereshkigal](figures.md#underworld_queen) is given the nether world ([Kur](nouns.md#kur)).
   - *From:* [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm) Version A, from Nibru, Urim, and elsewhere, lines 1-26
   - *Rests on:* [O2](#ki)
 
