@@ -2,7 +2,7 @@
 
 37 rejected claims and 1 undecided question, in the order they come up in [origins_plain.md](origins_plain.md).
 
-When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Early Dynastic Sumerian texts (Stratum -2) are older than the Stratum 0 ones and overrule them. Equally old texts that disagree stay undecided, and so do Egypt and Sumer, which grew up side by side. Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A later claim can also be held undecided by decision: the earlier one still stands in the story, but the later one is not counted as rejected.
+When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Early Dynastic Sumerian texts (Stratum -2) are older than the Stratum 0 ones and overrule them. Equally old texts that disagree stay undecided, and so do Egypt and Sumer, which grew up side by side. Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A claim that goes beyond the texts is allowed the first time something is mentioned, as long as nothing said up to that point conflicts with it. A later claim can also be held undecided by decision: the earlier one still stands in the story, but the later one is not counted as rejected.
 
 O numbers are steps, C numbers are claims and S numbers are sources. They are permanent: a claim keeps its number even if it stops being kept or rejected.
 

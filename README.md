@@ -7,6 +7,7 @@ The goal of this project is to assemble a coherent human origins story from the 
 - **The oldest tablets come next.** The earliest written sources are a handful of Early Dynastic tablets (~2600–2400 BCE): the *Barton Cylinder*, *IAS 114*, the *Kesh Temple Hymn* and *Ezinan's Seven Children*. They are centuries older than the well-known Sumerian poems and overrule them.
 - **The Sumerian poems fill in most of the story.** Works such as *Enki and Ninmah* and the *Eridu Genesis* (~2100–1900 BCE) stand unless physical evidence or an older text contradicts them. They were passing on older stories, so the events need not have happened in Sumer.
 - **Silence is not a contradiction.** A claim is never rejected just because another text leaves it out.
+- **A new claim may go beyond the texts.** An unsupported claim is allowed the first time something is mentioned, as long as it conflicts with nothing said up to that point.
 - **Everything has to fit together.** Each step comes after the steps it depends on, and falls if a claim it needs is rejected.
 
 The story runs mainly up to the Flood, because that is where the foundational concepts are laid down: where the gods come from, how oxygen brought aging and death, why humans were made and by whom, how farming, cities and kingship began, and why human life has limits. What comes after the Flood is kept short and builds on those concepts.

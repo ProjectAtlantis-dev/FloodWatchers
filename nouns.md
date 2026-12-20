@@ -17,7 +17,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [afflicted_ones](#afflicted_ones) | creature | afflicted ones, Umul | [O19](origins_detailed.md#impaired_prototypes) | [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps) |
 | [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
 | [grain](#grain) | thing | grain, barley, flax | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O64](origins_detailed.md#black_headed_people), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
-| [sumer](#sumer) | place | Sumer | [O24](origins_detailed.md#grain_to_sumer) | [O36](origins_detailed.md#world_order_allotment) |
+| [sumer](#sumer) | place | Sumer | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O36](origins_detailed.md#world_order_allotment) |
 | [agriculture](#agriculture) | thing | wool, plough, sheepfold | [O25](origins_detailed.md#sheep_and_grain) | [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine) |
 | [favored_ones](#favored_ones) | creature | Favored Ones, black-headed people | [O64](origins_detailed.md#black_headed_people) | [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
 | [kingship](#kingship) | institution | kingship | [O26](origins_detailed.md#antediluvian_cities) | [O33](origins_detailed.md#post_flood_famine), [O34](origins_detailed.md#post_flood_kingship), [O37](origins_detailed.md#me_transfer), [O42](origins_detailed.md#gilgamesh_death) |
@@ -192,7 +192,7 @@ Southern Mesopotamia ('the Land') where grain, sheep, and early Sumerian cities 
 - **Kind:** place
 - **Terms:** Sumer
 - **Introduced at:** [O24](origins_detailed.md#grain_to_sumer) — Grain Locked in the Mountain, then Sought for Sumer
-- **Subsequent uses:** [O36](origins_detailed.md#world_order_allotment)
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O36](origins_detailed.md#world_order_allotment)
 
 <a id="agriculture"></a>
 

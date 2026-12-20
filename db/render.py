@@ -372,6 +372,16 @@ def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
         "SELECT node_id, statement FROM node_inferences WHERE kind = 'mechanism'")}
     raw_bodies = {nid: f'{nodes_map[nid]["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}' for nid in tree["topo_order"]}
     tpl, auto = _build_ref_registry(conn, tree["topo_order"], raw_bodies)
+    if not detailed:
+        # The plain version lists only aliases its own text uses.
+        used = re.sub(r"[{}]", "", " ".join(raw_bodies.values()))
+        kept: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+        for phase, rows in changes.items():
+            for main, aliases in rows:
+                names = [a for a in aliases.split(", ") if re.search(rf"\b{re.escape(a)}\b", used)]
+                if names:
+                    kept[phase].append((main, ", ".join(names)))
+        changes = kept
 
     lines = [
         "# The Origin",
@@ -506,7 +516,7 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
         "When two sources answer the same question differently, the earlier one is kept and the later one is rejected. "
         "Physical evidence also overrules a text. Early Dynastic Sumerian texts (Stratum -2) are older than the Stratum 0 ones and overrule them. "
         "Equally old texts that disagree stay undecided, and so do Egypt and Sumer, which grew up side by side. "
-        "Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A later claim can also be held undecided by decision: "
+        "Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A claim that goes beyond the texts is allowed the first time something is mentioned, as long as nothing said up to that point conflicts with it. A later claim can also be held undecided by decision: "
         "the earlier one still stands in the story, but the later one is not counted as rejected.",
         "",
         "O numbers are steps, C numbers are claims and S numbers are sources. They are permanent: a claim keeps its number even if it "
