@@ -14,7 +14,8 @@ DB_PATH = ROOT_DIR / "solaris.db"
 
 # Headings of the story: (step each one starts at, heading). Splitting or renaming one never touches a step.
 PHASES = [
-    ("nammu", "The World Without Oxygen"),
+    ("nammu", "The Underwater World Without Oxygen"),
+    ("ki", "Dry Land & Daylight"),
     ("the_planting", "The Eight Plants"),
     ("great_oxidation", "Oxygen Reaches the Air"),
     ("fire", "Fire Becomes Possible"),
@@ -101,13 +102,13 @@ SOURCES = [
 NODES = [
     # --- Pre-Oxidation Anoxic World, Terraforming Crew & Biosphere Seeding ---
     ("nammu", "Nammu (Primeval Liquid Ocean under Oxygen-Free Air)", "tradition", "environment",
-     "Nammu is the primeval mother, who gives birth to Heaven (An) and Earth (Ki)."),
+     "Nammu is the primeval mother, the first ocean (her name is written with the sign for the deep water, engur)."),
     ("ki", "Ki (Dry Anoxic Earth Separated from Sky An)", "tradition", "environment",
-     "{Enlil} separates Heaven ({An}) from Earth (Ki) with the hoe, and daylight breaks forth."),
+     "{Enlil} separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth."),
     ("abzu", "Abzu / Engur (Anoxic Freshwater Subterranean Deep)", "tradition", "environment",
-     "The Abzu, also called the Engur, is deep, flowing fresh water underground, with wet clay at its top."),
+     "The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top."),
     ("enki", "Enki (Master Planner & Bio-Engineer Underwater in Anoxic Abzu)", "tradition", "agent",
-     "{Nammu} gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the {Abzu} / Engur, rather than on dry land."),
+     "{Nammu} gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the {Abzu} / Engur."),
     ("ninhursag", "Ninhursag & Senior Birth-Goddesses", "tradition", "agent",
      "{Nammu} also gives birth to the other senior gods and goddesses—including Enlil, Ereshkigal, Ninhursag, and the birth-goddesses skilled in womb-gestation and midwifery."),
     ("realms_divided", "Heaven, Earth & the Nether World Divided", "tradition", "event",
@@ -270,17 +271,18 @@ INFERENCE_ANSWERS = {
 # What this model adds beyond the texts: (node, kind, statement, fact that rests on it or None). Printed apart from the step.
 NODE_INFERENCES = [
     ("nammu", "mechanism",
-     "Nammu is the first ocean (her name is written with the sign for the deep water, engur). It covered the world in darkness, under air with no oxygen and no daylight.", None),
+     "The primeval ocean covered the world in darkness, under air with no oxygen and no daylight.", None),
     ("ki", "mechanism", "Dry land first emerges above the primeval ocean (~3.3–3.2 Ga, Singhbhum, Pilbara and Kaapvaal cratons) under a sky with no oxygen, and daylight reaches the surface.", None),
     ("abzu", "mechanism", "The water of the Abzu is pitch-dark and has no oxygen in it, with no day or night, and it can feed waterworks on the surface.", None),
-    ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the dry land of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet.", None),
+    ("ninhursag", "mechanism", "The senior gods and goddesses are born underwater in the dark, oxygen-free primeval ocean.", None),
+    ("dilmun", "mechanism", "Dilmun is a region of its own, separate from the rest of Earth, and it has water from the start, though salty. The air of the wider planet still has no oxygen, so nothing ages anywhere yet.", None),
     ("the_planting", "mechanism",
      "She plants the seed in the watered ground. Until now the anaerobic world has been stable; these plants introduce a new biological cycle, giving off free oxygen.", None),
     ("fire", "mechanism",
      "Fire needs oxygen, so nothing could burn before now. It also uses up the oxygen around it, and that is why the gods see fire as cleansing.", None),
     ("enki_sickness", "mechanism",
      "The sickness is oxidation: by eating the plants grown from his own seed, {Enki} takes in the oxygen his own line helped to make—just as oxygen in the air now reaches {Dilmun} and poisons the anaerobic world that produced it. The plants go on splitting water inside him, and he is the god of water, so he carries the oxygen with him wherever he goes. Going home to the {Abzu} cannot save him; only {Ninhursag}'s life-giving eye could shield him, and she has turned it away.", None),
-    ("terraforming_infra", "mechanism", "Only now that dry land has emerged and {Enlil} holds the sunlit earth can he bring the {Watchers} up out of the dark ocean depths onto dry land. This is the first time the {Watchers} do heavy work in Earth's daylight and oxidizing air.", None),
+    ("terraforming_infra", "mechanism", "Because {dry land} has emerged and {Enlil} holds the sunlit earth, he brings the {Watchers} out of sealed, oxygen-free {Dilmun} onto the open earth to dig canals. This is the first time the {Watchers} do heavy work in Earth's daylight and oxidizing air.", None),
     ("labor_breaking_point", "mechanism",
      "The oxidizing air is what wore the {Watchers} down, because they come from the world before oxygen.", None),
     ("eight_deities", "mechanism",
@@ -329,7 +331,7 @@ NODE_INFERENCES = [
      "Painted as deliberate ethnic markers for peoples west of Egypt, these reliefs show fair-haired, blue-eyed populations living across North Africa as well as the Aegean—far outside the Land of the black-headed people.", None),
     ("homer_fair_hair", "mechanism",
      "This is the earliest surviving literary witness to fair-haired humans. Coming from the same Aegean world as the Akrotiri frescoes, it confirms that the fair-haired wild line—descended from the workers who escaped and untouched by the Flood's targeting of the black-headed people—survived and grew into peoples of its own beyond Mesopotamia.", None),
-    ("watchers", "mechanism", "The gods shine, and their colour is the blue of lapis lazuli. Deep underwater they know only darkness, with no day or night.", None),
+    ("watchers", "mechanism", "The gods shine, and their colour is the blue of lapis lazuli. Deep underwater they knew only darkness, with no day or night.", None),
     ("homo_record", "mechanism", "These wild humans come from the workers who escaped.", None),
     ("adapa_obedience_mortality", "mechanism", "The {fire} burns the oxygen of Earth off him before he goes in. The breath of An is not the air of Earth: it would have freed people from oxidation, but Adapa refused it, so they go on aging. An can still offer it, but {Enki} is the one who swore after the Flood that no human would live forever again, so he keeps his oath by warning Adapa off. Adapa's title of sage is the one the seven fish-sages had. They are gone, so a human now holds it, and through him order comes back to mankind.", None),
     ("me_transfer", "mechanism", "This gives Uruk a {kingship} of its own, after {Kish}.", None),
@@ -1448,6 +1450,7 @@ TRACKED_NOUNS = [
     ("reed", "boat"),
     ("bitumen", "boat"),
     ("fire", "fire"),
+    ("dry land", "dry_land"),
     ("weave", "domesticated_agriculture_clothing"),
 ]
 
@@ -1466,6 +1469,9 @@ NOUNS = [
     ("clay", "Abzu clay", "thing", "abzu", "abzu_clay",
      "Wet clay from the top of the Abzu (im ugu abzu-ka), used to form the first humans.",
      ["clay"]),
+    ("dry_land", "Dry land (Ki)", "place", "ki", "dry_land",
+     "First emergent continental land (~3.3–3.2 Ga) separated from Heaven (An) by Enlil.",
+     ["dry land"]),
     ("kur", "Nether world (Kur)", "place", "realms_divided", "nether_world",
      "The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.",
      ["Kur", "nether world"]),

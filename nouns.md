@@ -6,8 +6,9 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 |---|---|---|---|---|
 | [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished), [O71](origins_plain.md#atlantis) |
 | [clay](#clay) | thing | clay | [O3](origins_plain.md#abzu) | [O18](origins_plain.md#humans) |
+| [dry_land](#dry_land) | place | dry land | [O2](origins_plain.md#ki) | [O16](origins_plain.md#terraforming_infra) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_plain.md#realms_divided) | [O42](origins_plain.md#gilgamesh_death) |
-| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh) |
+| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O16](origins_plain.md#terraforming_infra), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh) |
 | [fire](#fire) | thing | fire | [O70](origins_plain.md#fire) | [O14](origins_plain.md#eight_deities), [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_plain.md#terraforming_infra) | [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_plain.md#terraforming_infra) | [O35](origins_plain.md#adapa_obedience_mortality) |
@@ -47,6 +48,18 @@ Wet clay from the top of the Abzu (im ugu abzu-ka), used to form the first human
 - **Tracked fact:** `abzu_clay`
 - **Subsequent uses:** [O18](origins_plain.md#humans)
 
+<a id="dry_land"></a>
+
+## Dry land (Ki) (`dry_land`)
+
+First emergent continental land (~3.3–3.2 Ga) separated from Heaven (An) by Enlil.
+
+- **Kind:** place
+- **Terms:** dry land
+- **Introduced at:** [O2](origins_plain.md#ki) — Ki (Dry Anoxic Earth Separated from Sky An)
+- **Tracked fact:** `dry_land`
+- **Subsequent uses:** [O16](origins_plain.md#terraforming_infra)
+
 <a id="kur"></a>
 
 ## Nether world (Kur) (`kur`)
@@ -69,7 +82,7 @@ A region of its own, separate from the dry land, with salt pools turned fresh fr
 - **Terms:** Dilmun
 - **Introduced at:** [O9](origins_plain.md#dilmun) — Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)
 - **Tracked fact:** `irrigated_soil`
-- **Subsequent uses:** [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh)
+- **Subsequent uses:** [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O16](origins_plain.md#terraforming_infra), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh)
 
 <a id="fire"></a>
 
