@@ -143,6 +143,29 @@ def verify_claim_rules(conn: sqlite3.Connection) -> None:
             conn.execute("RELEASE claim_rule_test")
 
 
+def verify_held_claims(conn: sqlite3.Connection) -> None:
+    """Holding one later claim open spares that claim only; the earliest claim still stands and other late claims still lose."""
+    conn.execute("SAVEPOINT held_test")
+    try:
+        conn.execute("INSERT INTO topics (id, description) VALUES ('__test_held__', 'test')")
+        for source, stratum, value in [("__test_old__", 0, "no"), ("__test_open__", 7, "yes"), ("__test_late__", 8, "yes")]:
+            conn.execute("INSERT INTO sources (id, label, stratum) VALUES (?, ?, ?)", (source, source, stratum))
+            conn.execute("INSERT INTO source_claims (source_id, topic_id, value, statement) VALUES (?, '__test_held__', ?, 'test')", (source, value))
+
+        def column(sql: str) -> set:
+            return {r[0] for r in conn.execute(sql)}
+
+        lost = "SELECT later_source_id FROM v_rejected_claims WHERE topic_id = '__test_held__'"
+        assert column(lost) == {"__test_open__", "__test_late__"}, "Late claims were not rejected before any was held!"
+        conn.execute("INSERT INTO held_claims VALUES ('__test_open__', '__test_held__', 'test', 'model', '2026-01-01')")
+        assert column(lost) == {"__test_late__"}, f"Holding one claim changed the wrong rejections: {column(lost)}"
+        stands = column("SELECT source_id FROM v_accepted_claims WHERE topic_id = '__test_held__'")
+        assert stands == {"__test_old__"}, f"A held claim was accepted, or displaced the earliest one: {stands}"
+    finally:
+        conn.execute("ROLLBACK TO held_test")
+        conn.execute("RELEASE held_test")
+
+
 def verify_figure_rules(conn: sqlite3.Connection) -> None:
     """A name change alone is no contradiction, an inferred match is not merged but is flagged, and keys are fixed."""
     conn.execute("SAVEPOINT figure_test")
@@ -710,6 +733,7 @@ def verify_all(conn: sqlite3.Connection) -> None:
     verify_permanent_numbers(conn)
     verify_late_rewrites_are_defeated(conn)
     verify_claim_rules(conn)
+    verify_held_claims(conn)
     verify_figure_rules(conn)
     verify_motif_trace(conn)
     verify_set_aside(conn)

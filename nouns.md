@@ -4,24 +4,28 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_plain.md#abzu) | [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished) |
-| [clay](#clay) | thing | clay | [O3](origins_plain.md#abzu) | [O18](origins_plain.md#humans) |
-| [dry_land](#dry_land) | place | dry land | [O72](origins_plain.md#first_dry_land) | [O2](origins_plain.md#ki), [O16](origins_plain.md#terraforming_infra) |
-| [kur](#kur) | place | Kur, nether world | [O6](origins_plain.md#realms_divided) | [O42](origins_plain.md#gilgamesh_death) |
-| [dilmun](#dilmun) | place | Dilmun | [O9](origins_plain.md#dilmun) | [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O16](origins_plain.md#terraforming_infra), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh) |
-| [fire](#fire) | thing | fire | [O70](origins_plain.md#fire) | [O14](origins_plain.md#eight_deities), [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
-| [canals](#canals) | thing | canal, silt | [O16](origins_plain.md#terraforming_infra) | [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine) |
-| [bread](#bread) | thing | bread | [O16](origins_plain.md#terraforming_infra) | [O35](origins_plain.md#adapa_obedience_mortality) |
-| [beer](#beer) | thing | beer | [O16](origins_plain.md#terraforming_infra) | — |
-| [grain](#grain) | thing | grain, barley, flax | [O25](origins_plain.md#sheep_and_grain) | [O62](origins_plain.md#famine_cull), [O33](origins_plain.md#post_flood_famine) |
-| [agriculture](#agriculture) | thing | wool, plough, sheepfold | [O25](origins_plain.md#sheep_and_grain) | [O33](origins_plain.md#post_flood_famine) |
-| [kingship](#kingship) | institution | kingship | [O26](origins_plain.md#antediluvian_cities) | [O33](origins_plain.md#post_flood_famine), [O34](origins_plain.md#post_flood_kingship), [O37](origins_plain.md#me_transfer), [O42](origins_plain.md#gilgamesh_death), [O43](origins_plain.md#hammurabi_delegation) |
-| [eridu](#eridu) | place | Eridu | [O26](origins_plain.md#antediluvian_cities) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
-| [boat](#boat) | thing | boat, reed, bitumen | [O29](origins_plain.md#flood_warning) | — |
-| [kish](#kish) | place | Kish | [O34](origins_plain.md#post_flood_kingship) | [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer) |
-| [sumer](#sumer) | place | Sumer | [O36](origins_plain.md#world_order_allotment) | — |
-| [uruk](#uruk) | place | Uruk | [O37](origins_plain.md#me_transfer) | [O38](origins_plain.md#divine_human_hybrids), [O40](origins_plain.md#gilgamesh) |
-| [babylon](#babylon) | place | Babylon | [O43](origins_plain.md#hammurabi_delegation) | — |
+| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O74](origins_detailed.md#brackish_food_crisis), [O9](origins_detailed.md#dilmun), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
+| [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
+| [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki), [O74](origins_detailed.md#brackish_food_crisis) |
+| [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
+| [dilmun](#dilmun) | place | Dilmun | [O9](origins_detailed.md#dilmun) | [O12](origins_detailed.md#great_oxidation), [O14](origins_detailed.md#eight_deities), [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
+| [fire](#fire) | thing | fire | [O70](origins_detailed.md#fire) | [O14](origins_detailed.md#eight_deities), [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
+| [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
+| [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O35](origins_detailed.md#adapa_obedience_mortality) |
+| [beer](#beer) | thing | beer | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer) |
+| [basket_carriers](#basket_carriers) | creature | basket carriers, basket carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people) |
+| [afflicted_ones](#afflicted_ones) | creature | afflicted ones, Umul | [O19](origins_detailed.md#impaired_prototypes) | [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps) |
+| [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
+| [grain](#grain) | thing | grain, barley, flax | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O64](origins_detailed.md#black_headed_people), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
+| [sumer](#sumer) | place | Sumer | [O24](origins_detailed.md#grain_to_sumer) | [O36](origins_detailed.md#world_order_allotment) |
+| [agriculture](#agriculture) | thing | wool, plough, sheepfold | [O25](origins_detailed.md#sheep_and_grain) | [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine) |
+| [favored_ones](#favored_ones) | creature | Favored Ones, black-headed people | [O64](origins_detailed.md#black_headed_people) | [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
+| [kingship](#kingship) | institution | kingship | [O26](origins_detailed.md#antediluvian_cities) | [O33](origins_detailed.md#post_flood_famine), [O34](origins_detailed.md#post_flood_kingship), [O37](origins_detailed.md#me_transfer), [O42](origins_detailed.md#gilgamesh_death) |
+| [eridu](#eridu) | place | Eridu | [O26](origins_detailed.md#antediluvian_cities) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
+| [boat](#boat) | thing | boat, reed, bitumen | [O29](origins_detailed.md#flood_warning) | — |
+| [kish](#kish) | place | Kish | [O34](origins_detailed.md#post_flood_kingship) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
+| [uruk](#uruk) | place | Uruk | [O37](origins_detailed.md#me_transfer) | [O38](origins_detailed.md#divine_human_hybrids), [O40](origins_detailed.md#gilgamesh) |
+| [babylon](#babylon) | place | Babylon | [O43](origins_detailed.md#hammurabi_delegation) | — |
 
 <a id="abzu"></a>
 
@@ -31,9 +35,9 @@ Deep subterranean anoxic freshwater beneath the earth, feeding surface waterwork
 
 - **Kind:** place
 - **Terms:** Abzu, Apsu
-- **Introduced at:** [O3](origins_plain.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
+- **Introduced at:** [O3](origins_detailed.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_plain.md#enki), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O18](origins_plain.md#humans), [O27](origins_plain.md#apkallu_sages), [O59](origins_plain.md#apkallu_banished)
+- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O74](origins_detailed.md#brackish_food_crisis), [O9](origins_detailed.md#dilmun), [O13](origins_detailed.md#enki_sickness), [O14](origins_detailed.md#eight_deities), [O18](origins_detailed.md#humans), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
 
 <a id="clay"></a>
 
@@ -43,21 +47,21 @@ Wet clay from the top of the Abzu (im ugu abzu-ka), used to form the first human
 
 - **Kind:** thing
 - **Terms:** clay
-- **Introduced at:** [O3](origins_plain.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
+- **Introduced at:** [O3](origins_detailed.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `abzu_clay`
-- **Subsequent uses:** [O18](origins_plain.md#humans)
+- **Subsequent uses:** [O18](origins_detailed.md#humans)
 
 <a id="dry_land"></a>
 
 ## Dry land (Ki) (`dry_land`)
 
-First emergent continental land (~3.3–3.2 Ga) rising above the primeval ocean, making it possible to separate sweet fresh water from the bitter salt sea.
+First emergent continental land (~3.3–3.2 Ga) rising above the primeval ocean. It catches the fresh water that the sun draws out of the salt sea, which until then rained straight back into it.
 
 - **Kind:** place
 - **Terms:** dry land
-- **Introduced at:** [O72](origins_plain.md#first_dry_land) — First Emergent Dry Land (~3.3–3.2 Ga)
+- **Introduced at:** [O72](origins_detailed.md#first_dry_land) — First Emergent Dry Land (~3.3–3.2 Ga)
 - **Tracked fact:** `dry_land`
-- **Subsequent uses:** [O2](origins_plain.md#ki), [O16](origins_plain.md#terraforming_infra)
+- **Subsequent uses:** [O2](origins_detailed.md#ki), [O74](origins_detailed.md#brackish_food_crisis)
 
 <a id="kur"></a>
 
@@ -67,9 +71,9 @@ The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.
 
 - **Kind:** place
 - **Terms:** Kur, nether world
-- **Introduced at:** [O6](origins_plain.md#realms_divided) — Heaven, Earth & the Nether World Divided
+- **Introduced at:** [O6](origins_detailed.md#realms_divided) — Heaven, Earth & the Nether World Divided
 - **Tracked fact:** `nether_world`
-- **Subsequent uses:** [O42](origins_plain.md#gilgamesh_death)
+- **Subsequent uses:** [O42](origins_detailed.md#gilgamesh_death)
 
 <a id="dilmun"></a>
 
@@ -79,9 +83,9 @@ A region of its own, separate from the dry land, with salt pools turned fresh fr
 
 - **Kind:** place
 - **Terms:** Dilmun
-- **Introduced at:** [O9](origins_plain.md#dilmun) — Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)
+- **Introduced at:** [O9](origins_detailed.md#dilmun) — Dilmun (Separate Pre-GOE Region, Freshened from the Abzu)
 - **Tracked fact:** `irrigated_soil`
-- **Subsequent uses:** [O12](origins_plain.md#great_oxidation), [O13](origins_plain.md#enki_sickness), [O14](origins_plain.md#eight_deities), [O15](origins_plain.md#terraforming_pause), [O16](origins_plain.md#terraforming_infra), [O18](origins_plain.md#humans), [O30](origins_plain.md#the_flood), [O40](origins_plain.md#gilgamesh)
+- **Subsequent uses:** [O12](origins_detailed.md#great_oxidation), [O14](origins_detailed.md#eight_deities), [O15](origins_detailed.md#terraforming_pause), [O16](origins_detailed.md#terraforming_infra), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
 
 <a id="fire"></a>
 
@@ -91,9 +95,9 @@ Possible only once there is oxygen in the air, and uses that oxygen up, so the g
 
 - **Kind:** thing
 - **Terms:** fire
-- **Introduced at:** [O70](origins_plain.md#fire) — Fire (Possible Only Once There Is Oxygen)
+- **Introduced at:** [O70](origins_detailed.md#fire) — Fire (Possible Only Once There Is Oxygen)
 - **Tracked fact:** `fire`
-- **Subsequent uses:** [O14](origins_plain.md#eight_deities), [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer)
+- **Subsequent uses:** [O14](origins_detailed.md#eight_deities), [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
 
 <a id="canals"></a>
 
@@ -103,9 +107,9 @@ Surface canals and piled silt dug by the junior Watchers in Harali and later mai
 
 - **Kind:** thing
 - **Terms:** canal, silt
-- **Introduced at:** [O16](origins_plain.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
+- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
 - **Tracked fact:** `surface_earthworks`
-- **Subsequent uses:** [O31](origins_plain.md#world_restart), [O33](origins_plain.md#post_flood_famine)
+- **Subsequent uses:** [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine)
 
 <a id="bread"></a>
 
@@ -115,9 +119,9 @@ Baked grain food already present among the gods before farming is handed down to
 
 - **Kind:** thing
 - **Terms:** bread
-- **Introduced at:** [O16](origins_plain.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
+- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
 - **Tracked fact:** `bread`
-- **Subsequent uses:** [O35](origins_plain.md#adapa_obedience_mortality)
+- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O35](origins_detailed.md#adapa_obedience_mortality)
 
 <a id="beer"></a>
 
@@ -127,20 +131,68 @@ Fermented grain drink drunk by the gods, as at Enki's banquet.
 
 - **Kind:** thing
 - **Terms:** beer
-- **Introduced at:** [O16](origins_plain.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
+- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling (Harali)
 - **Tracked fact:** `beer`
+- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer)
+
+<a id="basket_carriers"></a>
+
+## The Basket Carriers (`basket_carriers`)
+
+The first humans, shaped from Abzu clay by Enki, Nammu, Ninhursag and the birth-goddesses and set to carrying baskets (dusu) in place of the junior Watchers.
+
+- **Kind:** creature
+- **Terms:** basket carriers, basket carrier
+- **Introduced at:** [O18](origins_detailed.md#humans) — First Humans (Oxygen-Adapted Clay Workers Planted in the Womb)
+- **Tracked fact:** `o2_adapted_humans`
+- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people)
+
+<a id="afflicted_ones"></a>
+
+## The Afflicted Ones & Umul (`afflicted_ones`)
+
+Ninmah's six impaired creatures and Enki's afflicted newborn Umul, shaped at their beer-feast; given daily bread and posts, their afflictions pass into humans at large.
+
+- **Kind:** creature
+- **Terms:** afflicted ones, Umul
+- **Introduced at:** [O19](origins_detailed.md#impaired_prototypes) — Banquet Impaired Prototypes & Umul (Enki & Ninmah)
+- **Tracked fact:** `creation_frailty_prototypes`
+- **Subsequent uses:** [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps)
+
+<a id="wild_ones"></a>
+
+## The Wild Ones of the Steppe (`wild_ones`)
+
+Uncrafted humans born of wild breeding among the basket carriers, the afflicted ones, and each other; living on the steppe and mostly outside the Land, source of the fair-haired line.
+
+- **Kind:** creature
+- **Terms:** wild ones, wild line, wild humans
+- **Introduced at:** [O20](origins_detailed.md#homo_record) — Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud)
+- **Tracked fact:** `wild_humans`
+- **Subsequent uses:** [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair)
 
 <a id="grain"></a>
 
 ## Grain, barley & flax (`grain`)
 
-Cereal crops and flax brought down from heaven for human cultivation.
+Cereal crops and flax brought down from heaven, first locked in the mountain by Enlil and then sent down for human cultivation.
 
 - **Kind:** thing
 - **Terms:** grain, barley, flax
-- **Introduced at:** [O25](origins_plain.md#sheep_and_grain) — Civilization: Sheep & Grain Brought Down from the Holy Mound
-- **Tracked fact:** `domesticated_agriculture_clothing`
-- **Subsequent uses:** [O62](origins_plain.md#famine_cull), [O33](origins_plain.md#post_flood_famine)
+- **Introduced at:** [O24](origins_detailed.md#grain_to_sumer) — Grain Locked in the Mountain, then Sought for Sumer
+- **Tracked fact:** `grain_sought_for_sumer`
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O64](origins_detailed.md#black_headed_people), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine)
+
+<a id="sumer"></a>
+
+## Sumer (`sumer`)
+
+Southern Mesopotamia ('the Land') where grain, sheep, and early Sumerian cities take root.
+
+- **Kind:** place
+- **Terms:** Sumer
+- **Introduced at:** [O24](origins_detailed.md#grain_to_sumer) — Grain Locked in the Mountain, then Sought for Sumer
+- **Subsequent uses:** [O36](origins_detailed.md#world_order_allotment)
 
 <a id="agriculture"></a>
 
@@ -150,9 +202,21 @@ Domesticated herding, wool clothing, and plough agriculture given to humanity.
 
 - **Kind:** thing
 - **Terms:** wool, plough, sheepfold
-- **Introduced at:** [O25](origins_plain.md#sheep_and_grain) — Civilization: Sheep & Grain Brought Down from the Holy Mound
+- **Introduced at:** [O25](origins_detailed.md#sheep_and_grain) — Civilization: Sheep & Grain Brought Down from the Holy Mound
 - **Tracked fact:** `domesticated_agriculture_clothing`
-- **Subsequent uses:** [O33](origins_plain.md#post_flood_famine)
+- **Subsequent uses:** [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine)
+
+<a id="favored_ones"></a>
+
+## The Favored Ones (`favored_ones`)
+
+The black-headed people, the one human people the gods crafted to be their own. The title is ours, from the Song of the Hoe, where Enlil looks with favor at his black-headed people.
+
+- **Kind:** creature
+- **Terms:** Favored Ones, black-headed people
+- **Introduced at:** [O64](origins_detailed.md#black_headed_people) — The Black-Headed People Are Fashioned
+- **Tracked fact:** `favored_ones`
+- **Subsequent uses:** [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair)
 
 <a id="kingship"></a>
 
@@ -162,9 +226,9 @@ Delegated royal authority lowered from heaven before and after the Flood.
 
 - **Kind:** institution
 - **Terms:** kingship
-- **Introduced at:** [O26](origins_plain.md#antediluvian_cities) — Kingship Lowered & Five Antediluvian Cities Founded
+- **Introduced at:** [O26](origins_detailed.md#antediluvian_cities) — Kingship Lowered & Five Antediluvian Cities Founded
 - **Tracked fact:** `antediluvian_civilization`
-- **Subsequent uses:** [O33](origins_plain.md#post_flood_famine), [O34](origins_plain.md#post_flood_kingship), [O37](origins_plain.md#me_transfer), [O42](origins_plain.md#gilgamesh_death), [O43](origins_plain.md#hammurabi_delegation)
+- **Subsequent uses:** [O33](origins_detailed.md#post_flood_famine), [O34](origins_detailed.md#post_flood_kingship), [O37](origins_detailed.md#me_transfer), [O42](origins_detailed.md#gilgamesh_death)
 
 <a id="eridu"></a>
 
@@ -174,8 +238,8 @@ First of the five antediluvian cities, patron seat of Enki and home of the civic
 
 - **Kind:** place
 - **Terms:** Eridu
-- **Introduced at:** [O26](origins_plain.md#antediluvian_cities) — Kingship Lowered & Five Antediluvian Cities Founded
-- **Subsequent uses:** [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer)
+- **Introduced at:** [O26](origins_detailed.md#antediluvian_cities) — Kingship Lowered & Five Antediluvian Cities Founded
+- **Subsequent uses:** [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
 
 <a id="boat"></a>
 
@@ -185,7 +249,7 @@ Round reed-and-bitumen vessel built by Ziusudra / Atrahasis to preserve humanity
 
 - **Kind:** thing
 - **Terms:** boat, reed, bitumen
-- **Introduced at:** [O29](origins_plain.md#flood_warning) — Assembly Flood Decree & Enki's Wall-Warning to Ziusudra
+- **Introduced at:** [O29](origins_detailed.md#flood_warning) — Assembly Flood Decree & Enki's Wall-Warning to Ziusudra
 - **Tracked fact:** `boat`
 
 <a id="kish"></a>
@@ -196,18 +260,8 @@ First seat of post-Flood kingship lowered from heaven.
 
 - **Kind:** place
 - **Terms:** Kish
-- **Introduced at:** [O34](origins_plain.md#post_flood_kingship) — Post-Flood Kingship Restored & Uneven Lifespan Decline
-- **Subsequent uses:** [O35](origins_plain.md#adapa_obedience_mortality), [O37](origins_plain.md#me_transfer)
-
-<a id="sumer"></a>
-
-## Sumer (`sumer`)
-
-Southern Mesopotamia ('the Land') where grain, sheep, and early Sumerian cities take root.
-
-- **Kind:** place
-- **Terms:** Sumer
-- **Introduced at:** [O36](origins_plain.md#world_order_allotment) — Enki's Allotment of Lands, Rivers & Crafts
+- **Introduced at:** [O34](origins_detailed.md#post_flood_kingship) — Post-Flood Kingship Restored & Uneven Lifespan Decline
+- **Subsequent uses:** [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer)
 
 <a id="uruk"></a>
 
@@ -217,8 +271,8 @@ Patron city of Inanna receiving the civic decrees (me) from Eridu; seat of Meski
 
 - **Kind:** place
 - **Terms:** Uruk
-- **Introduced at:** [O37](origins_plain.md#me_transfer) — Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk
-- **Subsequent uses:** [O38](origins_plain.md#divine_human_hybrids), [O40](origins_plain.md#gilgamesh)
+- **Introduced at:** [O37](origins_detailed.md#me_transfer) — Transfer of the Me (Civic Decrees & Crafts) from Eridu to Uruk
+- **Subsequent uses:** [O38](origins_detailed.md#divine_human_hybrids), [O40](origins_detailed.md#gilgamesh)
 
 <a id="babylon"></a>
 
@@ -228,4 +282,4 @@ Historical Mesopotamian kingdom of Hammurabi (~1755 BCE).
 
 - **Kind:** place
 - **Terms:** Babylon
-- **Introduced at:** [O43](origins_plain.md#hammurabi_delegation) — Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE)
+- **Introduced at:** [O43](origins_detailed.md#hammurabi_delegation) — Layered Royal & Legal Delegation (Code of Hammurabi, ~1755 BCE)

@@ -561,7 +561,7 @@ WHERE p.node_id <> ft.origin_node
 
 -- Declaratively discovered witness & physical defeats:
 -- Later-tier claim disagrees with an accepted (earliest-tier, non-inference) claim on the SAME topic.
-CREATE VIEW v_rejected_claims AS
+CREATE VIEW v_defeats AS
 SELECT
   c_later.topic_id,
   CASE WHEN c_early.tier < 0 THEN 'physical_defeat' ELSE 'witness_defeat' END AS resolution_type,
@@ -583,6 +583,21 @@ WHERE c_early.tier < c_later.tier
   AND c_later.tier >= 0
   AND c_early.epistemic_status <> 'inference'
   AND c_early.answer <> c_later.answer;
+
+-- Later claims held undecided by decision instead of rejected. The earlier claim still stands in the story; this only
+-- keeps the later one open. Each row must be one the age rule would reject, so none can outlive its purpose.
+CREATE TABLE held_claims (
+  source_id  TEXT NOT NULL, topic_id TEXT NOT NULL,
+  reason     TEXT NOT NULL,
+  decided_by TEXT NOT NULL CHECK (decided_by IN ('user', 'model')),
+  decided_on TEXT NOT NULL CHECK (decided_on GLOB '????-??-??'),
+  PRIMARY KEY (source_id, topic_id),
+  FOREIGN KEY (source_id, topic_id) REFERENCES source_claims(source_id, topic_id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE VIEW v_rejected_claims AS
+SELECT d.* FROM v_defeats d
+WHERE NOT EXISTS (SELECT 1 FROM held_claims h WHERE h.source_id = d.later_source_id AND h.topic_id = d.topic_id);
 
 -- Our own inferences that contradict the accepted texts. Must be empty: an inference may add to a text, never overrule it.
 CREATE VIEW v_inference_conflicts AS

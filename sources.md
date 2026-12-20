@@ -18,7 +18,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Primary Specimens & Physical Thresholds:**
     - **Canyon Diablo meteorite** (`Pb-Pb` isochron, Patterson 1956): **~4,540,000,000 yrs BP** (Earth formation).
     - **Jack Hills detrital zircon** (Western Australia, `U-Pb`, Wilde et al. 2001; Valley et al. 2014): **~4,374,000,000 yrs BP** (oldest terrestrial crust mineral / liquid surface water inference).
-    - **First Emergent Continental Land** (Singhbhum Craton, India, alongside Pilbara & Kaapvaal cratons; Chowdhury et al., *PNAS* 2021): **~3,300,000,000–3,200,000,000 yrs BP** (first stable dry land rising above the primeval ocean, step [`ki`](origins_plain.md#ki)).
+    - **First Emergent Continental Land** (Singhbhum Craton, India, alongside Pilbara & Kaapvaal cratons; Chowdhury et al., *PNAS* 2021): **~3,300,000,000–3,200,000,000 yrs BP** (first stable dry land rising above the primeval ocean, step [`ki`](origins_detailed.md#ki)).
     - **Anoxic Volcanic Outgassing & Primeval Sea (`Nammu`):** Surface water forms under volcanic volatiles with zero substantial atmospheric free oxygen.
     - **Cyanobacteria in Water:** Oxygenic photosynthesis produces O₂ inside oceanic sinks prior to atmospheric oxidation.
   - **Boundary Out (`Great Oxidation Event`, ~2.45–2.32 Ga):** Cyanobacterial O₂ overwhelms sinks and oxidizes Earth's atmosphere, crossing cleanly from `Stratum -4` (anoxic) to `Stratum -3` (post-oxidation, pre-human).
@@ -27,12 +27,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ## Stratum -3 — Post-Oxidation, Pre-Human Geologic & Ecological Era (~2.45 Ga – Pre-Human)
 
-*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending with human creation, step [`humans`](origins_plain.md#humans), the boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (step [`enki_sickness`](origins_plain.md#enki_sickness), step [`labor_breaking_point`](origins_plain.md#labor_breaking_point)), and aerobic terrestrial vegetation.*
+*Post-GOE physical and biological floor strictly **after** Earth's Great Oxidation boundary and **before** human creation / *Homo sapiens* (`~2.45 Ga` onward, ending with human creation, step [`humans`](origins_detailed.md#humans), the boundary into `Stratum -2`). Establishes Earth's oxidizing atmosphere, post-GOE oxidative strain on pre-human/Dilmun dwellers (step [`enki_sickness`](origins_detailed.md#enki_sickness), step [`labor_breaking_point`](origins_detailed.md#labor_breaking_point)), and aerobic terrestrial vegetation.*
 
 - **Great Oxidation Threshold** — `S44` `geologicPreHuman`
   - **Primary Threshold:**
-    - **Great Oxidation Event Boundary** (~2.45–2.32 Ga): Atmospheric oxygen accumulation poisoning old anaerobic regimes, triggering non-aerobic Watcher/Dilmun oxidative distress (step [`enki_sickness`](origins_plain.md#enki_sickness), step [`labor_breaking_point`](origins_plain.md#labor_breaking_point)), and enabling complex aerobic land flora/fauna.
-  - **Boundary Out (`Human Creation`, step [`humans`](origins_plain.md#humans)):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -3` (post-oxidation pre-human) into `Stratum -2` (human biological & archaeological record).
+    - **Great Oxidation Event Boundary** (~2.45–2.32 Ga): Atmospheric oxygen accumulation poisoning old anaerobic regimes, triggering non-aerobic Watcher/Dilmun oxidative distress (step [`enki_sickness`](origins_detailed.md#enki_sickness), step [`labor_breaking_point`](origins_detailed.md#labor_breaking_point)), and enabling complex aerobic land flora/fauna.
+  - **Boundary Out (`Human Creation`, step [`humans`](origins_detailed.md#humans)):** Engineering O₂-powered humans to relieve Earth-bound Watchers transitions the world from `Stratum -3` (post-oxidation pre-human) into `Stratum -2` (human biological & archaeological record).
 
 ---
 
@@ -95,8 +95,8 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Role in model:** Establishes that material vivid-blue lapis divine iconography, black-haired human depictions, Anatolian bull-horn ritual architecture, Early Dynastic/Sargonic horned-crown progression, and non-Near-Eastern megalithic societies (Stonehenge / Preseli bluestones) physically predate Stratum `0` Sumerian literature, while keeping Preseli bluish-grey dolerite formally distinct from Sumerian vivid royal-blue lapis and establishing Mesopotamia (`za-gìn`, ~2550 BCE) as the earliest documented divine-worship vivid blue ahead of later South Asian traditions (*Yajurveda* *Nīlagrīva*, ~900 BCE) (*not in the database*, except the earliest pictures, set-aside step `early_symbolic_art`, see [rejected.md](rejected.md); the rest is cited in the entries above).
 - **Ancient DNA (aDNA) Out-of-Africa Bottleneck, Early *Homo*, Sahul & Pigmentation Benchmarks** — `S45` `geologicHumanEra`
   - **Primary Sequenced Specimens & Genomic Horizons:**
-    - **Early African vs. Asian Genus *Homo* Fossils:** **Ledi-Geraru** (`LD 350-1`, Ethiopia, ~2.80 Ma; earliest genus *Homo*), **Drimolen** (`DNH 134`, South Africa, ~2.00 Ma; earliest *H. erectus*), **Dmanisi** (Georgia, ~1.85 Ma; earliest *Homo* outside Africa), and **Lantian** (China, ~1.63 Ma) (step [`homo_record`](origins_plain.md#homo_record)).
-    - **Recent Out-of-Africa Bottleneck & Shared Neanderthal Admixture Pulse** (~70,000–50,000 BP / ~58,000–50,000 BCE; Green et al., *Science* 2010): Majority (~95–98%) non-African ancestry branching from East African lineages (mtDNA L3 / Y-DNA CT) into an already-occupied Eurasia (archaic lineages ~600,000 BP), picking up a shared ~1–2% Neanderthal DNA pulse before Eurasian, Oceanian, and American populations diverged (step [`homo_record`](origins_plain.md#homo_record), set-aside step `human_dispersal`, see [rejected.md](rejected.md)).
+    - **Early African vs. Asian Genus *Homo* Fossils:** **Ledi-Geraru** (`LD 350-1`, Ethiopia, ~2.80 Ma; earliest genus *Homo*), **Drimolen** (`DNH 134`, South Africa, ~2.00 Ma; earliest *H. erectus*), **Dmanisi** (Georgia, ~1.85 Ma; earliest *Homo* outside Africa), and **Lantian** (China, ~1.63 Ma) (step [`homo_record`](origins_detailed.md#homo_record)).
+    - **Recent Out-of-Africa Bottleneck & Shared Neanderthal Admixture Pulse** (~70,000–50,000 BP / ~58,000–50,000 BCE; Green et al., *Science* 2010): Majority (~95–98%) non-African ancestry branching from East African lineages (mtDNA L3 / Y-DNA CT) into an already-occupied Eurasia (archaic lineages ~600,000 BP), picking up a shared ~1–2% Neanderthal DNA pulse before Eurasian, Oceanian, and American populations diverged (step [`homo_record`](origins_detailed.md#homo_record), set-aside step `human_dispersal`, see [rejected.md](rejected.md)).
     - **Sahul / Australia Settlement** (**Madjedbebe** ~65,000–50,000 BP, conservative floor ~50,000 BP; **Lake Mungo** ~42,000 BP; Malaspinas et al., *Nature* 2016): Continuous ~50,000-year occupation nested inside the ~60,000 BP exit with ~3–6% regional Denisovan admixture (and independent `TYRP1` blond hair in Melanesia, Kenny et al., *Science* 2012) (set-aside step `human_dispersal`, see [rejected.md](rejected.md)).
     - **Siberia → Beringia → Americas aDNA Chain & White Sands Presence Floor:** **Mal'ta (`MA-1`)** (south-central Siberia, ~24,000 BP; Raghavan et al., *Nature* 2014 — Ancient North Eurasian donor, ~14–38% of Native American ancestry), **Beringian Split** (~25,000–20,000 BP), **White Sands National Park** (New Mexico, ~23,000–21,000 BP; Bennett et al., *Science* 2021; Pigati et al., *Science* 2023; Holliday et al., *Science Advances* 2025 — triple-verified bare human footprints proving direct physical human presence >9,000 years before Clovis, with no recovered aDNA), **Ust-Kyakhta-3 (`UKY`)** (Lake Baikal, ~14,000 BP), **Anzick-1** (Montana, ~12,800 BP; Rasmussen et al., *Nature* 2014 — Clovis infant directly ancestral to modern Central/South American Indigenous peoples), **Upward Sun River (`USR1`)** (Alaska, ~11,500 BP; Moreno-Mayar et al., *Nature* 2018 — Ancient Beringians), and **Kolyma1** (Duvanny Yar, NE Siberia, ~9,800 BP; Sikora et al., *Nature* 2019 — Ancient Paleosiberians), with Amazonian *"Population Y"* (Skoglund et al., *Nature* 2015) nested inside the Asian/OOA tree while leaving the presence of other unsampled pre-LGM human groups formally open (set-aside step `human_dispersal`, see [rejected.md](rejected.md) covers White Sands; the aDNA chain is *not in the database*).
     - **Afontova Gora 3** (south-central Siberia, Ancient North Eurasian, Mathieson et al. *Nature* 2018): ~17,000–16,000 BP (~15,000 BCE), earliest sequenced carrier of the derived `KITLG` (`rs12821256`) blond-hair allele.
@@ -112,14 +112,43 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 ---
 
-## Stratum -1 — North Africa: Old Kingdom Egypt (~2375–2184 BCE)
+## Stratum -1 — Old Kingdom Egypt & Early Dynastic Sumer (~2600–2184 BCE)
 
-*Old Kingdom royal funerary inscriptions carved in limestone at Saqqara — the earliest deciphered mythological corpus, strictly preceding Stratum 0 Sumerian literary tablets (~2100–1900 BCE).*
+*Old Kingdom royal funerary inscriptions carved in limestone at Saqqara, and Early Dynastic Sumerian texts from Abu Salabikh and Nippur. All precede the Stratum 0 Sumerian literary tablets (~2100–1900 BCE).*
 
 - ***Pyramid Texts*** — `S1` `pyramidTexts`
   - **Catalog & Witnesses:** Saqqara royal pyramids of **Unas** (~2375–2345 BCE), **Teti**, **Pepi I** (~2332–2283 BCE), **Merenre**, and **Pepi II** (~2278–2184 BCE); specifically **`PT 217`** (Unas), **`PT 486`** (§1040a–d, Pepi I), **`PT 527`** (§1248a–d, Pepi I), **`PT 571`** (§1466b–d, Pepi I), and **`PT 600`** (§1652a–1655b, Pepi II).
   - **Dating:** ~2375–2184 BCE (5th–6th Dynasties, Old Kingdom Egypt).
   - **Role in model:** Primordial abyssal waters (`Nun`), pre-human cosmos (sky & earth preceding humans in `PT 571`), plural divine council (Great Ennead in `PT 600`, `PT 217`), creation without divine slaughter (`PT 527`, `PT 600`), and baseline mortality with rare exemption (`PT 571`, `PT 217`).
+
+- ***Barton Cylinder*** — `S55` `bartonCylinder`
+  - **Catalog & Witness:** clay cylinder `CBS 8383` (CDLI `P222183`), found at Nippur, probably near Ninurta's temple. Parts of 20 columns survive; no duplicate is known. The shorter `IAS 174` from Abu Salabikh, about 200 years older, shares only its opening.
+  - **Edition used:** J. J. W. Lisman, *JEOL* 46 (2016–2017), pp. 145 ff.; earlier edition Alster & Westenholz, *Acta Sumerologica* 16 (1994).
+  - **Dating:** late Early Dynastic or early Sargonic (~2400 BCE).
+  - **Role in model:** oldest witness for the gods going without food, blamed on brackish water (`gods_food_failure`, step [`brackish_food_crisis`](origins_detailed.md#brackish_food_crisis)), and for Ninhursag leaving and being brought back (motif `goddess_leaves_and_returns`). The text is badly broken, and who spoiled the water is lost.
+
+- ***Ezinan's Seven Children*** — `S56` `ezinanChildren`
+  - **Catalog & Witnesses:** about 15 fragmentary tablets from Abu Salabikh (`IAS 283–296`, `231`), from at least 4 copies; none known from elsewhere.
+  - **Edition used:** M. Krebernik & J. J. W. Lisman, *Altorientalische Forschungen* 51 (2024), pp. 170–220 (first edition, open access).
+  - **Dating:** Early Dynastic IIIa (~2600–2500 BCE).
+  - **Role in model:** oldest witness to a time before grain, when the animals have nothing to eat (`land_before_grain`, step [`grain_to_sumer`](origins_detailed.md#grain_to_sumer)). The grain goddess bears seven children, a god taken to be Enki sets out to end the hunger, and one child visits An and comes back with something "brought from above". The plot is badly broken.
+
+- ***Kesh Temple Hymn*** — `S57` `keshHymn`
+  - **Catalog & Witnesses:** Early Dynastic copies from Abu Salabikh (Biggs 1971) and many Old Babylonian copies; the text changed little in between.
+  - **Edition used:** ETCSL 4.80.2, which follows the Old Babylonian copies. The archaic copy writes the goddess of Kesh as `dtud` (Nintud), not Ninhursag.
+  - **Dating:** Early Dynastic IIIa (~2600–2500 BCE).
+  - **Role in model:** Nintud as the goddess who attends births (`goddess_of_birth`, step [`ninhursag`](origins_detailed.md#ninhursag)).
+
+- ***Instructions of Shuruppak*, early version** — *not in the database*
+  - **Catalog & Witness:** Abu Salabikh tablet of about 171 lines, a third of them lost (Early Dynastic IIIa).
+  - **Study used:** W. Sallaberger, "Updating Primeval Wisdom" (2018).
+  - **Role in model:** none. The early version is practical advice from Shuruppak to an unnamed son, with no gods, no Ziusudra and no Flood; those came in with the Old Babylonian version (`./askDb dropped`).
+
+- ***Ni 12501* (Captive Storm God and Cunning Fox)** — *not in the database*
+  - **Catalog & Witness:** clay tablet `Ni 12501` (CDLI `P221771`), excavated at Nippur and housed in the Istanbul Archaeological Museums. Fragmentary; no duplicate is known.
+  - **Edition used:** J. Matuszak, "Of Captive Storm Gods and Cunning Foxes: New Insights into Early Sumerian Mythology, with an Edition of Ni 12501," *Iraq* 86 (Cambridge University Press, 2025).
+  - **Dating:** Early Dynastic IIIb (~2540–2350 BCE, c. 2400 BCE).
+  - **Role in model:** none at present. Earliest known mythological tablet featuring Enlil convening the divine assembly, the storm god Iškur held captive in the netherworld (*Kur*) causing rivers and crops to fail, and a cunning talking fox volunteering to rescue him—an Early Dynastic parallel to the talking-fox motif later seen in *Enki and Ninhursag* (`early_goe_talking_mammals`).
 
 ---
 
@@ -145,7 +174,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***The Song of the Hoe*** *(Creation of the Pickaxe)* — `S4` `songOfTheHoe`
   - **Catalog & Witnesses:** ETCSL `5.5.4`; principal witnesses include `CBS 8111`, `CBS 13122`, `CBS 13382`, `CBS 13864` (Penn Museum, Nippur) and `BM 80170` (British Museum).
   - **Dating:** Tradition ~2000 BCE; OB MSS ~18th–17th c. BCE.
-  - **Role in model:** Enlil has the first human placed in the brick mould at *Uzumua*, and people break through the soil. Read together with the womb account in *Enki and Ninmah*: the human is planted in the womb. (`node_inferences` row `humans` / `joining`, shown by `./askDb inferences`; step [`humans`](origins_plain.md#humans).)
+  - **Role in model:** Enlil has the first human placed in the brick mould at *Uzumua*, and people break through the soil. Read together with the womb account in *Enki and Ninmah*: the human is planted in the womb. (`node_inferences` row `humans` / `joining`, shown by `./askDb inferences`; step [`humans`](origins_detailed.md#humans).)
 
 - ***Enmerkar and the Lord of Aratta*** — `S11` `enmerkar`
   - **Catalog & Witnesses:** ETCSL `1.8.2.3`, lines 134–155; `CBS 10435`, `CBS 10436`, `CBS 13644`, `CBS 14232`, `CBS 15110`.
@@ -175,7 +204,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 - ***Gilgamesh, Enkidu and the Nether World*** — `S13` `gilgameshNetherWorld`
   - **Catalog & Witnesses:** ETCSL `1.8.1.4`, lines 1–26.
-  - **Role in model:** Heaven goes to An, earth to Enlil and the nether world to Ereshkigal (step [`realms_divided`](origins_plain.md#realms_divided)).
+  - **Role in model:** Heaven goes to An, earth to Enlil and the nether world to Ereshkigal (step [`realms_divided`](origins_detailed.md#realms_divided)).
 
 - ***How Grain Came to Sumer*** — `S14` `grainToSumer`
   - **Catalog & Witnesses:** ETCSL `1.7.6`. The text breaks off after line 32.
@@ -183,7 +212,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 - ***Ninurta's Exploits*** *(Lugal-e)* — `S15` `ninurtaExploits`
   - **Catalog & Witnesses:** ETCSL `1.6.2`, lines 334–346 and 390–410.
-  - **Role in model:** A second Sumerian witness that the gods did forced labor with hoe and basket (step [`terraforming_infra`](origins_plain.md#terraforming_infra)), and says outright that Ninmah was renamed Ninhursag.
+  - **Role in model:** A second Sumerian witness that the gods did forced labor with hoe and basket (step [`terraforming_infra`](origins_detailed.md#terraforming_infra)), and says outright that Ninmah was renamed Ninhursag.
 
 - ***Enlil and Ninlil*** — `S9` `enlilAndNinlil`
   - **Catalog & Witnesses:** ETCSL `1.2.1`, lines 53–62; `CBS 9205`, `CBS 8176 + 8315 + 13853`, `CBS 10309 + 10412`.
@@ -199,7 +228,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 
 - ***Royal Inscriptions of Shulgi and Shu-Sin, Kings of Ur*** — `S49` `kingsOfUr`
   - **Catalog & Witnesses:** RIME 3/2.1.2.54 ([P432214](https://cdli.earth/P432214)) and RIME 3/2.1.4.3 ([P432280](https://cdli.earth/P432280)), known mainly from later copies.
-  - **Role in model:** The black-headed people under the kings of Ur (step [`ur_shepherd_kings`](origins_plain.md#ur_shepherd_kings)).
+  - **Role in model:** The black-headed people under the kings of Ur (step [`ur_shepherd_kings`](origins_detailed.md#ur_shepherd_kings)).
   - **First mention of the black-headed people:** We searched CDLI's public download of transliterations (2026-12-20). No royal inscription older than the Ur III period uses the name. The oldest tablet found is an Ur III spell from Nippur ([P273900](https://cdli.earth/P273900)); we found no reliable published translation of it, so nothing in the story rests on it.
 
 ## Stratum 1 — Old Babylonian (~1900–1600 BCE)
@@ -219,12 +248,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Sumerian Adapa*** — `S21` `adapaSumerian`
   - **Catalog & Witnesses:** Two Old Babylonian copies from Tell Haddad (ancient Meturan), ed. A. Cavigneaux, *ZA* 104 (2014) 1–41, in French.
   - **What we hold:** CDLI's composite text, [P480325](https://cdli.earth/P480325): the Sumerian, with an English translation credited to A. Annus, A. Cavigneaux and B. Özdemir. The tablets are broken in places.
-  - **Role in model:** The oldest version of Adapa, so it decides his step and its place, after the Flood with Kish as the pillar of the land ([`adapa_obedience_mortality`](origins_plain.md#adapa_obedience_mortality)). Its opening is the step [`world_restart`](origins_plain.md#world_restart). The tablet does not name the man chosen as shepherd. It calls Adapa *abgal* (lines 119 and 134), the Sumerian word behind *apkallu*, the title of the seven sages, but it also has him addressed as a young man, fishing from a boat after the Flood, and it never counts him among the seven. Later texts add his name to the first of the seven, Uanna; whether "adapa" is a name or just means "wise" there is disputed.
+  - **Role in model:** The oldest version of Adapa, so it decides his step and its place, after the Flood with Kish as the pillar of the land ([`adapa_obedience_mortality`](origins_detailed.md#adapa_obedience_mortality)). Its opening is the step [`world_restart`](origins_detailed.md#world_restart). The tablet does not name the man chosen as shepherd. It calls Adapa *abgal* (lines 119 and 134), the Sumerian word behind *apkallu*, the title of the seven sages, but it also has him addressed as a young man, fishing from a boat after the Flood, and it never counts him among the seven. Later texts add his name to the first of the seven, Uanna; whether "adapa" is a name or just means "wise" there is disputed.
 
 - ***The Rulers of Lagash*** — `S20` `rulersOfLagash`
   - **Catalog & Witnesses:** ETCSL `2.1.2`.
   - **Dating:** Filed under Stratum 1 as an Old Babylonian school composition in Sumerian ("Written in the school", line 200).
-  - **Role in model:** After the Flood and before kingship returns, people live long but do no work and go hungry, until they are given farming tools again (step [`post_flood_famine`](origins_plain.md#post_flood_famine)).
+  - **Role in model:** After the Flood and before kingship returns, people live long but do no work and go hungry, until they are given farming tools again (step [`post_flood_famine`](origins_detailed.md#post_flood_famine)).
 
 - ***Old Babylonian Epic of Gilgamesh*** — `S17` `gilgameshOB`
   - **Catalog & Witnesses:**
@@ -237,7 +266,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Old Babylonian Etana Epic*** — `S19` `etanaOB`
   - **Catalog & Witnesses:** Old Babylonian tablets from Susa and the Morgan Library Collection (`MLC 1363`, ~18th–17th c. BCE; ed. Kinnier Wilson / Haul).
   - **Dating:** ~18th–17th c. BCE (Old Babylonian).
-  - **Role in model:** Post-Flood delegation of kingship (scepter, crown, tiara) from the Anunnaki to human rulers (Etana of Kish, matching `WB 444`), and Etana's sky-ascent quest for the Plant of Birth to overcome childlessness (step [`post_flood_kingship`](origins_plain.md#post_flood_kingship)).
+  - **Role in model:** Post-Flood delegation of kingship (scepter, crown, tiara) from the Anunnaki to human rulers (Etana of Kish, matching `WB 444`), and Etana's sky-ascent quest for the Plant of Birth to overcome childlessness (step [`post_flood_kingship`](origins_detailed.md#post_flood_kingship)).
 
 - ***Old Babylonian Anzu Myth*** — *not in the database*
   - **Catalog & Witnesses:** Susa tablet (`MDP 18`) and Old Babylonian fragments (~18th–17th c. BCE; ed. Vogelzang / Annus).
@@ -247,12 +276,12 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Code of Hammurabi* (Prologue & Epilogue)** — `S22` `hammurabiCode`
   - **Catalog & Witnesses:** Diorite stele, **Louvre `Sb 8`** (originally erected in Sippar/Babylon, excavated at Susa; ~1755–1750 BCE).
   - **Dating:** ~1755–1750 BCE (reign of Hammurabi of Babylon).
-  - **Role in model:** Monumental dated witness to layered delegation of authority—Anu and Enlil grant regional mandate to Marduk and civil law (under Shamash) to Hammurabi to govern the **"black-headed people"** (*ṣalmāt qaqqadim* / Sumerian *sag-gíg-ga*, standard idiom for humankind) (step [`hammurabi_delegation`](origins_plain.md#hammurabi_delegation)).
+  - **Role in model:** Monumental dated witness to layered delegation of authority—Anu and Enlil grant regional mandate to Marduk and civil law (under Shamash) to Hammurabi to govern the **"black-headed people"** (*ṣalmāt qaqqadim* / Sumerian *sag-gíg-ga*, standard idiom for humankind) (step [`hammurabi_delegation`](origins_detailed.md#hammurabi_delegation)).
 
 - ***Akrotiri Wall Paintings (Xeste 3, Thera)*** — `S51` `akrotiriFrescoes`
   - **Catalog & Witnesses:** Minoan/Cycladic frescoes excavated from Building *Xeste 3* at Akrotiri on Thera (Santorini), including the "Saffron Gatherers" youths and young women.
   - **Dating:** ~1650–1600 BCE (Late Cycladic I, sealed by the Minoan eruption of Thera).
-  - **Role in model:** Earliest clear visual witness to naturalistic blond and red hair among humans outside Mesopotamia (step [`akrotiri_fair_hair`](origins_plain.md#akrotiri_fair_hair)).
+  - **Role in model:** Earliest clear visual witness to naturalistic blond and red hair among humans outside Mesopotamia (step [`akrotiri_fair_hair`](origins_detailed.md#akrotiri_fair_hair)).
 
 ---
 
@@ -287,7 +316,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***New Kingdom Egyptian Tomb Art of Libyans*** — `S52` `egyptianLibyanArt`
   - **Catalog & Witnesses:** Painted wall reliefs and scenes from the **Tomb of Seti I** (`KV 17`, Valley of the Kings, ~1290–1279 BCE) and **Medinet Habu** (Ramesses III, ~1180 BCE) depicting the *Tjehenu* and *Libu* peoples.
   - **Dating:** ~1300–1200 BCE (19th–20th Dynasties, New Kingdom Egypt).
-  - **Role in model:** Deliberate ethnic depictions of fair-skinned, blue-eyed, reddish-blond-haired peoples west of Egypt, outside the Mesopotamian world (step [`egyptian_libyan_fair_hair`](origins_plain.md#egyptian_libyan_fair_hair)).
+  - **Role in model:** Deliberate ethnic depictions of fair-skinned, blue-eyed, reddish-blond-haired peoples west of Egypt, outside the Mesopotamian world (step [`egyptian_libyan_fair_hair`](origins_detailed.md#egyptian_libyan_fair_hair)).
 
 - **First Extrabiblical Attestation of Israelites (`Merneptah Stele`, ~1208 BCE)** — `S26` `merneptahStele` — *Archaeological/epigraphic benchmark (`Cairo CG 34025`)*
   - **Role in model:** Pharaoh Merneptah's Year 5 victory stele marks the earliest extrabiblical occurrence of **"Israel"** (*ysrỉꜣr*) with the hieroglyphic determinative for a *people/tribal group* in Canaan—establishing **Israelite** emergence strictly downstream of Sumerian (`Stratum 0`) and early East Semitic (`~2600–2400 BCE`) origins, yet still centuries prior to Iron Age monarchy (`Tel Dan`) and post-Exilic Judaism (`Stratum 4`).
@@ -301,14 +330,14 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - ***Apkallu* Texts (*Erra Epic* & *Bīt Mēseri*)** — `S27` `apkalluTexts`
   - **Catalog & Witnesses:**
     - ***Erra Epic* (*Erra and Išum*):** Tablet I 147 (banishment of the craftsmen/*ummânū* to the Apsû) & I 162 (the Seven Sages/*apkallū* of the Apsû); composed by Kabti-ilāni-Marduk (~8th c. BCE), preserved on Neo-Assyrian and Neo-Babylonian tablets.
-    - ***Bīt Mēseri* ("House of Confinement"):** Neo-Assyrian protective ritual series listing the seven antediluvian *apkallu* sages (Library of Ashurbanipal, 7th c. BCE, plus later Babylonian/Seleucid copies).
+    - ***Bīt Mēseri* ("House of Confinement"):** Neo-Assyrian protective ritual series listing the seven antediluvian *apkallu* sages (Library of Ashurbanipal, 7th c. BCE, plus later Babylonian/Seleucid copies). Tablet III 10–13 says the seven, "the pure carps, the carps from the sea", were "born in the river" (step [`fish_sages`](origins_detailed.md#fish_sages)); read in reproductions of the [Borger/Kvanvig translation](https://therealsamizdat.com/tag/enmenluanna) and of [Reiner 1961](https://therealsamizdat.com/tag/samal) ("grown" in the river), not in an edition.
   - **Dating:** ~8th–7th c. BCE.
-  - **Role in model:** Antediluvian fish-sages sent to bring civilization. Marduk's speech (*Erra* I), has two parts. That he caused the Flood himself is a later rewrite and is rejected. That he sent the craftsmen back down to the Apsû is the first mention of it in any text we know, so it is kept (step [`apkallu_banished`](origins_plain.md#apkallu_banished); read in B. R. Foster, *From Distant Days*, 1995, [online copy](https://www.gatewaystobabylon.com/myths/texts/classic/erraishum.htm)); precedes and informs Stratum 5 Watcher traditions, but excluded from the Stratum 0–2 origin layer.
+  - **Role in model:** Antediluvian fish-sages sent to bring civilization. Marduk's speech (*Erra* I), has two parts. That he caused the Flood himself is a later rewrite and is rejected. That he sent the craftsmen back down to the Apsû is the first mention of it in any text we know, so it is kept (step [`apkallu_banished`](origins_detailed.md#apkallu_banished); read in B. R. Foster, *From Distant Days*, 1995, [online copy](https://www.gatewaystobabylon.com/myths/texts/classic/erraishum.htm)); precedes and informs Stratum 5 Watcher traditions, but excluded from the Stratum 0–2 origin layer.
 
 - **Homer (*Iliad* & *Odyssey*)** — `S50` `homer`
   - **Catalog & Witnesses:** *Iliad* 1.197 (Achilles' fair hair), 2.642 (Meleager), 3.284 (fair-haired Menelaus); *Odyssey* 4.30 (Menelaus), 4.564 (Rhadamanthus), 13.399 (Odysseus); transmitted via Hellenistic/Roman papyri and the medieval Greek manuscript tradition.
   - **Dating:** ~8th c. BCE (Archaic Greek epic, predating Exilic/Persian `Genesis` final synthesis).
-  - **Role in model:** Earliest surviving literary witness to fair-haired (*xanthos*) humans outside Mesopotamia, confirming the survival and growth of the wild line beyond the Land after the Flood (step [`homer_fair_hair`](origins_plain.md#homer_fair_hair)).
+  - **Role in model:** Earliest surviving literary witness to fair-haired (*xanthos*) humans outside Mesopotamia, confirming the survival and growth of the wild line beyond the Land after the Flood (step [`homer_fair_hair`](origins_detailed.md#homer_fair_hair)).
 
 - **Hesiod (*Theogony* & *Works and Days*)** — *not in the database*
   - **Catalog & Witnesses:** *Theogony* 507–616 (Prometheus, fire, binding) & *Works and Days* 42–105 (Golden Age, Pandora); transmitted via medieval Greek manuscript tradition (supported by Hellenistic/Roman papyri).
@@ -369,7 +398,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - **Plato, *Timaeus* & *Critias*** — `S53` `plato`
   - **Catalog & Witnesses:** *Timaeus* 21e–25d; *Critias* 108e–121c (unfinished); medieval Greek manuscript tradition. Read in Benjamin Jowett's translation.
   - **Dating:** ~360 BCE.
-  - **Role in model:** The only source for Atlantis (step [`atlantis`](origins_plain.md#atlantis)). Plato says Solon heard the story from Egyptian priests at Sais, but no Egyptian text has it, and most scholars think he made it up. His date, 9,000 years before his own time, is not used. No text links Atlantis to the fish-sages; that is our reading.
+  - **Role in model:** The only source for Atlantis (step `atlantis`, [set aside](rejected.md#set-aside)). Plato says Solon heard the story from Egyptian priests at Sais, but no Egyptian text has it, and most scholars think he made it up. His date, 9,000 years before his own time, is not used. No text links Atlantis to the fish-sages; that is our reading.
 
 - **Job** — `S32` `job`
   - **Catalog & Witnesses:** MT / LXX; Job 1:6; 38:4–7.
@@ -418,7 +447,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
 - **Berossus, *Babyloniaca*** — `S54` `berossus`
   - **Catalog & Witnesses:** Lost Greek work preserved in fragments via Alexander Polyhistor, Eusebius, and George Syncellus (*FGrH* 680).
   - **Dating:** ~290–278 BCE (early Seleucid Babylon).
-  - **Role in model:** Referenced alongside `WB 444` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition. Oannes, who has a fish's body, teaches by day and goes back to the sea each night (step [`apkallu_sages`](origins_plain.md#apkallu_sages)).
+  - **Role in model:** Referenced alongside `WB 444` for the antediluvian king list (**Enmeduranki / Euedoranchos** as 7th king) and the Oannes/*apkallu* sage tradition. Oannes, who has a fish's body, teaches by day and goes back to the sea each night (step [`apkallu_sages`](origins_detailed.md#apkallu_sages)).
 
 ---
 

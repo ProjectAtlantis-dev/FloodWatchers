@@ -47,6 +47,11 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
     unsatisfied = conn.execute("SELECT node_id, fact_id FROM v_unsatisfied_requirements").fetchall()
     assert not unsatisfied, f"Unsatisfied causal requirements: {[tuple(r) for r in unsatisfied]}"
 
+    idle = [tuple(r) for r in conn.execute(
+        """SELECT source_id, topic_id FROM held_claims h WHERE NOT EXISTS
+           (SELECT 1 FROM v_defeats d WHERE d.later_source_id = h.source_id AND d.topic_id = h.topic_id)""")]
+    assert not idle, f"Held undecided, but no earlier claim defeats it: {idle}"
+
     misdated = conn.execute("SELECT node_id, conflicts_with, problem FROM v_date_violations").fetchall()
     assert not misdated, f"Dates contradict the order: {[tuple(r) for r in misdated]}"
 
@@ -172,7 +177,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         conn.execute("""INSERT INTO dependencies (node_id, claim_num, note)
             SELECT (SELECT d.depends_on_id FROM dependencies d WHERE d.kind = 'after' ORDER BY d.rowid DESC LIMIT 1), c.num, 'test'
             FROM source_claims c JOIN v_rejected_claims r ON r.later_source_id = c.source_id AND r.topic_id = c.topic_id LIMIT 1""")
-        for page in (render.render_origins_md, render.render_origins_plain_md, render.render_rejected_md):
+        for page in (render.render_origins_md, render.render_origins_plain_md, render.render_origins_detailed_md, render.render_rejected_md):
             page(conn)
     finally:
         conn.execute("ROLLBACK TO fall_render")
@@ -205,6 +210,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
         "claims": conn.execute("SELECT COUNT(*) FROM source_claims").fetchone()[0],
         "rejected": conn.execute("SELECT COUNT(*) FROM v_rejected_claims").fetchone()[0],
         "peers": conn.execute("SELECT COUNT(*) FROM v_peer_conflicts").fetchone()[0],
+        "held": conn.execute("SELECT COUNT(*) FROM held_claims").fetchone()[0],
     }
 
 
@@ -227,7 +233,7 @@ def main() -> int:
             f"Verified solaris.db ({stats['nodes']} nodes, {stats['deps']} FK deps, "
             f"{stats['closure']} transitive, {stats['hasse']} Hasse, "
             f"{stats['facts']} facts, {stats['requires']} requirements, "
-            f"{stats['claims']} claims -> {stats['rejected']} defeats, {stats['peers']} peer conflicts): PASSED"
+            f"{stats['claims']} claims -> {stats['rejected']} defeats, {stats['peers']} peer conflicts, {stats['held']} held undecided): PASSED"
         )
 
         if stats["fallen"]:
@@ -245,7 +251,10 @@ def main() -> int:
 
         origins_text = render.render_origins_md(conn)
         plain_text = render.render_origins_plain_md(conn)
-        leaked = [r[0] for r in conn.execute("SELECT DISTINCT later_statement FROM v_rejected_claims") if r[0].rstrip(".") in plain_text]
+        detailed_text = render.render_origins_detailed_md(conn)
+        story = plain_text.partition("\n\nThis is the story")[2]
+        assert story and "](" not in story and "<a " not in story, "The plain story still has links in it"
+        leaked = [r[0] for r in conn.execute("SELECT DISTINCT later_statement FROM v_rejected_claims") if r[0].rstrip(".") in plain_text or r[0].rstrip(".") in detailed_text]
         assert not leaked, f"Rejected claims belong in rejected.md, not in the story: {leaked}"
         catalog = (ROOT_DIR / "sources.md").read_text(encoding="utf-8").lower()
         stale = [r["name"] for r in conn.execute("SELECT name, search_term, together_with FROM set_aside WHERE search_term IS NOT NULL")
@@ -256,6 +265,7 @@ def main() -> int:
         rejected_text = render.render_rejected_md(conn)
         origins_path = ROOT_DIR / "origins.md"
         plain_path = ROOT_DIR / "origins_plain.md"
+        detailed_path = ROOT_DIR / "origins_detailed.md"
         rejected_path = ROOT_DIR / "rejected.md"
         figures_text = render.render_figures_md(conn)
         figures_path = ROOT_DIR / "figures.md"
@@ -264,6 +274,11 @@ def main() -> int:
 
         sources_path = ROOT_DIR / "sources.md"
         sources_text = number_sources_md(conn, sources_path.read_text(encoding="utf-8"))
+        anchors = set(re.findall(r'<a id="([^"]+)"></a>', detailed_text))
+        pages = {"origins_detailed.md": detailed_text, "rejected.md": rejected_text, "nouns.md": nouns_text, "sources.md": sources_text}
+        dead = {(page, a) for page, text in pages.items() for a in re.findall(r"\(origins_detailed\.md#([^)]+)\)", text) if a not in anchors}
+        dead |= {("origins_detailed.md", a) for a in re.findall(r"\(#([^)]+)\)", detailed_text) if a not in anchors}
+        assert not dead, f"Links to steps that are not in origins_detailed.md: {sorted(dead)}"
         all_keys = keys.with_new(keys.read_keys(), seed.key_rows())
 
         if args.check:
@@ -274,6 +289,7 @@ def main() -> int:
                 p.name for p, txt in [
                     (origins_path, origins_text),
                     (plain_path, plain_text),
+                    (detailed_path, detailed_text),
                     (rejected_path, rejected_text),
                     (figures_path, figures_text),
                     (nouns_path, nouns_text),
@@ -283,10 +299,11 @@ def main() -> int:
             ]
             if mismatches:
                 raise SystemExit(f"Out of sync with solaris.db: {', '.join(mismatches)}. Run ./runDb first.")
-            print("  origins.md, origins_plain.md, rejected.md, figures.md, nouns.md & sources.md: IN SYNC")
+            print("  origins.md, origins_plain.md, origins_detailed.md, rejected.md, figures.md, nouns.md & sources.md: IN SYNC")
         elif args.write_origins:
             origins_path.write_text(origins_text, encoding="utf-8")
             plain_path.write_text(plain_text, encoding="utf-8")
+            detailed_path.write_text(detailed_text, encoding="utf-8")
             rejected_path.write_text(rejected_text, encoding="utf-8")
             figures_path.write_text(figures_text, encoding="utf-8")
             nouns_path.write_text(nouns_text, encoding="utf-8")
@@ -295,7 +312,7 @@ def main() -> int:
             added = keys.append_new(all_keys)
             if added:
                 print("  New permanent numbers: " + ", ".join(line.replace("\t", " ") for line in added))
-            print("  Rebuilt origins.md, origins_plain.md, rejected.md, figures.md, and nouns.md.")
+            print("  Rebuilt origins.md, origins_plain.md, origins_detailed.md, rejected.md, figures.md, and nouns.md.")
     finally:
         conn.close()
     return 0

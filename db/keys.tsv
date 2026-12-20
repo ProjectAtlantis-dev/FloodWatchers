@@ -226,3 +226,17 @@ O71	atlantis
 S53	plato
 S54	berossus
 O72	first_dry_land
+O73	shepherd_vs_farmer
+C102	sheepAndGrain/farmer_vs_herder_verdict
+C103	genesis/farmer_vs_herder_verdict
+C104	geologicPreOxidation/pre_goe_dilmun_quay
+C105	enkiAndNinhursag/pre_goe_dilmun_quay
+S55	bartonCylinder
+C106	bartonCylinder/gods_food_failure
+S56	ezinanChildren
+S57	keshHymn
+C107	keshHymn/goddess_of_birth
+C108	ezinanChildren/land_before_grain
+C109	grainToSumer/land_before_grain
+O74	brackish_food_crisis
+O75	fish_sages

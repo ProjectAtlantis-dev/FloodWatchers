@@ -38,6 +38,7 @@ def parse_query(argv: List[str]) -> Tuple[str, Tuple[str, ...]]:
             '  ./askDb "created_by(?Who, beer)"\n'
             '  ./askDb inferences                # what the model adds beyond the texts, and which steps need it\n'
             '  ./askDb cleared                   # what looked like a contradiction but is not, and why\n'
+            '  ./askDb undecided                 # later claims held open instead of rejected, and why\n'
             '  ./askDb dropped                   # what was set aside on purpose, and why\n'
             '  ./askDb text sheep_and_grain      # a step, or a source such as sheepAndGrain, beside the lines it rests on\n'
             '  ./askDb unsupported               # what our statements say that their texts do not\n'
@@ -424,6 +425,23 @@ def main() -> int:
         if pred == "cleared":
             for r in conn.execute("SELECT * FROM cleared_conflicts ORDER BY decided_on, id"):
                 print(f"{r['evidence']}  vs  {r['node_id']}  [decided by {r['decided_by']}, {r['decided_on']}]\n  {r['reason']}")
+            return 0
+
+        if pred == "undecided":
+            rows = conn.execute(
+                """SELECT h.*, c.num, c.statement, t.description AS question, s.label, d.earlier_label, d.earlier_statement
+                   FROM held_claims h JOIN source_claims c USING (source_id, topic_id) JOIN topics t ON t.id = h.topic_id
+                   JOIN sources s ON s.id = h.source_id
+                   JOIN v_defeats d ON d.later_source_id = h.source_id AND d.topic_id = h.topic_id ORDER BY c.num""").fetchall()
+            for r in rows:
+                print(f"{r['question']}  [{r['topic_id']}; decided by {r['decided_by']}, {r['decided_on']}]")
+                print(f"  UNDECIDED  C{r['num']} {r['label']}\n             {r['statement']}\n             {r['reason']}")
+                print(f"  STANDS     {r['earlier_label']}\n             {r['earlier_statement']}")
+            peers = conn.execute("SELECT * FROM v_peer_conflicts").fetchall()
+            for r in peers:
+                print(f"{r['topic_id']}: equally early texts disagree\n  {r['label_a']}: {r['statement_a']}\n  {r['label_b']}: {r['statement_b']}")
+            if not rows and not peers:
+                print("Nothing is undecided.")
             return 0
 
         if pred == "dropped":

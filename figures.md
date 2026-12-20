@@ -82,7 +82,7 @@ Chief executive of the assembly.
 
 - **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
 - **Children:** [Nanna](#moon_god), [Enbilulu](#canal_inspector_god)
-- **Enlil**: earliest name. Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
+- **Enlil**: earliest name. Barton Cylinder (-1), Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
 - **Nunamnir**: another name for the same figure. Enlil and Ninlil (0)
 
 <a id="freshwater_wisdom_god"></a>
@@ -93,7 +93,7 @@ God of the fresh water below the earth, and of wisdom.
 
 - **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
 - **Children:** [Ninsikila](#dilmun_first_ruler), [Ninsar](#plant_mother_ninsar), [Ninkura](#mountain_mother_ninkura), [Uttu](#weaving_goddess), [Marduk](#babylon_patron_god)
-- **Enki**: earliest name. Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), The Death of Gilgamesh (0), Atrahasis (1)\*
+- **Enki**: earliest name. Barton Cylinder (-1), Enki & Ninmah (0), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Inanna and Enki (0), Enmerkar and the Lord of Aratta (0), The Death of Gilgamesh (0), Atrahasis (1)\*
 - **Nudimmud**: another name for the same figure. Enki & Ninmah (0), Eridu Genesis / Sumerian Flood Story (0), Enmerkar and the Lord of Aratta (0)
 - **Ea**: same figure, another language. Myth of Adapa (2), Standard Babylonian Epic of Gilgamesh (2)\*, Apkallu Texts: Erra Epic & Bit Meseri (3)\*
 
@@ -105,8 +105,8 @@ Mother and birth goddess.
 
 - **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
 - **Children:** [Ninsikila](#dilmun_first_ruler), [Ninsar](#plant_mother_ninsar), [Abu](#plant_king), [Ninti](#rib_life_goddess), [Ensag](#dilmun_later_lord)
-- **Ninhursag**: earliest name. Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Ninurta's Exploits / Lugal-e (0)
-- **Nintud**: another name for the same figure. Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0)
+- **Ninhursag**: earliest name. Barton Cylinder (-1), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0), Ninurta's Exploits / Lugal-e (0)
+- **Nintud**: another name for the same figure. Kesh Temple Hymn (-1), Enki & Ninhursag (0), Eridu Genesis / Sumerian Flood Story (0)
 - **Ninmah**: another name for the same figure. Enki & Ninmah (0), Ninurta's Exploits / Lugal-e (0)
 - **Nintu**: another name for the same figure. Atrahasis (1)\*
 - **Mami**: another name for the same figure. Atrahasis (1)\*
@@ -119,7 +119,7 @@ Mother and birth goddess.
 Queen of the nether world (Kur), born of Nammu.
 
 - **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
-- **Ereshkigal**: earliest name. Gilgamesh (0)
+- **Ereshkigal**: earliest name. Gilgamesh, Enkidu and the Nether World (0)
 
 <a id="senior_gods"></a>
 

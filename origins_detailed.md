@@ -1,0 +1,317 @@
+# The Origin
+
+See also: [Plain Version](origins_plain.md) · [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)
+
+This is the story of the origin as Sumer recorded it. Sumer and Egypt were the first to write such accounts down, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Sumer tells of the Flood, so we take it as local, not worldwide.
+
+Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.
+
+| Prior name | Alias |
+|---|---|
+| [Enlil](figures.md#executive_god) | Nunamnir |
+| [Enki](figures.md#freshwater_wisdom_god) | Nudimmud |
+| [Ninhursag](figures.md#mother_goddess) | Nintud, Ninmah |
+| [Nanna](figures.md#moon_god) | Suen |
+| [Abzu](nouns.md#abzu) | Engur |
+
+Later aliases are listed where they begin; see [figures.md](figures.md) and [nouns.md](nouns.md).
+
+## The Ocean World
+
+**Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm)
+
+- **O1** <a id="nammu"></a>Nammu is the primeval mother, the first ocean (her name is written with the sign for the deep water, engur). She covers the whole world, under air with no oxygen. The sun shines from the beginning, but its light does not reach her depths, which are dark.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
+- **O3** <a id="abzu"></a>The Abzu, also called the Engur, is deep, flowing fresh water beneath the sea floor, with wet clay at its top. The water of the Abzu is pitch-dark, quiet, and has no oxygen in it, with no day or night.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37 · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 50-54
+  - *Rests on:* [O1](#nammu)
+- **O4** <a id="enki"></a>[Nammu](figures.md#primeval_sea) gives birth to Enki, skilled in generative wisdom, who dwells underwater, deep in the [Abzu](nouns.md#abzu) / Engur.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
+  - *Rests on:* [O1](#nammu), [O3](#abzu)
+- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) also gives birth to the other senior gods and goddesses, among them Enlil, Ereshkigal, Ninhursag, and the birth-goddesses, who are skilled in womb-gestation and midwifery. They are all born underwater, in the dark, oxygen-free ocean.
+  - *From:* [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm) lines 75-86 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37; lines 102-111
+  - *Rests on:* [O1](#nammu)
+
+## Dry Land and Daylight
+
+**Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm)
+
+- **O72** <a id="first_dry_land"></a>Dry land first emerges above the primeval ocean (~3.3–3.2 Ga) under a sky with no oxygen. The sun has always drawn fresh water out of the salt sea by evaporation, leaving the salt behind, but the rain fell straight back into the sea. Now the land catches it, and fresh water can gather on the surface.
+  - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+  - *Rests on:* [O1](#nammu)
+- **O2** <a id="ki"></a>[Enlil](figures.md#executive_god) separates Heaven (An) from Earth (Ki) with the hoe, and daylight breaks forth. This brings the gods up out of the pitch-dark ocean depths onto the sunlit surface, now that [dry land](nouns.md#dry_land) has emerged. The sun was already there, but its light reached nothing below until [Enlil](figures.md#executive_god) opened the way.
+  - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 1-7; lines 8-17
+  - *Rests on:* [O1](#nammu), [O5](#ninhursag), [O72](#first_dry_land)
+- **O6** <a id="realms_divided"></a>Once heaven and earth are apart, [An](figures.md#sky_god) takes the heavens for himself and [Enlil](figures.md#executive_god) takes the earth and lives there, and the nether world ([Kur](nouns.md#kur)) is given to [Ereshkigal](figures.md#underworld_queen).
+  - *From:* [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm) Version A, from Nibru, Urim, and elsewhere, lines 1-26
+  - *Rests on:* [O2](#ki)
+
+## The Surface Cohort: The Watchers
+
+**Sources:** [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm)
+
+- **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of junior deities (Sumerian dingir tur-tur, later called Watchers). At Nippur, as gales blow and lightning flashes and Heaven and Earth shout to each other, [Ninhursag](figures.md#mother_goddess), the older sister of [Enlil](figures.md#executive_god), receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in open air that has no oxygen in it yet, so they are the surface cohort. The gods shine, and their colour is the blue of lapis lazuli, the same blue as the oxygen-free sky the Watchers are born under.
+  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. I 7-14; col. II 1-10 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 368-380 · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) lines 35-53 · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm) lines 242-273; lines 536-556
+  - *Rests on:* [O1](#nammu), [O4](#enki), [O5](#ninhursag)
+
+## The Water Cohort: The Fish-Sages
+
+**Sources:** [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
+
+| Prior name | Alias |
+|---|---|
+| [Enki](figures.md#freshwater_wisdom_god) | Ea |
+| [Abzu](nouns.md#abzu) | Apsu |
+
+- **O75** <a id="fish_sages"></a>Seven fish-sages (apkallu), the pure carps from the sea, are born in the river. They keep in order the plans of heaven and earth. They are the water cohort. They belong to [Enki](figures.md#freshwater_wisdom_god) and are at home in the dark, oxygen-free water of the [Abzu](nouns.md#abzu), not in the open air.
+  - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
+  - *Rests on:* [O3](#abzu), [O4](#enki)
+
+## Brackish Water and Dilmun
+
+**Sources:** [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
+
+- **O74** <a id="brackish_food_crisis"></a>Brackish water is led everywhere, and the food and drink for [Enlil](figures.md#executive_god), for [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and for other gods are made unhealthy, leaving them without food. Underwater the gods had no food problems, because [Enki](figures.md#freshwater_wisdom_god) and the [Abzu](nouns.md#abzu) are freshwater, sealed beneath the salt ocean. Once they come up onto sunlit [dry land](nouns.md#dry_land), surrounded by salt sea, brackish water spoils their food and drink. This is the first time the gods face a food crisis.
+  - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. IV 3-16; col. V 3-8
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O2](#ki)
+- **O9** <a id="dilmun"></a>Dilmun is a pure, virginal land, and its pools are salt water. At first no one there is sick or old. [Enki](figures.md#freshwater_wisdom_god) gives it to Ninsikila, who asks what good it is to her as it stands, so he brings fresh water up from underground, which turns its salt pools fresh and waters the ground. Dilmun is a region of its own, separate from the rest of Earth. The air everywhere still has no oxygen, so nothing ages yet. Because [Enki](figures.md#freshwater_wisdom_god) and the gods depend on fresh water, Dilmun's salt pools cannot feed them as they stand, as Ninsikila has noticed. Fresh water from the [Abzu](nouns.md#abzu) has to come first, before anything can be planted.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 1-4; lines 20-26; lines 29-32; lines 33-39; lines 50-54; lines 55-62 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 238-247
+  - *Rests on:* [O3](#abzu), [O4](#enki), [O74](#brackish_food_crisis)
+
+## The Eight Plants
+
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) · [Pre-Oxidation Anoxic Geologic Record](sources.md)
+
+- **O10** <a id="the_planting"></a>[Enki](figures.md#freshwater_wisdom_god) fathers Ninsar on [Ninhursag](figures.md#mother_goddess), Ninkura on Ninsar, and Uttu on Ninkura. When [Enki](figures.md#freshwater_wisdom_god) sleeps with Uttu, she cries out in pain. [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs so she does not carry it to term, and from it she grows eight plants that [Enki](figures.md#freshwater_wisdom_god) does not know. They are the first things to grow in the freshly watered ground. Until now the oxygen-free world has been stable, but these plants start a new cycle of life, one that gives off free oxygen.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 186-189; lines 190-197
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O9](#dilmun)
+- **O11** <a id="plants_cyanobacteria"></a>Life on Earth begins in the oceans. Oxygen was always present, but locked inside water (H₂O). Photosynthesis splits the water and releases free oxygen (O₂). [Ninhursag](figures.md#mother_goddess)'s plants begin this in the water, before any oxygen reaches the air.
+  - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+  - *Rests on:* [O1](#nammu), [O10](#the_planting)
+- **O13** <a id="enki_sickness"></a>[Enki](figures.md#freshwater_wisdom_god) does not know what the eight plants are and has not decreed their destinies, so he samples some of each to find out. Outraged, [Ninhursag](figures.md#mother_goddess) curses him, vowing never to look on him with her life-giving eye until his dying day. [Enki](figures.md#freshwater_wisdom_god) falls ill, with pain in eight parts of his body. He ate them out of hunger as well as curiosity, because the gods need food and these are the first plants there are. The sickness is oxidation. By eating the plants grown from his own seed, [Enki](figures.md#freshwater_wisdom_god) takes in the oxygen his own line helped to make, and it poisons him from the inside before any has reached the wider air. The plants go on splitting water inside him, and because he is the god of water, he carries the oxygen with him wherever he goes. Going home to the [Abzu](nouns.md#abzu) cannot save him. Only [Ninhursag](figures.md#mother_goddess)'s life-giving eye could shield him, and she has turned it away.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 198-201; lines 202-210; lines 220-227; lines 264-271
+  - *Rests on:* [O4](#enki), [O11](#plants_cyanobacteria)
+
+## Oxygen Reaches the Air
+
+**Sources:** [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) · [Pre-Oxidation Anoxic Geologic Record](sources.md) · [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm)
+
+- **O12** <a id="great_oxidation"></a>The plants give off more oxygen than the sea can absorb, and it escapes into the air (~2.45–2.32 Ga). [Dilmun](nouns.md#dilmun) and all the rest of the land are now exposed to free oxygen. Oxygen-breathing life becomes possible, and the old oxygen-free world comes under strain.
+  - *From:* [Post-Oxidation Pre-Human Geologic & Paleolithic Record](sources.md) (no quote) · [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
+  - *Rests on:* [O11](#plants_cyanobacteria)
+- **O70** <a id="fire"></a>The power to kindle fire and the power to put it out are both among those [Enki](figures.md#freshwater_wisdom_god) holds. Fire needs oxygen, so nothing could burn before now. It also uses up the oxygen around it, which is why the gods see fire as cleansing.
+  - *From:* [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) Segment D, lines 18-21
+  - *Rests on:* [O4](#enki), [O12](#great_oxidation)
+
+## Dilmun Is Sealed
+
+**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
+
+- **O14** <a id="eight_deities"></a>The [Anuna](figures.md#senior_gods) gods sit down in the dust, and [Enlil](figures.md#executive_god) wants [Ninhursag](figures.md#mother_goddess) brought back. She hurries to the temple and cures [Enki](figures.md#freshwater_wisdom_god) by giving birth to eight healing gods, from Abu to Ensag, one for each aching part of his body. Ninti comes from his hurting ribs (ti means both rib and life). The eight are given offices: Abu becomes king of the plants, [Ninsikila](figures.md#dilmun_first_ruler) leaves [Dilmun](nouns.md#dilmun) to be lady of Magan, Ninti becomes lady of the month, and Ensag becomes lord of [Dilmun](nouns.md#dilmun). [Ninhursag](figures.md#mother_goddess) meant her curse for [Enki](figures.md#freshwater_wisdom_god) alone. But he brought up the fresh water, and if he dies it fails and all the gods go hungry. The oxygen from her own plants is in the air now too, and it reaches every one of them. That is why she hurries back. [Enki](figures.md#freshwater_wisdom_god) is the god of water, and to heal him [Ninhursag](figures.md#mother_goddess) breaks up his water into eight parts. The split releases the oxygen that was poisoning him, and what is left becomes living gods. The plants are not destroyed, because they are [Ninhursag](figures.md#mother_goddess)'s own creation and Abu is now their king. Earth's air is already full of oxygen in any case, so it is [Dilmun](nouns.md#dilmun) that gets sealed off. The toxic plants are moved outside onto the wider Earth. [Enki](figures.md#freshwater_wisdom_god) cleanses [Dilmun](nouns.md#dilmun) with [fire](nouns.md#fire), which burns up the oxygen left inside, and the ground and pools take up the rest. Ensag keeps it closed, so that no one inside grows old. Anyone left outside does, and this is where the ageless and the aging part ways. The gods avoid aging because they can go to places without oxygen, such as sealed [Dilmun](nouns.md#dilmun) and the [Abzu](nouns.md#abzu). [Enlil](figures.md#executive_god), who lives on the earth in the open air, goes to [Dilmun](nouns.md#dilmun) at times to recover. The gods can still fall sick, as [Enki](figures.md#freshwater_wisdom_god) did after eating the plants.
+  - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 220-227; lines 247-253; lines 254-263; lines 264-271; lines 272-280
+  - *Rests on:* [O5](#ninhursag), [O9](#dilmun), [O13](#enki_sickness), [O12](#great_oxidation), [O70](#fire)
+- **O15** <a id="terraforming_pause"></a>Earth is then left alone for a long time, while the plants and the new oxygen-breathing life spread and mature on their own. The [Watchers](figures.md#junior_gods) shelter inside sealed [Dilmun](nouns.md#dilmun), away from the oxygen.
+  - *From:* our own reading
+  - *Rests on:* [O7](#watchers), [O12](#great_oxidation), [O14](#eight_deities)
+
+## The Watchers Dig Canals
+
+**Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm)
+
+- **O16** <a id="terraforming_infra"></a>The gods have to provide their own food. The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt in Harali. The need [Ninsikila](figures.md#dilmun_first_ruler) saw has not gone away, so [Enlil](figures.md#executive_god), who holds the sunlit earth, brings the [Watchers](figures.md#junior_gods) out of sealed, oxygen-free [Dilmun](nouns.md#dilmun) to work. This is the first time they do heavy work in daylight and oxidizing air.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm) lines 334-346
+  - *Rests on:* [O2](#ki), [O6](#realms_divided), [O7](#watchers), [O12](#great_oxidation), [O15](#terraforming_pause)
+- **O17** <a id="labor_breaking_point"></a>This toil pushes the [Watchers](figures.md#junior_gods) to breaking point, and they appeal in tears through [Nammu](figures.md#primeval_sea) to [Enki](figures.md#freshwater_wisdom_god) for someone to take their place. What wears them down is the oxygen in the air, because they come from the world before it.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
+  - *Rests on:* [O7](#watchers), [O12](#great_oxidation), [O14](#eight_deities), [O16](#terraforming_infra)
+
+## Enki's People: The Basket Carriers
+
+**Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
+
+- **O18** <a id="humans"></a>[Enki](figures.md#freshwater_wisdom_god) draws on his own wisdom and the womb-craft of the birth-goddesses. He, [Nammu](figures.md#primeval_sea), [Ninhursag](figures.md#mother_goddess) and seven of the birth-goddesses pinch off wet [clay](nouns.md#clay) from above the [Abzu](nouns.md#abzu) and shape humans, who grow in the womb. Humans take over the work, which frees the [Watchers](figures.md#junior_gods) from forced toil. [Enki](figures.md#freshwater_wisdom_god) has them set to work as soon as they are made, carrying baskets. These first humans are the basket carriers. They are adapted to oxygen so they can work on Earth's surface, and like the other oxygen-breathing creatures they use it up, which balances the new plants. But the same air slowly poisons them from their first breath, when the cord is cut, and that makes them mortal. They are fertile from the first day, with nothing to limit their births. The [Watchers](figures.md#junior_gods) retire to sealed [Dilmun](nouns.md#dilmun). They can still walk the Earth, but outside [Dilmun](nouns.md#dilmun) they start to oxidize as humans do. Humans are left outside.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 24-37
+  - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki), [O5](#ninhursag), [O12](#great_oxidation), [O17](#labor_breaking_point)
+
+## Enki's People: The Afflicted Ones
+
+**Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
+
+- **O19** <a id="impaired_prototypes"></a>At the feast, [Enki](figures.md#freshwater_wisdom_god) and [Ninmah](figures.md#mother_goddess) (another name for [Ninhursag](figures.md#mother_goddess)) drink [beer](nouns.md#beer). [Ninmah](figures.md#mother_goddess) shapes six impaired people, and [Enki](figures.md#freshwater_wisdom_god) gives each a fate and daily [bread](nouns.md#bread), with posts such as servant and musician. [Enki](figures.md#freshwater_wisdom_god) then makes Umul, who is too weak to take [bread](nouns.md#bread) or feed himself. These are the afflicted ones, a second kind of human beside the [basket carriers](nouns.md#basket_carriers), made while the two gods were drunk. None of them are killed. Those who can have children have them with anyone, so their afflictions and frailty pass into humans at large.
+  - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 52-55; lines 56-61; lines 62-65; lines 79-82; lines 83-91; lines 92-101
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans)
+
+## Enki's People: The Wild Ones
+
+**Sources:** [Paleolithic & Human Fossil Record](sources.md)
+
+- **O20** <a id="homo_record"></a>Humans spread and branch out across the Earth: early Homo, parallel archaic lines, and early Homo sapiens (~300 ka, Jebel Irhoud). Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the [basket carriers](nouns.md#basket_carriers) and the [afflicted ones](nouns.md#afflicted_ones). No god made them. They are born of wild breeding among the [basket carriers](nouns.md#basket_carriers), the [afflicted ones](nouns.md#afflicted_ones) and each other, so their parents could be anyone. They have no post among the gods, so they feed themselves.
+  - *From:* [Paleolithic & Human Fossil Record](sources.md) (no quote)
+  - *Rests on:* [O18](#humans), [O19](#impaired_prototypes)
+
+## The Fight Over Grain
+
+**Sources:** [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) · [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
+
+- **O24** <a id="grain_to_sumer"></a>People eat grass like sheep and do not know grain, barley or flax. [An](figures.md#sky_god) brings these down from heaven, but [Enlil](figures.md#executive_god) piles the barley up in the mountain and locks it away, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. [Enlil](figures.md#executive_god) has not allowed it, so they turn to the sun god [Utu](figures.md#sun_god) for help. [Enlil](figures.md#executive_god) locks the grain away to keep it from the [wild ones](nouns.md#wild_ones). They come from [Enki](figures.md#freshwater_wisdom_god)'s side, but no god shaped them, they serve no god, and nothing limits their births. Give them grain, and they will multiply across his open earth without serving him. This is his first attempt to hold human numbers down by denying them food. But Ninazu and Ninmada are his own sons, and they go to [Utu](figures.md#sun_god) to get around his lock.
+  - *From:* [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) lines 12-20 · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) lines 1-12; lines 13-20; lines 21-27; lines 28-31
+  - *Rests on:* [O6](#realms_divided), [O20](#homo_record)
+- **O25** <a id="sheep_and_grain"></a>People went about with naked limbs in the Land; like sheep they ate grass with their mouths and drank water from the ditches. On the Holy Mound, the gods create Sheep and [Grain](nouns.md#grain) but are not sated by them, so for their own well-being [Enki](figures.md#freshwater_wisdom_god) and [Enlil](figures.md#executive_god) send them down to mankind in the Land. Sheep gets a sheepfold, [Grain](nouns.md#grain) gets a field, plough and team, and together they fill the storerooms of the Land. [Enlil](figures.md#executive_god)'s lock on the [grain](nouns.md#grain) is broken. The gods are not sated because they do not farm or herd themselves, so [Enki](figures.md#freshwater_wisdom_god) persuades [Enlil](figures.md#executive_god) to relent, not as a favor to the [wild ones](nouns.md#wild_ones) but for the gods' own good. The [basket carriers](nouns.md#basket_carriers) already had their work and the [afflicted ones](nouns.md#afflicted_ones) their [bread](nouns.md#bread), while the naked [wild ones](nouns.md#wild_ones) in the Land had only grass and ditch water. Now they too have wool and farmed food, and the spread that [Enlil](figures.md#executive_god) feared can begin.
+  - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 12-25; lines 26-36; lines 37-42; lines 43-53; lines 54-64
+  - *Rests on:* [O4](#enki), [O2](#ki), [O20](#homo_record), [O24](#grain_to_sumer)
+
+## The Farmer and the Shepherd
+
+**Sources:** [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
+
+- **O73** <a id="shepherd_vs_farmer"></a>After filling the storerooms of the Land, Sheep and [Grain](nouns.md#grain) drink sweet wine and [beer](nouns.md#beer) in the dining hall and quarrel over the arable fields. [Grain](nouns.md#grain), calling herself [Enlil](figures.md#executive_god)'s daughter, boasts that she sustains cities, princes and warriors and mocks Sheep's scattered pens on the high plain; Sheep counters that [wool](nouns.md#agriculture), royal garments and offerings come from her. [Enki](figures.md#freshwater_wisdom_god) settles the dispute before [Enlil](figures.md#executive_god): Sheep and [Grain](nouns.md#grain) should be sisters, but [Grain](nouns.md#grain) is the greater, Sheep must fall on her knees before [Grain](nouns.md#grain), and people must submit to the yoke of [Grain](nouns.md#grain). From now on settled farmers and wandering herders are divided. Whoever holds cattle or sheep must wait at the gate of whoever holds [grain](nouns.md#grain), so the settled Land with its storerooms ranks above the herders of the high plain and steppe.
+  - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 65-70; lines 83-91; lines 180-191
+  - *Rests on:* [O4](#enki), [O25](#sheep_and_grain)
+
+## Enlil's People: The Black-Headed Ones
+
+**Sources:** [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm)
+
+- **O64** <a id="black_headed_people"></a>[An](figures.md#sky_god), [Enlil](figures.md#executive_god), [Enki](figures.md#freshwater_wisdom_god) and [Ninhursag](figures.md#mother_goddess) fashion the black-headed people. [Enlil](figures.md#executive_god) looks with favor at his black-headed people, and the [Anuna](figures.md#senior_gods) gods come to him and ask for them. [Enlil](figures.md#executive_god) recruits them to provide for the gods, and they take hoes into their hands. Here humankind forks between two makers. The [basket carriers](nouns.md#basket_carriers), the [afflicted ones](nouns.md#afflicted_ones), and the [wild ones](nouns.md#wild_ones) who came from them are [Enki](figures.md#freshwater_wisdom_god)'s side. The black-headed people are [Enlil](figures.md#executive_god)'s own, the Favored Ones, made with his hoe and a brick mould. He favors them because they are a flock he can herd: orderly providers, settled in the Land under shepherd-kings. The [afflicted ones](nouns.md#afflicted_ones) and the [wild ones](nouns.md#wild_ones) have no such favor. The [wild ones](nouns.md#wild_ones) have no post and no shepherd. They live out on the steppe, do as they please, and may raid the stores, which is the trouble [Enlil](figures.md#executive_god) tried to head off when he locked up the [grain](nouns.md#grain). From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired [wild line](nouns.md#wild_ones) is seen again only by outsiders. Black hair is the mark of [Enlil](figures.md#executive_god)'s people. Fair hair comes from the [wild line](nouns.md#wild_ones).
+  - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 18-27; lines 28-34 · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 10-14
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans), [O20](#homo_record)
+- **O65** <a id="black_headed_settle"></a>A god says that the people are to build many cities, lay bricks in pure places and set up places of divination. Once the rites are perfected and the earth is irrigated, he will give them well-being. So they settle in the Land, close to the gods. Theirs are the offerings the gods live on, and theirs is the noise that will keep [Enlil](figures.md#executive_god) awake.
+  - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 1-10
+  - *Rests on:* [O64](#black_headed_people)
+
+## The First Kings and Cities
+
+**Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
+
+- **O26** <a id="antediluvian_cities"></a>Kingship descends from heaven, and five cities are founded before the Flood and assigned to patron gods: Eridu ([Enki](figures.md#freshwater_wisdom_god)), Bad-tibira, Larak, Sippar (the sun god [Utu](figures.md#sun_god)) and Shuruppak (Sud). Their kings have long reigns.
+  - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment B, lines 6-18 · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) lines 1-39
+  - *Rests on:* [O18](#humans), [O25](#sheep_and_grain), [O65](#black_headed_settle)
+- **O27** <a id="apkallu_sages"></a>The seven fish-sages ([apkallu](figures.md#fish_sages)) of the [Apsu](nouns.md#abzu), wise like [Ea](figures.md#freshwater_wisdom_god) their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night. The fish-sages come up from the oxygen-free [Apsu](nouns.md#abzu) to teach. Oannes is the first of them. Born in the water, he can stand the air only a day at a time.
+  - *From:* [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) Book 1 · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
+  - *Rests on:* [O3](#abzu), [O75](#fish_sages), [O26](#antediluvian_cities)
+
+## Too Many People
+
+**Sources:** [Atrahasis](sources.md)
+
+| Prior name | Alias |
+|---|---|
+| [An](figures.md#sky_god) | Anu |
+| [Ninhursag](figures.md#mother_goddess) | Nintu, Mami |
+| [Anuna](figures.md#senior_gods) | Anunna |
+| [minor gods (dingir tur-tur)](figures.md#junior_gods) | Igigi |
+| [Ziusudra](figures.md#flood_survivor) | Atrahasis |
+
+- **O28** <a id="human_noise_culls"></a>Humans multiply with no limit on births. After centuries the country has become too wide and the people too numerous, and the land is as noisy as a bellowing bull. [Enlil](figures.md#executive_god) cannot sleep, and asks the great gods to cut human numbers. The noise comes from the [black-headed people](nouns.md#favored_ones), packed into cities right beside [Enlil](figures.md#executive_god), who lives on the open earth. The wild and fair-haired humans are far away and quiet, and [Enki](figures.md#freshwater_wisdom_god) is undisturbed down in the [Abzu](nouns.md#abzu). So it is [Enlil](figures.md#executive_god)'s own favored people who keep him awake, and he turns again to what he tried with the [grain](nouns.md#grain): cutting people down by denying them what they need. Oxidation alone cannot keep their numbers down. It kills each person slowly, after many years of having children, so births outrun deaths.
+  - *From:* [Atrahasis](sources.md) Tablet I, column vii, p. 18
+  - *Rests on:* [O18](#humans), [O26](#antediluvian_cities)
+- **O60** <a id="plague_cull"></a>[Enlil](figures.md#executive_god) has disease break out. [Enki](figures.md#freshwater_wisdom_god) tells people, through his servant, to stop honoring their own gods and goddesses and to bring all their offerings to Namtar, the god behind the plague. Namtar is shamed by the gifts and takes the disease away. Later [Enlil](figures.md#executive_god) complains that there are more people than before. Plague only does faster what oxidation already does. It adds deaths but leaves births alone, so once it stops the numbers grow back.
+  - *From:* [Atrahasis](sources.md) Tablet I, column vii, p. 18; Tablet I, column viii, pp. 19-20; Tablet II, column iv (Standard Babylonian copy), p. 24; Tablet I, column vii, p. 19
+  - *Rests on:* [O4](#enki), [O28](#human_noise_culls)
+- **O61** <a id="drought_cull"></a>Centuries later the people are too many and too loud again. [Enlil](figures.md#executive_god) has their food cut off by stopping the rain of the storm god Adad and the water from the springs. The people do as they did before: they build Adad a temple and bring offerings to him alone. Shamed, he sends mist in the morning and dew in secret at night, the fields yield again, and the drought ends. This fails the same way: one god can be won over, and births go on.
+  - *From:* [Atrahasis](sources.md) Tablet II, column i, p. 20; Tablet II, column ii, p. 21
+  - *Rests on:* [O60](#plague_cull)
+- **O62** <a id="famine_cull"></a>This time [Enlil](figures.md#executive_god) leaves no single god to win over. The sky, the earth and the bolt that holds back the sea are all locked, with [Enki](figures.md#freshwater_wisdom_god) himself guarding the sea. No [grain](nouns.md#grain) grows, and wombs are closed so that no baby can be born, the first limit on births. By the sixth year people eat their own children, and only one or two households are left. Then food gets out: fish under the guard of [Enki](figures.md#freshwater_wisdom_god)'s water creatures break the bolt and feed the people. This is the only culling that nearly works, because it stops births as well as adding deaths. But the closed wombs last only as long as the famine.
+  - *From:* [Atrahasis](sources.md) Tablet II, column v (Standard Babylonian copy), p. 25; Tablet II, column iii (Standard Babylonian copy), pp. 21-22; Tablet II, column v (Standard Babylonian copy), p. 26; Translator's note 26, p. 37; Tablet II, column iv (Standard Babylonian copy), p. 25
+  - *Rests on:* [O61](#drought_cull)
+- **O63** <a id="culls_fail"></a>[Enlil](figures.md#executive_god) is furious. He tells the gods that they had all agreed on the plan, and that food was let out to the people from the part [Enki](figures.md#freshwater_wisdom_god) was guarding. [Enki](figures.md#freshwater_wisdom_god) and [Enlil](figures.md#executive_god) are now angry with each other. The cullings fail because each one is temporary, while human fertility is permanent, and because [Enki](figures.md#freshwater_wisdom_god) works against them. The split between the two is now in the open: [Enlil](figures.md#executive_god) wants fewer humans, and [Enki](figures.md#freshwater_wisdom_god), who made the first of them, protects them all. Since thinning them out has failed, [Enlil](figures.md#executive_god) turns to killing every one.
+  - *From:* [Atrahasis](sources.md) Tablet II, columns v-vi, pp. 27-28
+  - *Rests on:* [O62](#famine_cull)
+
+## The Flood
+
+**Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) · [Atrahasis](sources.md) · [Old Babylonian Ark Tablet](sources.md)
+
+- **O29** <a id="flood_warning"></a>The divine assembly, led by [An](figures.md#sky_god) and [Enlil](figures.md#executive_god), decrees a Flood to sweep over the land and destroy the seed of mankind. [Enki](figures.md#freshwater_wisdom_god) alone among the gods is for life. He refuses to use his power against his own people and calls the Flood the kind of work [Enlil](figures.md#executive_god) does. Speaking through a wall, he warns King [Ziusudra](figures.md#flood_survivor) to build a great round boat of reed and bitumen and save living things.
+  - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment C, lines 1-27 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 23-37 · [Atrahasis](sources.md) Tablet I, column vii, p. 18; Tablet II, column vii, p. 29; Tablet III, column i, p. 30; Tablet III, column i, pp. 29-30 · [Old Babylonian Ark Tablet](sources.md) (no quote)
+  - *Rests on:* [O4](#enki), [O26](#antediluvian_cities), [O63](#culls_fail)
+- **O30** <a id="the_flood"></a>For seven days and seven nights a storm sweeps the Flood over the land. With no one left to bring offerings, the gods go hungry and thirsty. [Ziusudra](figures.md#flood_survivor) survives, bows to [Utu](figures.md#sun_god) and offers sacrifices. [Enlil](figures.md#executive_god) is furious that anyone lived, and [Enki](figures.md#freshwater_wisdom_god) tells the great gods that he did it in defiance of them. [An](figures.md#sky_god) and [Enlil](figures.md#executive_god) then grant [Ziusudra](figures.md#flood_survivor) eternal life, like a god, and settle him in [Dilmun](nouns.md#dilmun). Then the gods make [Enki](figures.md#freshwater_wisdom_god) swear that no human will live forever again. [Enki](figures.md#freshwater_wisdom_god)'s defiant answer is what wins [Enlil](figures.md#executive_god) over and saves [Ziusudra](figures.md#flood_survivor). [Ziusudra](figures.md#flood_survivor) is an oxygen-adapted human, but eternal life frees him both from needing oxygen and from being aged by it, so he can live in sealed [Dilmun](nouns.md#dilmun). He is the only human ever given this. The decree was against all mankind, but the Flood falls mainly on the [Favored Ones](nouns.md#favored_ones), who live in the Land. They drown because they need oxygen. The gods and [Watchers](figures.md#junior_gods), who come from the world before oxygen, do not. The [wild humans](nouns.md#wild_ones), including the fair-haired line, mostly survive because they live far away. They never brought offerings, so the gods go hungry all the same.
+  - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment D, lines 1-11; Segment E, lines 3-11 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 23-37 · [Atrahasis](sources.md) Tablet III, column vi, p. 34; Tablet III, column iii, p. 32
+  - *Rests on:* [O14](#eight_deities), [O29](#flood_warning)
+
+## After the Flood
+
+**Sources:** [Sumerian Adapa](https://cdli.earth/P480325) · [Atrahasis](sources.md) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
+
+- **O31** <a id="world_restart"></a>All the lands, low and high, lie flattened. The [Anuna](figures.md#senior_gods) gods have no evening meal, and no dwellings are laid out. [An](figures.md#sky_god), [Enlil](figures.md#executive_god), [Enki](figures.md#freshwater_wisdom_god) and [Ninhursag](figures.md#mother_goddess) preserve the seed of mankind, and the [black-headed people](nouns.md#favored_ones) are preserved and restored afresh. The four-legged animals spread widely, there are fish and fowl in the marshes, and the greenery of the high steppe is gathered in joy. The [canals](nouns.md#canals) are not yet dug. The lands laid flat are those of the [black-headed people](nouns.md#favored_ones). The [wild line](nouns.md#wild_ones) lives beyond them. The people restored afresh still age, but they can now be released from it. Nothing promises that they will be.
+  - *From:* [Sumerian Adapa](https://cdli.earth/P480325) lines 4-7; lines 8-10; lines 11-13; lines 59; lines 14-16; lines 17-20
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O16](#terraforming_infra), [O18](#humans), [O30](#the_flood)
+- **O32** <a id="post_flood_population_caps"></a>[Enlil](figures.md#executive_god) tells [Enki](figures.md#freshwater_wisdom_god) to summon [Nintu](figures.md#mother_goddess) and confer with her. So that human numbers and noise never again lead to a Flood, [Enki](figures.md#freshwater_wisdom_god) and [Nintu](figures.md#mother_goddess) set permanent limits on the people: infant mortality, barren women, and celibate priestess orders. This settles the quarrel: [Enlil](figures.md#executive_god) lets humans live, and [Enki](figures.md#freshwater_wisdom_god) accepts a limit on their births. Oxidation ends each life, and the limits on births hold down their total. The barren woman, the sexless one and fragile [Umul](nouns.md#afflicted_ones), all made at [Enki](figures.md#freshwater_wisdom_god) and [Ninhursag](figures.md#mother_goddess)'s feast, foreshadowed these limits. They fall only on the [black-headed people](nouns.md#favored_ones), whose noise kept [Enlil](figures.md#executive_god) awake. The [wild line](nouns.md#wild_ones) has no such limits and goes on growing outside the Land.
+  - *From:* [Atrahasis](sources.md) Tablet III, column vi, p. 34; Tablet III, column vii, p. 35
+  - *Rests on:* [O4](#enki), [O19](#impaired_prototypes), [O28](#human_noise_culls), [O30](#the_flood)
+- **O59** <a id="apkallu_banished"></a>Marduk, son of [Enki](figures.md#freshwater_wisdom_god), sends the craftsmen back down to the [Apsu](nouns.md#abzu) and orders them not to come up again. These craftsmen are the seven fish-sages. As [Enki](figures.md#freshwater_wisdom_god)'s son, Marduk gives orders to his father's household. Sending the teachers away is part of the settlement after the Flood: the [black-headed people](nouns.md#favored_ones) may live, but with fewer births and without [Enki](figures.md#freshwater_wisdom_god)'s teachers.
+  - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
+  - *Rests on:* [O3](#abzu), [O27](#apkallu_sages), [O30](#the_flood)
+
+## Kingship Returns
+
+**Sources:** [The Rulers of Lagash](https://etcsl.orinst.ox.ac.uk/section2/tr212.htm) · [Sumerian Adapa](https://cdli.earth/P480325) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Old Babylonian Etana Epic](sources.md) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm)
+
+| Prior name | Alias |
+|---|---|
+| [Anuna](figures.md#senior_gods) | Anunnaki |
+
+- **O33** <a id="post_flood_famine"></a>[Kingship](nouns.md#kingship) has not yet come back from heaven. People stay young for 100 years and live another 100 after that, but they do no work: no [canals](nouns.md#canals) are dug, they rely on rain, and there is famine in Girsu. They are then given the pickaxe, the spade, the earth basket and the [plough](nouns.md#agriculture), [barley](nouns.md#grain) grows again, and the [canals](nouns.md#canals) are put in order.
+  - *From:* [The Rulers of Lagash](https://etcsl.orinst.ox.ac.uk/section2/tr212.htm) lines 1-16; lines 17-31; lines 50-65 · [Sumerian Adapa](https://cdli.earth/P480325) lines 17-20
+  - *Rests on:* [O25](#sheep_and_grain), [O30](#the_flood), [O31](#world_restart)
+- **O34** <a id="post_flood_kingship"></a>[Kingship](nouns.md#kingship) is lowered from heaven a second time, beginning at Kish, where the [Anunnaki](figures.md#senior_gods) give scepter and crown to human rulers such as Etana. Reigns grow shorter, unevenly, toward normal lifespans.
+  - *From:* [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) lines 40-94 · [Sumerian Adapa](https://cdli.earth/P480325) (no quote) · [Old Babylonian Etana Epic](sources.md) (no quote) · [The Rulers of Lagash](https://etcsl.orinst.ox.ac.uk/section2/tr212.htm) (no quote)
+  - *Rests on:* [O5](#ninhursag), [O30](#the_flood), [O31](#world_restart), [O33](#post_flood_famine)
+- **O35** <a id="adapa_obedience_mortality"></a>After the Flood, [Kish](nouns.md#kish) is the pillar of the land and a man is chosen as shepherd, but mankind is confused and has no directive. Adapa, a young man of [Eridu](nouns.md#eridu) who bears the title of sage, is out catching carp for [Enki](figures.md#freshwater_wisdom_god)'s meals when the South Wind blows in fury. He breaks its wing, and for seven days and nights it does not blow. [An](figures.md#sky_god) calls him up to heaven. He is touched by [fire](nouns.md#fire), and [Utu](figures.md#sun_god) brings him into heaven, to the gate of [An](figures.md#sky_god). [Enki](figures.md#freshwater_wisdom_god) has warned him that the [bread](nouns.md#bread) and water there are presents of death, so he refuses them, and An laughs that [Enki](figures.md#freshwater_wisdom_god) has prevented him from giving his breath to the people. The great gods answer that the wing will be put in order, and the commands, ordinances and powers of An emerge in the land. The [fire](nouns.md#fire) burns the oxygen of Earth off him before he goes in. The breath of An is not the air of Earth: it would have freed people from oxidation, but Adapa refused it, so they go on aging. An can still offer it, but [Enki](figures.md#freshwater_wisdom_god) is the one who swore after the Flood that no human would live forever again, so he keeps his oath by warning Adapa off. Adapa's title of sage is the one the seven fish-sages had. They are gone, so a human now holds it, and through him order comes back to mankind.
+  - *From:* [Sumerian Adapa](https://cdli.earth/P480325) lines 4-7; lines 25-26; lines 57; lines 109-113; lines 119; lines 146; lines 101-107; lines 152-153; lines 140; lines 167-168; lines 171-172; lines 176-178
+  - *Rests on:* [O4](#enki), [O34](#post_flood_kingship)
+- **O36** <a id="world_order_allotment"></a>[Enki](figures.md#freshwater_wisdom_god) decrees the fates of [Sumer](nouns.md#sumer) and Meluhha. He fills the Tigris and puts a god in charge of each task, such as Enbilulu over the Tigris and Euphrates.
+  - *From:* [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 192-209; lines 219-220; lines 238-247; lines 250-266; lines 267-273
+  - *Rests on:* [O4](#enki), [O34](#post_flood_kingship)
+- **O37** <a id="me_transfer"></a>Drunk at a banquet, [Enki](figures.md#freshwater_wisdom_god) gives Inanna the me, the decrees of civilization: [kingship](nouns.md#kingship), priesthood, law, crafts, music, and the kindling and extinguishing of [fire](nouns.md#fire). They pass from his city, [Eridu](nouns.md#eridu), to hers, Uruk. This gives Uruk a [kingship](nouns.md#kingship) of its own, after [Kish](nouns.md#kish).
+  - *From:* [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) Segment C, lines 27-30; Segment D, lines 10-13; Segment D, lines 18-21
+  - *Rests on:* [O4](#enki), [O34](#post_flood_kingship)
+
+## The Nephilim
+
+**Sources:** [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm)
+
+- **O38** <a id="divine_human_hybrids"></a>Gods and humans have children together, and the children are mortal. In the First Dynasty of [Uruk](nouns.md#uruk), after the Flood, Meskiaggasher is named as the son of the sun god [Utu](figures.md#sun_god). He becomes lord and king of E-ana, then enters the sea and disappears. These children are the Nephilim, and in the Land royal blood begins with them: Meskiaggasher is its first king called a god's son, and later royal blood comes from this line. The Nephilim take some of the gods' shine, but they age and die like humans.
+  - *From:* [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) lines 95-133 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 368-380 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 23-37; Another version from Nibru, lines 37-42
+  - *Rests on:* [O5](#ninhursag), [O34](#post_flood_kingship)
+- **O40** <a id="gilgamesh"></a>Gilgamesh is a post-Flood king of the First Dynasty of [Uruk](nouns.md#uruk), born to the goddess Ninsumun (later Ninsun) and praised as a king without equal, yet still mortal. He reaches [Ziusudra](figures.md#flood_survivor) in his dwelling place. That dwelling place is [Dilmun](nouns.md#dilmun). They meet at its edge, because Gilgamesh has no eternal life and needs oxygen, so he cannot go in and stay.
+  - *From:* [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) lines 95-133 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 1-22; A version from Me-Turan, Segment F, lines 23-37; Another version from Nibru, lines 37-42
+  - *Rests on:* [O38](#divine_human_hybrids)
+- **O42** <a id="gilgamesh_death"></a>[Gilgamesh](figures.md#uruk_hero_king) lies dying. [Enki](figures.md#freshwater_wisdom_god) asks the gods whether his divine mother can spare him, but after [Ziusudra](figures.md#flood_survivor) they had made [Enki](figures.md#freshwater_wisdom_god) swear that no human would live forever again. The gods decide that he will be governor and judge of the dead in the underworld ([Kur](nouns.md#kur)). He is told that [Enlil](figures.md#executive_god) gave him [kingship](nouns.md#kingship), not eternal life, and that this is what being human involves, and what the cutting of his umbilical cord involved. When the cord is cut a child takes its first breath, and from then on oxygen ages it. A goddess for a mother does not change that, so he dies like any human.
+  - *From:* [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Nibru, Segment E, lines 12-27; A version from Me-Turan, Segment F, lines 23-37; A version from Me-Turan, Segment F, lines 38-41
+  - *Rests on:* [O4](#enki), [O6](#realms_divided), [O30](#the_flood), [O40](#gilgamesh)
+
+## The Shepherd Kings of Ur
+
+**Sources:** [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280)
+
+- **O66** <a id="ur_shepherd_kings"></a>Around 2090 to 2030 BCE, the kings of Ur rule the [black-headed people](nouns.md#favored_ones). King Shulgi is destined for greatness from the womb, and among the [black-headed people](nouns.md#favored_ones) no king had dared so much. King Shu-Sin, chosen by [Enlil](figures.md#executive_god), is their king and shepherd. These are the [Favored Ones](nouns.md#favored_ones), whom the gods restored after the Flood. They are [Enlil](figures.md#executive_god)'s flock, made to serve, and now a shepherd-king tends them on the gods' behalf.
+  - *From:* [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280) Shulgi, RIME 3/2.1.2.54, lines 10; Shulgi, RIME 3/2.1.2.54, lines 21; Shu-Sin, RIME 3/2.1.4.3, lines 195; Shu-Sin, RIME 3/2.1.4.3, lines 240
+  - *Rests on:* [O64](#black_headed_people), [O31](#world_restart), [O34](#post_flood_kingship)
+
+## Hammurabi's Babylon
+
+**Sources:** [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp)
+
+| Prior name | Alias |
+|---|---|
+| [Nanna](figures.md#moon_god) | Sin |
+| [Utu](figures.md#sun_god) | Shamash |
+
+- **O43** <a id="hammurabi_delegation"></a>Around 1755 BCE, [Anu](figures.md#sky_god) and [Enlil](figures.md#executive_god) give [Marduk](figures.md#babylon_patron_god), god of Babylon, his mandate, and Hammurabi governs the [black-headed people](nouns.md#favored_ones) with civil law under [Shamash](figures.md#sun_god). Hammurabi calls himself the royal scion whom the moon god [Sin](figures.md#moon_god) made. He takes over the shepherd's role from the kings of Ur.
+  - *From:* [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp) Epilogue, opening; Prologue, opening
+  - *Rests on:* [O34](#post_flood_kingship), [O37](#me_transfer), [O66](#ur_shepherd_kings)
+
+## The Fair-Haired Line
+
+**Sources:** [Akrotiri Wall Paintings](sources.md) · [New Kingdom Egyptian Tomb Art of Libyans](sources.md) · [Homer: Iliad & Odyssey](sources.md)
+
+- **O68** <a id="akrotiri_fair_hair"></a>Around 1650 to 1600 BCE, in the Aegean island settlement of Akrotiri on Thera (Xeste 3), wall paintings depict youths and young women with fair skin and naturalistic blond and red hair. This is the earliest clear picture of fair- and red-haired humans: the [wild line](nouns.md#wild_ones), thriving beyond the Land.
+  - *From:* [Akrotiri Wall Paintings](sources.md) (no quote)
+  - *Rests on:* [O20](#homo_record), [O30](#the_flood)
+- **O69** <a id="egyptian_libyan_fair_hair"></a>Around 1300 to 1200 BCE, New Kingdom Egyptian reliefs and tomb paintings (such as the Tomb of Seti I, KV 17, and Medinet Habu) repeatedly depict Egypt's western neighbors, the Libyans (Tjehenu and Libu), with fair skin, blue eyes, and reddish-blond hair. They are painted this way on purpose, to mark the peoples west of Egypt. Fair-haired, blue-eyed people live across North Africa as well as the Aegean, far outside the Land of the [black-headed people](nouns.md#favored_ones).
+  - *From:* [New Kingdom Egyptian Tomb Art of Libyans](sources.md) (no quote)
+  - *Rests on:* [O20](#homo_record), [O30](#the_flood)
+- **O67** <a id="homer_fair_hair"></a>Around the 8th century BCE, outside Mesopotamia, Homer's Iliad and Odyssey describe heroes such as Achilles, Menelaus, Meleager, Rhadamanthus and Odysseus as fair-haired (xanthos). This is the earliest surviving writing about fair-haired humans, and it comes from the same Aegean world as the Akrotiri paintings. The [wild line](nouns.md#wild_ones), born of wild breeding and largely spared by the Flood, has grown into peoples of its own.
+  - *From:* [Homer: Iliad & Odyssey](sources.md) (no quote)
+  - *Rests on:* [O20](#homo_record), [O30](#the_flood)

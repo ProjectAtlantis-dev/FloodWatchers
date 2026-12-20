@@ -111,7 +111,7 @@ def render_origins_md(conn: sqlite3.Connection) -> str:
         f"Walked directly from [solaris.db](solaris.db) (`{len(tree['nodes'])}` nodes, `{n_deps}` direct FK dependencies, `{len(tree['closure'])}` transitive links, `{len(tree['hasse_edges'])}` Hasse edges).",
         "",
         "```sh",
-        "./runDb        # verify FK constraints/views & rebuild origins.md / origins_plain.md",
+        "./runDb        # verify FK constraints/views & rebuild origins.md, origins_plain.md and origins_detailed.md",
         "./viewDb tree  # print walked dependency tree & audit",
         "./askDb ...    # query `depends_on`, `is_human`, `root`, `active`",
         "```",
@@ -312,13 +312,58 @@ def find_untemplated_refs(conn: sqlite3.Connection) -> List[Tuple[str, str, str]
     return missing
 
 
+def step_sources(conn: sqlite3.Connection, node: sqlite3.Row) -> Dict[str, List[str]]:
+    """{source: the places in it this step quotes}, for exactly the sources the step came from.
+
+    Those are the texts it quotes, the texts its links and claims rest on, and for a physical or historical step with
+    neither, the record it is filed under. A source with no places is one we cite without a quote. A step of our own has none."""
+    out: Dict[str, List[str]] = {}
+    for r in conn.execute(
+        """SELECT p.source_id, p.segment, p.lines FROM node_passages l JOIN passages p ON p.id = l.passage_id
+           WHERE l.node_id = ? ORDER BY p.rowid""", (node["id"],)
+    ):
+        lines = f"lines {r['lines']}" if r["lines"][:1].isdigit() else r["lines"]
+        place = ", ".join(x for x in (r["segment"], lines) if x)
+        places = out.setdefault(r["source_id"], [])
+        if place and place not in places:
+            places.append(place)
+    for r in conn.execute(
+        """SELECT d.source_id FROM dependencies d WHERE d.node_id = ?1 AND d.kind = 'needs' AND d.basis = 'source' AND d.source_id IS NOT NULL
+           UNION SELECT c.source_id FROM dependencies d JOIN source_claims c ON c.num = d.claim_num WHERE d.node_id = ?1 ORDER BY 1""",
+        (node["id"],),
+    ):
+        out.setdefault(r["source_id"], [])
+    if not out and node["layer"] in ("observation", "history"):
+        for r in conn.execute(
+            """SELECT DISTINCT d.source_id FROM dependencies d JOIN sources s ON s.id = d.source_id
+               WHERE d.node_id = ? AND d.kind = 'needs' AND (? = 'history' OR s.stratum <= -2) ORDER BY 1""", (node["id"], node["layer"])
+        ):
+            out[r["source_id"]] = []
+    return out
+
+
+def source_link(conn: sqlite3.Connection, source_id: str) -> str:
+    """The text itself where it is online, otherwise its entry in sources.md."""
+    r = conn.execute("SELECT s.label, t.url FROM sources s LEFT JOIN source_texts t ON t.source_id = s.id WHERE s.id = ?", (source_id,)).fetchone()
+    web = re.match(r"https?://[^\s;]+", r["url"] or "")
+    url = web.group(0).replace("(", "%28").replace(")", "%29") if web else "sources.md"
+    return f"[{short_source(r['label'])}]({url})"
+
+
 def render_origins_plain_md(conn: sqlite3.Connection) -> str:
+    """The story as bare text: no links and no anchors."""
+    return _render_story(conn, detailed=False)
+
+
+def render_origins_detailed_md(conn: sqlite3.Connection) -> str:
+    """The same story with every back reference: names, sources and quoted places, and the earlier steps each step needs."""
+    return _render_story(conn, detailed=True)
+
+
+def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
     """The story only. Rejected claims belong in rejected.md; which parts are our own is listed by `./askDb inferences`."""
     tree = compute_walked_tree(conn)
     nodes_map = tree["nodes"]
-    starts: Dict[str, str] = {}
-    for nid, n in nodes_map.items():
-        starts.setdefault(n["phase"], nid)
     changes = name_changes_by_phase(conn)
     undecided = undecided_by_phase(conn)
 
@@ -328,28 +373,30 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
     raw_bodies = {nid: f'{nodes_map[nid]["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}' for nid in tree["topo_order"]}
     tpl, auto = _build_ref_registry(conn, tree["topo_order"], raw_bodies)
 
-    headings = list(dict.fromkeys(n["phase"] for n in nodes_map.values()))
-    toc = " · ".join(f"[{h}](#from-{starts[h]})" for h in headings)
     lines = [
         "# The Origin",
         "",
-        "See also: [Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
+        ("See also: [Plain Version](origins_plain.md) · " if detailed else "See also: [Detailed Version](origins_detailed.md) · ") +
+        "[Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
-        "Sumer (Record A) and Egypt (Record B) were the first to write down accounts of the origin, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Record A tells of the Flood, so we take it as local, not worldwide. This is the story as Sumer recorded it.",
+        "This is the story of the origin as Sumer recorded it. Sumer and Egypt were the first to write such accounts down, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Sumer tells of the Flood, so we take it as local, not worldwide.",
         "",
         "Each step keeps its O number for good. The numbers are names, not positions: read from top to bottom.",
-        "",
-        f"Jump to: {toc}",
     ]
     if changes[""]:
         lines.extend(["", *name_table(changes[""]), "",
-                      "Later aliases are listed where they begin; see [figures.md](figures.md) and [nouns.md](nouns.md)."])
+                      "Later aliases are listed where they begin" + ("; see [figures.md](figures.md) and [nouns.md](nouns.md)." if detailed else ".")])
+    sources = {nid: step_sources(conn, n) for nid, n in nodes_map.items()}
+    place = {nid: i for i, nid in enumerate(tree["topo_order"])}
     current = None
     for nid in tree["topo_order"]:
         n = nodes_map[nid]
         if n["phase"] != current:
             current = n["phase"]
-            lines.extend(["", f'<a id="from-{nid}"></a>', "", f"## {current}", ""])
+            lines.extend(["", f"## {current}", ""])
+            if detailed:
+                came_from = dict.fromkeys(s for x in tree["topo_order"] if nodes_map[x]["phase"] == current for s in sources[x])
+                lines.extend(["**Sources:** " + (" · ".join(source_link(conn, s) for s in came_from) or "our own reading"), ""])
             if changes[current]:
                 lines.extend([*name_table(changes[current]), ""])
             if undecided[current]:
@@ -357,7 +404,20 @@ def render_origins_plain_md(conn: sqlite3.Connection) -> str:
         body = f'{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}'
         body = _render_step_refs(body, nid, tpl)
         lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{body}')
-    return "\n".join(lines) + "\n"
+        if detailed:
+            cited = [source_link(conn, s) + (f" {'; '.join(places)}" if places else " (no quote)") for s, places in sources[nid].items()]
+            lines.append("  - *From:* " + (" · ".join(cited) or "our own reading"))
+            needs = sorted({r[0] for r in conn.execute(
+                "SELECT depends_on_id FROM dependencies WHERE node_id = ? AND kind = 'needs' AND depends_on_id IS NOT NULL", (nid,))} & set(place),
+                key=place.get)
+            if needs:
+                lines.append("  - *Rests on:* " + ", ".join(f"[O{nodes_map[x]['num']}](#{x})" for x in needs))
+    text = "\n".join(lines) + "\n"
+    if not detailed:
+        head, see_also, story = text.partition("\n\nThis is the story")
+        story = re.sub(r'<a id="[^"]*"></a>', "", re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", story))
+        text = head + see_also + story
+    return text
 
 
 def set_aside_steps(conn: sqlite3.Connection, set_aside_id: str) -> List[Tuple[int, str]]:
@@ -387,7 +447,7 @@ def fallen_steps(conn: sqlite3.Connection) -> List[Tuple[int, str, List[str]]]:
 
 def short_source(label: str) -> str:
     """'Genesis, Exilic / Persian Synthesis (Stratum 4, ...)' -> 'Genesis'"""
-    return re.split(r", | \(", label, maxsplit=1)[0]
+    return re.split(r", (?!Enkidu)| \(", label, maxsplit=1)[0]
 
 
 def source_date(label: str, stratum: int) -> str:
@@ -422,22 +482,30 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
         for r in conn.execute("SELECT topic_id, later_source_id, figure_id, name FROM v_rejections_on_inferred_match")
     }
     undecided = {r["topic_id"] for r in conn.execute("SELECT topic_id FROM v_peer_conflicts")}
+    held: Dict[str, list] = defaultdict(list)
+    for r in conn.execute(
+        """SELECT h.*, c.statement, s.label, s.stratum FROM held_claims h JOIN source_claims c USING (source_id, topic_id)
+           JOIN sources s ON s.id = h.source_id ORDER BY h.topic_id, s.stratum, h.source_id"""
+    ):
+        held[r["topic_id"]].append(r)
+    n_open = len(undecided | set(held))
 
     def step_node(topic: str) -> Tuple[int, str]:
         nodes = [(pos[k["node_id"]], k["node_id"]) for k in kept[topic] if k["node_id"] in pos]
         return min(nodes) if nodes else (0, "")
 
-    order = sorted(set(rejected) | undecided, key=lambda x: (step_node(x)[0], x))
+    order = sorted(set(rejected) | undecided | set(held), key=lambda x: (step_node(x)[0], x))
     n_claims = sum(len(v) for v in rejected.values())
     lines = [
         "# Rejected Claims",
         "",
-        f"{n_claims} rejected claims and {len(undecided)} undecided question{'' if len(undecided) == 1 else 's'}, in the order they come up in "
+        f"{n_claims} rejected claims and {n_open} undecided question{'' if n_open == 1 else 's'}, in the order they come up in "
         "[origins_plain.md](origins_plain.md).",
         "",
         "When two sources answer the same question differently, the earlier one is kept and the later one is rejected. "
         "Physical evidence also overrules a text. Equally old texts that disagree stay undecided, and so do Egypt "
-        "(Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text.",
+        "(Stratum -1) and Sumer (Stratum 0). A model inference never defeats a text. A later claim can also be held undecided by decision: "
+        "the earlier one still stands in the story, but the later one is not counted as rejected.",
         "",
         "O numbers are steps, C numbers are claims and S numbers are sources. They are permanent: a claim keeps its number even if it "
         "stops being kept or rejected.",
@@ -451,9 +519,10 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
     ]
     for t in order:
         keep = " / ".join(short_source(k["label"]) for k in kept[t]) + (" (undecided)" if t in undecided else "")
-        lose = ", ".join(short_source(r["later_label"]) for r in rejected[t]) or "—"
+        lose = ", ".join([short_source(r["later_label"]) for r in rejected[t]]
+                         + [f"{short_source(h['label'])} (undecided, not rejected)" for h in held[t]]) or "—"
         st, snid = step_node(t)
-        step_cell = f"[O{step_num[snid]}](origins_plain.md#{snid})" if st else "—"
+        step_cell = f"[O{step_num[snid]}](origins_detailed.md#{snid})" if st else "—"
         lines.append(f"| [{topics[t]}](#{t}) | {step_cell} | {keep} | {lose} |")
 
     by_source: Dict[Tuple[int, str, str], List[str]] = defaultdict(list)
@@ -472,8 +541,14 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
             lines.extend([f"{readings[t]}. *(Our reading of the kept texts together.)*", ""])
         for k in kept[t]:
             word = "Undecided" if t in undecided else "Kept"
-            where = f", [step O{step_num[k['node_id']]}](origins_plain.md#{k['node_id']})" if k["node_id"] in pos else ""
+            where = f", [step O{step_num[k['node_id']]}](origins_detailed.md#{k['node_id']})" if k["node_id"] in pos else ""
             lines.append(f"- **C{claim_num[k['source_id'], t]} {word}: {short_source(k['label'])}** (Stratum {k['stratum']}{where}). {k['statement']}")
+        for h in held[t]:
+            lines.append(
+                f"- **C{claim_num[h['source_id'], t]} Undecided: {short_source(h['label'])}** "
+                f"({source_date(h['label'], h['stratum'])}; held open by {'project owner' if h['decided_by'] == 'user' else 'Claude'}, "
+                f"{h['decided_on']}). {h['statement']} *Why it is open:* {h['reason']}"
+            )
         for r in rejected[t]:
             why = "physical evidence" if r["resolution_type"] == "physical_defeat" else "later source"
             lines.append(
@@ -502,7 +577,7 @@ def render_rejected_md(conn: sqlite3.Connection) -> str:
     if cleared:
         lines.extend(["", "## Not contradictions", "", "Evidence that seemed to contradict the story, but does not.", ""])
         lines.extend(
-            f'- <a id="{r["id"]}"></a>**{r["evidence"]}** ([step O{step_num[r["node_id"]]}]({"origins_plain.md#" + r["node_id"] if r["node_id"] in pos else "#fallen"}), {r["decided_on"]}). {r["reason"]}'
+            f'- <a id="{r["id"]}"></a>**{r["evidence"]}** ([step O{step_num[r["node_id"]]}]({"origins_detailed.md#" + r["node_id"] if r["node_id"] in pos else "#fallen"}), {r["decided_on"]}). {r["reason"]}'
             for r in cleared
         )
     return "\n".join(lines) + "\n"
@@ -613,8 +688,8 @@ def render_nouns_md(conn: sqlite3.Connection) -> str:
     for nn in noun_rows:
         nid = nn["id"]
         terms = ", ".join(terms_by_noun[nid])
-        intro = f"[O{nn['intro_num']}](origins_plain.md#{nn['introduced_by']})"
-        uses = ", ".join(f"[O{num}](origins_plain.md#{uid})" for num, uid in uses_by_noun[nid]) or "—"
+        intro = f"[O{nn['intro_num']}](origins_detailed.md#{nn['introduced_by']})"
+        uses = ", ".join(f"[O{num}](origins_detailed.md#{uid})" for num, uid in uses_by_noun[nid]) or "—"
         lines.append(f"| [{nid}](#{nid}) | {nn['kind']} | {terms} | {intro} | {uses} |")
 
     for nn in noun_rows:
@@ -625,11 +700,11 @@ def render_nouns_md(conn: sqlite3.Connection) -> str:
             nn["description"], "",
             f"- **Kind:** {nn['kind']}",
             f"- **Terms:** {', '.join(terms_by_noun[nid])}",
-            f"- **Introduced at:** [O{nn['intro_num']}](origins_plain.md#{nn['introduced_by']}) — {intro_node['name']}",
+            f"- **Introduced at:** [O{nn['intro_num']}](origins_detailed.md#{nn['introduced_by']}) — {intro_node['name']}",
         ])
         if nn["fact_id"]:
             lines.append(f"- **Tracked fact:** `{nn['fact_id']}`")
         if uses_by_noun[nid]:
-            used = ", ".join(f"[O{num}](origins_plain.md#{uid})" for num, uid in uses_by_noun[nid])
+            used = ", ".join(f"[O{num}](origins_detailed.md#{uid})" for num, uid in uses_by_noun[nid])
             lines.append(f"- **Subsequent uses:** {used}")
     return "\n".join(lines) + "\n"
