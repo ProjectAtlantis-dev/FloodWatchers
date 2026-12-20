@@ -26,7 +26,7 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [uruk_first_king](#uruk_first_king) | First king of post-Flood Uruk (E-ana), son of the sun god Utu | [Utu](#sun_god) | Meskiaggasher |
 | [gilgamesh_mother](#gilgamesh_mother) | Goddess and mother of Gilgamesh | — | Ninsumun → Ninsun |
 | [uruk_hero_king](#uruk_hero_king) | King of Uruk and hero of the epic | [Ninsumun](#gilgamesh_mother) | Gilgamesh |
-| [dilmun_first_ruler](#dilmun_first_ruler) | Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan | [Enki](#freshwater_wisdom_god), [Ninhursag](#mother_goddess) | Ninsikila |
+| [dilmun_first_ruler](#dilmun_first_ruler) | Daughter of Enki and Ninhursag, first given Dilmun, later lady of Magan | [Enki](#freshwater_wisdom_god), [Ninhursag](#mother_goddess) | Ninsikila |
 | [plant_mother_ninsar](#plant_mother_ninsar) | Junior goddess, daughter of Enki and Ninhursag, mother of Ninkura | [Enki](#freshwater_wisdom_god), [Ninhursag](#mother_goddess) | Ninsar |
 | [mountain_mother_ninkura](#mountain_mother_ninkura) | Junior goddess, daughter of Enki and Ninsar, mother of Uttu | [Enki](#freshwater_wisdom_god), [Ninsar](#plant_mother_ninsar) | Ninkura |
 | [weaving_goddess](#weaving_goddess) | Junior goddess of weaving, daughter of Enki and Ninkura; Ninhursag removes Enki's seed from her to grow the eight plants | [Enki](#freshwater_wisdom_god), [Ninkura](#mountain_mother_ninkura) | Uttu |
@@ -246,7 +246,7 @@ King of Uruk and hero of the epic.
 
 ## dilmun_first_ruler
 
-Daughter of Enki and Ninhursag, first given Dilmun, later lord of Magan.
+Daughter of Enki and Ninhursag, first given Dilmun, later lady of Magan.
 
 - **Parents:** [Enki](#freshwater_wisdom_god) (Enki & Ninhursag (0)), [Ninhursag](#mother_goddess) (Enki & Ninhursag (0))
 - **Ninsikila**: earliest name. Enki & Ninhursag (0), Enki and the World Order (0)
