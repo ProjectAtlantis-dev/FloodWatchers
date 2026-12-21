@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`77` nodes, `350` direct FK dependencies, `2547` transitive links, `90` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`77` nodes, `349` direct FK dependencies, `2547` transitive links, `90` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md, origins_plain.md and origins_detailed.md
@@ -60,7 +60,7 @@ Walked directly from [solaris.db](solaris.db) (`77` nodes, `350` direct FK depen
          │        │                                   │        │                             └─ O20 [observation] The Wild Ones (~2.8 Ma, Ledi-Geraru) (`homo_record`)
          │        │                                   │        │                                └─ O24 [tradition] Grain Sought for Sumer (`grain_to_sumer`)
          │        │                                   │        │                                   └─ O25 [tradition] Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
-         │        │                                   │        │                                      ├─ O64 [tradition] The Black-Headed People Are Fashioned (`black_headed_people`)
+         │        │                                   │        │                                      ├─ O64 [tradition] Enlil Makes the Black-Headed People (`black_headed_people`)
          │        │                                   │        │                                      │  └─ O65 [tradition] The Black-Headed People Are Told to Build Cities (`black_headed_settle`)
          │        │                                   │        │                                      │     └─ O26 [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
          │        │                                   │        │                                      │        ├─ O74 [tradition] Brackish Water Spoils the Gods' Food (Barton Cylinder) (`brackish_food_crisis`)

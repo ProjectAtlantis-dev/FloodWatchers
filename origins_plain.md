@@ -20,7 +20,7 @@ Later aliases are listed where they begin.
 - **O77** As the world cools, water gathers into the first ocean (by ~4.37 Ga). Without it there is no underwater world and nowhere for the gods to be born.
 - **O1** Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world. It is brackish, like blood.
 - **O3** The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark and quiet, with no day or night.
-- **O4** An and Ki bring forth Enki, the god of wisdom, who dwells deep in the Abzu. Heaven and Earth are still joined.
+- **O4** An and Ki bring forth Enki, the god of wisdom, who dwells deep in the Abzu, in the rock beneath the sea floor. Heaven and Earth are still joined.
 - **O5** Nammu gives birth to senior gods and goddesses, among them Ereshkigal and the birth-goddesses. They are born underwater.
 
 ## 2. The Water Cohort: The Fish-Sages
@@ -29,8 +29,8 @@ Later aliases are listed where they begin.
 
 ## 3. Dry Land and Daylight
 
-- **O72** The first dry land rises out of the ocean (~3.3–3.2 Ga).
-- **O2** Enki and Ninki bring forth a line of seven, and at its end Ninhursag and Enlil, her younger brother, are born. Enlil separates An from Ki, and daylight breaks forth. Joined, the two had shut out the sun. Enlil is the first god of the dry land, not the water, and he lives in air that has no oxygen, like the ocean.
+- **O72** The first dry land rises out of the ocean (~3.3–3.2 Ga): lighter rock, floating up through the water on the heavier rock below.
+- **O2** Enki and Ninki bring forth a line of seven, and at its end Ninhursag and Enlil, her younger brother, are born. Enlil separates An from Ki, and daylight breaks forth. Joined, the two had shut out the sun. Enlil is the first god of the dry land, not the water, the rock that floats up to the surface, and he lives in air that has no oxygen, like the ocean.
 - **O6** An takes the heavens for himself, Enlil takes the earth and lives there, and Ereshkigal is given the nether world (Kur). The land is pure and virgin, and no one on it is sick or old: there is no oxygen anywhere yet.
 
 ## 4. The Surface Cohort: The Watchers
@@ -55,7 +55,7 @@ Later aliases are listed where they begin.
 ## 7. Enki Is Healed
 
 - **O87** The Anuna, the assembled gods, sit down in the dust, and Enlil wants Ninhursag brought back.
-- **O88** Ninhursag meant her curse for Enki alone, but Enki is the god of fresh water: if he dies, the plants grown for the Watchers fail and they go hungry, though the other gods can go back to the sea. So she comes back.
+- **O88** Ninhursag meant her curse for Enki alone, but Enki is the god of the rock under the sea and the water it holds: if he dies, the plants grown for the Watchers fail and they go hungry, though the other gods can go back to the sea. So she comes back.
 - **O14** Ninhursag hurries to the temple and sits Enki beside her. Eight times she asks him, "My brother, what part of you hurts you?" He names the top of his head, his hair, his nose, his mouth, his throat, his arm, his ribs and his sides, and for each one she gives birth to a healing god, from Abu to Ensag. She heals him by drawing his water off into eight parts, and the eight parts become living gods.
 - **O91** Each of the eight is given an office. Ninkasi, born from Enki's mouth, is to be the one who satisfies desire, and Ninti becomes lady of the month.
 - **O81** Ninti comes from Enki's hurting ribs (ti means both rib and life). The rib is the bond that holds his water together. When Ninhursag breaks it, the oxygen that was poisoning him comes out. That was his sickness: oxidation from the plants he ate. The oxygen was already inside him, so going home to the Abzu could not have helped.
@@ -107,7 +107,7 @@ Later aliases are listed where they begin.
 
 ## 16. Enlil's Humans: The Black-Headed Ones
 
-- **O64** An, Enlil, Enki and Ninhursag fashion the black-headed people. Enlil looks with favor at his black-headed people, and the Anuna gods come to him and ask for them. Enlil recruits them to provide for the gods, and they take hoes into their hands. Here humankind forks in two. The basket carriers, the mutants, and the wild ones who came from them are Enki's side. All four gods made the black-headed people, but Enlil claims them as his own, the Favored Ones, made with his hoe and a brick mold. He favors them because they are a flock he can herd: orderly providers who will settle in the Land. The mutants and the wild ones have no such favor. The wild ones have no post and no shepherd. Once the black-headed people hold the Land, the wild ones live out on the steppe, do as they please, and may raid the stores. Black hair is the mark of Enlil's people. Fair hair comes from the wild line. From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired wild line is seen again only by outsiders.
+- **O64** At the place called Where Flesh Came Forth, Enlil sets his hoe to work and puts the first of humankind in a brick mould. It breaks out of the earth toward him, and he looks with favor at his black-headed one. The Anuna gods come to him and ask for a black-headed people, and Ninmena, who gave birth to the rulers, sets their births going. Enlil recruits them to provide the gods' daily rations, and they take hoes into their hands. These are not Enki's people. They are a second making, from Enlil's own earth, after Enki's workers have freed the gods and grain has reached the Land. The basket carriers, the mutants, and the wild ones are Enki's side; the black-headed people are Enlil's own, the Favored Ones. He favors them because they are a flock he can herd: orderly providers who will settle in the Land. The mutants and the wild ones have no such favor. The wild ones have no post and no shepherd. Once the black-headed people hold the Land, the wild ones live out on the steppe, do as they please, and may raid the stores. Black hair is the mark of Enlil's people. Fair hair comes from the wild line. From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired wild line is seen again only by outsiders.
 - **O65** A god whose name is lost with the start of the tablet says that the people are to build many cities, lay bricks in pure places and set up places of divination. Once the rites are perfected and the earth is irrigated, he will give them well-being. So they settle in the Land, close to the gods. Theirs are the offerings the gods live on, and theirs is the noise that will keep Enlil awake.
 
 ## 17. The Farmer and the Shepherd
