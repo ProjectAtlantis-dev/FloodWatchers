@@ -126,7 +126,7 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Catalog & Witness:** clay tablet from Abu Salabikh, written in the UD-GAL-NUN spelling. Its opening lines are lost.
   - **Edition used:** J. J. W. Lisman, *At the Beginning...* (Leiden dissertation, 2013), ch. 2.1.1a.
   - **Dating:** Early Dynastic IIIa (~2500 BCE).
-  - **Role in model:** oldest witness for Enki's parents, An and Ki (`enki_parents`, step [`enki`](origins_detailed.md#enki)). It also has Enki and Ninki, an ancestor pair distinct from the god Enki, bring forth Enlil.
+  - **Role in model:** oldest witness for Enki's parents, An and Ki (`enki_parents`, step [`enki`](origins_detailed.md#enki)), and for Enlil's: Enki and Ninki, Lord and Lady Earth, an ancestor pair distinct from the god Enki, bring forth Enlil at the end of a line of seven (`enlil_parents`, step [`ki`](origins_detailed.md#ki)). Lisman (2013, ch. 3, Excursus 1) reads the list as tracing Enlil's descent from the earth, and finds no other third-millennium text that gives his origin. This overrules *Enki and Ninmah*, where Nammu bears all the senior gods.
 
 - ***Ezinan's Seven Children*** — `S56` `ezinanChildren`
   - **Catalog & Witnesses:** about 15 fragmentary tablets from Abu Salabikh (`IAS 283–296`, `231`), from at least 4 copies; none known from elsewhere.

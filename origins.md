@@ -1,6 +1,6 @@
 # The Origin (SQLite Dependency Tree)
 
-Walked directly from [solaris.db](solaris.db) (`76` nodes, `342` direct FK dependencies, `2461` transitive links, `91` Hasse edges).
+Walked directly from [solaris.db](solaris.db) (`76` nodes, `341` direct FK dependencies, `2459` transitive links, `90` Hasse edges).
 
 ```sh
 ./runDb        # verify FK constraints/views & rebuild origins.md, origins_plain.md and origins_detailed.md
@@ -51,13 +51,13 @@ Walked directly from [solaris.db](solaris.db) (`76` nodes, `342` direct FK depen
          │     │                                   │        │  │                    └─ O18 [tradition] First Humans (Oxygen-Adapted Clay Workers Planted in the Womb) (`humans`)
          │     │                                   │        │  │                       └─ O19 [tradition] Banquet Impaired Prototypes & Umul (Enki & Ninmah) (`impaired_prototypes`)
          │     │                                   │        │  │                          └─ O20 [observation] Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud) (`homo_record`)
-         │     │                                   │        │  │                             ├─ O24 [tradition] Grain Locked in the Mountain, then Sought for Sumer (`grain_to_sumer`)
-         │     │                                   │        │  │                             │  └─ O25 [tradition] Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
-         │     │                                   │        │  │                             │     └─ O73 [tradition] Shepherd vs. Farmer: Enki Rules for Grain Over Sheep (Debate between Sheep and Grain) (`shepherd_vs_farmer`)
-         │     │                                   │        │  │                             └─ O64 [tradition] The Black-Headed People Are Fashioned (`black_headed_people`)
-         │     │                                   │        │  │                                └─ O65 [tradition] The Black-Headed People Are Told to Build Cities (`black_headed_settle`)
+         │     │                                   │        │  │                             ├─ O64 [tradition] The Black-Headed People Are Fashioned (`black_headed_people`)
+         │     │                                   │        │  │                             │  └─ O65 [tradition] The Black-Headed People Are Told to Build Cities (`black_headed_settle`)
+         │     │                                   │        │  │                             └─ O24 [tradition] Grain Locked in the Mountain, then Sought for Sumer (`grain_to_sumer`)
+         │     │                                   │        │  │                                └─ O25 [tradition] Civilization: Sheep & Grain Brought Down from the Holy Mound (`sheep_and_grain`)
+         │     │                                   │        │  │                                   ├─ O73 [tradition] Shepherd vs. Farmer: Enki Rules for Grain Over Sheep (Debate between Sheep and Grain) (`shepherd_vs_farmer`)
          │     │                                   │        │  │                                   └─ O26 [tradition] Kingship Lowered & Five Antediluvian Cities Founded (`antediluvian_cities`)
-         │     │                                   │        │  │                                         ↳ [also requires: Civilization: Sheep & Grain Brought Down from the Holy Mound]
+         │     │                                   │        │  │                                         ↳ [also requires: The Black-Headed People Are Told to Build Cities]
          │     │                                   │        │  │                                      ├─ O74 [tradition] Brackish Water Spoils the Gods' Food (Barton Cylinder) (`brackish_food_crisis`)
          │     │                                   │        │  │                                      ├─ O27 [tradition] Seven Antediluvian Apkallu Sages of the Apsu (Erra & Bit Meseri) (`apkallu_sages`)
          │     │                                   │        │  │                                      │     ↳ [also requires: The Seven Fish-Sages, Born in the Water (Bit Meseri)]
@@ -98,10 +98,9 @@ Walked directly from [solaris.db](solaris.db) (`76` nodes, `342` direct FK depen
          ├─ O5 [tradition] Ninhursag & Senior Birth-Goddesses (`ninhursag`)
          └─ O72 [observation] First Emergent Dry Land (~3.3–3.2 Ga) (`first_dry_land`)
             └─ O2 [tradition] Enlil Parts Heaven & Earth and Brings Daylight (Song of the Hoe) (`ki`)
-                  ↳ [also requires: Ninhursag & Senior Birth-Goddesses]
                └─ O6 [tradition] Heaven, Earth & the Nether World Divided (`realms_divided`)
 ```
 
 - **Roots:** `volcanic_outgassing`
 - **Cycles:** `0`
-- **Human classification (`v_is_human`):** `TRUE`: `humans`, `impaired_prototypes`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `volcanic_outgassing`, `first_storm`, `first_ocean`, `nammu`, `abzu`, `enki`, `ninhursag`, `fish_sages`, `first_dry_land`, `ki`, `realms_divided`, `watchers`, `watchers_need_food`, `enki_marsh_line`, `uttu_price`, `the_planting`, `plants_cyanobacteria`, `enki_sickness`, `ninhursag_curse`, `ninhursag_knows`, `enki_falls_ill`, `anuna_in_dust`, `ninhursag_returns`, `eight_deities`, `offices_given`, `ninti_rib`, `oxygen_dilemma`, `beer_promise`, `abu_plant_king`, `great_oxidation`, `dilmun_sealing`, `dilmun`, `ageless_split`, `gods_refuge`, `watchers_multiply`, `terraforming_pause`, `ninkasi_beer`, `watchers_brought_out`, `terraforming_infra`, `labor_breaking_point`, `nammu_appeal`, `grain_to_sumer`, `sheep_and_grain`, `shepherd_vs_farmer`, `black_headed_settle`, `antediluvian_cities`, `brackish_food_crisis`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `fire`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`
+- **Human classification (`v_is_human`):** `TRUE`: `humans`, `impaired_prototypes`, `homo_record`, `black_headed_people`, `gilgamesh` | `FALSE`: `volcanic_outgassing`, `first_storm`, `first_ocean`, `nammu`, `abzu`, `enki`, `ninhursag`, `fish_sages`, `first_dry_land`, `ki`, `realms_divided`, `watchers`, `watchers_need_food`, `enki_marsh_line`, `uttu_price`, `the_planting`, `plants_cyanobacteria`, `enki_sickness`, `ninhursag_curse`, `ninhursag_knows`, `enki_falls_ill`, `anuna_in_dust`, `ninhursag_returns`, `eight_deities`, `offices_given`, `ninti_rib`, `oxygen_dilemma`, `beer_promise`, `abu_plant_king`, `great_oxidation`, `dilmun_sealing`, `dilmun`, `ageless_split`, `gods_refuge`, `watchers_multiply`, `terraforming_pause`, `ninkasi_beer`, `watchers_brought_out`, `terraforming_infra`, `labor_breaking_point`, `nammu_appeal`, `black_headed_settle`, `grain_to_sumer`, `sheep_and_grain`, `shepherd_vs_farmer`, `antediluvian_cities`, `brackish_food_crisis`, `apkallu_sages`, `human_noise_culls`, `plague_cull`, `drought_cull`, `famine_cull`, `culls_fail`, `flood_warning`, `the_flood`, `world_restart`, `post_flood_population_caps`, `apkallu_banished`, `post_flood_famine`, `post_flood_kingship`, `fire`, `adapa_obedience_mortality`, `world_order_allotment`, `me_transfer`, `divine_human_hybrids`, `gilgamesh_death`, `ur_shepherd_kings`, `hammurabi_delegation`, `akrotiri_fair_hair`, `egyptian_libyan_fair_hair`, `homer_fair_hair`

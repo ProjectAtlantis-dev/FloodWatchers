@@ -11,7 +11,7 @@ To search: `./askDb who Ea`. Numbers in brackets are strata. \* = not yet checke
 | [primeval_sea](#primeval_sea) | The primeval sea, mother of the senior gods (her name is written with the cuneiform sign for deep water, engur; attested from ED III onward, e.g. Fara SF 1 viii:10, Lisman 2013 §3.2.8.3) | — | Nammu |
 | [sky_god](#sky_god) | God of the sky and head of the assembly | — | An → Anu → El → Elyon |
 | [earth_goddess](#earth_goddess) | The earth, who with An brings forth Enki | — | Ki |
-| [executive_god](#executive_god) | Chief executive of the assembly | [Nammu](#primeval_sea) | Enlil → Nunamnir |
+| [executive_god](#executive_god) | Chief executive of the assembly | — | Enlil → Nunamnir |
 | [freshwater_wisdom_god](#freshwater_wisdom_god) | God of the fresh water below the earth, and of wisdom | [An](#sky_god), [Ki](#earth_goddess) | Enki → Nudimmud → Ea |
 | [mother_goddess](#mother_goddess) | Mother and birth goddess | [Nammu](#primeval_sea) | Ninhursag → Nintud → Ninmah → Nintu → Mami → Belet-ili |
 | [underworld_queen](#underworld_queen) | Queen of the nether world (Kur), born of Nammu | [Nammu](#primeval_sea) | Ereshkigal |
@@ -60,7 +60,7 @@ The first god, alone before all others.
 
 The primeval sea, mother of the senior gods (her name is written with the cuneiform sign for deep water, engur; attested from ED III onward, e.g. Fara SF 1 viii:10, Lisman 2013 §3.2.8.3).
 
-- **Children:** [Enlil](#executive_god), [Ninhursag](#mother_goddess), [Ereshkigal](#underworld_queen), [Anuna](#senior_gods)
+- **Children:** [Ninhursag](#mother_goddess), [Ereshkigal](#underworld_queen), [Anuna](#senior_gods)
 - **Nammu**: earliest name. Enki & Ninmah (0)
 
 <a id="sky_god"></a>
@@ -90,7 +90,6 @@ The earth, who with An brings forth Enki.
 
 Chief executive of the assembly.
 
-- **Parents:** [Nammu](#primeval_sea) (Enki & Ninmah (0))
 - **Children:** [Nanna](#moon_god), [Enbilulu](#canal_inspector_god)
 - **Enlil**: earliest name. Barton Cylinder (-2), Enlil and Ninlil (0), Eridu Genesis / Sumerian Flood Story (0), The Death of Gilgamesh (0), Atrahasis (1)\*, Standard Babylonian Epic of Gilgamesh (2)\*
 - **Nunamnir**: another name for the same figure. Enlil and Ninlil (0)
