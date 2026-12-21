@@ -63,7 +63,7 @@ Later aliases are listed where they begin.
 ## 8. The Oxygen Dilemma
 
 - **O100** Now the gods know what the eight plants do: they break the bond in water everywhere and set oxygen loose. It is the greatest danger the gods have faced.
-- **O101** But only an oxygen world can grow enough food for the Watchers. And Ninkasi's fate holds a promise: something to satisfy the heart, which no one has tasted yet. That is the fate Enki decreed when he ate the plants.
+- **O101** But only an oxygen world can grow enough food for the Watchers. And Ninkasi's fate holds a promise: Beer, to satisfy the heart, though no one has tasted it yet. That is the fate Enki decreed when he ate the plants.
 
 ## 9. The Oxygenation Plan
 
@@ -81,13 +81,13 @@ Later aliases are listed where they begin.
 
 ## 11. The First Beer
 
-- **O102** Among the plants of the oxygen world, wild barley and flax come up in the hills, where water wells up from the earth. The gods take the grain for their own, and keep Ewe beside it on the Holy Mound. Here at last is food enough for the Watchers. The plain below has none. No one below needs it yet: the only ones on land are the gods and the Watchers, and they go naked and work for themselves.
-- **O96** At last the barley from the mountain can be brewed, and Ninkasi makes the first beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took grain and the yeast to ferment it, both late arrivals in the oxygen world.
+- **O102** Among the plants of the oxygen world, descended from Ninhursag's eight, wild barley and flax come up in the hills, where water wells up from the earth. The gods take the grain for their own, and keep Ewe beside it on the Holy Mound. Here at last is food enough for the Watchers. The plain below has none. No one below needs it yet: the only ones on land are the gods and the Watchers, and they go naked and work for themselves.
+- **O96** At last the barley from the mountain can be brewed, and Ninkasi makes the first Beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took grain and the yeast to ferment it, both late arrivals in the oxygen world.
 
 ## 12. The Watchers' Toil
 
-- **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for their own food and the gods' beer. It is the first time they do heavy work in daylight and oxidizing air.
-- **O16** The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the gods' fields of barley, for bread and for Ninkasi's beer.
+- **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for their own bread and the gods' Beer. It is the first time they do heavy work in daylight and oxidizing air.
+- **O16** The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the gods' fields of barley, for the Watchers' bread and the gods' Beer.
 - **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep Engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. Enki sleeps in water with no oxygen in it, untouched.
 - **O98** Nammu brings the gods' concerns to Enki. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
 
@@ -97,7 +97,7 @@ Later aliases are listed where they begin.
 
 ## 14. The Mutants
 
-- **O19** The basket carriers bring in the first harvest, and Enki holds a feast. He and Ninmah (another name for Ninhursag) drink beer. Ninmah shapes six impaired people, among them a woman who cannot give birth and one with neither penis nor vagina, and Enki gives each a fate and daily bread, with posts such as servant and musician. Enki then makes Umul, who is too weak to take bread or feed himself. These are the mutants, a second kind of human beside the basket carriers, made while the two gods were drunk. None of them are killed. Those who can have children have them with anyone, so their afflictions and frailty pass into humans at large.
+- **O19** The basket carriers bring in the first harvest, and Enki holds a feast. He and Ninmah (another name for Ninhursag) drink Beer. Ninmah shapes six impaired people, among them a woman who cannot give birth and one with neither penis nor vagina, and Enki gives each a fate and daily bread, with posts such as servant and musician. Enki then makes Umul, who is too weak to take bread or feed himself. These are the mutants, a second kind of human beside the basket carriers, made while the two gods were drunk. None of them are killed. Those who can have children have them with anyone, so their afflictions and frailty pass into humans at large.
 
 ## 15. The Wild Ones
 
@@ -112,12 +112,12 @@ Later aliases are listed where they begin.
 
 ## 17. The Farmer and the Shepherd
 
-- **O73** After filling the storerooms of the Land, Sheep and Grain drink sweet wine and beer in the dining hall and quarrel over the arable fields. Grain, calling herself Enlil's daughter, boasts that she sustains cities, princes and warriors and mocks Sheep's scattered pens on the high plain; Sheep counters that wool, royal garments and offerings come from her. Enki settles the dispute before Enlil: Sheep and Grain should be sisters, but Grain is the greater, Sheep must fall on her knees before Grain, and people must submit to the yoke of Grain. From now on settled farmers and wandering herders are divided. Whoever holds cattle or sheep must wait at the gate of whoever holds grain, so the settled Land with its storerooms ranks above the herders of the high plain and steppe.
+- **O73** After filling the storerooms of the Land, Sheep and Grain drink sweet wine and Beer in the dining hall and quarrel over the arable fields. Grain, calling herself Enlil's daughter, boasts that she sustains cities, princes and warriors and mocks Sheep's scattered pens on the high plain; Sheep counters that wool, royal garments and offerings come from her. Enki settles the dispute before Enlil: Sheep and Grain should be sisters, but Grain is the greater, Sheep must fall on her knees before Grain, and people must submit to the yoke of Grain. From now on settled farmers and wandering herders are divided. Whoever holds cattle or sheep must wait at the gate of whoever holds grain, so the settled Land with its storerooms ranks above the herders of the high plain and steppe.
 
 ## 18. The First Kings and Cities
 
 - **O26** Kingship descends from heaven, and five cities are founded before the Flood and assigned to patron gods: Eridu (Enki), Bad-tibira (the Mistress), Larak (Pabilsag), Sippar (Utu) and Shuruppak (Sud). Their kings have long reigns.
-- **O74** Before Enlil, an unnamed god is accused of spreading brackish water everywhere. It spoils the food and drink of Enlil, of Enki at the Abzu, and of other gods, and they are left without food. The gods live on bread and beer, and brackish water ruins both. It also kills the crops in the fields.
+- **O74** Before Enlil, an unnamed god is accused of spreading brackish water everywhere. It spoils the food and drink of Enlil, of Enki at the Abzu, and of other gods, and they are left without food. The gods live on bread and Beer, and brackish water ruins both. It also kills the crops in the fields.
 - **O27** The seven fish-sages (apkallu) of the Abzu, wise like Enki their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night. The fish-sages come up from the oxygen-free Abzu to teach. Oannes is the first of them. Born in the water, he can stand the air only a day at a time, and at night he goes on down through the sea to the Abzu.
 
 ## 19. Too Many People

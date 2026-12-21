@@ -8,11 +8,11 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
 | [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
-| [beer](#beer) | thing | beer | [O101](origins_detailed.md#beer_promise) | [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
+| [beer](#beer) | thing | Beer | [O101](origins_detailed.md#beer_promise) | [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
 | [dilmun](#dilmun) | place | Dilmun | [O80](origins_detailed.md#dilmun_sealing) | [O9](origins_detailed.md#dilmun), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O95](origins_detailed.md#watchers_multiply), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
-| [grain](#grain) | thing | grain, barley, flax | [O102](origins_detailed.md#grain_from_heaven) | [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
+| [grain](#grain) | thing | grain, barley, flax | [O102](origins_detailed.md#grain_in_hills) | [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
+| [bread](#bread) | thing | bread | [O97](origins_detailed.md#watchers_brought_out) | [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O17](origins_detailed.md#labor_breaking_point), [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
-| [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
 | [basket_carriers](#basket_carriers) | creature | basket carriers, basket carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people) |
 | [mutants](#mutants) | creature | mutants, Umul | [O19](origins_detailed.md#impaired_prototypes) | [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps) |
 | [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
@@ -82,9 +82,9 @@ The underworld realm assigned to Ereshkigal and later governed by Gilgamesh.
 Fermented grain drink drunk by the gods, as at Enki's banquet.
 
 - **Kind:** thing
-- **Terms:** beer
+- **Terms:** Beer
 - **Introduced at:** [O101](origins_detailed.md#beer_promise) — The Promise of Beer (Model Inference)
-- **Tracked fact:** `beer`
+- **Tracked fact:** `beer_promised`
 - **Subsequent uses:** [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis)
 
 <a id="dilmun"></a>
@@ -106,9 +106,21 @@ Cereal crops and flax brought down from heaven, first locked in the mountain by 
 
 - **Kind:** thing
 - **Terms:** grain, barley, flax
-- **Introduced at:** [O102](origins_detailed.md#grain_from_heaven) — Grain in the Hills
+- **Introduced at:** [O102](origins_detailed.md#grain_in_hills) — Grain in the Hills
 - **Tracked fact:** `grain_in_mountain`
 - **Subsequent uses:** [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine)
+
+<a id="bread"></a>
+
+## Bread (`bread`)
+
+Baked grain food already present among the gods before farming is handed down to humans.
+
+- **Kind:** thing
+- **Terms:** bread
+- **Introduced at:** [O97](origins_detailed.md#watchers_brought_out) — Enlil Brings the Watchers Out of Dilmun (Model Inference)
+- **Tracked fact:** `bread`
+- **Subsequent uses:** [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality)
 
 <a id="canals"></a>
 
@@ -121,18 +133,6 @@ Surface canals and piled silt dug by the junior Watchers in Harali and later mai
 - **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling
 - **Tracked fact:** `surface_earthworks`
 - **Subsequent uses:** [O17](origins_detailed.md#labor_breaking_point), [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine)
-
-<a id="bread"></a>
-
-## Bread (`bread`)
-
-Baked grain food already present among the gods before farming is handed down to humans.
-
-- **Kind:** thing
-- **Terms:** bread
-- **Introduced at:** [O16](origins_detailed.md#terraforming_infra) — Watcher Canal Labor & Silt Hauling
-- **Tracked fact:** `bread`
-- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality)
 
 <a id="basket_carriers"></a>
 
