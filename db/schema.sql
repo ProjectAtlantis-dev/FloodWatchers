@@ -479,6 +479,17 @@ CREATE TABLE noun_names (
   PRIMARY KEY (source_id, name, noun_id)
 );
 
+-- The breeder's table: how each kind of human came about, and what came out (rendered as breeding.md).
+CREATE TABLE breeding (
+  num      INTEGER PRIMARY KEY,
+  seed     TEXT NOT NULL CHECK (seed IN ('God', 'Human', 'Land', 'N/A')),
+  womb     TEXT NOT NULL CHECK (womb IN ('Goddess', 'Human', 'Brick', 'N/A')),
+  fertile  TEXT NOT NULL,
+  offspring TEXT NOT NULL,
+  condition TEXT NOT NULL,
+  node_id  TEXT NOT NULL REFERENCES nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
 -- Early-noun detector: flags any active step mentioning a registered noun BEFORE its `introduced_by` step.
 CREATE VIEW v_early_noun_uses AS
 WITH padded AS (

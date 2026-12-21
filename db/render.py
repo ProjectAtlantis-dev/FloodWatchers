@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 import sqlite3
 from collections import defaultdict
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 def compute_walked_tree(conn: sqlite3.Connection) -> dict:
@@ -205,7 +205,7 @@ def _term_pattern(term: str, allow_plural: bool) -> re.Pattern:
     """Whole-word regex; 1–2 letter terms (An, El, Ea) match case-sensitively to avoid English 'an'."""
     suffix = "(?:es|s)?" if allow_plural else ""
     flags = 0 if len(term) <= 2 else re.IGNORECASE
-    return re.compile(rf"\b({re.escape(term)}{suffix})\b", flags)
+    return re.compile(rf"(?<![\w-])({re.escape(term)}{suffix})(?![\w-])", flags)  # not inside hyphenated names like Shu-Sin
 
 
 def _build_ref_registry(
@@ -276,16 +276,47 @@ def _build_ref_registry(
     return alias_map, auto
 
 
+def k_plural(key: str) -> bool:
+    """Nouns may be plural; figure names may not."""
+    return key.startswith("noun:")
+
+
+def _mark_first_noun_uses(body: str, nid: str, auto: List[Tuple[str, str, str, Optional[str]]]) -> str:
+    """In the step that introduces a noun or figure, template its bare mentions too, so they render colored like the rest."""
+    terms = [(t, k) for t, k, _u, intro in auto if intro == nid]
+    spans = []  # (start, end) of bare mentions, in the untemplated parts of the body
+    at = 0
+    for part in re.split(r"(\{[^{}]+\})", body):
+        if not part.startswith("{"):
+            for t, k in terms:
+                for x in _term_pattern(t, k_plural(k)).finditer(part):
+                    if t == "An" and re.match(r"\s+[a-z]", part[x.end():]):
+                        continue  # the article 'An'
+                    spans.append((at + x.start(), at + x.end()))
+        at += len(part)
+    kept: List[Tuple[int, int]] = []
+    for a, b in sorted(spans, key=lambda s: (s[0], -s[1])):
+        if not kept or a >= kept[-1][1]:
+            kept.append((a, b))
+    for a, b in reversed(kept):
+        body = body[:a] + "{" + body[a:b] + "}" + body[b:]
+    return body
+
+
 def _render_step_refs(
     body: str,
     nid: str,
     alias_map: Dict[str, Tuple[str, Optional[str], Optional[str]]],
+    introduced: Optional[Set[Tuple[str, str]]] = None,
 ) -> str:
     """Resolve explicit {Alias} template variables against figure/noun aliases into soft links.
 
     Only explicit {Alias} markers are converted to links, preventing false positives like 'An eagle'.
     Missing templates on subsequent usages are caught by find_untemplated_refs().
     """
+    if introduced is None:
+        introduced = set()  # names already shown; pass one set for the whole story so later aliases go green once
+
     def repl(m: re.Match) -> str:
         raw = m.group(1)
         key = raw.lower()
@@ -295,7 +326,12 @@ def _render_step_refs(
         url, _intro, canonical = hit
         if canonical and canonical[0].isupper() and not raw[0].isupper():
             raise ValueError(f"Proper noun/figure alias '{{{raw}}}' in step '{nid}' must be capitalized ('{canonical}')")
-        return f"[{raw}]({url})"
+        # Colored where the viewer allows inline styles (VS Code preview); GitHub drops the style.
+        # Green at the first use of each name (an alias too, such as Anuna), amber everywhere after.
+        name = (url, (canonical or raw).lower())
+        color = "#22c55e" if name not in introduced else "#f59e0b"
+        introduced.add(name)
+        return f'[<span style="color:{color}">{raw}</span>]({url})'
 
     return re.sub(r"\{([^{}]+)\}", repl, body)
 
@@ -401,7 +437,7 @@ def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
         "# The Origin",
         "",
         ("See also: [Plain Version](origins_plain.md) · " if detailed else "See also: [Detailed Version](origins_detailed.md) · ") +
-        "[Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
+        "[Dependency Tree](origins.md) · [Who's Who](figures.md) · [Nouns](nouns.md) · [Human Breeding Results](breeding.md) · [Rejected Claims](rejected.md) · [Primary Sources](sources.md)",
         "",
         "This is the story of the origin as Sumer recorded it. Sumer and Egypt were the first to write such accounts down, each on its own. That does not mean the events happened there: both were passing on older stories, and the places named may be where the recorders set them. Only Sumer tells of the Flood, so we take it as local, not worldwide.",
         "",
@@ -413,10 +449,18 @@ def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
     sources = {nid: step_sources(conn, n) for nid, n in nodes_map.items()}
     place = {nid: i for i, nid in enumerate(tree["topo_order"])}
     section = {r["label"]: r["section"] for r in conn.execute("SELECT label, section FROM phases")}
+    # The plain version closes the section holding the last breeding step with the breeding table.
+    bred = {r[0] for r in conn.execute("SELECT node_id FROM breeding")}
+    breeding_phase = None if detailed else next(
+        (nodes_map[x]["phase"] for x in reversed(tree["topo_order"]) if x in bred), None)
+    breeding_block = ["", "**Human Breeding Results**", "", *breeding_table(conn, nodes_map)]
     current = None
+    shown: Set[Tuple[str, str]] = set()
     for nid in tree["topo_order"]:
         n = nodes_map[nid]
         if n["phase"] != current:
+            if current is not None and current == breeding_phase:
+                lines.extend(breeding_block)
             current = n["phase"]
             lines.extend(["", f"## {section[current]}. {current}", ""])
             if detailed:
@@ -427,7 +471,7 @@ def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
             if undecided[current]:
                 lines.extend(["Undecided here (equally early texts disagree):", "", *undecided[current], ""])
         body = f'{n["summary"].removeprefix("Model inference: ")}{causes.get(nid, "")}'
-        body = _render_step_refs(body, nid, tpl)
+        body = _render_step_refs(_mark_first_noun_uses(body, nid, auto), nid, tpl, shown)
         lines.append(f'- **O{n["num"]}** <a id="{nid}"></a>{body}')
         if detailed:
             cited = [source_link(conn, s) + (f" {'; '.join(places)}" if places else " (no quote)") for s, places in sources[nid].items()]
@@ -437,6 +481,8 @@ def _render_story(conn: sqlite3.Connection, detailed: bool) -> str:
                 key=place.get)
             if needs:
                 lines.append("  - *Rests on:* " + ", ".join(f"[O{nodes_map[x]['num']}](#{x})" for x in needs))
+    if current is not None and current == breeding_phase:
+        lines.extend(breeding_block)
     text = "\n".join(lines) + "\n"
     if not detailed:
         head, see_also, story = text.partition("\n\nThis is the story")
@@ -689,6 +735,29 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
         for (name, link), e in fig["names"].items():
             lines.append(f"- **{name}**: {LINK_WORDS[link]}. {', '.join(e)}")
     return "\n".join(lines) + "\n"
+
+
+def render_breeding_md(conn: sqlite3.Connection) -> str:
+    """The breeder's table: how each kind of human came about, and what came out."""
+    nodes_map = compute_walked_tree(conn)["nodes"]
+    lines = [
+        "# Human Breeding Results",
+        "",
+        "See also: [Plain Version](origins_plain.md) · [Detailed Version](origins_detailed.md) · [Nouns](nouns.md) · [Primary Sources](sources.md)",
+        "",
+        *breeding_table(conn, nodes_map),
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def breeding_table(conn: sqlite3.Connection, nodes_map: Dict[str, Any]) -> List[str]:
+    """The breeding rows as a markdown table, each linked to its step in the detailed version."""
+    return [
+        "| # | Seed | Womb | Offspring | Fertile | Offspring Status | Step |",
+        "|---|---|---|---|---|---|---|",
+        *[f"| B{r['num']} | {r['seed']} | {r['womb']} | {r['offspring']} | {r['fertile']} | {r['condition']} | [O{nodes_map[r['node_id']]['num']}](origins_detailed.md#{r['node_id']}) |"
+          for r in conn.execute("SELECT * FROM breeding ORDER BY num")],
+    ]
 
 
 def render_nouns_md(conn: sqlite3.Connection) -> str:

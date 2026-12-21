@@ -289,11 +289,13 @@ def main() -> int:
         figures_path = ROOT_DIR / "figures.md"
         nouns_text = render.render_nouns_md(conn)
         nouns_path = ROOT_DIR / "nouns.md"
+        breeding_text = render.render_breeding_md(conn)
+        breeding_path = ROOT_DIR / "breeding.md"
 
         sources_path = ROOT_DIR / "sources.md"
         sources_text = number_sources_md(conn, sources_path.read_text(encoding="utf-8"))
         anchors = set(re.findall(r'<a id="([^"]+)"></a>', detailed_text))
-        pages = {"origins_detailed.md": detailed_text, "rejected.md": rejected_text, "nouns.md": nouns_text, "sources.md": sources_text}
+        pages = {"origins_detailed.md": detailed_text, "rejected.md": rejected_text, "nouns.md": nouns_text, "breeding.md": breeding_text, "sources.md": sources_text}
         dead = {(page, a) for page, text in pages.items() for a in re.findall(r"\(origins_detailed\.md#([^)]+)\)", text) if a not in anchors}
         dead |= {("origins_detailed.md", a) for a in re.findall(r"\(#([^)]+)\)", detailed_text) if a not in anchors}
         assert not dead, f"Links to steps that are not in origins_detailed.md: {sorted(dead)}"
@@ -311,13 +313,14 @@ def main() -> int:
                     (rejected_path, rejected_text),
                     (figures_path, figures_text),
                     (nouns_path, nouns_text),
+                    (breeding_path, breeding_text),
                     (sources_path, sources_text),
                 ]
                 if not p.exists() or p.read_text(encoding="utf-8") != txt
             ]
             if mismatches:
                 raise SystemExit(f"Out of sync with solaris.db: {', '.join(mismatches)}. Run ./runDb first.")
-            print("  origins.md, origins_plain.md, origins_detailed.md, rejected.md, figures.md, nouns.md & sources.md: IN SYNC")
+            print("  origins.md, origins_plain.md, origins_detailed.md, rejected.md, figures.md, nouns.md, breeding.md & sources.md: IN SYNC")
         elif args.write_origins:
             origins_path.write_text(origins_text, encoding="utf-8")
             plain_path.write_text(plain_text, encoding="utf-8")
@@ -325,12 +328,13 @@ def main() -> int:
             rejected_path.write_text(rejected_text, encoding="utf-8")
             figures_path.write_text(figures_text, encoding="utf-8")
             nouns_path.write_text(nouns_text, encoding="utf-8")
+            breeding_path.write_text(breeding_text, encoding="utf-8")
             if sources_path.read_text(encoding="utf-8") != sources_text:
                 sources_path.write_text(sources_text, encoding="utf-8")
             added = keys.append_new(all_keys)
             if added:
                 print("  New permanent numbers: " + ", ".join(line.replace("\t", " ") for line in added))
-            print("  Rebuilt origins.md, origins_plain.md, origins_detailed.md, rejected.md, figures.md, and nouns.md.")
+            print("  Rebuilt origins.md, origins_plain.md, origins_detailed.md, rejected.md, figures.md, nouns.md, and breeding.md.")
     finally:
         conn.close()
     return 0
