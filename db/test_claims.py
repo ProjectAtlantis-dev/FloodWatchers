@@ -588,12 +588,21 @@ def verify_tracked_nouns(conn: sqlite3.Connection) -> None:
         import render as _render
         conn.execute(
             "INSERT INTO nodes (id, name, layer, kind, summary) "
-            "VALUES ('__test_tpl__', 'test', 'tradition', 'event', 'An eagle flew over Dilmun.')"
+            "VALUES ('__test_tpl__', 'test', 'tradition', 'event', 'An eagle flew over Dilmun and the engur.')"
         )
         conn.execute("INSERT INTO dependencies (node_id, depends_on_id, source_id, note) VALUES ('__test_tpl__', 'eight_deities', ?, 'test')", (src,))
         hits = {(term, ref) for nid, term, ref in _render.find_untemplated_refs(conn) if nid == "__test_tpl__"}
         assert ("Dilmun", "noun:dilmun") in hits, f"Bare subsequent noun not caught by template validator: {hits}"
+        assert ("Engur", "noun:abzu") in hits, f"Bare noun_names alias 'engur' not caught by template validator: {hits}"
         assert all(ref != "fig:sky_god" for _, ref in hits), f"English 'An eagle' was falsely flagged as god An: {hits}"
+
+        # Proper-noun casing check: lowercase {engur} or {dilmun} must be rejected by _render_step_refs.
+        alias_map, _ = _render._build_ref_registry(conn, ["__test_tpl__"], {"__test_tpl__": ""})
+        try:
+            _render._render_step_refs("In the deep {engur}.", "__test_tpl__", alias_map)
+            raise AssertionError("Lowercase proper-noun alias {engur} was not rejected!")
+        except ValueError as e:
+            assert "capitalized" in str(e), f"Unexpected error for lowercase proper noun: {e}"
     finally:
         conn.execute("ROLLBACK TO noun_test")
         conn.execute("RELEASE noun_test")
@@ -739,6 +748,92 @@ def verify_fallen_steps(conn: sqlite3.Connection) -> None:
         conn.execute("RELEASE fallen_test")
 
 
+def verify_parentage_rules(conn: sqlite3.Connection) -> None:
+    """Parentage views catch child-before-parent order, siblings with disjoint parents, and defeated parentage sources."""
+    conn.execute("SAVEPOINT parentage_test")
+    try:
+        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_p_old__', 'old', -2)")
+        conn.execute("INSERT INTO sources (id, label, stratum) VALUES ('__test_p_late__', 'late', 0)")
+        conn.executemany(
+            "INSERT INTO nodes (id, name, layer, kind, summary) VALUES (?, 'test', 'tradition', 'agent', 'test')",
+            [("__test_p_early__",), ("__test_p_late_node__",)],
+        )
+        conn.execute(
+            "INSERT INTO dependencies (node_id, depends_on_id, source_id, note) "
+            "VALUES ('__test_p_late_node__', '__test_p_early__', '__test_p_old__', 'test')"
+        )
+        conn.executemany(
+            "INSERT INTO figures (id, role, node_id) VALUES (?, 'test', ?)",
+            [
+                ("__test_par_a__", "__test_p_late_node__"),
+                ("__test_par_b__", "__test_p_early__"),
+                ("__test_child_1__", "__test_p_early__"),
+                ("__test_child_2__", "__test_p_late_node__"),
+            ],
+        )
+        # 1. Parent introduced after child must be caught by v_parent_order_violations
+        conn.execute(
+            "INSERT INTO figure_parents (child_id, parent_id, source_id, note) "
+            "VALUES ('__test_child_1__', '__test_par_a__', '__test_p_old__', 'test')"
+        )
+        bad_order = conn.execute(
+            "SELECT child_id, parent_id FROM v_parent_order_violations WHERE child_id = '__test_child_1__'"
+        ).fetchall()
+        assert bad_order, "Child introduced before parent was not caught!"
+        conn.execute("DELETE FROM figure_parents WHERE child_id = '__test_child_1__'")
+
+        # 2. Siblings with disjoint parents must be caught by v_sibling_parent_conflicts
+        conn.execute(
+            "INSERT INTO figure_parents (child_id, parent_id, source_id, note) "
+            "VALUES ('__test_child_1__', '__test_par_b__', '__test_p_old__', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO figure_parents (child_id, parent_id, source_id, note) "
+            "VALUES ('__test_child_2__', '__test_par_a__', '__test_p_old__', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO figure_siblings (figure_a, figure_b, source_id, note) "
+            "VALUES ('__test_child_1__', '__test_child_2__', '__test_p_old__', 'test')"
+        )
+        bad_sibs = conn.execute(
+            "SELECT figure_a, figure_b FROM v_sibling_parent_conflicts WHERE figure_a = '__test_child_1__'"
+        ).fetchall()
+        assert bad_sibs, "Siblings with disjoint parents were not caught!"
+
+        # Sharing a parent clears the sibling conflict
+        conn.execute(
+            "INSERT INTO figure_parents (child_id, parent_id, source_id, note) "
+            "VALUES ('__test_child_2__', '__test_par_b__', '__test_p_old__', 'test')"
+        )
+        assert not conn.execute(
+            "SELECT 1 FROM v_sibling_parent_conflicts WHERE figure_a = '__test_child_1__'"
+        ).fetchall(), "Siblings sharing a parent were still flagged!"
+
+        # 3. figure_parents resting on a source defeated on *_parents must be caught
+        conn.execute(
+            "INSERT INTO topics (id, description, figure_id) VALUES ('__test_c1_parents', 'test', '__test_child_1__')"
+        )
+        conn.execute(
+            "INSERT INTO source_claims (source_id, topic_id, value, statement) "
+            "VALUES ('__test_p_old__', '__test_c1_parents', 'par_b', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO source_claims (source_id, topic_id, value, statement) "
+            "VALUES ('__test_p_late__', '__test_c1_parents', 'par_a', 'test')"
+        )
+        conn.execute(
+            "INSERT INTO figure_parents (child_id, parent_id, source_id, note) "
+            "VALUES ('__test_child_1__', '__test_par_a__', '__test_p_late__', 'test')"
+        )
+        defeated = conn.execute(
+            "SELECT child_id, source_id FROM v_defeated_figure_parents WHERE child_id = '__test_child_1__'"
+        ).fetchall()
+        assert defeated, "figure_parents row from a defeated parentage source was not caught!"
+    finally:
+        conn.execute("ROLLBACK TO parentage_test")
+        conn.execute("RELEASE parentage_test")
+
+
 def verify_all(conn: sqlite3.Connection) -> None:
     verify_fallen_steps(conn)
     verify_permanent_numbers(conn)
@@ -746,6 +841,7 @@ def verify_all(conn: sqlite3.Connection) -> None:
     verify_claim_rules(conn)
     verify_held_claims(conn)
     verify_figure_rules(conn)
+    verify_parentage_rules(conn)
     verify_motif_trace(conn)
     verify_set_aside(conn)
     verify_date_rules(conn)

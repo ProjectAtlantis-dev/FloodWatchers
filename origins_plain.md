@@ -21,7 +21,7 @@ Later aliases are listed where they begin.
 - **O1** Nammu is the first ocean, the primeval mother. Her dark, oxygen-free water covers the world. It is brackish, like blood.
 - **O3** The Abzu (also called the Engur) is deep, flowing fresh water beneath the sea floor, with wet clay on top. It is pitch-dark and quiet, with no day or night.
 - **O4** An and Ki bring forth Enki, the god of wisdom, who dwells deep in the Abzu. Heaven and Earth are still joined.
-- **O5** Nammu gives birth to senior gods and goddesses, among them Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater.
+- **O5** Nammu gives birth to senior gods and goddesses, among them Ereshkigal and the birth-goddesses. They are born underwater.
 
 ## 2. The Water Cohort: The Fish-Sages
 
@@ -30,7 +30,7 @@ Later aliases are listed where they begin.
 ## 3. Dry Land and Daylight
 
 - **O72** The first dry land rises out of the ocean (~3.3–3.2 Ga).
-- **O2** Lord Earth and Lady Earth bring forth a line of seven, and at its end Enlil is born. Enlil separates An from Ki, and daylight breaks forth. Joined, the two had shut out the sun. Enlil is the first god of the dry land, not the water, and he lives in air that has no oxygen, like the ocean.
+- **O2** Enki and Ninki bring forth a line of seven, and at its end Ninhursag and Enlil, her younger brother, are born. Enlil separates An from Ki, and daylight breaks forth. Joined, the two had shut out the sun. Enlil is the first god of the dry land, not the water, and he lives in air that has no oxygen, like the ocean.
 - **O6** An takes the heavens for himself, Enlil takes the earth and lives there, and Ereshkigal is given the nether world (Kur). The land is pure and virgin, and no one on it is sick or old: there is no oxygen anywhere yet.
 
 ## 4. The Surface Cohort: The Watchers
@@ -87,20 +87,20 @@ Later aliases are listed where they begin.
 
 - **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for beer. It is the first time they do heavy work in daylight and oxidizing air.
 - **O16** The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the fields of the new plants, for food and for Ninkasi's beer.
-- **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep engur (the Abzu), in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. Enki sleeps in water with no oxygen in it, untouched.
+- **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep Engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. Enki sleeps in water with no oxygen in it, untouched.
 - **O98** Nammu brings the gods' concerns to Enki. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
 
-## 13. Enki's Humans: The Basket Carriers
+## 13. The First Human Workers
 
 - **O18** Enki draws on his own wisdom and the womb-craft of the birth-goddesses. He, Nammu, Ninhursag and seven of the birth-goddesses pinch off wet clay from above the Abzu and shape humans, who grow in the womb. Humans take over the work, which frees the Watchers from forced toil. Enki has them set to work as soon as they are made, carrying baskets. These first humans are the basket carriers. They are adapted to oxygen so they can work on Earth's surface, and like the other oxygen-breathing creatures they use it up, which balances the new plants. But the same air slowly poisons them from their first breath, when the cord is cut, and that makes them mortal. They are fertile from the start, with nothing to limit their births. The Watchers retire to sealed Dilmun. They can still walk the Earth, but outside Dilmun they start to oxidize as humans do. Humans are left outside.
 
-## 14. Enki's Humans: The Mutants
+## 14. The Mutants
 
 - **O19** The basket carriers bring in the first harvest, and Enki holds a feast. He and Ninmah (another name for Ninhursag) drink beer. Ninmah shapes six impaired people, among them a woman who cannot give birth and one with neither penis nor vagina, and Enki gives each a fate and daily bread, with posts such as servant and musician. Enki then makes Umul, who is too weak to take bread or feed himself. These are the mutants, a second kind of human beside the basket carriers, made while the two gods were drunk. None of them are killed. Those who can have children have them with anyone, so their afflictions and frailty pass into humans at large.
 
-## 15. Enki's Humans: The Wild Ones
+## 15. The Wild Ones
 
-- **O20** Humans spread and branch out across the Earth: early Homo, parallel archaic lines, and early Homo sapiens (~300 ka, Jebel Irhoud). Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the basket carriers and the mutants. No god made them. They are born of wild breeding among the basket carriers and the mutants, and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
+- **O20** The oldest human bone yet found is a jaw from Ledi-Geraru in Ethiopia, about 2.8 million years old. From there humans spread across the Earth. Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the basket carriers and the mutants. No god made them. They are born of wild breeding among the basket carriers and the mutants, and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
 
 ## 16. Enlil's Humans: The Black-Headed Ones
 

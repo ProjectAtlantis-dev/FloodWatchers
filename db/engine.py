@@ -79,6 +79,15 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
     ghost_figures = conn.execute("SELECT node_id, figure_id, term, origin_node FROM v_untracked_figure_uses").fetchall()
     assert not ghost_figures, f"Nodes mention figures without depending on their origin node: {[tuple(r) for r in ghost_figures]}"
 
+    bad_parent_order = conn.execute("SELECT child_id, child_node, parent_id, parent_node, source_id FROM v_parent_order_violations").fetchall()
+    assert not bad_parent_order, f"Child figure introduced before parent figure: {[tuple(r) for r in bad_parent_order]}"
+
+    bad_siblings = conn.execute("SELECT figure_a, figure_b, source_id, note FROM v_sibling_parent_conflicts").fetchall()
+    assert not bad_siblings, f"Recorded siblings have disjoint parents: {[tuple(r) for r in bad_siblings]}"
+
+    defeated_parents = conn.execute("SELECT child_id, parent_id, source_id, topic_id, earlier_source_id FROM v_defeated_figure_parents").fetchall()
+    assert not defeated_parents, f"figure_parents row rests on a defeated parentage claim: {[tuple(r) for r in defeated_parents]}"
+
     untemplated = render.find_untemplated_refs(conn)
     assert not untemplated, f"Subsequent noun/figure uses missing {{Alias}} template: {untemplated}"
 
@@ -132,6 +141,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> dict:
             load_dep = conn.execute(
                 """SELECT d.node_id, d.depends_on_id
                    FROM dependencies d
+                   JOIN v_hasse_edges h ON h.parent_id = d.depends_on_id AND h.child_id = d.node_id
                    JOIN node_provides p ON p.node_id = d.depends_on_id
                    JOIN node_requires r ON r.node_id = d.node_id AND r.fact_id = p.fact_id
                    WHERE NOT EXISTS (

@@ -212,15 +212,16 @@ def _build_ref_registry(
     conn: sqlite3.Connection,
     topo_order: List[str],
     raw_bodies: Dict[str, str],
-) -> Tuple[Dict[str, Tuple[str, Optional[str]]], List[Tuple[str, str, str, Optional[str]]]]:
-    """Build (alias_map, auto_terms) from ALL figures/figure_names + nouns/noun_terms.
+) -> Tuple[Dict[str, Tuple[str, Optional[str], Optional[str]]], List[Tuple[str, str, str, Optional[str]]]]:
+    """Build (alias_map, auto_terms) from ALL figures/figure_names + nouns/noun_terms/noun_names.
 
-    - alias_map[lower_name_or_id] = (target_url, introduced_by_node_id)
+    - alias_map[lower_name_or_id] = (target_url, introduced_by_node_id, canonical_term_or_None)
     - auto_terms = [(term, ref_key, target_url, introduced_by_node_id)] sorted longest-first
       for automatic soft-linking on subsequent steps.
     """
-    alias_map: Dict[str, Tuple[str, Optional[str]]] = {}
+    alias_map: Dict[str, Tuple[str, Optional[str], Optional[str]]] = {}
     auto: List[Tuple[str, str, str, Optional[str]]] = []
+    seen_auto: Set[Tuple[str, str]] = set()
 
     fig_names: Dict[str, List[str]] = defaultdict(list)
     fig_nodes: Dict[str, Optional[str]] = {}
@@ -242,23 +243,34 @@ def _build_ref_registry(
                     intro = nid
                     break
         url = f"figures.md#{fid}"
-        alias_map.setdefault(fid.lower(), (url, intro))
+        alias_map.setdefault(fid.lower(), (url, intro, None))
         if fig_nodes[fid]:
-            alias_map.setdefault(fig_nodes[fid].lower(), (url, intro))
+            alias_map.setdefault(fig_nodes[fid].lower(), (url, intro, None))
         for nm in names:
-            alias_map.setdefault(nm.lower(), (url, intro))
-            auto.append((nm, f"fig:{fid}", url, intro))
+            alias_map.setdefault(nm.lower(), (url, intro, nm))
+            if (nm.lower(), f"fig:{fid}") not in seen_auto:
+                seen_auto.add((nm.lower(), f"fig:{fid}"))
+                auto.append((nm, f"fig:{fid}", url, intro))
 
     for r in conn.execute("SELECT id, introduced_by FROM nouns WHERE introduced_by NOT IN (SELECT node_id FROM v_fallen_steps) ORDER BY rowid"):
-        alias_map.setdefault(r["id"].lower(), (f"nouns.md#{r['id']}", r["introduced_by"]))
+        alias_map.setdefault(r["id"].lower(), (f"nouns.md#{r['id']}", r["introduced_by"], None))
     for r in conn.execute(
-        "SELECT nt.term, nt.noun_id, nn.introduced_by FROM noun_terms nt JOIN nouns nn ON nn.id = nt.noun_id "
-        "WHERE nn.introduced_by NOT IN (SELECT node_id FROM v_fallen_steps) "
-        "ORDER BY length(nt.term) DESC, nt.rowid"
+        """SELECT term, noun_id, introduced_by FROM (
+             SELECT nt.term AS term, nt.noun_id, nn.introduced_by, 0 AS prio, nt.rowid AS ord
+             FROM noun_terms nt JOIN nouns nn ON nn.id = nt.noun_id
+             WHERE nn.introduced_by NOT IN (SELECT node_id FROM v_fallen_steps)
+             UNION ALL
+             SELECT nm.name AS term, nm.noun_id, nn.introduced_by, 1 AS prio, nm.rowid AS ord
+             FROM noun_names nm JOIN nouns nn ON nn.id = nm.noun_id
+             WHERE nn.introduced_by NOT IN (SELECT node_id FROM v_fallen_steps)
+           ) ORDER BY length(term) DESC, prio, ord"""
     ):
         url = f"nouns.md#{r['noun_id']}"
-        alias_map.setdefault(r["term"].lower(), (url, r["introduced_by"]))
-        auto.append((r["term"], f"noun:{r['noun_id']}", url, r["introduced_by"]))
+        alias_map.setdefault(r["term"].lower(), (url, r["introduced_by"], r["term"]))
+        ref_key = f"noun:{r['noun_id']}"
+        if (r["term"].lower(), ref_key) not in seen_auto:
+            seen_auto.add((r["term"].lower(), ref_key))
+            auto.append((r["term"], ref_key, url, r["introduced_by"]))
 
     auto.sort(key=lambda x: -len(x[0]))
     return alias_map, auto
@@ -267,7 +279,7 @@ def _build_ref_registry(
 def _render_step_refs(
     body: str,
     nid: str,
-    alias_map: Dict[str, Tuple[str, Optional[str]]],
+    alias_map: Dict[str, Tuple[str, Optional[str], Optional[str]]],
 ) -> str:
     """Resolve explicit {Alias} template variables against figure/noun aliases into soft links.
 
@@ -280,7 +292,9 @@ def _render_step_refs(
         hit = alias_map.get(key) or (alias_map.get(key[:-1]) if key.endswith("s") else None) or (alias_map.get(key[:-2]) if key.endswith("es") else None)
         if not hit:
             raise ValueError(f"Unknown template alias '{{{raw}}}' in step '{nid}'")
-        url, _intro = hit
+        url, _intro, canonical = hit
+        if canonical and canonical[0].isupper() and not raw[0].isupper():
+            raise ValueError(f"Proper noun/figure alias '{{{raw}}}' in step '{nid}' must be capitalized ('{canonical}')")
         return f"[{raw}]({url})"
 
     return re.sub(r"\{([^{}]+)\}", repl, body)
@@ -623,6 +637,7 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
     primary_name = {fid: next(iter(fig["names"]))[0] for fid, fig in figures.items()}
     parents_of: Dict[str, List[Tuple[str, str, str]]] = defaultdict(list)
     children_of: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    siblings_of: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
     for r in conn.execute(
         """SELECT p.child_id, p.parent_id, p.note, s.label, s.stratum
            FROM figure_parents p JOIN sources s ON s.id = p.source_id
@@ -631,6 +646,14 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
         src = f"{short_source(r['label'])} ({r['stratum']})"
         parents_of[r["child_id"]].append((r["parent_id"], src, r["note"]))
         children_of[r["parent_id"]].append((r["child_id"], src))
+    for r in conn.execute(
+        """SELECT sb.figure_a, sb.figure_b, s.label, s.stratum
+           FROM figure_siblings sb JOIN sources s ON s.id = sb.source_id
+           ORDER BY sb.rowid"""
+    ):
+        src = f"{short_source(r['label'])} ({r['stratum']})"
+        siblings_of[r["figure_a"]].append((r["figure_b"], src))
+        siblings_of[r["figure_b"]].append((r["figure_a"], src))
     lines = [
         "# Who's Who",
         "",
@@ -658,6 +681,11 @@ def render_figures_md(conn: sqlite3.Connection) -> str:
             c_ids = list(dict.fromkeys(cid for cid, _ in children_of[fid]))
             c_links = ", ".join(f"[{primary_name[cid]}](#{cid})" for cid in c_ids)
             lines.append(f"- **Children:** {c_links}")
+        if siblings_of[fid]:
+            s_links = ", ".join(
+                f"[{primary_name[sid]}](#{sid}) ({src})" for sid, src in siblings_of[fid]
+            )
+            lines.append(f"- **Siblings:** {s_links}")
         for (name, link), e in fig["names"].items():
             lines.append(f"- **{name}**: {LINK_WORDS[link]}. {', '.join(e)}")
     return "\n".join(lines) + "\n"

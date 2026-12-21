@@ -4,7 +4,7 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 
 | Key | Kind | Terms | Introduced at | Subsequent uses |
 |---|---|---|---|---|
-| [abzu](#abzu) | place | Abzu, Apsu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O94](origins_detailed.md#gods_refuge), [O17](origins_detailed.md#labor_breaking_point), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
+| [abzu](#abzu) | place | Abzu | [O3](origins_detailed.md#abzu) | [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O94](origins_detailed.md#gods_refuge), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished) |
 | [clay](#clay) | thing | clay | [O3](origins_detailed.md#abzu) | [O18](origins_detailed.md#humans) |
 | [dry_land](#dry_land) | place | dry land | [O72](origins_detailed.md#first_dry_land) | [O2](origins_detailed.md#ki) |
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
@@ -34,10 +34,10 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 Deep subterranean anoxic freshwater beneath the earth, feeding surface waterworks.
 
 - **Kind:** place
-- **Terms:** Abzu, Apsu
+- **Terms:** Abzu
 - **Introduced at:** [O3](origins_detailed.md#abzu) — Abzu / Engur (Anoxic Freshwater Subterranean Deep)
 - **Tracked fact:** `subterranean_freshwater`
-- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O94](origins_detailed.md#gods_refuge), [O17](origins_detailed.md#labor_breaking_point), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
+- **Subsequent uses:** [O4](origins_detailed.md#enki), [O75](origins_detailed.md#fish_sages), [O81](origins_detailed.md#ninti_rib), [O94](origins_detailed.md#gods_refuge), [O18](origins_detailed.md#humans), [O74](origins_detailed.md#brackish_food_crisis), [O27](origins_detailed.md#apkallu_sages), [O28](origins_detailed.md#human_noise_culls), [O59](origins_detailed.md#apkallu_banished)
 
 <a id="clay"></a>
 
@@ -154,7 +154,7 @@ Uncrafted humans born of wild breeding among the basket carriers, the mutants, a
 
 - **Kind:** creature
 - **Terms:** wild ones, wild line, wild humans
-- **Introduced at:** [O20](origins_detailed.md#homo_record) — Biological Homo & Homo sapiens Fossil Record (~300 ka Jebel Irhoud)
+- **Introduced at:** [O20](origins_detailed.md#homo_record) — The Wild Ones (~2.8 Ma, Ledi-Geraru)
 - **Tracked fact:** `wild_humans`
 - **Subsequent uses:** [O64](origins_detailed.md#black_headed_people), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair)
 

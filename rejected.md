@@ -1,6 +1,6 @@
 # Rejected Claims
 
-38 rejected claims and 1 undecided question, in the order they come up in [origins_plain.md](origins_plain.md).
+39 rejected claims and 1 undecided question, in the order they come up in [origins_plain.md](origins_plain.md).
 
 When two sources answer the same question differently, the earlier one is kept and the later one is rejected. Physical evidence also overrules a text. Early Dynastic Sumerian texts (Stratum -2) are older than the Stratum 0 ones and overrule them. Equally old texts that disagree stay undecided, and so do Egypt and Sumer, which grew up side by side. Omission is not a conflict: leaving something out never gets another text's claim rejected. A model inference never defeats a text. A claim that goes beyond the texts is allowed the first time something is mentioned, as long as nothing said up to that point conflicts with it. A later claim can also be held undecided by decision: the earlier one still stands in the story, but the later one is not counted as rejected.
 
@@ -23,6 +23,7 @@ To search: `./askDb rejected flood` (any word, source or question).
 | [Did Watchers descend only in Jared's days, or did a Watcher mislead Eve in Eden?](#watcher_in_eden) | — | Aramaic 1 Enoch / Book of Watchers | Parables of Enoch / 1 Enoch 37–71 |
 | [Whose son is Enki?](#enki_parents) | [O4](origins_detailed.md#enki) | IAS 114 | Enki & Ninmah |
 | [Whose son is Enlil?](#enlil_parents) | [O2](origins_detailed.md#ki) | IAS 114 | Enki & Ninmah |
+| [Whose daughter is Ninhursag?](#ninhursag_parents) | [O2](origins_detailed.md#ki) | Barton Cylinder | Enki & Ninmah |
 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals) | [O12](origins_detailed.md#great_oxidation) | Post-Oxidation Pre-Human Geologic & Paleolithic Record | Enki & Ninhursag |
 | [Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora) | [O12](origins_detailed.md#great_oxidation) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
 | [Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay) | [O9](origins_detailed.md#dilmun) | Pre-Oxidation Anoxic Geologic Record | Enki & Ninhursag |
@@ -49,7 +50,7 @@ To search: `./askDb rejected flood` (any word, source or question).
 | No. | Source | Date | Rejected on |
 |---|---|---|---|
 | S3 | Enki & Ninhursag | Stratum 0 | [Was there a talking fox when oxygen first appeared?](#early_goe_talking_mammals)<br>[Were there fruit and trees before oxygen?](#pre_goe_aerobic_flora)<br>[Did primeval Dilmun have a river quay for trade?](#pre_goe_dilmun_quay) |
-| S2 | Enki & Ninmah | Stratum 0 | [Whose son is Enki?](#enki_parents)<br>[Whose son is Enlil?](#enlil_parents) |
+| S2 | Enki & Ninmah | Stratum 0 | [Whose son is Enki?](#enki_parents)<br>[Whose son is Enlil?](#enlil_parents)<br>[Whose daughter is Ninhursag?](#ninhursag_parents) |
 | S16 | Atrahasis | Stratum 1 | [What did the junior gods (Watchers) do about their labor?](#watcher_labor_crisis_nature) |
 | S25 | Standard Babylonian Epic of Gilgamesh | Stratum 2, ~12th–10th c. BCE | [Where does the Flood survivor live?](#flood_survivor_residence) |
 | S27 | Apkallu Texts: Erra Epic & Bit Meseri | Stratum 3, ~8th–7th c. BCE | [Who decreed the Flood?](#flood_decree_authority) |
@@ -141,8 +142,15 @@ To search: `./askDb rejected flood` (any word, source or question).
 
 ### Whose son is Enlil?
 
-- **C113 Kept: IAS 114** (Stratum -2, [step O2](origins_detailed.md#ki)). Enki and Ninki, Lord and Lady Earth, bring forth Enlil (column i, lines 9'-11').
+- **C113 Kept: IAS 114** (Stratum -2, [step O2](origins_detailed.md#ki)). Enki and Ninki bring forth Enlil (column i, lines 9'-11').
 - **C114 Rejected: Enki & Ninmah** (Stratum 0; later source). Namma is the primeval mother who gave birth to the senior gods (lines 12-23).
+
+<a id="ninhursag_parents"></a>
+
+### Whose daughter is Ninhursag?
+
+- **C115 Kept: Barton Cylinder** (Stratum -2, [step O2](origins_detailed.md#ki)). Ninhursag is the older sister of Enlil (col. II 2, 5), placing her in Enlil's lineage from Enki and Ninki (IAS 114).
+- **C116 Rejected: Enki & Ninmah** (Stratum 0; later source). Namma is the primeval mother who gave birth to the senior gods (lines 12-23).
 
 <a id="early_goe_talking_mammals"></a>
 

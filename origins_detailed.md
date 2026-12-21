@@ -37,7 +37,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O4** <a id="enki"></a>[An](figures.md#sky_god) and [Ki](figures.md#earth_goddess) bring forth Enki, the god of wisdom, who dwells deep in the [Abzu](nouns.md#abzu). Heaven and Earth are still joined.
   - *From:* [IAS 114](https://hdl.handle.net/1887/20756) col. i 12'-13' · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
   - *Rests on:* [O78](#first_storm), [O1](#nammu), [O3](#abzu)
-- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) gives birth to senior gods and goddesses, among them Ereshkigal, Ninhursag, and the birth-goddesses. They are born underwater.
+- **O5** <a id="ninhursag"></a>[Nammu](figures.md#primeval_sea) gives birth to senior gods and goddesses, among them Ereshkigal and the birth-goddesses. They are born underwater.
   - *From:* [Kesh Temple Hymn](https://etcsl.orinst.ox.ac.uk/section4/tr4802.htm) lines 75-86 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23; lines 24-37
   - *Rests on:* [O1](#nammu)
 
@@ -56,17 +56,17 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 ## 3. Dry Land and Daylight
 
-**Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [IAS 114](https://hdl.handle.net/1887/20756) · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm)
+**Sources:** [Pre-Oxidation Anoxic Geologic Record](sources.md) · [IAS 114](https://hdl.handle.net/1887/20756) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm)
 
 - **O72** <a id="first_dry_land"></a>The first dry land rises out of the ocean (~3.3–3.2 Ga).
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu)
-- **O2** <a id="ki"></a>Lord Earth and Lady Earth bring forth a line of seven, and at its end [Enlil](figures.md#executive_god) is born. [Enlil](figures.md#executive_god) separates [An](figures.md#sky_god) from [Ki](figures.md#earth_goddess), and daylight breaks forth. Joined, the two had shut out the sun. [Enlil](figures.md#executive_god) is the first god of the [dry land](nouns.md#dry_land), not the water, and he lives in air that has no oxygen, like the ocean.
-  - *From:* [IAS 114](https://hdl.handle.net/1887/20756) col. i 9'-11' · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 1-7; lines 8-17
-  - *Rests on:* [O1](#nammu), [O72](#first_dry_land)
+- **O2** <a id="ki"></a>[Enki](figures.md#freshwater_wisdom_god) and Ninki bring forth a line of seven, and at its end Ninhursag and Enlil, her younger brother, are born. [Enlil](figures.md#executive_god) separates [An](figures.md#sky_god) from [Ki](figures.md#earth_goddess), and daylight breaks forth. Joined, the two had shut out the sun. [Enlil](figures.md#executive_god) is the first god of the [dry land](nouns.md#dry_land), not the water, and he lives in air that has no oxygen, like the ocean.
+  - *From:* [IAS 114](https://hdl.handle.net/1887/20756) col. i 9'-11' · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. II 1-10 · [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 1-7; lines 8-17
+  - *Rests on:* [O1](#nammu), [O4](#enki), [O72](#first_dry_land)
 - **O6** <a id="realms_divided"></a>[An](figures.md#sky_god) takes the heavens for himself, [Enlil](figures.md#executive_god) takes the earth and lives there, and [Ereshkigal](figures.md#underworld_queen) is given the nether world ([Kur](nouns.md#kur)). The land is pure and virgin, and no one on it is sick or old: there is no oxygen anywhere yet.
   - *From:* [Gilgamesh, Enkidu and the Nether World](https://etcsl.orinst.ox.ac.uk/section1/tr1814.htm) Version A, from Nibru, Urim, and elsewhere, lines 1-26
-  - *Rests on:* [O2](#ki)
+  - *Rests on:* [O5](#ninhursag), [O2](#ki)
 
 ## 4. The Surface Cohort: The Watchers
 
@@ -74,7 +74,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 - **O7** <a id="watchers"></a>The senior gods and goddesses marry and give birth to a younger generation of deities (Sumerian dingir tur-tur, later called Watchers). [Ninhursag](figures.md#mother_goddess), the older sister of [Enlil](figures.md#executive_god), receives the seed for seven children at once. The seven are the first Watchers. They are born on the surface, in the open air, so they are the surface cohort. The gods shine, and their color is the blue of lapis lazuli, the same blue as the sky the Watchers are born under.
   - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. II 1-10 · [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) lines 368-380 · [Enlil and Ninlil](https://etcsl.orinst.ox.ac.uk/section1/tr121.htm) lines 35-53 · [Enmerkar and the Lord of Aratta](https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm) lines 242-273; lines 536-556
-  - *Rests on:* [O1](#nammu), [O4](#enki), [O5](#ninhursag)
+  - *Rests on:* [O1](#nammu), [O4](#enki), [O5](#ninhursag), [O2](#ki)
 
 ## 5. The Watchers Have a Food Problem
 
@@ -90,13 +90,13 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 - **O84** <a id="enki_marsh_line"></a>Meanwhile, in the marshes, [Enki](figures.md#freshwater_wisdom_god) fathers Ninsar, the lady of greenery, on [Ninhursag](figures.md#mother_goddess), then Ninkura on Ninsar, then Uttu on Ninkura. Each daughter is born in nine days instead of nine months.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 117-126
-  - *Rests on:* [O4](#enki), [O5](#ninhursag)
+  - *Rests on:* [O4](#enki), [O2](#ki)
 - **O85** <a id="uttu_price"></a>[Ninhursag](figures.md#mother_goddess) warns [Uttu](figures.md#weaving_goddess) that [Enki](figures.md#freshwater_wisdom_god) watches from the marsh and will set eyes on her. [Uttu](figures.md#weaving_goddess) asks him for cucumbers, apples and grapes. [Enki](figures.md#freshwater_wisdom_god) brings water to a gardener's plot, and the gardener gives him the fruit. [Enki](figures.md#freshwater_wisdom_god) comes to [Uttu](figures.md#weaving_goddess)'s door as a gardener, gives her the fruit, and she lets him in. The gardener's crops are the plants grown for the [Watchers](figures.md#junior_gods).
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 127-146; lines 167-177; lines 147-151
   - *Rests on:* [O79](#watchers_need_food), [O84](#enki_marsh_line)
 - **O10** <a id="the_planting"></a>When [Enki](figures.md#freshwater_wisdom_god) sleeps with [Uttu](figures.md#weaving_goddess), she cries out in pain. [Ninhursag](figures.md#mother_goddess) removes his seed from her thighs so she does not carry it to term, and from it she grows eight plants. Unlike the plants grown for the [Watchers](figures.md#junior_gods), these eight are new.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 186-189; lines 190-197
-  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O85](#uttu_price)
+  - *Rests on:* [O4](#enki), [O2](#ki), [O85](#uttu_price)
 - **O11** <a id="plants_cyanobacteria"></a>They are the first plants to give off oxygen. Until now it has been locked in water (H₂O) and rock, but the plants use daylight to split water and set the oxygen free (O₂). At first it is used up in the sea, by dissolved iron and volcanic gases, and none reaches the air.
   - *From:* [Pre-Oxidation Anoxic Geologic Record](sources.md) (no quote)
   - *Rests on:* [O1](#nammu), [O2](#ki), [O10](#the_planting)
@@ -195,14 +195,14 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 - **O16** <a id="terraforming_infra"></a>The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the fields of the new plants, for food and for Ninkasi's [beer](nouns.md#beer).
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm) lines 334-346
   - *Rests on:* [O2](#ki), [O6](#realms_divided), [O7](#watchers), [O12](#great_oxidation), [O15](#terraforming_pause), [O96](#ninkasi_beer), [O97](#watchers_brought_out)
-- **O17** <a id="labor_breaking_point"></a>Dredging the [canals](nouns.md#canals), the [Watchers](figures.md#junior_gods) begin to complain. They weep and blame [Enki](figures.md#freshwater_wisdom_god): "He is the cause of the lamenting!" [Enki](figures.md#freshwater_wisdom_god) lies asleep on his bed in the deep engur (the [Abzu](nouns.md#abzu)), in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. [Enki](figures.md#freshwater_wisdom_god) sleeps in water with no oxygen in it, untouched.
+- **O17** <a id="labor_breaking_point"></a>Dredging the [canals](nouns.md#canals), the [Watchers](figures.md#junior_gods) begin to complain. They weep and blame [Enki](figures.md#freshwater_wisdom_god): "He is the cause of the lamenting!" [Enki](figures.md#freshwater_wisdom_god) lies asleep on his bed in the deep [Engur](nouns.md#abzu), in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. [Enki](figures.md#freshwater_wisdom_god) sleeps in water with no oxygen in it, untouched.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11; lines 12-23
   - *Rests on:* [O7](#watchers), [O14](#eight_deities), [O12](#great_oxidation), [O16](#terraforming_infra)
 - **O98** <a id="nammu_appeal"></a>[Nammu](figures.md#primeval_sea) brings the gods' concerns to [Enki](figures.md#freshwater_wisdom_god). She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 12-23
   - *Rests on:* [O1](#nammu), [O17](#labor_breaking_point)
 
-## 13. Enki's Humans: The Basket Carriers
+## 13. The First Human Workers
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -210,7 +210,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 24-37
   - *Rests on:* [O1](#nammu), [O3](#abzu), [O4](#enki), [O5](#ninhursag), [O12](#great_oxidation), [O17](#labor_breaking_point), [O98](#nammu_appeal)
 
-## 14. Enki's Humans: The Mutants
+## 14. The Mutants
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm)
 
@@ -218,11 +218,11 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 52-55; lines 56-61; lines 62-65; lines 79-82; lines 83-91; lines 92-101
   - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans)
 
-## 15. Enki's Humans: The Wild Ones
+## 15. The Wild Ones
 
 **Sources:** [Paleolithic & Human Fossil Record](sources.md)
 
-- **O20** <a id="homo_record"></a>Humans spread and branch out across the Earth: early Homo, parallel archaic lines, and early Homo sapiens (~300 ka, Jebel Irhoud). Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the [basket carriers](nouns.md#basket_carriers) and the [mutants](nouns.md#mutants). No god made them. They are born of wild breeding among the [basket carriers](nouns.md#basket_carriers) and the [mutants](nouns.md#mutants), and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
+- **O20** <a id="homo_record"></a>The oldest human bone yet found is a jaw from Ledi-Geraru in Ethiopia, about 2.8 million years old. From there humans spread across the Earth. Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the [basket carriers](nouns.md#basket_carriers) and the [mutants](nouns.md#mutants). No god made them. They are born of wild breeding among the [basket carriers](nouns.md#basket_carriers) and the [mutants](nouns.md#mutants), and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
   - *From:* [Paleolithic & Human Fossil Record](sources.md) (no quote)
   - *Rests on:* [O18](#humans), [O19](#impaired_prototypes)
 
@@ -265,7 +265,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *Rests on:* [O18](#humans), [O65](#black_headed_settle), [O25](#sheep_and_grain)
 - **O74** <a id="brackish_food_crisis"></a>Before [Enlil](figures.md#executive_god), an unnamed god is accused of spreading brackish water everywhere. It spoils the food and drink of [Enlil](figures.md#executive_god), of [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and of other gods, and they are left without food. The gods live on [bread](nouns.md#bread) and [beer](nouns.md#beer), and brackish water ruins both. It also kills the crops in the fields.
   - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. IV 3-16; col. V 3-8
-  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O25](#sheep_and_grain), [O26](#antediluvian_cities)
+  - *Rests on:* [O4](#enki), [O2](#ki), [O25](#sheep_and_grain), [O26](#antediluvian_cities)
 - **O27** <a id="apkallu_sages"></a>The seven fish-sages ([apkallu](figures.md#fish_sages)) of the [Abzu](nouns.md#abzu), wise like [Enki](figures.md#freshwater_wisdom_god) their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night. The fish-sages come up from the oxygen-free [Abzu](nouns.md#abzu) to teach. Oannes is the first of them. Born in the water, he can stand the air only a day at a time, and at night he goes on down through the sea to the [Abzu](nouns.md#abzu).
   - *From:* [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) Book 1 · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O75](#fish_sages), [O26](#antediluvian_cities)

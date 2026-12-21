@@ -354,6 +354,16 @@ CREATE TABLE figure_parents (
   CHECK (child_id <> parent_id)
 );
 
+-- Recorded sibling relationships between figures, each backed by its source.
+CREATE TABLE figure_siblings (
+  figure_a  TEXT NOT NULL REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  figure_b  TEXT NOT NULL REFERENCES figures(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  source_id TEXT NOT NULL REFERENCES sources(id) ON UPDATE CASCADE  ON DELETE RESTRICT,
+  note      TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (figure_a, figure_b, source_id),
+  CHECK (figure_a < figure_b)
+);
+
 CREATE TABLE topics (
   id          TEXT PRIMARY KEY,
   description TEXT NOT NULL,
@@ -479,10 +489,15 @@ WITH padded AS (
       '.', ' '), ',', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '—', ' '), '-', ' '), '''', ' '), '?', ' '), '{', ' '), '}', ' '), '|', ' ') || ' ' AS words
   FROM nodes n
   WHERE n.id NOT IN (SELECT node_id FROM v_fallen_steps)
+),
+all_noun_terms AS (
+  SELECT term, noun_id FROM noun_terms
+  UNION
+  SELECT name AS term, noun_id FROM noun_names
 )
 SELECT p.node_id, nt.term, nn.id AS noun_id, nn.introduced_by
 FROM padded p
-JOIN noun_terms nt
+JOIN all_noun_terms nt
   ON instr(p.words, ' ' || lower(nt.term) || ' ') > 0
   OR instr(p.words, ' ' || lower(nt.term) || 's ') > 0
   OR instr(p.words, ' ' || lower(nt.term) || 'es ') > 0
@@ -563,6 +578,44 @@ WHERE p.node_id <> ft.origin_node
       WHERE b.earlier_id = ft.origin_node AND b.later_id = p.node_id
     )
   );
+
+-- Parent-order detector: if both child and parent figures have introducing nodes in the active story,
+-- the parent must be introduced at the same step or strictly earlier (never after the child).
+CREATE VIEW v_parent_order_violations AS
+SELECT p.child_id, c.node_id AS child_node, p.parent_id, par.node_id AS parent_node, p.source_id
+FROM figure_parents p
+JOIN figures c ON c.id = p.child_id
+JOIN figures par ON par.id = p.parent_id
+WHERE c.node_id IS NOT NULL
+  AND par.node_id IS NOT NULL
+  AND c.node_id <> par.node_id
+  AND c.node_id NOT IN (SELECT node_id FROM v_fallen_steps)
+  AND par.node_id NOT IN (SELECT node_id FROM v_fallen_steps)
+  AND NOT EXISTS (
+    SELECT 1 FROM v_before b
+    WHERE b.earlier_id = par.node_id AND b.later_id = c.node_id
+  );
+
+-- Sibling-parent consistency detector: if two figures are recorded as siblings and both have
+-- recorded parents in figure_parents, they must share at least one parent.
+CREATE VIEW v_sibling_parent_conflicts AS
+SELECT s.figure_a, s.figure_b, s.source_id, s.note
+FROM figure_siblings s
+WHERE EXISTS (SELECT 1 FROM figure_parents pa WHERE pa.child_id = s.figure_a)
+  AND EXISTS (SELECT 1 FROM figure_parents pb WHERE pb.child_id = s.figure_b)
+  AND NOT EXISTS (
+    SELECT 1
+    FROM figure_parents pa
+    JOIN figure_parents pb ON pb.parent_id = pa.parent_id
+    WHERE pa.child_id = s.figure_a AND pb.child_id = s.figure_b
+  );
+
+-- Defeated-parentage detector: a figure_parents row may not rest on a source defeated on that figure's parentage topic.
+CREATE VIEW v_defeated_figure_parents AS
+SELECT p.child_id, p.parent_id, p.source_id, r.topic_id, r.earlier_source_id
+FROM figure_parents p
+JOIN topics t ON t.figure_id = p.child_id AND t.id LIKE '%_parents'
+JOIN v_rejected_claims r ON r.topic_id = t.id AND r.later_source_id = p.source_id;
 
 -- Declaratively discovered witness & physical defeats:
 -- Later-tier claim disagrees with an accepted (earliest-tier, non-inference) claim on the SAME topic.
