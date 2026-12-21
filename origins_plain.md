@@ -60,10 +60,10 @@ Later aliases are listed where they begin.
 - **O91** Each of the eight is given an office. Ninkasi, born from Enki's mouth, is to be the one who satisfies desire, and Ninti becomes lady of the month.
 - **O81** Ninti comes from Enki's hurting ribs (ti means both rib and life). The rib is the bond that holds his water together. When Ninhursag breaks it, the oxygen that was poisoning him comes out. That was his sickness: oxidation from the plants he ate. The oxygen was already inside him, so going home to the Abzu could not have helped.
 
-## 8. The Beer Oxygen Dilemma
+## 8. The Oxygen Dilemma
 
 - **O100** Now the gods know what the eight plants do: they break the bond in water everywhere and set oxygen loose. It is the greatest danger the gods have faced.
-- **O101** But only an oxygen world can give them beer. That is the fate Enki decreed when he ate the plants, and why Ninkasi came from his mouth.
+- **O101** But only an oxygen world can grow enough food for the Watchers. And Ninkasi's fate holds a promise: something to satisfy the heart, which no one has tasted yet. That is the fate Enki decreed when he ate the plants.
 
 ## 9. The Oxygenation Plan
 
@@ -81,12 +81,13 @@ Later aliases are listed where they begin.
 
 ## 11. The First Beer
 
-- **O96** At last the plants outside can be brewed, and Ninkasi makes the first beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
+- **O102** Among the plants of the oxygen world, wild barley and flax come up in the hills, where water wells up from the earth. The gods take the grain for their own, and keep Ewe beside it on the Holy Mound. Here at last is food enough for the Watchers. The plain below has none. No one below needs it yet: the only ones on land are the gods and the Watchers, and they go naked and work for themselves.
+- **O96** At last the barley from the mountain can be brewed, and Ninkasi makes the first beer. Now the senior gods want the outside fields worked, for drink as much as for food. It took grain and the yeast to ferment it, both late arrivals in the oxygen world.
 
 ## 12. The Watchers' Toil
 
-- **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for beer. It is the first time they do heavy work in daylight and oxidizing air.
-- **O16** The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the fields of the new plants, for food and for Ninkasi's beer.
+- **O97** Enlil, who holds the sunlit earth, brings the Watchers out of sealed Dilmun to work the land for their own food and the gods' beer. It is the first time they do heavy work in daylight and oxidizing air.
+- **O16** The senior gods oversee the work and the junior Watchers bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the gods' fields of barley, for bread and for Ninkasi's beer.
 - **O17** Dredging the canals, the Watchers begin to complain. They weep and blame Enki: "He is the cause of the lamenting!" Enki lies asleep on his bed in the deep Engur, in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. Enki sleeps in water with no oxygen in it, untouched.
 - **O98** Nammu brings the gods' concerns to Enki. She asks him to use the skill of his wisdom and create a substitute, so that the gods can be freed from their toil.
 
@@ -101,28 +102,25 @@ Later aliases are listed where they begin.
 ## 15. The Wild Ones
 
 - **O20** The oldest human bone yet found is a jaw from Ledi-Geraru in Ethiopia, about 2.8 million years old. From there humans spread across the Earth. Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the basket carriers and the mutants. No god made them. They are born of wild breeding among the basket carriers and the mutants, and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
+- **O24** People eat grass like sheep and do not know grain, barley or flax. Enlil piles up the barley, gives it to the mountain, and closes off the way in, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. Enlil has not allowed it, so they turn to the sun god Utu for help. Even his own sons, Ninazu and Ninmada, go against him.
+- **O25** People still go about with naked limbs in the Land, eating grass and drinking water from the ditches. On the Holy Mound, the gods create Sheep and Grain but are not sated by them, so for their own well-being Enki and Enlil send them down to mankind in the Land. Sheep gets a sheepfold, Grain gets a field, plow and team, and together they fill the storerooms of the Land. Enlil's lock on the grain is broken, though not by his sons' appeal: Enki persuades Enlil to relent, not as a favor to the wild ones but for the gods' own good. The gods are not sated because they do not farm or herd themselves. The Land is the plain of Sumer, and the naked people there are the black-headed people, with the wild ones on the steppe beyond. The basket carriers already had their work and the mutants their bread, while the black-headed people and the wild ones had only grass and ditch water. Now they too have wool and farmed food, and the spread that Enlil feared can begin.
 
 ## 16. Enlil's Humans: The Black-Headed Ones
 
 - **O64** An, Enlil, Enki and Ninhursag fashion the black-headed people. Enlil looks with favor at his black-headed people, and the Anuna gods come to him and ask for them. Enlil recruits them to provide for the gods, and they take hoes into their hands. Here humankind forks in two. The basket carriers, the mutants, and the wild ones who came from them are Enki's side. All four gods made the black-headed people, but Enlil claims them as his own, the Favored Ones, made with his hoe and a brick mold. He favors them because they are a flock he can herd: orderly providers who will settle in the Land. The mutants and the wild ones have no such favor. The wild ones have no post and no shepherd. Once the black-headed people hold the Land, the wild ones live out on the steppe, do as they please, and may raid the stores. Black hair is the mark of Enlil's people. Fair hair comes from the wild line. From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired wild line is seen again only by outsiders.
 - **O65** A god whose name is lost with the start of the tablet says that the people are to build many cities, lay bricks in pure places and set up places of divination. Once the rites are perfected and the earth is irrigated, he will give them well-being. So they settle in the Land, close to the gods. Theirs are the offerings the gods live on, and theirs is the noise that will keep Enlil awake.
 
-## 17. The Fight Over Grain
-
-- **O24** People eat grass like sheep and do not know grain, barley or flax. An brings these down from heaven, but Enlil piles the barley up in the mountain and locks it away, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. Enlil has not allowed it, so they turn to the sun god Utu for help. Enlil locks the grain away to keep it from the wild ones, who would raid whatever the Land grows. They come from Enki's side, but no god shaped them, they serve no god, and nothing limits their births. Give them grain, and they will multiply across his open earth without serving him. This is his first attempt to hold human numbers down by denying them food. Even his own sons, Ninazu and Ninmada, go against him.
-- **O25** People still go about with naked limbs in the Land, eating grass and drinking water from the ditches. On the Holy Mound, the gods create Sheep and Grain but are not sated by them, so for their own well-being Enki and Enlil send them down to mankind in the Land. Sheep gets a sheepfold, Grain gets a field, plow and team, and together they fill the storerooms of the Land. Enlil's lock on the grain is broken, though not by his sons' appeal: Enki persuades Enlil to relent, not as a favor to the wild ones but for the gods' own good. The gods are not sated because they do not farm or herd themselves. The Land is the plain of Sumer, and the naked people there are the black-headed people, with the wild ones on the steppe beyond. The basket carriers already had their work and the mutants their bread, while the black-headed people and the wild ones had only grass and ditch water. Now they too have wool and farmed food, and the spread that Enlil feared can begin.
-
-## 18. The Farmer and the Shepherd
+## 17. The Farmer and the Shepherd
 
 - **O73** After filling the storerooms of the Land, Sheep and Grain drink sweet wine and beer in the dining hall and quarrel over the arable fields. Grain, calling herself Enlil's daughter, boasts that she sustains cities, princes and warriors and mocks Sheep's scattered pens on the high plain; Sheep counters that wool, royal garments and offerings come from her. Enki settles the dispute before Enlil: Sheep and Grain should be sisters, but Grain is the greater, Sheep must fall on her knees before Grain, and people must submit to the yoke of Grain. From now on settled farmers and wandering herders are divided. Whoever holds cattle or sheep must wait at the gate of whoever holds grain, so the settled Land with its storerooms ranks above the herders of the high plain and steppe.
 
-## 19. The First Kings and Cities
+## 18. The First Kings and Cities
 
 - **O26** Kingship descends from heaven, and five cities are founded before the Flood and assigned to patron gods: Eridu (Enki), Bad-tibira (the Mistress), Larak (Pabilsag), Sippar (Utu) and Shuruppak (Sud). Their kings have long reigns.
 - **O74** Before Enlil, an unnamed god is accused of spreading brackish water everywhere. It spoils the food and drink of Enlil, of Enki at the Abzu, and of other gods, and they are left without food. The gods live on bread and beer, and brackish water ruins both. It also kills the crops in the fields.
 - **O27** The seven fish-sages (apkallu) of the Abzu, wise like Enki their lord, teach people and advise the kings before the Flood. Oannes, who has the body of a fish, spends his days teaching people and goes back to the sea each night. The fish-sages come up from the oxygen-free Abzu to teach. Oannes is the first of them. Born in the water, he can stand the air only a day at a time, and at night he goes on down through the sea to the Abzu.
 
-## 20. Too Many People
+## 19. Too Many People
 
 | Prior name | Alias |
 |---|---|
@@ -134,18 +132,18 @@ Later aliases are listed where they begin.
 - **O62** This time Enlil leaves no single god to win over. The sky, the earth and the bolt that holds back the sea are all locked, with Enki himself guarding the sea. No grain grows, and wombs are closed so that no baby can be born, the first limit on births. By the sixth year people eat their own children, and only one or two households are left. Then food gets out: the guardians Enki set over the bolt lose control, and fish break through it and feed the people. This is the only culling that nearly works, because it stops births as well as adding deaths. But the closed wombs last only as long as the famine.
 - **O63** Enlil is furious. He tells the gods that they had all agreed on the plan, and that food was let out to the people from the part Enki was guarding. Enki and Enlil are now angry with each other. Once fed, the few survivors multiply again. The cullings fail because each one is temporary, while human fertility is permanent, and because Enki works against them. The split between the two is now in the open: Enlil wants fewer humans, and Enki, who made the first of them, protects them all. Since thinning them out has failed, Enlil turns to killing them all.
 
-## 21. The Flood
+## 20. The Flood
 
 - **O29** The divine assembly, led by An and Enlil, decrees a Flood to sweep over the land and destroy the seed of mankind. Enki alone among the gods is for life. He refuses to use his power against his own people and says a Flood is Enlil's kind of work. Speaking through a wall, he warns King Ziusudra to build a great round boat of reed and bitumen and save living things.
 - **O30** For seven days and seven nights a storm sweeps the Flood over the land. With no one left to bring offerings, the gods go hungry and thirsty. Ziusudra survives, bows to Utu and offers sacrifices. Enlil is furious that anyone lived, and Enki tells the great gods that he did it in defiance of them. An and Enlil then grant Ziusudra eternal life, like a god, and settle him in Dilmun. Then the gods make Enki swear that no human will live forever again. It was Enki's defiant answer that won Enlil over: by saving Ziusudra, he had saved the only one left to feed the gods. Ziusudra is an oxygen-adapted human, but eternal life frees him both from needing oxygen and from being aged by it, so he can live in sealed Dilmun. He is the only human ever given this. The decree was against all mankind, but the Flood falls mainly on the Favored Ones, who live in the Land. They drown because they need oxygen. The gods and Watchers, who come from the world before oxygen, do not. The wild humans, including the fair-haired line, mostly survive because they live far away. They never brought offerings, so the gods go hungry all the same.
 
-## 22. After the Flood
+## 21. After the Flood
 
 - **O31** All the lands, low and high, lie flattened. The Anuna gods have no evening meal, and no dwellings are laid out. An, Enlil, Enki and Ninhursag preserve the seed of mankind, and the black-headed people are restored afresh. The four-legged animals spread widely, there are fish and fowl in the marshes, and the greenery of the high steppe is gathered in joy. The canals are not yet dug. The lands laid flat are those of the black-headed people. The wild line lives beyond them. The people restored afresh still age. Only An's breath could release them, and Enki has sworn that no human will live forever again.
 - **O32** Enlil tells Enki to summon Ninhursag and confer with her. So that human numbers and noise never again lead to a Flood, Enki and Ninhursag set permanent limits on the people: infant mortality, barren women, and celibate priestess orders. This settles the quarrel: Enlil lets humans live, and Enki accepts a limit on their births. Oxidation ends each life, and the limits on births hold down their total. The barren woman, the sexless one and fragile Umul, all made at Enki and Ninhursag's feast, foreshadowed these limits. They are decreed for the black-headed people, whose noise kept Enlil awake. The wild line outside the Land was never their target, and it goes on growing.
 - **O59** Marduk, son of Enki, sends the craftsmen back down to the Abzu and orders them not to come up again. These craftsmen are the seven fish-sages. As Enki's son, Marduk gives orders to his father's household. Sending the teachers away is part of the settlement after the Flood: the black-headed people may live, but with fewer births and without Enki's teachers.
 
-## 23. Kingship Returns
+## 22. Kingship Returns
 
 | Prior name | Alias |
 |---|---|
@@ -158,17 +156,17 @@ Later aliases are listed where they begin.
 - **O36** Enki decrees the fates of Sumer and the distant land of Meluhha. He fills the Tigris and puts a god in charge of each task, such as Enbilulu over the Tigris and Euphrates.
 - **O37** Drunk at a banquet, Enki gives Inanna the me, the decrees of civilization: kingship, priesthood, law, crafts, music, and the kindling and extinguishing of fire. They pass from his city, Eridu, to hers, Uruk. This gives Uruk a kingship of its own, after Kish.
 
-## 24. The Nephilim
+## 23. The Nephilim
 
 - **O38** Gods and humans have children together, and the children are mortal. In the First Dynasty of Uruk, after the Flood, Meskiaggasher is named as the son of Utu. He becomes lord and king of E-ana, then enters the sea and disappears. These children are the Nephilim, and in the Land divine royal descent begins with them: Meskiaggasher is its first king called a god's son, and later kings who claim a god's blood claim it through this line. The Nephilim take some of the gods' shine, but they age and die like humans.
 - **O40** Gilgamesh is a post-Flood king of the First Dynasty of Uruk, born to the goddess Ninsumun and praised as a king without equal, yet still mortal. He reaches Ziusudra in his dwelling place. His dwelling place is Dilmun, and they meet at its edge, because Gilgamesh has no eternal life and needs oxygen, so he cannot go in and stay.
 - **O42** Gilgamesh lies dying. Enki asks the gods whether Gilgamesh's divine mother can spare him, but after Ziusudra they had made Enki swear that no human would live forever again. The gods decide that he will be governor and judge of the dead in Kur. He is told that Enlil gave him kingship, not eternal life, and that this is what being human means, and what the cutting of his umbilical cord meant. When the cord is cut a child takes its first breath, and from then on oxygen ages it. A goddess for a mother does not change that, so he dies like any human.
 
-## 25. The Shepherd Kings of Ur
+## 24. The Shepherd Kings of Ur
 
 - **O66** Around 2090 to 2030 BCE, the kings of Ur rule the black-headed people. King Shulgi is destined for greatness from the womb, and among the black-headed people no king has dared so much. King Shu-Sin, chosen by Enlil, is their king and shepherd. These are the Favored Ones, whom the gods restored after the Flood. They are Enlil's flock, made to serve, and now a shepherd-king tends them on the gods' behalf.
 
-## 26. Hammurabi's Babylon
+## 25. Hammurabi's Babylon
 
 | Prior name | Alias |
 |---|---|
@@ -177,7 +175,7 @@ Later aliases are listed where they begin.
 
 - **O43** Around 1755 BCE, Anu and Enlil give Marduk, god of Babylon, his mandate, and Hammurabi governs the black-headed people with civil law under Shamash. Hammurabi calls himself the royal scion whom the moon god Sin made. He takes up the shepherd's role the kings of Ur once held.
 
-## 27. The Fair-Haired Line
+## 26. The Fair-Haired Line
 
 - **O68** Around 1650 to 1600 BCE, in the Aegean island settlement of Akrotiri on Thera (Xeste 3), wall paintings depict youths and young women with fair skin and naturalistic blond and red hair. This is the earliest clear picture of fair- and red-haired humans: the wild line, thriving beyond the Land.
 - **O69** Around 1300 to 1200 BCE, New Kingdom Egyptian reliefs and tomb paintings (such as the Tomb of Seti I, KV 17, and Medinet Habu) repeatedly depict Egypt's western neighbors, the Libyans (Tjehenu and Libu), with fair skin, blue eyes, and reddish-blond hair. The coloring is deliberate: it marks the peoples west of Egypt. Fair-haired, blue-eyed people live across North Africa as well as the Aegean, far outside the Land of the black-headed people.

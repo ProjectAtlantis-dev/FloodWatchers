@@ -133,13 +133,13 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) lines 264-271
   - *Rests on:* [O14](#eight_deities)
 
-## 8. The Beer Oxygen Dilemma
+## 8. The Oxygen Dilemma
 
 **Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
 - **O100** <a id="oxygen_dilemma"></a>Now the gods know what the eight plants do: they break the bond in water everywhere and set oxygen loose. It is the greatest danger the gods have faced.
   - *From:* our own reading
-- **O101** <a id="beer_promise"></a>But only an oxygen world can give them [beer](nouns.md#beer). That is the fate [Enki](figures.md#freshwater_wisdom_god) decreed when he ate the plants, and why Ninkasi came from his mouth.
+- **O101** <a id="beer_promise"></a>But only an oxygen world can grow enough food for the [Watchers](figures.md#junior_gods). And Ninkasi's fate holds a promise: something to satisfy the heart, which no one has tasted yet. That is the fate [Enki](figures.md#freshwater_wisdom_god) decreed when he ate the plants.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
   - *Rests on:* [O13](#enki_sickness), [O91](#offices_given), [O100](#oxygen_dilemma)
 
@@ -179,20 +179,23 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 ## 11. The First Beer
 
-**Sources:** [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
+**Sources:** [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) · [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm)
 
-- **O96** <a id="ninkasi_beer"></a>At last the plants outside can be brewed, and Ninkasi makes the first [beer](nouns.md#beer). Now the senior gods want the outside fields worked, for drink as much as for food. It took plants rich in sugar and the yeast to ferment them, both late arrivals in the oxygen world.
+- **O102** <a id="grain_from_heaven"></a>Among the plants of the oxygen world, wild [barley](nouns.md#grain) and flax come up in the hills, where water wells up from the earth. The gods take the [grain](nouns.md#grain) for their own, and keep Ewe beside it on the Holy Mound. Here at last is food enough for the [Watchers](figures.md#junior_gods). The plain below has none. No one below needs it yet: the only ones on land are the gods and the [Watchers](figures.md#junior_gods), and they go naked and work for themselves.
+  - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 26-36 · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) lines 13-20
+  - *Rests on:* [O15](#terraforming_pause)
+- **O96** <a id="ninkasi_beer"></a>At last the [barley](nouns.md#grain) from the mountain can be brewed, and Ninkasi makes the first [beer](nouns.md#beer). Now the senior gods want the outside fields worked, for drink as much as for food. It took [grain](nouns.md#grain) and the yeast to ferment it, both late arrivals in the oxygen world.
   - *From:* [Enki & Ninhursag](https://etcsl.orinst.ox.ac.uk/section1/tr111.htm) (no quote)
-  - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O95](#watchers_multiply), [O15](#terraforming_pause)
+  - *Rests on:* [O91](#offices_given), [O101](#beer_promise), [O95](#watchers_multiply), [O15](#terraforming_pause), [O102](#grain_from_heaven)
 
 ## 12. The Watchers' Toil
 
 **Sources:** [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm)
 
-- **O97** <a id="watchers_brought_out"></a>[Enlil](figures.md#executive_god), who holds the sunlit earth, brings the [Watchers](figures.md#junior_gods) out of sealed [Dilmun](nouns.md#dilmun) to work the land for [beer](nouns.md#beer). It is the first time they do heavy work in daylight and oxidizing air.
+- **O97** <a id="watchers_brought_out"></a>[Enlil](figures.md#executive_god), who holds the sunlit earth, brings the [Watchers](figures.md#junior_gods) out of sealed [Dilmun](nouns.md#dilmun) to work the land for their own food and the gods' [beer](nouns.md#beer). It is the first time they do heavy work in daylight and oxidizing air.
   - *From:* our own reading
   - *Rests on:* [O6](#realms_divided), [O96](#ninkasi_beer)
-- **O16** <a id="terraforming_infra"></a>The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the fields of the new plants, for food and for Ninkasi's [beer](nouns.md#beer).
+- **O16** <a id="terraforming_infra"></a>The senior gods oversee the work and the junior [Watchers](figures.md#junior_gods) bear the toil, digging canals and piling up silt. They carry the hoe and the basket: this is their forced labor. The canals water the gods' fields of [barley](nouns.md#grain), for [bread](nouns.md#bread) and for Ninkasi's [beer](nouns.md#beer).
   - *From:* [Enki & Ninmah](https://etcsl.orinst.ox.ac.uk/section1/tr112.htm) lines 1-11 · [Ninurta's Exploits / Lugal-e](https://etcsl.orinst.ox.ac.uk/section1/tr162.htm) lines 334-346
   - *Rests on:* [O2](#ki), [O6](#realms_divided), [O7](#watchers), [O12](#great_oxidation), [O15](#terraforming_pause), [O96](#ninkasi_beer), [O97](#watchers_brought_out)
 - **O17** <a id="labor_breaking_point"></a>Dredging the [canals](nouns.md#canals), the [Watchers](figures.md#junior_gods) begin to complain. They weep and blame [Enki](figures.md#freshwater_wisdom_god): "He is the cause of the lamenting!" [Enki](figures.md#freshwater_wisdom_god) lies asleep on his bed in the deep [Engur](nouns.md#abzu), in the flowing water, and does not wake. What wears them down is the oxygen in the air, for they were made in the world before it. [Enki](figures.md#freshwater_wisdom_god) sleeps in water with no oxygen in it, untouched.
@@ -220,35 +223,30 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
 
 ## 15. The Wild Ones
 
-**Sources:** [Paleolithic & Human Fossil Record](sources.md)
+**Sources:** [Paleolithic & Human Fossil Record](sources.md) · [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) · [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
 
 - **O20** <a id="homo_record"></a>The oldest human bone yet found is a jaw from Ledi-Geraru in Ethiopia, about 2.8 million years old. From there humans spread across the Earth. Long before farming, woven clothing or writing, they live wild, hunting and foraging for plants, game and surface water. These are the wild ones of the steppe, a third kind of human beside the [basket carriers](nouns.md#basket_carriers) and the [mutants](nouns.md#mutants). No god made them. They are born of wild breeding among the [basket carriers](nouns.md#basket_carriers) and the [mutants](nouns.md#mutants), and then among their own children, so their parentage is mixed. They have no post among the gods, so they feed themselves.
   - *From:* [Paleolithic & Human Fossil Record](sources.md) (no quote)
   - *Rests on:* [O18](#humans), [O19](#impaired_prototypes)
-
-## 16. Enlil's Humans: The Black-Headed Ones
-
-**Sources:** [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm)
-
-- **O64** <a id="black_headed_people"></a>[An](figures.md#sky_god), [Enlil](figures.md#executive_god), [Enki](figures.md#freshwater_wisdom_god) and [Ninhursag](figures.md#mother_goddess) fashion the black-headed people. [Enlil](figures.md#executive_god) looks with favor at his black-headed people, and the [Anuna](figures.md#senior_gods) gods come to him and ask for them. [Enlil](figures.md#executive_god) recruits them to provide for the gods, and they take hoes into their hands. Here humankind forks in two. The [basket carriers](nouns.md#basket_carriers), the [mutants](nouns.md#mutants), and the [wild ones](nouns.md#wild_ones) who came from them are [Enki](figures.md#freshwater_wisdom_god)'s side. All four gods made the black-headed people, but [Enlil](figures.md#executive_god) claims them as his own, the Favored Ones, made with his hoe and a brick mold. He favors them because they are a flock he can herd: orderly providers who will settle in the Land. The [mutants](nouns.md#mutants) and the [wild ones](nouns.md#wild_ones) have no such favor. The [wild ones](nouns.md#wild_ones) have no post and no shepherd. Once the black-headed people hold the Land, the [wild ones](nouns.md#wild_ones) live out on the steppe, do as they please, and may raid the stores. Black hair is the mark of [Enlil](figures.md#executive_god)'s people. Fair hair comes from the [wild line](nouns.md#wild_ones). From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired [wild line](nouns.md#wild_ones) is seen again only by outsiders.
-  - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 18-27; lines 28-34 · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 10-14
-  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans), [O20](#homo_record)
-- **O65** <a id="black_headed_settle"></a>A god whose name is lost with the start of the tablet says that the people are to build many cities, lay bricks in pure places and set up places of divination. Once the rites are perfected and the earth is irrigated, he will give them well-being. So they settle in the Land, close to the gods. Theirs are the offerings the gods live on, and theirs is the noise that will keep [Enlil](figures.md#executive_god) awake.
-  - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 1-10
-  - *Rests on:* [O64](#black_headed_people)
-
-## 17. The Fight Over Grain
-
-**Sources:** [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) · [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
-
-- **O24** <a id="grain_to_sumer"></a>People eat grass like sheep and do not know grain, barley or flax. [An](figures.md#sky_god) brings these down from heaven, but [Enlil](figures.md#executive_god) piles the barley up in the mountain and locks it away, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. [Enlil](figures.md#executive_god) has not allowed it, so they turn to the sun god [Utu](figures.md#sun_god) for help. [Enlil](figures.md#executive_god) locks the grain away to keep it from the [wild ones](nouns.md#wild_ones), who would raid whatever the Land grows. They come from [Enki](figures.md#freshwater_wisdom_god)'s side, but no god shaped them, they serve no god, and nothing limits their births. Give them grain, and they will multiply across his open earth without serving him. This is his first attempt to hold human numbers down by denying them food. Even his own sons, Ninazu and Ninmada, go against him.
+- **O24** <a id="grain_to_sumer"></a>People eat grass like sheep and do not know [grain](nouns.md#grain), [barley](nouns.md#grain) or [flax](nouns.md#grain). [Enlil](figures.md#executive_god) piles up the [barley](nouns.md#grain), gives it to the mountain, and closes off the way in, so Sumer has none. The brothers Ninazu and Ninmada want to bring it down to Sumer. [Enlil](figures.md#executive_god) has not allowed it, so they turn to the sun god [Utu](figures.md#sun_god) for help. Even his own sons, Ninazu and Ninmada, go against him.
   - *From:* [Ezinan's Seven Children](https://doi.org/10.1515/aofo-2024-0019) lines 12-20 · [How Grain Came to Sumer](https://etcsl.orinst.ox.ac.uk/section1/tr176.htm) lines 1-12; lines 13-20; lines 21-27; lines 28-31
-  - *Rests on:* [O6](#realms_divided), [O20](#homo_record)
+  - *Rests on:* [O6](#realms_divided), [O102](#grain_from_heaven), [O20](#homo_record)
 - **O25** <a id="sheep_and_grain"></a>People still go about with naked limbs in the Land, eating grass and drinking water from the ditches. On the Holy Mound, the gods create Sheep and [Grain](nouns.md#grain) but are not sated by them, so for their own well-being [Enki](figures.md#freshwater_wisdom_god) and [Enlil](figures.md#executive_god) send them down to mankind in the Land. Sheep gets a sheepfold, [Grain](nouns.md#grain) gets a field, plow and team, and together they fill the storerooms of the Land. [Enlil](figures.md#executive_god)'s lock on the [grain](nouns.md#grain) is broken, though not by his sons' appeal: [Enki](figures.md#freshwater_wisdom_god) persuades [Enlil](figures.md#executive_god) to relent, not as a favor to the [wild ones](nouns.md#wild_ones) but for the gods' own good. The gods are not sated because they do not farm or herd themselves. The Land is the plain of [Sumer](nouns.md#sumer), and the naked people there are the [black-headed people](nouns.md#favored_ones), with the [wild ones](nouns.md#wild_ones) on the steppe beyond. The [basket carriers](nouns.md#basket_carriers) already had their work and the [mutants](nouns.md#mutants) their [bread](nouns.md#bread), while the [black-headed people](nouns.md#favored_ones) and the [wild ones](nouns.md#wild_ones) had only grass and ditch water. Now they too have wool and farmed food, and the spread that [Enlil](figures.md#executive_god) feared can begin.
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 12-25; lines 26-36; lines 37-42; lines 43-53; lines 54-64
   - *Rests on:* [O4](#enki), [O2](#ki), [O20](#homo_record), [O24](#grain_to_sumer)
 
-## 18. The Farmer and the Shepherd
+## 16. Enlil's Humans: The Black-Headed Ones
+
+**Sources:** [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
+
+- **O64** <a id="black_headed_people"></a>[An](figures.md#sky_god), [Enlil](figures.md#executive_god), [Enki](figures.md#freshwater_wisdom_god) and [Ninhursag](figures.md#mother_goddess) fashion the black-headed people. [Enlil](figures.md#executive_god) looks with favor at his black-headed people, and the [Anuna](figures.md#senior_gods) gods come to him and ask for them. [Enlil](figures.md#executive_god) recruits them to provide for the gods, and they take hoes into their hands. Here humankind forks in two. The [basket carriers](nouns.md#basket_carriers), the [mutants](nouns.md#mutants), and the [wild ones](nouns.md#wild_ones) who came from them are [Enki](figures.md#freshwater_wisdom_god)'s side. All four gods made the black-headed people, but [Enlil](figures.md#executive_god) claims them as his own, the Favored Ones, made with his hoe and a brick mold. He favors them because they are a flock he can herd: orderly providers who will settle in the Land. The [mutants](nouns.md#mutants) and the [wild ones](nouns.md#wild_ones) have no such favor. The [wild ones](nouns.md#wild_ones) have no post and no shepherd. Once the black-headed people hold the Land, the [wild ones](nouns.md#wild_ones) live out on the steppe, do as they please, and may raid the stores. Black hair is the mark of [Enlil](figures.md#executive_god)'s people. Fair hair comes from the [wild line](nouns.md#wild_ones). From here on the story is told from the Favored Ones' side, as if the Land were the whole world, and the fair-haired [wild line](nouns.md#wild_ones) is seen again only by outsiders.
+  - *From:* [The Song of the Hoe](https://etcsl.orinst.ox.ac.uk/section5/tr554.htm) lines 18-27; lines 28-34 · [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 10-14 · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) (no quote)
+  - *Rests on:* [O4](#enki), [O5](#ninhursag), [O18](#humans), [O20](#homo_record), [O25](#sheep_and_grain)
+- **O65** <a id="black_headed_settle"></a>A god whose name is lost with the start of the tablet says that the people are to build many cities, lay bricks in pure places and set up places of divination. Once the rites are perfected and the earth is irrigated, he will give them well-being. So they settle in the Land, close to the gods. Theirs are the offerings the gods live on, and theirs is the noise that will keep [Enlil](figures.md#executive_god) awake.
+  - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment A, lines 1-10
+  - *Rests on:* [O64](#black_headed_people)
+
+## 17. The Farmer and the Shepherd
 
 **Sources:** [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm)
 
@@ -256,13 +254,13 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Debate Between Sheep and Grain](https://etcsl.orinst.ox.ac.uk/section5/tr532.htm) lines 65-70; lines 83-91; lines 180-191
   - *Rests on:* [O4](#enki), [O25](#sheep_and_grain)
 
-## 19. The First Kings and Cities
+## 18. The First Kings and Cities
 
 **Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) · [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
 - **O26** <a id="antediluvian_cities"></a>Kingship descends from heaven, and five cities are founded before the Flood and assigned to patron gods: Eridu ([Enki](figures.md#freshwater_wisdom_god)), Bad-tibira (the Mistress), Larak (Pabilsag), Sippar ([Utu](figures.md#sun_god)) and Shuruppak (Sud). Their kings have long reigns.
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment B, lines 6-18 · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) lines 1-39
-  - *Rests on:* [O18](#humans), [O65](#black_headed_settle), [O25](#sheep_and_grain)
+  - *Rests on:* [O18](#humans), [O25](#sheep_and_grain), [O65](#black_headed_settle)
 - **O74** <a id="brackish_food_crisis"></a>Before [Enlil](figures.md#executive_god), an unnamed god is accused of spreading brackish water everywhere. It spoils the food and drink of [Enlil](figures.md#executive_god), of [Enki](figures.md#freshwater_wisdom_god) at the [Abzu](nouns.md#abzu), and of other gods, and they are left without food. The gods live on [bread](nouns.md#bread) and [beer](nouns.md#beer), and brackish water ruins both. It also kills the crops in the fields.
   - *From:* [Barton Cylinder](https://www.exorientelux.nl/download/JEOL/JEOL_46_09_Lisman.pdf) col. IV 3-16; col. V 3-8
   - *Rests on:* [O4](#enki), [O2](#ki), [O25](#sheep_and_grain), [O26](#antediluvian_cities)
@@ -270,7 +268,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Berossus: Babyloniaca](https://www.livius.org/sources/content/berossus-on-the-creation/) Book 1 · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O75](#fish_sages), [O26](#antediluvian_cities)
 
-## 20. Too Many People
+## 19. Too Many People
 
 **Sources:** [Atrahasis](sources.md)
 
@@ -298,7 +296,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Atrahasis](sources.md) Tablet II, columns v-vi, pp. 27-28
   - *Rests on:* [O62](#famine_cull)
 
-## 21. The Flood
+## 20. The Flood
 
 **Sources:** [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) · [Atrahasis](sources.md) · [Old Babylonian Ark Tablet](sources.md)
 
@@ -309,7 +307,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Eridu Genesis / Sumerian Flood Story](https://etcsl.orinst.ox.ac.uk/section1/tr174.htm) Segment D, lines 1-11; Segment E, lines 3-11 · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Me-Turan, Segment F, lines 23-37 · [Atrahasis](sources.md) Tablet III, column vi, p. 34; Tablet III, column iii, p. 32
   - *Rests on:* [O80](#dilmun_sealing), [O29](#flood_warning)
 
-## 22. After the Flood
+## 21. After the Flood
 
 **Sources:** [Sumerian Adapa](https://cdli.earth/P480325) · [Atrahasis](sources.md) · [Apkallu Texts: Erra Epic & Bit Meseri](sources.md)
 
@@ -323,7 +321,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Apkallu Texts: Erra Epic & Bit Meseri](sources.md) (no quote)
   - *Rests on:* [O3](#abzu), [O27](#apkallu_sages), [O30](#the_flood)
 
-## 23. Kingship Returns
+## 22. Kingship Returns
 
 **Sources:** [The Rulers of Lagash](https://etcsl.orinst.ox.ac.uk/section2/tr212.htm) · [Sumerian Adapa](https://cdli.earth/P480325) · [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Old Babylonian Etana Epic](sources.md) · [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm)
 
@@ -350,7 +348,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Inanna and Enki](https://etcsl.orinst.ox.ac.uk/section1/tr131.htm) Segment C, lines 27-30; Segment D, lines 10-13; Segment D, lines 18-21
   - *Rests on:* [O4](#enki), [O34](#post_flood_kingship), [O70](#fire)
 
-## 24. The Nephilim
+## 23. The Nephilim
 
 **Sources:** [Sumerian King List](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) · [Enki and the World Order](https://etcsl.orinst.ox.ac.uk/section1/tr113.htm) · [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm)
 
@@ -364,7 +362,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [The Death of Gilgamesh](https://etcsl.orinst.ox.ac.uk/section1/tr1813.htm) A version from Nibru, Segment E, lines 12-27; A version from Me-Turan, Segment F, lines 23-37; A version from Me-Turan, Segment F, lines 38-41
   - *Rests on:* [O4](#enki), [O6](#realms_divided), [O30](#the_flood), [O40](#gilgamesh)
 
-## 25. The Shepherd Kings of Ur
+## 24. The Shepherd Kings of Ur
 
 **Sources:** [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280)
 
@@ -372,7 +370,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Royal Inscriptions of Shulgi and Shu-Sin](https://cdli.earth/P432280) Shulgi, RIME 3/2.1.2.54, lines 10; Shulgi, RIME 3/2.1.2.54, lines 21; Shu-Sin, RIME 3/2.1.4.3, lines 195; Shu-Sin, RIME 3/2.1.4.3, lines 240
   - *Rests on:* [O64](#black_headed_people), [O31](#world_restart), [O34](#post_flood_kingship)
 
-## 26. Hammurabi's Babylon
+## 25. Hammurabi's Babylon
 
 **Sources:** [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp)
 
@@ -385,7 +383,7 @@ Later aliases are listed where they begin; see [figures.md](figures.md) and [nou
   - *From:* [Code of Hammurabi](https://avalon.law.yale.edu/ancient/hamcode.asp) Epilogue, opening; Prologue, opening
   - *Rests on:* [O34](#post_flood_kingship), [O37](#me_transfer), [O66](#ur_shepherd_kings)
 
-## 27. The Fair-Haired Line
+## 26. The Fair-Haired Line
 
 **Sources:** [Akrotiri Wall Paintings](sources.md) · [New Kingdom Egyptian Tomb Art of Libyans](sources.md) · [Homer: Iliad & Odyssey](sources.md)
 

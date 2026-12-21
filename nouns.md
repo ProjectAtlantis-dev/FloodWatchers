@@ -10,15 +10,15 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [kur](#kur) | place | Kur, nether world | [O6](origins_detailed.md#realms_divided) | [O42](origins_detailed.md#gilgamesh_death) |
 | [beer](#beer) | thing | beer | [O101](origins_detailed.md#beer_promise) | [O96](origins_detailed.md#ninkasi_beer), [O97](origins_detailed.md#watchers_brought_out), [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O73](origins_detailed.md#shepherd_vs_farmer), [O74](origins_detailed.md#brackish_food_crisis) |
 | [dilmun](#dilmun) | place | Dilmun | [O80](origins_detailed.md#dilmun_sealing) | [O9](origins_detailed.md#dilmun), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O95](origins_detailed.md#watchers_multiply), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh) |
+| [grain](#grain) | thing | grain, barley, flax | [O102](origins_detailed.md#grain_from_heaven) | [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
 | [canals](#canals) | thing | canal, silt | [O16](origins_detailed.md#terraforming_infra) | [O17](origins_detailed.md#labor_breaking_point), [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
 | [bread](#bread) | thing | bread | [O16](origins_detailed.md#terraforming_infra) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
-| [basket_carriers](#basket_carriers) | creature | basket carriers, basket carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O64](origins_detailed.md#black_headed_people), [O25](origins_detailed.md#sheep_and_grain) |
-| [mutants](#mutants) | creature | mutants, Umul | [O19](origins_detailed.md#impaired_prototypes) | [O20](origins_detailed.md#homo_record), [O64](origins_detailed.md#black_headed_people), [O25](origins_detailed.md#sheep_and_grain), [O32](origins_detailed.md#post_flood_population_caps) |
-| [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O64](origins_detailed.md#black_headed_people), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
-| [favored_ones](#favored_ones) | creature | Favored Ones, black-headed people | [O64](origins_detailed.md#black_headed_people) | [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
-| [grain](#grain) | thing | grain, barley, flax | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
+| [basket_carriers](#basket_carriers) | creature | basket carriers, basket carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people) |
+| [mutants](#mutants) | creature | mutants, Umul | [O19](origins_detailed.md#impaired_prototypes) | [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps) |
+| [wild_ones](#wild_ones) | creature | wild ones, wild line, wild humans | [O20](origins_detailed.md#homo_record) | [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
 | [sumer](#sumer) | place | Sumer | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O36](origins_detailed.md#world_order_allotment) |
 | [agriculture](#agriculture) | thing | wool, plow, plough, sheepfold | [O25](origins_detailed.md#sheep_and_grain) | [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine) |
+| [favored_ones](#favored_ones) | creature | Favored Ones, black-headed people | [O64](origins_detailed.md#black_headed_people) | [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
 | [kingship](#kingship) | institution | kingship | [O26](origins_detailed.md#antediluvian_cities) | [O33](origins_detailed.md#post_flood_famine), [O34](origins_detailed.md#post_flood_kingship), [O37](origins_detailed.md#me_transfer), [O42](origins_detailed.md#gilgamesh_death) |
 | [eridu](#eridu) | place | Eridu | [O26](origins_detailed.md#antediluvian_cities) | [O35](origins_detailed.md#adapa_obedience_mortality), [O37](origins_detailed.md#me_transfer) |
 | [boat](#boat) | thing | boat, reed, bitumen | [O29](origins_detailed.md#flood_warning) | — |
@@ -98,6 +98,18 @@ A region of the land, sealed off from oxidizing air so that no one inside grows 
 - **Introduced at:** [O80](origins_detailed.md#dilmun_sealing) — Dilmun Is Sealed (Model Inference)
 - **Subsequent uses:** [O9](origins_detailed.md#dilmun), [O93](origins_detailed.md#ageless_split), [O94](origins_detailed.md#gods_refuge), [O95](origins_detailed.md#watchers_multiply), [O97](origins_detailed.md#watchers_brought_out), [O18](origins_detailed.md#humans), [O30](origins_detailed.md#the_flood), [O40](origins_detailed.md#gilgamesh)
 
+<a id="grain"></a>
+
+## Grain, barley & flax (`grain`)
+
+Cereal crops and flax brought down from heaven, first locked in the mountain by Enlil and then sent down for human cultivation.
+
+- **Kind:** thing
+- **Terms:** grain, barley, flax
+- **Introduced at:** [O102](origins_detailed.md#grain_from_heaven) — Grain in the Hills
+- **Tracked fact:** `grain_in_mountain`
+- **Subsequent uses:** [O96](origins_detailed.md#ninkasi_beer), [O16](origins_detailed.md#terraforming_infra), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine)
+
 <a id="canals"></a>
 
 ## Canals & silt earthworks (`canals`)
@@ -132,7 +144,7 @@ The first humans, shaped from Abzu clay by Enki, Nammu, Ninhursag and the birth-
 - **Terms:** basket carriers, basket carrier
 - **Introduced at:** [O18](origins_detailed.md#humans) — First Humans (Oxygen-Adapted Clay Workers Planted in the Womb)
 - **Tracked fact:** `o2_adapted_humans`
-- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O64](origins_detailed.md#black_headed_people), [O25](origins_detailed.md#sheep_and_grain)
+- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people)
 
 <a id="mutants"></a>
 
@@ -144,7 +156,7 @@ Ninmah's six impaired creatures and Enki's afflicted newborn Umul, shaped at the
 - **Terms:** mutants, Umul
 - **Introduced at:** [O19](origins_detailed.md#impaired_prototypes) — Banquet Impaired Prototypes & Umul (Enki & Ninmah)
 - **Tracked fact:** `creation_frailty_prototypes`
-- **Subsequent uses:** [O20](origins_detailed.md#homo_record), [O64](origins_detailed.md#black_headed_people), [O25](origins_detailed.md#sheep_and_grain), [O32](origins_detailed.md#post_flood_population_caps)
+- **Subsequent uses:** [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O32](origins_detailed.md#post_flood_population_caps)
 
 <a id="wild_ones"></a>
 
@@ -156,31 +168,7 @@ Uncrafted humans born of wild breeding among the basket carriers, the mutants, a
 - **Terms:** wild ones, wild line, wild humans
 - **Introduced at:** [O20](origins_detailed.md#homo_record) — The Wild Ones (~2.8 Ma, Ledi-Geraru)
 - **Tracked fact:** `wild_humans`
-- **Subsequent uses:** [O64](origins_detailed.md#black_headed_people), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair)
-
-<a id="favored_ones"></a>
-
-## The Favored Ones (`favored_ones`)
-
-The black-headed people, the one human people the gods crafted to be their own. The title is ours, from the Song of the Hoe, where Enlil looks with favor at his black-headed people.
-
-- **Kind:** creature
-- **Terms:** Favored Ones, black-headed people
-- **Introduced at:** [O64](origins_detailed.md#black_headed_people) — The Black-Headed People Are Fashioned
-- **Tracked fact:** `favored_ones`
-- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair)
-
-<a id="grain"></a>
-
-## Grain, barley & flax (`grain`)
-
-Cereal crops and flax brought down from heaven, first locked in the mountain by Enlil and then sent down for human cultivation.
-
-- **Kind:** thing
-- **Terms:** grain, barley, flax
-- **Introduced at:** [O24](origins_detailed.md#grain_to_sumer) — Grain Locked in the Mountain, then Sought for Sumer
-- **Tracked fact:** `grain_sought_for_sumer`
-- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine)
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O64](origins_detailed.md#black_headed_people), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair)
 
 <a id="sumer"></a>
 
@@ -190,7 +178,7 @@ Southern Mesopotamia ('the Land') where grain, sheep, and early Sumerian cities 
 
 - **Kind:** place
 - **Terms:** Sumer
-- **Introduced at:** [O24](origins_detailed.md#grain_to_sumer) — Grain Locked in the Mountain, then Sought for Sumer
+- **Introduced at:** [O24](origins_detailed.md#grain_to_sumer) — Grain Sought for Sumer
 - **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O36](origins_detailed.md#world_order_allotment)
 
 <a id="agriculture"></a>
@@ -204,6 +192,18 @@ Domesticated herding, wool clothing, and plow agriculture given to humanity.
 - **Introduced at:** [O25](origins_detailed.md#sheep_and_grain) — Civilization: Sheep & Grain Brought Down from the Holy Mound
 - **Tracked fact:** `domesticated_agriculture_clothing`
 - **Subsequent uses:** [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine)
+
+<a id="favored_ones"></a>
+
+## The Favored Ones (`favored_ones`)
+
+The black-headed people, the one human people the gods crafted to be their own. The title is ours, from the Song of the Hoe, where Enlil looks with favor at his black-headed people.
+
+- **Kind:** creature
+- **Terms:** Favored Ones, black-headed people
+- **Introduced at:** [O64](origins_detailed.md#black_headed_people) — The Black-Headed People Are Fashioned
+- **Tracked fact:** `favored_ones`
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair)
 
 <a id="kingship"></a>
 
