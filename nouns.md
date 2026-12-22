@@ -13,12 +13,12 @@ Registry of recurring places, creatures, things, and institutions in [origins_pl
 | [grain](#grain) | thing | Grain, Barley, Flax | [O96](origins_detailed.md#ninkasi_beer) | [O16](origins_detailed.md#terraforming_infra), [O24](origins_detailed.md#grain_to_sumer), [O25](origins_detailed.md#sheep_and_grain), [O73](origins_detailed.md#shepherd_vs_farmer), [O28](origins_detailed.md#human_noise_culls), [O62](origins_detailed.md#famine_cull), [O33](origins_detailed.md#post_flood_famine) |
 | [bread](#bread) | thing | Bread | [O97](origins_detailed.md#watchers_brought_out) | [O16](origins_detailed.md#terraforming_infra), [O19](origins_detailed.md#impaired_prototypes), [O103](origins_detailed.md#umul_first_born), [O25](origins_detailed.md#sheep_and_grain), [O74](origins_detailed.md#brackish_food_crisis), [O35](origins_detailed.md#adapa_obedience_mortality) |
 | [canals](#canals) | thing | Canal | [O16](origins_detailed.md#terraforming_infra) | [O17](origins_detailed.md#labor_breaking_point), [O31](origins_detailed.md#world_restart), [O33](origins_detailed.md#post_flood_famine) |
-| [basket_carriers](#basket_carriers) | creature | Basket Carriers, Basket Carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O64](origins_detailed.md#black_headed_people), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain) |
-| [mutants](#mutants) | creature | Mutants | [O19](origins_detailed.md#impaired_prototypes) | [O64](origins_detailed.md#black_headed_people), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain) |
+| [basket_carriers](#basket_carriers) | creature | Basket Carriers, Basket Carrier | [O18](origins_detailed.md#humans) | [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain) |
+| [mutants](#mutants) | creature | Mutants | [O19](origins_detailed.md#impaired_prototypes) | [O25](origins_detailed.md#sheep_and_grain) |
 | [umul](#umul) | creature | Umul | [O103](origins_detailed.md#umul_first_born) | [O20](origins_detailed.md#homo_record), [O32](origins_detailed.md#post_flood_population_caps), [O38](origins_detailed.md#divine_human_hybrids) |
 | [nephilim](#nephilim) | creature | Nephilim | [O103](origins_detailed.md#umul_first_born) | [O38](origins_detailed.md#divine_human_hybrids) |
-| [favored_ones](#favored_ones) | creature | Favored Ones, Black-Headed People | [O64](origins_detailed.md#black_headed_people) | [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
-| [wild_ones](#wild_ones) | creature | Wild Ones, Wild Line, Wild Humans | [O20](origins_detailed.md#homo_record) | [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
+| [favored_ones](#favored_ones) | creature | Favored Ones, Black-Headed People | [O64](origins_detailed.md#black_headed_people) | [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair) |
+| [wild_ones](#wild_ones) | creature | Wild Ones, Wild Line, Wild Humans | [O20](origins_detailed.md#homo_record) | [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O105](origins_detailed.md#steppe_blue_eyes), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair) |
 | [sumer](#sumer) | place | Sumer | [O24](origins_detailed.md#grain_to_sumer) | [O25](origins_detailed.md#sheep_and_grain), [O36](origins_detailed.md#world_order_allotment) |
 | [agriculture](#agriculture) | thing | Wool, Plow, Plough, Sheepfold | [O25](origins_detailed.md#sheep_and_grain) | [O73](origins_detailed.md#shepherd_vs_farmer), [O33](origins_detailed.md#post_flood_famine) |
 | [kingship](#kingship) | institution | Kingship | [O26](origins_detailed.md#antediluvian_cities) | [O33](origins_detailed.md#post_flood_famine), [O34](origins_detailed.md#post_flood_kingship), [O37](origins_detailed.md#me_transfer), [O42](origins_detailed.md#gilgamesh_death) |
@@ -146,7 +146,7 @@ The first humans, shaped from Abzu clay by Enki, Nammu, Ninhursag and the birth-
 - **Terms:** Basket Carriers, Basket Carrier
 - **Introduced at:** [O18](origins_detailed.md#humans) — First Humans (Oxygen-Adapted Clay Workers Planted in the Womb)
 - **Tracked fact:** `o2_adapted_humans`
-- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O64](origins_detailed.md#black_headed_people), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain)
+- **Subsequent uses:** [O19](origins_detailed.md#impaired_prototypes), [O25](origins_detailed.md#sheep_and_grain)
 
 <a id="mutants"></a>
 
@@ -158,7 +158,7 @@ Ninmah's six impaired creatures, shaped by her unskilled hand at the beer-feast;
 - **Terms:** Mutants
 - **Introduced at:** [O19](origins_detailed.md#impaired_prototypes) — Banquet Impaired Prototypes (Enki & Ninmah)
 - **Tracked fact:** `creation_frailty_prototypes`
-- **Subsequent uses:** [O64](origins_detailed.md#black_headed_people), [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain)
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain)
 
 <a id="umul"></a>
 
@@ -194,7 +194,7 @@ The black-headed people, the one human people the gods crafted to be their own. 
 - **Terms:** Favored Ones, Black-Headed People
 - **Introduced at:** [O64](origins_detailed.md#black_headed_people) — Enlil Makes the Black-Headed People
 - **Tracked fact:** `favored_ones`
-- **Subsequent uses:** [O20](origins_detailed.md#homo_record), [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair)
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O28](origins_detailed.md#human_noise_culls), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O59](origins_detailed.md#apkallu_banished), [O66](origins_detailed.md#ur_shepherd_kings), [O43](origins_detailed.md#hammurabi_delegation), [O69](origins_detailed.md#egyptian_libyan_fair_hair)
 
 <a id="wild_ones"></a>
 
@@ -206,7 +206,7 @@ The catch-all for born humans: any child of human parents that no god claims for
 - **Terms:** Wild Ones, Wild Line, Wild Humans
 - **Introduced at:** [O20](origins_detailed.md#homo_record) — The Wild Ones (~2.8 Ma, Ledi-Geraru)
 - **Tracked fact:** `wild_humans`
-- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair)
+- **Subsequent uses:** [O25](origins_detailed.md#sheep_and_grain), [O30](origins_detailed.md#the_flood), [O31](origins_detailed.md#world_restart), [O32](origins_detailed.md#post_flood_population_caps), [O105](origins_detailed.md#steppe_blue_eyes), [O68](origins_detailed.md#akrotiri_fair_hair), [O67](origins_detailed.md#homer_fair_hair)
 
 <a id="sumer"></a>
 

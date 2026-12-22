@@ -141,6 +141,11 @@ This document catalogs the **asserted primary witnesses** organized by stratum a
   - **Dating:** Early Dynastic IIIa (~2600–2500 BCE).
   - **Role in model:** Nintud as the goddess who attends births (`goddess_of_birth`, step [`ninhursag`](origins_detailed.md#ninhursag)).
 
+- ***Votive Statues of Mari*** — `S59` `mariStatues`
+  - **Catalog & Witnesses:** Early Dynastic alabaster votive statues from the temple of Ishtar at Mari (Tell Hariri, Syria), excavated by André Parrot from 1933; best known is the official Ebih-Il (Louvre), with inlaid eyes of shell and lapis lazuli irises set in bitumen.
+  - **Dating:** Early Dynastic III (~2500–2350 BCE; ~2400 BCE used here).
+  - **Role in model:** First blue eyes in art (step [`mari_blue_eyes`](origins_detailed.md#mari_blue_eyes)). Lapis is also used for gods' beards and hair, so the color may mark the sacred rather than describe a living face.
+
 - ***Instructions of Shuruppak*, early version** — *not in the database*
   - **Catalog & Witness:** Abu Salabikh tablet of about 171 lines, a third of them lost (Early Dynastic IIIa).
   - **Study used:** W. Sallaberger, "Updating Primeval Wisdom" (2018).
